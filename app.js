@@ -499,6 +499,9 @@
 
   function renderRouteContent(route) {
     switch (route) {
+      case 'november-2026':
+        if (typeof November2026View !== 'undefined') November2026View.render();
+        break;
       case 'dashboard':
         renderDashboardHome();
         updateEstimatorResults();

@@ -117,6 +117,12 @@
               </a>
             </li>
             <li>
+              <a href="#november-2026" class="nav-link" data-route="november-2026">
+                <svg class="nav-icon" aria-hidden="true"><use href="#i-chart"></use></svg>
+                <span class="nav-label">Novembro 2026</span>
+              </a>
+            </li>
+            <li>
               <a href="#models" class="nav-link" data-route="models">
                 <svg class="nav-icon" aria-hidden="true"><use href="#i-cpu"></use></svg>
                 <span class="nav-label">Modelos</span>
@@ -264,7 +270,12 @@
       <!-- ========================================== -->
       <!-- VIEW 1: INÍCIO / DECISION SYSTEM (SEÇÃO 6) -->
       <!-- ========================================== -->
+      <section class="spa-view" id="view-november-2026">
+        <div class="view-header"><div class="view-title"><h2>Comparativo — Novembro 2026</h2><p>Benchmarks versionados, Medium/High, custos e engenharia.</p></div></div>
+        <div id="november2026Container"></div>
+      </section>
       <section class="spa-view active" id="view-dashboard">
+        <a class="btn-secondary nov-link" href="#november-2026">Comparativo atualizado: nove modelos, Medium e High ↗</a>
         <div class="view-header">
           <div class="view-title-group">
             <h2>Portal de Inteligência de Modelos de IA</h2>
@@ -423,6 +434,7 @@
       <!-- VIEW DEDICADA: MODELOS (CATÁLOGO COMPLETO - SEÇÃO 7) -->
       <!-- ========================================== -->
       <section class="spa-view" id="view-models">
+        <a class="btn-secondary nov-link" href="#november-2026">Catálogo complementar de novembro — nove modelos ↗</a>
         <div class="view-header">
           <div class="view-title-group">
             <h2>Modelos</h2>
@@ -599,6 +611,7 @@
       <!-- VIEW: DATA HEALTH & REVIEW QUEUE (Seção 43) -->
       <!-- ========================================== -->
       <section class="spa-view" id="view-data-health">
+        <a class="btn-secondary nov-link" href="#november-2026">Snapshot de novembro: dados verificados e provisórios ↗</a>
         <div class="view-header">
           <div class="view-title">
             <h2>Data Health</h2>
@@ -793,6 +806,7 @@
       <!-- VIEW 5: BENCHMARKS & THINKING EXPLORER -->
       <!-- ========================================== -->
       <section class="spa-view" id="view-benchmarks">
+        <a class="btn-secondary nov-link" href="#november-2026">AA v5.0.2 e benchmarks de novembro ↗</a>
         <div class="view-header">
           <div class="view-title">
             <h2>Benchmarks</h2>
@@ -910,6 +924,7 @@
       <!-- VIEW 8: COMPARADOR LADO A LADO -->
       <!-- ========================================== -->
       <section class="spa-view" id="view-comparator">
+        <a class="btn-secondary nov-link" href="#november-2026">Comparar modelos de novembro por esforço ↗</a>
         <div class="view-header">
           <div class="view-title">
             <h2>Comparar</h2>
@@ -1115,6 +1130,7 @@
       <!-- VIEW 10: SIMULADOR DE CUSTOS & COTAS -->
       <!-- ========================================== -->
       <section class="spa-view" id="view-simulator">
+        <a class="btn-secondary nov-link" href="#november-2026">Simulador atualizado de API — novembro ↗</a>
         <div class="view-header">
           <div class="view-title">
             <h2>Custos & Simulador</h2>
@@ -1353,6 +1369,7 @@
       <!-- VIEW 13: HARNESSES & CONFIGS IDE -->
       <!-- ========================================== -->
       <section class="spa-view" id="view-harnesses">
+        <a class="btn-secondary nov-link" href="#november-2026">Harnesses e orquestração de novembro ↗</a>
         <div class="view-header">
           <div class="view-title">
             <h2>Harnesses</h2>
@@ -1983,6 +2000,7 @@
       <!-- VIEW 18: CASOS DE USO REAIS & PROJETOS -->
       <!-- ========================================== -->
       <section class="spa-view" id="view-use-cases">
+        <a class="btn-secondary nov-link" href="#november-2026">Recomendações de novembro por atividade ↗</a>
         <div class="view-header">
           <div class="view-title">
             <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
@@ -2020,6 +2038,7 @@
       <!-- VIEW 19: COMUNIDADE & ENGENHARIA -->
       <!-- ========================================== -->
       <section class="spa-view" id="view-community">
+        <a class="btn-secondary nov-link" href="#november-2026">Guardrails, alinhamento e avaliações qualitativas ↗</a>
         <div class="view-header">
           <div class="view-title">
             <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
@@ -2384,6 +2403,7 @@
       <!-- VIEW 20: METODOLOGIA & FONTES (Seção 53) -->
       <!-- ========================================== -->
       <section class="spa-view" id="view-sources">
+        <a class="btn-secondary nov-link" href="#november-2026">Fontes do snapshot de novembro ↗</a>
         <div class="view-header">
           <div class="view-title">
             <h2>Fontes</h2>
@@ -2707,6 +2727,8 @@
   <script src="data/entity-views.js"></script>
   <script src="data/data-health-view.js"></script>
   <script src="data.js"></script>
+  <script src="data/november-2026.js"></script>
+  <script src="data/november-2026-view.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
