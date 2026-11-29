@@ -1,14 +1,14 @@
 /**
  * AI INTELLIGENCE PORTAL 2026 - SMOKE TEST SUITE (scripts/smoke-test.js)
  * Conforme Plano 09 (Seção 75)
- * Validação automatizada das 16 rotas e vistas canônicas
+ * Validação automatizada das rotas e vistas canônicas
  */
 
 const fs = require('fs');
 const path = require('path');
 
 console.log('====================================================');
-console.log('🧪 INICIANDO SMOKE TESTS DAS 16 rotas CANÔNICAS');
+console.log('🧪 INICIANDO SMOKE TESTS DAS ROTAS CANÔNICAS');
 console.log('====================================================\n');
 
 const errors = [];
@@ -22,7 +22,7 @@ function assert(condition, message) {
   }
 }
 
-// 1. Verificação do index.html e containers das 16 rotas
+// 1. Verificação do index.html e dos containers das rotas
 const htmlPath = path.join(__dirname, '..', 'index.html');
 const htmlContent = fs.readFileSync(htmlPath, 'utf8');
 
@@ -41,11 +41,12 @@ const requiredRouteContainers = [
   { route: '#platform/:id', viewId: 'view-platform-detail' },
   { route: '#data-health', viewId: 'view-data-health' },
   { route: '#november-2026', viewId: 'view-november-2026' },
+  { route: '#task-comparisons', viewId: 'view-task-comparisons' },
   { route: '#releases', viewId: 'view-releases' },
   { route: '#go-current', viewId: 'view-go-current' }
 ];
 
-console.log('1. Validando presença física dos 16 containers de view no index.html:');
+console.log(`1. Validando presença física dos ${requiredRouteContainers.length} containers de view no index.html:`);
 requiredRouteContainers.forEach(({ route, viewId }) => {
   const exists = htmlContent.includes(`id="${viewId}"`);
   assert(exists, `Rota ${route} possui container correspondente #${viewId}`);
@@ -62,6 +63,11 @@ const requiredScripts = [
   'data/november-2026-view.js',
   'data/release-catalog-2026.js',
   'data/release-catalog-view.js',
+  'data/task-benchmark-snapshot-2026.js',
+  'data/practical-benchmark-results-2026.js',
+  'data/practical-benchmark-campaign-2026.js',
+  'data/task-comparisons.js',
+  'data/task-comparisons-view.js',
   'app.js'
 ];
 requiredScripts.forEach(script => {
@@ -114,5 +120,5 @@ if (errors.length > 0) {
   console.log(`❌ SMOKE TEST FALHOU COM ${errors.length} ERROS!`);
   process.exit(1);
 } else {
-  console.log('✅ TODOS OS SMOKE TESTS DAS 16 rotas CANÔNICAS PASSARAM COM SUCESSO!');
+  console.log(`✅ TODOS OS SMOKE TESTS DAS ${requiredRouteContainers.length} ROTAS CANÔNICAS PASSARAM COM SUCESSO!`);
 }

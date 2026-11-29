@@ -3,14 +3,20 @@
   'use strict';
   const base = typeof module !== 'undefined' && module.exports ? require('./november-2026.js') : root.NOVEMBER_2026_DATA;
   const releases = typeof module !== 'undefined' && module.exports ? require('./release-catalog-2026.js') : root.RELEASE_CATALOG_2026;
+  const catalog = typeof module !== 'undefined' && module.exports ? require('./release-catalog-view.js') : root.ReleaseCatalogView;
   const measured = releases.records.filter(m=>Object.values(m.efforts).some(e=>e?.intelligence!=null)).map(m=>({...m,vision:m.modalities?.includes('image'),pricing:m.pricing??{input:null,cacheRead:null,output:null},summary:m.notes,efforts:m.efforts}));
   const data = {...base,efforts:releases.efforts,models:[...base.models,...measured],sources:{...base.sources,...Object.fromEntries(Object.entries(releases.sources).map(([k,s])=>['release:'+k,s.url]))},notes:[...base.notes,...releases.methodology]};
-  const names = Object.fromEntries(data.models.map(m => [m.id, m.name]));
+  const modelsById = new Map(catalog.currentModels.map(m => [m.id, m]));
   const esc = v => String(v ?? 'N/D').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmt = n => n == null ? 'N/D' : typeof n === 'number' ? n.toLocaleString('pt-BR', {maximumFractionDigits:4}) : n;
   const usd = n => n == null ? 'N/D' : 'US$ ' + fmt(n);
   const source = id => id && data.sources[id] ? '<a href="' + esc(data.sources[id]) + '" target="_blank" rel="noopener noreferrer">Fonte ↗</a>' : 'Fonte pontual pendente';
-  const name = id => names[id] || id;
+  const name = id => modelsById.get(id)?.name ?? id;
+  const modelLink = id => modelsById.has(id) ?
+    { html: '<a href="#model/' + encodeURIComponent(id) + '">' + esc(name(id)) + '</a>' } : name(id);
+  const codingMetrics = new Set(['terminal', 'frontier', 'automation']);
+  const isProvisional = (run, metric) => codingMetrics.has(metric) && run?.codingStatus === 'provisional';
+  const effortSource = (m, run) => source(run?.source ? 'release:' + run.source : m.source);
   function cost(pricing, input, cache, output) {
     if (![input,cache,output].every(n=>Number.isFinite(n)&&n>=0)) return null;
     if (!pricing || [[input,pricing.input],[cache,pricing.cacheRead],[output,pricing.output]].some(([n,p])=>n>0&&(p==null||!Number.isFinite(p)||p<0))) return null;
@@ -18,54 +24,179 @@
   }
   function compare(metric, effort, selected) {
     const lower = ['costUsd','minutes'].includes(metric);
-    return data.models.filter(m => selected.includes(m.id)).map(m => {
+    return catalog.currentModels.filter(m => selected.includes(m.id)).map(m => {
       const e = m.efforts[effort];
-      return {id:m.id,value:e?.[metric] ?? null,provisional:['terminal','frontier','automation'].includes(metric) && e?.codingStatus==='provisional'};
-    }).sort((a,b)=> (a.value==null)-(b.value==null) || (a.provisional?1:0)-(b.provisional?1:0) || (lower?a.value-b.value:b.value-a.value));
+      return {id:m.id,value:e?.[metric] ?? null,provisional:isProvisional(e, metric)};
+    }).sort((a,b)=> (a.value==null)-(b.value==null) || Number(a.provisional)-Number(b.provisional) ||
+      (lower?a.value-b.value:b.value-a.value) || name(a.id).localeCompare(name(b.id), 'pt-BR'));
   }
   function table(columns, rows, focus=[]) {
-    return '<div class="table-responsive"><table class="data-table nov-table"><thead><tr>'+columns.map((v,i)=>'<th scope="col"'+(focus.includes(i)?' class="nov-focus"':'')+'>'+esc(v)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map((v,i)=>'<'+(i?'td':'th scope="row"')+(focus.includes(i)?' class="nov-focus"':'')+'>'+esc(fmt(v))+'</'+(i?'td':'th')+'>').join('')+'</tr>').join('')+'</tbody></table></div>';
+    return '<div class="table-responsive workbench-table" tabindex="0" role="region" aria-label="Tabela de ' + esc(columns[0].toLowerCase()) + '"><table class="data-table nov-table"><thead><tr>'+columns.map((v,i)=>'<th scope="col"'+(focus.includes(i)?' class="nov-focus"':'')+'>'+esc(v)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map((v,i)=>'<'+(i?'td':'th scope="row"')+(focus.includes(i)?' class="nov-focus"':'')+'>'+(v&&typeof v==='object'&&'html'in v?v.html:esc(fmt(v)))+'</'+(i?'td':'th')+'>').join('')+'</tr>').join('')+'</tbody></table></div>';
   }
-  const section = (title,body) => '<section class="content-box nov-section"><h3>'+esc(title)+'</h3>'+body+'</section>';
-  const details = (title,body) => '<details class="content-box nov-section"><summary>'+esc(title)+'</summary>'+body+'</details>';
+  const details = (title,body) => '<details class="content-box nov-section workbench-disclosure"><summary>'+esc(title)+'</summary>'+body+'</details>';
   const effortLabels={none:'Sem raciocínio',low:'Low',medium:'Medium',high:'High',xhigh:'XHigh',max:'Max',reported:'Publicado (sem equivalência)'};
-  const metricLabels={intelligence:'Intelligence Index (pontos)',costUsd:'Custo por tarefa (USD)',minutes:'Tempo por tarefa (min)',terminal:'Terminal-Bench 4.1 (%)',frontier:'FrontierCode-AA 2.0 (%)',automation:'AutomationBench-AA (%)'};
-  function render() {
-    const el=document.getElementById('november2026Container');
-    if(!el) return;
-    el.innerHTML='<div class="nov-intro"><p>Snapshot de 29/11/2026 · '+data.models.length+' modelos com medições · AA v5.0.2. Medium e High em primeiro plano. Não combina os scores com o catálogo de setembro.</p><p>Dados verificados, transcrições provisórias e avaliações qualitativas são separados. N/D = sem medição disponível. Nenhum score é inventado para preencher níveis ausentes.</p></div>'+
-      section('Comparação por esforço','<div class="nov-controls"><label>Métrica <select id="novMetric">'+Object.entries(metricLabels).map(([k,v])=>'<option value="'+k+'">'+esc(v)+'</option>').join('')+'</select></label><label>Ordenar pelo esforço <select id="novEffort"><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option><option value="xhigh">XHigh</option><option value="max">Max</option><option value="none">Sem raciocínio</option><option value="reported">Publicado (sem equivalência)</option></select></label><label>Tarefas para projeção <input id="novTaskCount" type="number" min="1" max="1000000" value="100"></label><label><input id="novAllEfforts" type="checkbox"> Mostrar esforços secundários</label></div><fieldset class="nov-filters"><legend>Modelos</legend>'+data.models.map(m=>'<label><input class="nov-model" type="checkbox" value="'+esc(m.id)+'" checked> '+esc(m.name)+'</label>').join('')+'</fieldset><div id="novComparison" aria-live="polite"></div>')+
-      section('Tarifas por milhão de tokens', '<p>USD. Tarifas-base da API, não franquias de assinaturas.</p>'+table(['Modelo','Entrada','Cache lido','Saída'],data.models.map(m=>[m.name,usd(m.pricing.input),usd(m.pricing.cacheRead),usd(m.pricing.output)]))+table(['Modelo / variante','Entrada','Cache lido','Saída'],data.pricingVariants.map(p=>[name(p.id)+' — '+p.label,usd(p.input),usd(p.cacheRead),usd(p.output)])))+
-      section('Simulador de custo mensal','<p>Projeção de consumo igual entre modelos; não inclui gravação de cache, ferramentas ou sobretaxas não selecionadas. Tokens agregados por tarefa não equivalem ao tamanho de um único prompt.</p><div class="nov-controls">'+[['novInput','Entrada sem cache',200000],['novCache','Entrada em cache',800000],['novOutput','Saída + raciocínio',30000],['novDaily','Tarefas/dia',20],['novDays','Dias/mês',22]].map(([id,label,value])=>'<label>'+label+' <input id="'+id+'" type="number" min="0" max="1000000000" value="'+value+'"></label>').join('')+'</div><div id="novSimulation" aria-live="polite"></div>')+
-      section('Programação, automação e raciocínio — Medium / High',table(['Modelo','Terminal M','Terminal H','FrontierCode M','FrontierCode H','Automation M','Automation H'],data.models.map(m=>[m.name,...['terminal','frontier','automation'].flatMap(k=>['medium','high'].map(e=>m.efforts[e]?.[k]==null?null:fmt(m.efforts[e][k])+'%'+(m.efforts[e].codingStatus==='provisional'?' *':'')))]),[2,4,6])+'<p>* Medição provisória; confirmar fonte específica. As três suites têm metodologias distintas.</p>')+
-      section('Perfis dos modelos',table(['Modelo','Provedor','Entrada de imagens','Esforço recomendado','Harness recomendado','Perfil de engenharia'],data.models.map(m=>[m.name,m.provider,m.vision?'Sim':'N/D',m.recommended,m.harness,m.summary]))+'<p>Visão não significa geração de imagem ou de malha 3D nativa; essas atividades dependem de ferramentas. Gemini também admite áudio/vídeo conforme a API.</p>')+
-      section('Benchmarks especializados — visão, design, 3D, agentes e alinhamento',data.tables.map(t=>details(t.title+' · '+(t.status==='verified'?'Verificado':'Provisório'),'<p>'+esc(t.note)+' '+source(t.source)+'</p>'+table(t.columns,t.rows.map(r=>[name(r[0]),...r.slice(1)])))).join(''))+
-      section('Avaliação prática (heurística, não benchmark)', '<p>Escala 1–5: 5 excelente, 4 muito bom, 3 bom, 2 regular, 1 fraco. Não são taxas de sucesso e não alimentam o ranking medido.</p>'+data.qualitative.map(t=>details(t.title,table(t.columns,t.rows.map(r=>[name(r[0]),...r.slice(1)])))).join(''))+
-      section('Recomendações por atividade',table(['Atividade','Primeira escolha','Alternativa','Terceira escolha'],data.recommendations))+
-      section('Orquestração, subagentes e harnesses','<p>Execução paralela e background dependem do harness, suas ferramentas, permissões e plano; não são recursos garantidos pelo modelo sozinho.</p>'+table(['Etapa','Modelo / mecanismo'],data.workflow)+table(['Harness','Principal','Tarefas difíceis','Subagente'],data.harnesses)+table(['Modelo / grupo','Distribuição sugerida (%)'],data.distribution.models)+table(['Esforço','Distribuição sugerida (%)'],data.distribution.efforts))+
-      section('Guardrails e completude de implementação', '<p>Não depender apenas do prompt para restringir operações. Políticas de segurança do provedor não são equivalentes a guardrails de engenharia.</p>'+table(['Restrição','Mecanismo verificável'],data.guardrails))+
-      section('Metodologia, fontes e limites','<ul>'+data.notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul><p>Dados provisórios são preservados para revisão; não constituem confirmação independente. Rankings históricos e metrologia do catálogo de setembro permanecem intactos.</p><ul>'+Object.entries(data.sources).map(([k,url])=>'<li>'+esc(k)+': <a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(url)+'</a></li>').join('')+'</ul>');
-    const byId=id=>el.querySelector('#'+id);
-    function updateComparison() {
-      const metric=byId('novMetric').value, effort=byId('novEffort').value;
-      const selected=Array.from(el.querySelectorAll('.nov-model:checked'), x=>x.value);
-      const levels=byId('novAllEfforts').checked?data.efforts:data.efforts.filter(e=>['medium','high',effort].includes(e));
-      const volume=Number(byId('novTaskCount').value);
-      const validVolume=byId('novTaskCount').value!==''&&Number.isInteger(volume)&&volume>=1&&volume<=1000000;
-      const results=compare(metric,effort,selected);
-      const rows=results.map(r=>{
-        const m=data.models.find(x=>x.id===r.id);
-        return [m.name,...levels.map(e=>{
-          const val=m.efforts[e]?.[metric];
-          if(val==null)return null;
-          return (metric==='costUsd'?usd(val):fmt(val)) + (['terminal','frontier','automation'].includes(metric)&&m.efforts[e].codingStatus==='provisional'?' *':'');
-        }),validVolume?usd(m.efforts[effort]?.costUsd==null?null:m.efforts[effort].costUsd*volume):null];
+  const metricLabels={intelligence:'Inteligência · AA v5.0.2 (pontos)',costUsd:'Custo por tarefa AA (USD)',minutes:'Tempo por tarefa AA (min)',terminal:'Terminal-Bench 4.1 (%)',frontier:'FrontierCode-AA 2.0 (%)',automation:'AutomationBench-AA (%)'};
+  function render(params = new URLSearchParams()) {
+    const el = document.getElementById('november2026Container');
+    if (!el) return;
+    const options = entries => entries.map(([value, label]) =>
+      '<option value="' + esc(value) + '">' + esc(label) + '</option>').join('');
+    const sortedModels = [...modelsById.values()].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+    const defaultIds = [...modelsById.keys()];
+    const selected = new Set([...new Set((params.get('models') ?? '').split(',').filter(id => modelsById.has(id)))].slice(0, 4));
+    let mode = params.has('models') ? 'selection' : 'ranking';
+    el.innerHTML = '<section class="workbench-panel" aria-label="Comparação por esforço">' +
+      '<div class="workbench-toolbar"><div class="workbench-actions" role="group" aria-label="Modo de comparação">' +
+      '<button type="button" class="workbench-button" id="novRanking">Ranking</button>' +
+      '<button type="button" class="workbench-button" id="novSelected">Comparar selecionados</button></div>' +
+      '<div class="workbench-actions"><a id="novTaskLink" href="#task-comparisons">Comparar por tarefa</a><a href="#compare">Comparador histórico</a></div></div>' +
+      '<div class="workbench-controls"><label class="workbench-wide">Métrica<select id="novMetric">' +
+      options(Object.entries(metricLabels)) + '</select></label>' +
+      '<label>Ordenar por esforço<select id="novEffort">' +
+      options(['high','medium','low','xhigh','max','none','reported'].map(e => [e, effortLabels[e]])) + '</select></label>' +
+      '<label id="novVolumeField" hidden>Tarefas para projeção<input id="novTaskCount" type="number" min="1" max="1000000" value="100"></label>' +
+      '<label class="workbench-check"><input id="novAllEfforts" type="checkbox"> Mostrar outros esforços</label>' +
+      '<label class="workbench-check" id="novMissingField"><input id="novShowMissing" type="checkbox"> Incluir modelos sem medição neste esforço</label></div>' +
+      '<div id="novSelection" class="workbench-picker" hidden><div id="novChosen" class="workbench-actions" aria-label="Modelos selecionados"></div>' +
+      '<details class="workbench-disclosure" id="novPicker"><summary>Adicionar modelos</summary><div class="workbench-controls">' +
+      '<label>Filtrar candidatos<input id="novModelFilter" type="search" placeholder="Nome, ID ou provedor"></label>' +
+      '<label>Modelo<select id="novModelChoice"></select></label></div>' +
+      '<button type="button" id="novAddModel" class="workbench-button">Adicionar à comparação</button></details></div>' +
+      '<div class="workbench-toolbar"><p id="novCoverage" class="workbench-meta" role="status"></p>' +
+      '<button type="button" class="workbench-button" id="novShare">Copiar link</button></div>' +
+      '<p id="novShareStatus" class="workbench-meta" role="status"></p>' +
+      '<p class="workbench-meta workbench-scroll-hint">Deslize a tabela para ver as demais colunas.</p>' +
+      '<div id="novComparison"></div><details class="workbench-disclosure" id="novChart"><summary>Gráfico da métrica</summary><div id="novBars"></div></details>' +
+      '<details class="workbench-disclosure" id="novMatrix" hidden><summary>Todas as métricas dos selecionados</summary><div id="novMatrixRows"></div></details>' +
+      '<p class="workbench-meta">N/D = sem medição disponível. A variação é High menos Medium. Resultados provisórios ficam fora das posições.</p></section>' +
+      details('Tarifas por milhão de tokens', '<p>Tarifas-base da API em USD.</p>'+table(['Modelo','Entrada','Cache lido','Saída'],data.models.map(m=>[modelLink(m.id),usd(m.pricing.input),usd(m.pricing.cacheRead),usd(m.pricing.output)]))+table(['Modelo / variante','Entrada','Cache lido','Saída'],data.pricingVariants.map(p=>[name(p.id)+' — '+p.label,usd(p.input),usd(p.cacheRead),usd(p.output)])))+
+      details('Simulador de custo mensal','<p>Estimativa de API para o mesmo consumo de tokens. Gravação de cache, ferramentas e sobretaxas ficam fora deste cenário.</p><div class="workbench-controls">'+[['novInput','Entrada sem cache',200000],['novCache','Entrada em cache',800000],['novOutput','Saída + raciocínio',30000],['novDaily','Tarefas/dia',20],['novDays','Dias/mês',22]].map(([id,label,value])=>'<label>'+label+' <input id="'+id+'" type="number" min="0" max="1000000000" value="'+value+'"></label>').join('')+'</div><div id="novSimulation"></div>')+
+      details('Programação e automação — Medium / High',table(['Modelo','Terminal M','Terminal H','FrontierCode M','FrontierCode H','Automation M','Automation H'],data.models.map(m=>[modelLink(m.id),...[...codingMetrics].flatMap(k=>['medium','high'].map(e=>m.efforts[e]?.[k]==null?null:fmt(m.efforts[e][k])+'%'+(isProvisional(m.efforts[e],k)?' (provisório)':'')))]),[2,4,6])+'<p>As três suítes têm metodologias distintas.</p>')+
+      details('Perfis dos modelos',table(['Modelo','Provedor','Entrada de imagens','Esforço recomendado','Harness recomendado','Perfil de engenharia'],data.models.map(m=>[modelLink(m.id),m.provider,m.vision?'Sim':'N/D',m.recommended,m.harness,m.summary]))+'<p>Entrada de imagens, geração e edição visual são capacidades distintas.</p>')+
+      details('Benchmarks de visão, design, 3D, agentes e alinhamento',data.tables.map(t=>details(t.title+' · '+(t.status==='verified'?'Verificado':'Provisório'),'<p>'+esc(t.note)+' '+source(t.source)+'</p>'+table(t.columns,t.rows.map(r=>[modelLink(r[0]),...r.slice(1)])))).join(''))+
+      details('Avaliações qualitativas', '<p>Escala qualitativa de 1 a 5, de fraco a excelente. Consulte as observações junto das notas.</p>'+data.qualitative.map(t=>details(t.title,table(t.columns,t.rows.map(r=>[name(r[0]),...r.slice(1)])))).join(''))+
+      details('Recomendações por atividade',table(['Atividade','Primeira escolha','Alternativa','Terceira escolha'],data.recommendations))+
+      details('Orquestração, subagentes e harnesses','<p>Execução paralela e em segundo plano depende do harness, das permissões e do plano.</p>'+table(['Etapa','Modelo / mecanismo'],data.workflow)+table(['Harness','Principal','Tarefas difíceis','Subagente'],data.harnesses)+table(['Modelo / grupo','Distribuição sugerida (%)'],data.distribution.models)+table(['Esforço','Distribuição sugerida (%)'],data.distribution.efforts))+
+      details('Guardrails e completude de implementação', '<p>Mecanismos verificáveis para impor restrições de engenharia.</p>'+table(['Restrição','Mecanismo verificável'],data.guardrails))+
+      details('Metodologia, fontes e limites','<ul>'+data.notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul><ul>'+Object.entries(data.sources).map(([k,url])=>'<li>'+esc(k)+': <a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(url)+'</a></li>').join('')+'</ul>');
+
+    const byId = id => el.querySelector('#' + id);
+    const metricInput = byId('novMetric');
+    const effortInput = byId('novEffort');
+    const volumeInput = byId('novTaskCount');
+    const showMissing = byId('novShowMissing');
+    const showOtherEfforts = byId('novAllEfforts');
+    const choice = byId('novModelChoice');
+    if (Object.hasOwn(metricLabels, params.get('metric'))) metricInput.value = params.get('metric');
+    if (Object.hasOwn(effortLabels, params.get('effort'))) effortInput.value = params.get('effort');
+    showOtherEfforts.checked = params.get('allEfforts') === '1';
+    showMissing.checked = params.get('missing') === '1';
+    if (params.get('volume') != null) volumeInput.value = params.get('volume');
+    byId('novPicker').open = mode === 'selection' && selected.size < 2;
+
+    function comparisonHash() {
+      const state = new URLSearchParams();
+      state.set('metric', metricInput.value);
+      state.set('effort', effortInput.value);
+      if (mode === 'selection') state.set('models', [...selected].join(','));
+      if (showOtherEfforts.checked) state.set('allEfforts', '1');
+      if (showMissing.checked) state.set('missing', '1');
+      if (metricInput.value === 'costUsd' && volumeInput.value && volumeInput.checkValidity()) state.set('volume', volumeInput.value);
+      return '#november-2026?' + state.toString();
+    }
+
+    function updatePicker() {
+      const previous = choice.value;
+      const query = byId('novModelFilter').value.trim().toLowerCase();
+      const available = sortedModels.filter(m => !selected.has(m.id) &&
+        [m.name, m.id, m.provider].join(' ').toLowerCase().includes(query));
+      choice.innerHTML = options([['', available.length ? 'Selecione o modelo' : 'Nenhum modelo encontrado'],
+        ...available.map(m => [m.id, m.name])]);
+      if (available.some(m => m.id === previous)) choice.value = previous;
+      choice.disabled = !available.length || selected.size >= 4;
+      byId('novAddModel').disabled = !choice.value || choice.disabled;
+    }
+
+    function updateComparison(saveState = true) {
+      const metric = metricInput.value;
+      const effort = effortInput.value;
+      const comparing = mode === 'selection';
+      const isCost = metric === 'costUsd';
+      const format = isCost ? usd : fmt;
+      const levels = showOtherEfforts.checked ? data.efforts : ['medium', 'high', ...(['medium', 'high'].includes(effort) ? [] : [effort])];
+      const validVolume = volumeInput.value !== '' && volumeInput.checkValidity();
+      const results = compare(metric, effort, comparing ? [...selected] : defaultIds);
+      const rows = comparing || showMissing.checked ? results : results.filter(r => r.value != null);
+      const numeric = results.filter(r => r.value != null && !r.provisional);
+      const ranks = new Map();
+      numeric.forEach((result, i) => ranks.set(result.id, i > 0 && numeric[i-1].value === result.value ? ranks.get(numeric[i-1].id) : i+1));
+      const rankRows = rows.map(result => {
+        const m = modelsById.get(result.id);
+        const lowRun = m.efforts.medium;
+        const highRun = m.efforts.high;
+        const sameVersion = (lowRun?.benchmarkVersion ?? base.benchmarkVersion) === (highRun?.benchmarkVersion ?? base.benchmarkVersion);
+        const sameSource = (lowRun?.source ?? m.source) === (highRun?.source ?? m.source);
+        const paired = sameVersion && sameSource && Number.isFinite(lowRun?.[metric]) && Number.isFinite(highRun?.[metric]) &&
+          !isProvisional(lowRun, metric) && !isProvisional(highRun, metric);
+        const delta = paired ? highRun[metric] - lowRun[metric] : null;
+        return [modelLink(m.id),
+          ...levels.map(level => {
+            const run = m.efforts[level];
+            const value = run?.[metric];
+            return value == null ? null : format(value) + (isProvisional(run, metric) ? ' · provisório' : '');
+          }),
+          delta == null ? null : (delta > 0 ? '+' : '') + format(delta),
+          ranks.get(m.id) ?? (result.provisional ? 'Provisório' : null),
+          ...(isCost ? [validVolume && result.value != null ? usd(result.value * Number(volumeInput.value)) : null] : []),
+          result.value == null ? null : { html: effortSource(m, m.efforts[effort]) }];
       });
-      const numeric=results.filter(r=>r.value!=null&&!r.provisional);
-      const best=numeric[0];
-      const highest=metric==='costUsd'||metric==='minutes'?Math.max(0,...numeric.map(r=>r.value)):metric==='intelligence'?65:100;
-      const bars=numeric.map(r=>'<div class="nov-bar-row"><span>'+esc(name(r.id))+'</span><div class="nov-track"><div style="width:'+Math.min(100,r.value/(highest||1)*100)+'%"></div></div><strong>'+esc(metric==='costUsd'?usd(r.value):fmt(r.value))+'</strong></div>').join('');
-      byId('novComparison').innerHTML='<p>'+esc(metricLabels[metric])+' · ordenação '+esc(effortLabels[effort])+(best?' · primeiro com dado verificado: '+esc(name(best.id)):' · nenhum dado verificado para esta seleção')+'</p>'+bars+(rows.length?table(['Modelo',...levels.map(e=>effortLabels[e]),'Projeção USD ('+effortLabels[effort]+')'],rows,levels.map((e,i)=>['medium','high'].includes(e)?i+1:-1)):'<p>Selecione pelo menos um modelo.</p>')+'<p>* Provisório, fora da ordenação dos verificados. '+(validVolume?'Projeção usa custo médio AA por tarefa, não preço por token.':'Informe quantidade inteira de tarefas de 1 a 1.000.000.')+'</p>';
+      byId('novRanking').setAttribute('aria-pressed', String(!comparing));
+      byId('novSelected').setAttribute('aria-pressed', String(comparing));
+      byId('novTaskLink').href = '#task-comparisons' +
+        (comparing && selected.size ? '?models=' + encodeURIComponent([...selected].join(',')) : '');
+      byId('novSelection').hidden = !comparing;
+      byId('novMissingField').hidden = comparing;
+      byId('novVolumeField').hidden = !isCost;
+      el.querySelector('.workbench-scroll-hint').hidden = rankRows.length === 0;
+      byId('novCoverage').textContent = (comparing ? selected.size + '/4 selecionados · ' : '') +
+        numeric.length + ' com medição válida em ' + effortLabels[effort] +
+        (isCost ? validVolume ? ' · projeção para ' + fmt(Number(volumeInput.value)) + ' tarefas AA' : ' · informe um volume inteiro válido' : '');
+      byId('novComparison').innerHTML = rankRows.length ?
+        table(['Modelo', ...levels.map(e => effortLabels[e]), 'Variação H − M',
+          comparing ? 'Posição na seleção' : 'Posição',
+          ...(isCost ? ['Projeção (USD)'] : []), 'Fonte'], rankRows, levels.map((e,i) => e === effort ? i+1 : -1)) :
+        '<p class="workbench-empty">' + (comparing ? 'Adicione um modelo para começar a comparação.' : 'Sem resultados para esta métrica e esforço.') + '</p>';
+      byId('novChart').hidden = numeric.length === 0;
+      const maximum = Math.max(1, ...numeric.map(r => r.value));
+      byId('novBars').innerHTML = numeric.map(r => '<div class="nov-bar-row"><span>' + esc(name(r.id)) +
+        '</span><div class="nov-track" aria-hidden="true"><div style="width:' + (r.value / maximum * 100) + '%"></div></div><strong>' +
+        esc(format(r.value)) + '</strong></div>').join('');
+      const matrix = byId('novMatrix');
+      matrix.hidden = !comparing || selected.size === 0;
+      if (!matrix.hidden) {
+        const allRows = [...selected].flatMap(id => {
+          const model = modelsById.get(id);
+          const modelEfforts = ['medium', 'high', ...data.efforts.filter(level =>
+            level !== 'medium' && level !== 'high' && (showOtherEfforts.checked || level === 'reported') && model.efforts[level])];
+          return modelEfforts.map(level => {
+            const run = model.efforts[level];
+            return [modelLink(id), effortLabels[level], run?.intelligence,
+              run?.costUsd == null ? null : usd(run.costUsd), run?.minutes,
+              ...[...codingMetrics].map(key => run?.[key] == null ? null :
+                fmt(run[key]) + '%' + (isProvisional(run, key) ? ' · provisório' : '')),
+              run ? { html: effortSource(model, run) } : null];
+          });
+        });
+        byId('novMatrixRows').innerHTML = table(['Modelo', 'Esforço', 'Índice AA', 'Custo/tarefa AA', 'Min/tarefa AA',
+          'Terminal-Bench 4.1', 'FrontierCode-AA 2.0', 'AutomationBench-AA', 'Fonte'], allRows);
+      }
+      if (saveState) root.history.replaceState(root.history.state, '', comparisonHash());
+    }
+
+    function renderSelection() {
+      byId('novChosen').innerHTML = [...selected].map(id => '<button type="button" class="workbench-button" data-remove-model="' +
+        esc(id) + '" aria-label="Remover ' + esc(name(id)) + '">' + esc(name(id)) + ' ×</button>').join('');
+      updatePicker();
     }
     function updateSimulation() {
       const fields=['novInput','novCache','novOutput','novDaily','novDays'];
@@ -77,10 +208,49 @@
       const rows=list.map(m=>({name:m.name,value:cost(m.pricing,i,c,o)})).sort((a,b)=>(a.value==null)-(b.value==null)||a.value-b.value);
       byId('novSimulation').innerHTML=table(['Modelo / tarifa','USD/tarefa','USD/mês'],rows.map(m=>[m.name,usd(m.value),usd(m.value==null?null:m.value*q*d)]));
     }
-    el.querySelectorAll('#novMetric,#novEffort,#novAllEfforts,.nov-model').forEach(n=>n.addEventListener('change',updateComparison));
-    byId('novTaskCount').addEventListener('input',updateComparison);
+    [metricInput, effortInput, showMissing, showOtherEfforts, volumeInput].forEach(input =>
+      input.addEventListener('input', () => updateComparison()));
+    byId('novRanking').addEventListener('click', () => {
+      mode = 'ranking';
+      updateComparison();
+    });
+    byId('novSelected').addEventListener('click', () => {
+      mode = 'selection';
+      if (selected.size < 2) byId('novPicker').open = true;
+      updateComparison();
+    });
+    byId('novModelFilter').addEventListener('input', updatePicker);
+    choice.addEventListener('change', () => { byId('novAddModel').disabled = !choice.value; });
+    byId('novAddModel').addEventListener('click', () => {
+      if (!modelsById.has(choice.value) || selected.size >= 4) return;
+      selected.add(choice.value);
+      renderSelection();
+      updateComparison();
+      if (choice.disabled) byId('novPicker').querySelector('summary').focus();
+      else choice.focus();
+    });
+    byId('novChosen').addEventListener('click', event => {
+      const id = event.target.closest('[data-remove-model]')?.dataset.removeModel;
+      if (!id) return;
+      selected.delete(id);
+      renderSelection();
+      updateComparison();
+      (byId('novChosen').querySelector('button') ?? byId('novPicker').querySelector('summary')).focus();
+    });
+    byId('novShare').addEventListener('click', async () => {
+      const url = new URL(comparisonHash(), root.location.href);
+      try {
+        await root.navigator.clipboard.writeText(url.href);
+        byId('novShareStatus').textContent = 'Link copiado.';
+      } catch {
+        root.history.replaceState(root.history.state, '', url);
+        byId('novShareStatus').textContent = 'O link está disponível na barra de endereço.';
+      }
+    });
     ['novInput','novCache','novOutput','novDaily','novDays'].forEach(id=>byId(id).addEventListener('input',updateSimulation));
-    updateComparison();updateSimulation();
+    renderSelection();
+    updateComparison(false);
+    updateSimulation();
   }
 
   // Compact cross-section summaries from the same dataset; do not duplicate canonical scores.

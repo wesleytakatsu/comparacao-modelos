@@ -299,19 +299,8 @@
       ? DomainRankings.getUseCaseSensitivity(uc.id)
       : (uc.sensitivityAnalysis || null);
 
-    var topModel = rankings[0] || (uc.rankings && uc.rankings[0]) || { modelId: 'claude-fable-5-1', modelName: 'Claude Fable 5.1', fitScore: 99 };
-    var secondModel = rankings[1] || (uc.rankings && uc.rankings[1]);
-    
-    var modelsData = typeof AI_MODELS_DATA !== 'undefined' ? AI_MODELS_DATA : {};
-    var economicModel = rankings.find(function (r) {
-      var m = modelsData[r.modelId];
-      return m && m.pricing && m.pricing.standard && m.pricing.standard.input < 1.5;
-    }) || rankings[rankings.length - 1] || topModel;
-
-    var localModel = rankings.find(function (r) {
-      var m = modelsData[r.modelId];
-      return m && m.openWeights;
-    }) || { modelId: 'glm-5-3-flash', modelName: 'GLM-5.3-Flash / gpt-oss-20b' };
+    var { count, topModel, secondModel, economicModel, localModel } = DomainRankings.getUseCaseHighlights(rankings);
+    var link = model => model ? `<a href="#model/${model.modelId}">${model.modelName}</a>` : 'Dados insuficientes';
 
     var auditFreshness = (typeof DomainFreshness !== 'undefined' && DomainFreshness.formatDynamicFreshness)
       ? DomainFreshness.formatDynamicFreshness(new Date(), 'benchmarks').label
@@ -413,7 +402,7 @@
             <p style="color: var(--text-secondary); max-width: 800px; font-size: 0.95rem; margin: 0;">${uc.description || ''}</p>
           </div>
           <div style="display: flex; gap: 8px; align-items: center;">
-            <button class="btn-primary btn-sm" onclick="window.AIApp.openComparatorWith('${topModel.modelId}')">⚔️ Comparar Top Modelos</button>
+            ${topModel ? `<button class="btn-primary btn-sm" onclick="window.AIApp.openComparatorWith('${topModel.modelId}')">Comparar modelo</button>` : ''}
           </div>
         </div>
       </div>
@@ -423,15 +412,11 @@
       <!-- Metrologia, Cobertura e Confiança -->
       <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-bottom: 18px; padding: 10px 14px; background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); font-size: 0.82rem;">
         <div>
-          <strong>📊 Cobertura:</strong> ${rankings.length} modelos avaliados neste perfil
+          <strong>Cobertura:</strong> ${count} de ${rankings.length} candidatos com nota neste perfil
         </div>
         <span style="color: var(--border-medium);">•</span>
         <div>
-          <strong>🛡️ Confiança:</strong> <span style="color: #10b981;">Alta (Harmonização Multivariada [M] + [C])</span>
-        </div>
-        <span style="color: var(--border-medium);">•</span>
-        <div>
-          <strong>Método:</strong> Multi-Attribute Utility (MAUT)
+          <strong>Método:</strong> ${activeWeights ? 'Editorial com indicadores disponíveis em todos os eixos ativos' : 'Avaliação editorial calibrada'}
         </div>
         <span style="color: var(--border-medium);">•</span>
         <div>
@@ -490,25 +475,24 @@
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px;">
           <div style="padding: 12px; background: rgba(6, 182, 212, 0.06); border: 1px solid rgba(6, 182, 212, 0.3); border-radius: var(--radius-xs);">
             <div style="font-size: 0.72rem; color: var(--accent-cyan); font-weight: 700;">👑 MELHOR GERAL</div>
-            <div style="font-weight: 700; font-size: 0.95rem; margin-top: 4px;"><a href="#model/${topModel.modelId}" style="color: var(--text-primary); text-decoration: none;">${topModel.modelName}</a></div>
-            <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Fit Score: ${topModel.fitScore}/100</div>
+            <div style="font-weight: 700; font-size: 0.95rem; margin-top: 4px;">${link(topModel)}</div>
+            ${topModel ? `<div class="workbench-meta">Adequação: ${topModel.fitScore}/100</div>` : ''}
           </div>
 
           <div style="padding: 12px; background: rgba(16, 185, 129, 0.06); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: var(--radius-xs);">
-            <div style="font-size: 0.72rem; color: #10b981; font-weight: 700;">💎 MELHOR VALOR / ROI</div>
-            <div style="font-weight: 700; font-size: 0.95rem; margin-top: 4px;"><a href="#model/${secondModel ? secondModel.modelId : topModel.modelId}" style="color: var(--text-primary); text-decoration: none;">${secondModel ? secondModel.modelName : topModel.modelName}</a></div>
-            <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Equilíbrio custo-qualidade</div>
+            <div style="font-size: 0.72rem; color: #10b981; font-weight: 700;">SEGUNDA OPÇÃO DO PERFIL</div>
+            <div style="font-weight: 700; font-size: 0.95rem; margin-top: 4px;">${link(secondModel)}</div>
           </div>
 
           <div style="padding: 12px; background: rgba(245, 158, 11, 0.06); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: var(--radius-xs);">
-            <div style="font-size: 0.72rem; color: #f59e0b; font-weight: 700;">🏷️ MAIS ECONÔMICO</div>
-            <div style="font-weight: 700; font-size: 0.95rem; margin-top: 4px;"><a href="#model/${economicModel.modelId}" style="color: var(--text-primary); text-decoration: none;">${economicModel.modelName}</a></div>
-            <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Sub-dólar por milhão</div>
+            <div style="font-size: 0.72rem; color: #f59e0b; font-weight: 700;">MENOR TARIFA COMBINADA</div>
+            <div style="font-weight: 700; font-size: 0.95rem; margin-top: 4px;">${link(economicModel)}</div>
+            <div class="workbench-meta">1M tokens de entrada + 1M de saída</div>
           </div>
 
           <div style="padding: 12px; background: rgba(168, 85, 247, 0.06); border: 1px solid rgba(168, 85, 247, 0.3); border-radius: var(--radius-xs);">
             <div style="font-size: 0.72rem; color: #a855f7; font-weight: 700;">🏠 MELHOR LOCAL (PRIVACY)</div>
-            <div style="font-weight: 700; font-size: 0.95rem; margin-top: 4px;"><a href="#model/${localModel.modelId}" style="color: var(--text-primary); text-decoration: none;">${localModel.modelName}</a></div>
+            <div style="font-weight: 700; font-size: 0.95rem; margin-top: 4px;">${link(localModel)}</div>
             <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Pesos Abertos & Offline</div>
           </div>
         </div>
@@ -535,13 +519,13 @@
               ${rankings.map(function (r) {
                 return `
                   <tr>
-                    <td><strong>#${r.rank}</strong></td>
+                    <td><strong>${r.rank == null ? '—' : '#' + r.rank}</strong></td>
                     <td>
                       <strong style="color: var(--text-primary); cursor: pointer;" onclick="location.hash='#model/${r.modelId}'">${r.modelName}</strong>
                     </td>
                     <td>
                       <span class="badge-tag ${r.fitScore >= 95 ? 'badge-frontier' : r.fitScore >= 90 ? 'badge-sweetspot' : 'badge-subdollar'}">
-                        ${r.fitScore} / 100
+                        ${r.fitScore == null ? 'Evidência insuficiente' : r.fitScore + ' / 100'}
                       </span>
                     </td>
                     <td><strong style="color: var(--accent-cyan); font-size: 0.84rem;">${r.role || 'Implementador'}</strong></td>

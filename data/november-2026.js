@@ -30,7 +30,48 @@ const NOVEMBER_2026_DATA = {
     "frontier": "https://www.allbenched.com/benchmarks/frontiercode",
     "claude": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
     "arena3dMethod": "https://arena.ai/blog/introducing-the-arena-3d-leaderboard",
-    "deepseekAA": "https://artificialanalysis.ai/models/comparisons/gpt-6-2-astra-vs-deepseek-v4-1-flash-1017"
+    "deepseekAA": "https://artificialanalysis.ai/models/comparisons/gpt-6-2-astra-vs-deepseek-v4-1-flash-1017",
+    "apiSol62": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "apiTerra61": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+    "apiLuna6": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "apiOpus55": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+    "apiSonnet55": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+    "apiHaiku55": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+    "apiHydrogen4": "https://aistudio.google.com/docs/models/gemini-4-hydrogen"
+  },
+  "apiSpecifications": {
+    "gpt-6-2-sol": {
+      "source": "apiSol62", "id": "gpt-6.2-sol", "contextTokens": 1050000,
+      "maxInputTokens": 922000, "maxOutputTokens": 128000, "input": ["text", "image"], "output": ["text"]
+    },
+    "gpt-6-1-terra": {
+      "source": "apiTerra61", "id": "gpt-6.1-terra", "contextTokens": 1050000,
+      "maxOutputTokens": 128000, "input": ["text", "image"], "output": ["text"], "defaultEffort": "Medium"
+    },
+    "gpt-6-luna": {
+      "source": "apiLuna6", "id": "gpt-6-luna", "contextTokens": 1050000,
+      "maxOutputTokens": 128000, "input": ["text", "image"], "output": ["text"], "defaultEffort": "Medium"
+    },
+    "claude-opus-5-5": {
+      "source": "apiOpus55", "id": "claude-opus-5-5", "contextTokens": 1000000,
+      "maxOutputTokens": 128000, "input": ["text", "image"], "output": ["text"],
+      "defaultEffort": "Medium", "released": "2026-09-22"
+    },
+    "claude-sonnet-5-5": {
+      "source": "apiSonnet55", "id": "claude-sonnet-5-5", "contextTokens": 1000000,
+      "maxOutputTokens": 128000, "input": ["text", "image"], "output": ["text"],
+      "defaultEffort": "High", "released": "2026-09-28"
+    },
+    "claude-haiku-5-5": {
+      "source": "apiHaiku55", "id": "claude-haiku-5-5", "contextTokens": 1000000,
+      "maxOutputTokens": 128000, "input": ["text", "image"], "output": ["text"],
+      "defaultEffort": "Medium", "released": "2026-10-07"
+    },
+    "gemini-4-hydrogen": {
+      "source": "apiHydrogen4", "id": "gemini-4-hydrogen", "contextTokens": 1048576,
+      "maxOutputTokens": 65536, "longDecodeTokens": 1048576,
+      "input": ["text", "image", "video", "audio", "pdf"], "output": ["text"]
+    }
   },
   "models": [
     {
