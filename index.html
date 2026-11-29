@@ -117,6 +117,12 @@
               </a>
             </li>
             <li>
+              <a href="#releases" class="nav-link" data-route="releases"><svg class="nav-icon" aria-hidden="true"><use href="#i-cpu"></use></svg><span class="nav-label">Lançamentos atuais</span></a>
+            </li>
+            <li>
+              <a href="#go-current" class="nav-link" data-route="go-current"><svg class="nav-icon" aria-hidden="true"><use href="#i-chart"></use></svg><span class="nav-label">OpenCode Go atual</span></a>
+            </li>
+            <li>
               <a href="#november-2026" class="nav-link" data-route="november-2026">
                 <svg class="nav-icon" aria-hidden="true"><use href="#i-chart"></use></svg>
                 <span class="nav-label">Novembro 2026</span>
@@ -270,12 +276,16 @@
       <!-- ========================================== -->
       <!-- VIEW 1: INÍCIO / DECISION SYSTEM (SEÇÃO 6) -->
       <!-- ========================================== -->
+      <section class="spa-view" id="view-releases"><div class="view-header"><div class="view-title"><h2>Catálogo atual de modelos</h2><p>Lançamentos, versões, ofertas, fontes e dossiês.</p></div></div><div id="releaseCatalogContainer"></div></section>
+      <section class="spa-view" id="view-go-current"><div class="view-header"><div class="view-title"><h2>OpenCode Go — novembro de 2026</h2><p>Planos, ofertas e consumo compartilhado.</p></div></div><div id="goCurrentContainer"></div></section>
+      <section class="spa-view" id="view-release-detail"><div id="releaseDetailContainer"></div></section>
       <section class="spa-view" id="view-november-2026">
         <div class="view-header"><div class="view-title"><h2>Comparativo — Novembro 2026</h2><p>Benchmarks versionados, Medium/High, custos e engenharia.</p></div></div>
         <div id="november2026Container"></div>
       </section>
       <section class="spa-view active" id="view-dashboard">
-        <a class="btn-secondary nov-link" href="#november-2026">Comparativo atualizado: nove modelos, Medium e High ↗</a>
+        <div data-release-preview="dashboard"></div>
+        <a class="btn-secondary nov-link" href="#november-2026">Comparativo atualizado: Medium e High ↗</a>
         <div data-nov-preview="dashboard"></div>
         <div class="view-header">
           <div class="view-title-group">
@@ -435,7 +445,8 @@
       <!-- VIEW DEDICADA: MODELOS (CATÁLOGO COMPLETO - SEÇÃO 7) -->
       <!-- ========================================== -->
       <section class="spa-view" id="view-models">
-        <a class="btn-secondary nov-link" href="#november-2026">Catálogo complementar de novembro — nove modelos ↗</a>
+        <div data-release-preview="models"></div>
+        <a class="btn-secondary nov-link" href="#november-2026">Comparativo de novembro — configurações atuais ↗</a>
         <div data-nov-preview="models"></div>
         <div class="view-header">
           <div class="view-title-group">
@@ -613,6 +624,7 @@
       <!-- VIEW: DATA HEALTH & REVIEW QUEUE (Seção 43) -->
       <!-- ========================================== -->
       <section class="spa-view" id="view-data-health">
+        <div data-release-preview="data-health"></div>
         <a class="btn-secondary nov-link" href="#november-2026">Snapshot de novembro: dados verificados e provisórios ↗</a>
         <div data-nov-preview="data-health"></div>
         <div class="view-header">
@@ -809,6 +821,7 @@
       <!-- VIEW 5: BENCHMARKS & THINKING EXPLORER -->
       <!-- ========================================== -->
       <section class="spa-view" id="view-benchmarks">
+        <div data-release-preview="benchmarks"></div>
         <a class="btn-secondary nov-link" href="#november-2026">AA v5.0.2 e benchmarks de novembro ↗</a>
         <div data-nov-preview="benchmarks"></div>
         <div class="view-header">
@@ -928,6 +941,7 @@
       <!-- VIEW 8: COMPARADOR LADO A LADO -->
       <!-- ========================================== -->
       <section class="spa-view" id="view-comparator">
+        <div data-release-preview="comparator"></div>
         <a class="btn-secondary nov-link" href="#november-2026">Comparar modelos de novembro por esforço ↗</a>
         <div data-nov-preview="comparator"></div>
         <div class="view-header">
@@ -1135,6 +1149,7 @@
       <!-- VIEW 10: SIMULADOR DE CUSTOS & COTAS -->
       <!-- ========================================== -->
       <section class="spa-view" id="view-simulator">
+        <div data-release-preview="simulator"></div>
         <a class="btn-secondary nov-link" href="#november-2026">Simulador atualizado de API — novembro ↗</a>
         <div data-nov-preview="simulator"></div>
         <div class="view-header">
@@ -1375,6 +1390,7 @@
       <!-- VIEW 13: HARNESSES & CONFIGS IDE -->
       <!-- ========================================== -->
       <section class="spa-view" id="view-harnesses">
+        <div data-release-preview="harnesses"></div>
         <a class="btn-secondary nov-link" href="#november-2026">Harnesses e orquestração de novembro ↗</a>
         <div data-nov-preview="harnesses"></div>
         <div class="view-header">
@@ -1585,6 +1601,7 @@
       <!-- VIEW 16: PLANOS & ASSINATURAS (USD / BRL) -->
       <!-- ========================================== -->
       <section class="spa-view" id="view-plans">
+        <div data-release-preview="plans"></div>
         <!-- Header do Explorador Multidimensional -->
         <div class="view-header">
           <div class="view-title">
@@ -1853,6 +1870,7 @@
       <!-- VIEW 17: HISTÓRICO, LINHAGENS & TIMELINE -->
       <!-- ========================================== -->
       <section class="spa-view" id="view-history">
+        <div data-release-preview="history"></div>
         <!-- HERO — Model History Atlas (Prompt 12 §54) -->
         <header class="history-hero">
           <div class="page-heading">
@@ -2007,6 +2025,7 @@
       <!-- VIEW 18: CASOS DE USO REAIS & PROJETOS -->
       <!-- ========================================== -->
       <section class="spa-view" id="view-use-cases">
+        <div data-release-preview="use-cases"></div>
         <a class="btn-secondary nov-link" href="#november-2026">Recomendações de novembro por atividade ↗</a>
         <div data-nov-preview="use-cases"></div>
         <div class="view-header">
@@ -2046,6 +2065,7 @@
       <!-- VIEW 19: COMUNIDADE & ENGENHARIA -->
       <!-- ========================================== -->
       <section class="spa-view" id="view-community">
+        <div data-release-preview="community"></div>
         <a class="btn-secondary nov-link" href="#november-2026">Guardrails, alinhamento e avaliações qualitativas ↗</a>
         <div data-nov-preview="community"></div>
         <div class="view-header">
@@ -2104,6 +2124,7 @@
       <!-- VIEW 20: PLATAFORMAS & OPENCODE GO -->
       <!-- ========================================== -->
       <section class="spa-view" id="view-platforms">
+        <div data-release-preview="platforms"></div>
         <div class="view-header">
           <div class="view-title">
             <h2>Plataformas</h2>
@@ -2412,6 +2433,7 @@
       <!-- VIEW 20: METODOLOGIA & FONTES (Seção 53) -->
       <!-- ========================================== -->
       <section class="spa-view" id="view-sources">
+        <div data-release-preview="sources"></div>
         <a class="btn-secondary nov-link" href="#november-2026">Fontes do snapshot de novembro ↗</a>
         <div data-nov-preview="sources"></div>
         <div class="view-header">
@@ -2738,6 +2760,8 @@
   <script src="data/data-health-view.js"></script>
   <script src="data.js"></script>
   <script src="data/november-2026.js"></script>
+  <script src="data/release-catalog-2026.js"></script>
+  <script src="data/release-catalog-view.js"></script>
   <script src="data/november-2026-view.js"></script>
   <script src="app.js"></script>
 </body>
