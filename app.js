@@ -474,6 +474,7 @@
       const healthView = document.getElementById('view-data-health');
       if (healthView) {
         healthView.classList.add('active');
+        if (typeof November2026View !== 'undefined') November2026View.renderPreview(route);
         if (typeof DataHealthView !== 'undefined' && DataHealthView.render) {
           DataHealthView.render();
         }
@@ -486,6 +487,7 @@
     const targetView = document.getElementById(`view-${route}`);
     if (targetView) {
       targetView.classList.add('active');
+      if (typeof November2026View !== 'undefined') November2026View.renderPreview(route);
       renderRouteContent(route);
     } else {
       // Fallback para dashboard
@@ -499,6 +501,9 @@
 
   function renderRouteContent(route) {
     switch (route) {
+      case 'november-2026':
+        if (typeof November2026View !== 'undefined') November2026View.render();
+        break;
       case 'dashboard':
         renderDashboardHome();
         updateEstimatorResults();

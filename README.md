@@ -11,6 +11,10 @@ Grafo temporal analítico e plataforma interativa de tomada de decisão para eng
 
 ---
 
+## Comparativo complementar — Novembro/2026
+
+Acesse [Novembro 2026](https://wesleytakatsu.github.io/comparacao-modelos/#november-2026) para comparar nove modelos (incluindo Opus 5.5) com foco em Medium/High, AA v5.0.2, tarifas e projeções, visão, 3D, design, autonomia, guardrails e specs. Dados históricos não são misturados com a nova metrologia. Consulte a [auditoria e limites da integração](docs/audits/2026-11-29-comparativo-modelos.md). Teste isolado: `npm run test:november`.
+
 ## 🏛️ Os Dois Eixos Canônicos de Evidência Metrológica
 
 Para garantir máxima integridade e transparência metrológica, todo número, score ou afirmação no portal é classificado segundo dois eixos ortogonais:
