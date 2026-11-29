@@ -31,7 +31,8 @@ const validKnownPrefixes = [
   'platforms', 'data-health', 'router', 'simulator', 'calculator', 'roi',
   'harnesses', 'troubleshoot', 'troubleshooter', 'history', 'community',
   'sources', 'methodology', 'metodologia', 'privacy', 'antigravity-pools',
-  'antigravity', 'aa-intelligence', 'artificial-analysis', 'radar', 'pareto', 'november-2026', 'releases', 'go-current'
+  'antigravity', 'aa-intelligence', 'artificial-analysis', 'radar', 'pareto', 'november-2026', 'releases', 'go-current',
+  'task-comparisons', 'rankings'
 ];
 
 const hrefMatches = html.match(/href="#([^"]+)"/g) || [];

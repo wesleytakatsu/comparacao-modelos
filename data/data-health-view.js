@@ -98,6 +98,20 @@
       `;
     }).join('');
 
+    var taskCoverage = typeof TaskComparisons === 'undefined' ? '' : TaskComparisons.tasks.map(function (task) {
+      var evaluations = task.benchmarks.map(function (id) { return TaskComparisons.benchmarks.get(id); });
+      var measured = new Set();
+      var priced = new Set();
+      evaluations.forEach(function (evaluation) {
+        TaskComparisons.filterRows(evaluation.id).forEach(function (row) {
+          if (Number.isFinite(row.score) && !['indirect', 'editorial', 'descriptive'].includes(evaluation.nature)) measured.add(row.modelId);
+          if (Number.isFinite(row.costUsd)) priced.add(row.modelId);
+        });
+      });
+      return '<tr><th scope="row"><a href="#task-comparisons?task=' + task.id + '">' + task.label +
+        '</a></th><td>' + evaluations.length + '</td><td>' + measured.size + '</td><td>' + priced.size + '</td></tr>';
+    }).join('');
+
     container.innerHTML = `
       <!-- CARDS DE METRICAS DE DATA HEALTH -->
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 22px;">
@@ -127,6 +141,17 @@
           <div style="font-size: 0.76rem; color: var(--text-muted);">${health.supersededClaimsCount} reivindicações superadas</div>
         </div>
       </div>
+
+      ${typeof RankingCenter !== 'undefined' ? '<p><a class="workbench-button" href="#rankings?view=coverage">Cobertura do plano de rankings</a></p>' : ''}
+      ${taskCoverage ? `<details class="content-box workbench-disclosure">
+        <summary>Cobertura das avaliações por tarefa</summary>
+        <div class="table-responsive" role="region" aria-label="Cobertura das avaliações por tarefa" tabindex="0">
+          <table class="data-table">
+            <thead><tr><th scope="col">Tarefa</th><th scope="col">Avaliações</th><th scope="col">Modelos com nota direta</th><th scope="col">Modelos com custo da avaliação</th></tr></thead>
+            <tbody>${taskCoverage}</tbody>
+          </table>
+        </div>
+      </details>` : ''}
 
       <!-- TABELA 1: FRESCOR POR DOMINIO -->
       <div class="content-box" style="margin-bottom: 22px;">

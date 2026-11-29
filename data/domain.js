@@ -1014,39 +1014,57 @@
       var ledger = getLedgerData();
       var models = getModelsData();
 
-      var sum = 0;
-      for (var k in customWeights) {
-        sum += Math.max(0, Number(customWeights[k]) || 0);
-      }
+      var axes = ['coding', 'agentic', 'reliability', 'cost', 'speed'];
+      var weights = axes.map(function (axis) {
+        var weight = Number(customWeights[axis]);
+        return Number.isFinite(weight) && weight > 0 ? weight : 0;
+      });
+      var sum = weights.reduce(function (total, weight) { return total + weight; }, 0);
       if (sum === 0) return baseRankings;
 
       return baseRankings.map(function (item) {
         var m = models[item.modelId] || {};
         var led = ledger.find(function (l) { return l.modelId === item.modelId; }) || {};
-
-        var codingScore = (typeof led.sweBenchVerified === 'number' ? led.sweBenchVerified : 50);
-        var agenticScore = (typeof led.cursorBench === 'number' ? led.cursorBench : 50);
-        var reliabilityScore = (typeof led.terminalBench21 === 'number' ? led.terminalBench21 : 50);
-        var costScore = Math.max(0, 100 - (m.pricing && m.pricing.standard ? (m.pricing.standard.input + m.pricing.standard.output) * 2.5 : 20));
-        var speedScore = (typeof m.throughputP50 === 'number' && m.throughputP50 > 0) ? Math.min(100, m.throughputP50 / 3.0) : 70;
-
-        var weighted = (
-          (codingScore * (customWeights.coding || 0)) +
-          (agenticScore * (customWeights.agentic || 0)) +
-          (reliabilityScore * (customWeights.reliability || 0)) +
-          (costScore * (customWeights.cost || 0)) +
-          (speedScore * (customWeights.speed || 0))
-        ) / sum;
+        var pricing = m.pricing && m.pricing.standard;
+        var costScore = pricing && [pricing.input, pricing.output].every(function (value) {
+          return Number.isFinite(value) && value >= 0;
+        }) ? Math.max(0, 100 - (pricing.input + pricing.output) * 2.5) : null;
+        var speedScore = Number.isFinite(m.throughputP50) && m.throughputP50 >= 0 ? Math.min(100, m.throughputP50 / 3) : null;
+        var values = [led.sweBenchVerified, led.cursorBench, led.terminalBench21, costScore, speedScore];
+        var missingAxes = axes.filter(function (_, i) { return weights[i] > 0 && !Number.isFinite(values[i]); });
+        if (missingAxes.length || !Number.isFinite(item.fitScore)) {
+          return Object.assign({}, item, { fitScore: null, missingAxes: missingAxes });
+        }
+        var weighted = values.reduce(function (total, value, i) {
+          return weights[i] === 0 ? total : total + value * weights[i];
+        }, 0) / sum;
 
         var finalFitScore = Math.round((item.fitScore * 0.6) + (weighted * 0.4));
         finalFitScore = Math.max(40, Math.min(100, finalFitScore));
 
         return Object.assign({}, item, { fitScore: finalFitScore });
       }).sort(function (a, b) {
-        return b.fitScore - a.fitScore;
+        return (b.fitScore ?? -Infinity) - (a.fitScore ?? -Infinity);
       }).map(function (item, index) {
-        return Object.assign({}, item, { rank: index + 1 });
+        return Object.assign({}, item, { rank: item.fitScore == null ? null : index + 1 });
       });
+    },
+
+    getUseCaseHighlights: function (rankings) {
+      var classified = rankings.filter(function (row) { return Number.isFinite(row.fitScore); });
+      var models = getModelsData();
+      var costs = classified.flatMap(function (row) {
+        var pricing = models[row.modelId]?.pricing?.standard;
+        return pricing && [pricing.input, pricing.output].every(function (price) { return Number.isFinite(price) && price >= 0; })
+          ? [{ row: row, cost: pricing.input + pricing.output }] : [];
+      }).sort(function (a, b) { return a.cost - b.cost; });
+      return {
+        count: classified.length,
+        topModel: classified[0],
+        secondModel: classified[1],
+        economicModel: costs[0]?.row,
+        localModel: classified.find(function (row) { return models[row.modelId]?.openWeights; })
+      };
     },
 
     /**
@@ -1472,27 +1490,50 @@
     /**
      * Explica matematicamente a fronteira de Pareto (Seção 30).
      */
+    getParetoFront: function (rows) {
+      var eligible = rows.filter(function (row) {
+        return Number.isFinite(row.score) && Number.isFinite(row.costUsd) && row.costUsd >= 0;
+      });
+      return eligible.filter(function (row) {
+        return !eligible.some(function (other) {
+          return other.score >= row.score && other.costUsd <= row.costUsd &&
+            (other.score > row.score || other.costUsd < row.costUsd);
+        });
+      });
+    },
+
+    getCursorParetoRuns: function () {
+      return getCursorBenchData().filter(function (r) {
+        return r.harness === 'Cursor Native' && Number.isFinite(r.score) && Number.isFinite(r.costUsd) && r.costUsd >= 0;
+      });
+    },
+
     getParetoExplanation: function (modelId) {
-      var cursorRuns = getCursorBenchData();
+      var cursorRuns = DomainComparison.getCursorParetoRuns();
       var myRuns = cursorRuns.filter(function (r) { return r.modelId === modelId; });
       if (myRuns.length === 0) {
-        return { isPareto: false, explanation: 'Sem dados suficientes no CursorBench para determinar fronteira.' };
+        return { eligible: false, isPareto: false, explanation: 'Sem par de nota e custo no CursorBench 3.2 com Cursor Native.' };
       }
 
-      var bestRun = myRuns.slice().sort(function (a, b) { return b.score - a.score; })[0];
+      var frontier = new Set(DomainComparison.getParetoFront(cursorRuns));
+      var bestRun = myRuns.sort(function (a, b) {
+        return Number(frontier.has(b)) - Number(frontier.has(a)) || b.score - a.score || a.costUsd - b.costUsd;
+      })[0];
 
       var dominators = cursorRuns.filter(function (r) {
-        if (r.modelId === modelId) return false;
-        return r.score >= bestRun.score && r.costUsd < bestRun.costUsd;
+        return r.score >= bestRun.score && r.costUsd <= bestRun.costUsd &&
+          (r.score > bestRun.score || r.costUsd < bestRun.costUsd);
       });
 
-      var isPareto = dominators.length === 0;
+      var isPareto = frontier.has(bestRun);
 
       var explanation = isPareto
-        ? 'Este modelo pertence à fronteira de Pareto porque nenhum outro modelo combina simultaneamente pontuação superior (≥ ' + bestRun.score.toFixed(1) + '%) com custo inferior (< $' + bestRun.costUsd.toFixed(2) + ').'
-        : 'Este modelo não está na fronteira estrita pois é dominado por alternativas que atingem pontuação igual ou maior com menor custo computacional.';
+        ? 'A configuração ' + bestRun.effort + ' está na fronteira de nota e custo do CursorBench 3.2 com Cursor Native.'
+        : 'A configuração ' + bestRun.effort + ' tem ' + dominators.length +
+          ' alternativa(s) com nota igual ou maior e custo igual ou menor, com melhora estrita em pelo menos um eixo.';
 
       return {
+        eligible: true,
         isPareto: isPareto,
         score: bestRun.score,
         costUsd: bestRun.costUsd,

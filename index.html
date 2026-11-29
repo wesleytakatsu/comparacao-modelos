@@ -48,13 +48,14 @@
   <!-- ========================================== -->
   <header class="global-header">
     <div class="header-left">
-      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir Menu">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu de navegação" aria-controls="appSidebar" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
       <a href="#dashboard" class="brand-link">
         <div class="brand-icon">⚡</div>
         <div class="brand-text">
-          <span class="brand-title">Portal de Inteligência de Modelos</span>
+          <span class="brand-title brand-title-full">Portal de Inteligência de Modelos</span>
+          <span class="brand-title brand-title-compact">Modelos de IA</span>
           <span class="brand-subtitle">Benchmarks, hardware e custo</span>
         </div>
       </a>
@@ -117,21 +118,30 @@
               </a>
             </li>
             <li>
-              <a href="#releases" class="nav-link" data-route="releases"><svg class="nav-icon" aria-hidden="true"><use href="#i-cpu"></use></svg><span class="nav-label">Lançamentos atuais</span></a>
+              <a href="#releases" class="nav-link" data-route="releases"><svg class="nav-icon" aria-hidden="true"><use href="#i-cpu"></use></svg><span class="nav-label">Explorar modelos</span></a>
+            </li>
+            <li>
+              <a href="#task-comparisons" class="nav-link" data-route="task-comparisons"><svg class="nav-icon" aria-hidden="true"><use href="#i-target"></use></svg><span class="nav-label">Comparar por tarefa</span></a>
             </li>
             <li>
               <a href="#go-current" class="nav-link" data-route="go-current"><svg class="nav-icon" aria-hidden="true"><use href="#i-chart"></use></svg><span class="nav-label">OpenCode Go atual</span></a>
             </li>
             <li>
-              <a href="#november-2026" class="nav-link" data-route="november-2026">
+              <a href="#rankings" class="nav-link" data-route="rankings">
                 <svg class="nav-icon" aria-hidden="true"><use href="#i-chart"></use></svg>
-                <span class="nav-label">Novembro 2026</span>
+                <span class="nav-label">Centro de rankings</span>
+              </a>
+            </li>
+            <li>
+              <a href="#november-2026" class="nav-link" data-route="november-2026">
+                <svg class="nav-icon" aria-hidden="true"><use href="#i-compare"></use></svg>
+                <span class="nav-label">Comparativo de novembro</span>
               </a>
             </li>
             <li>
               <a href="#models" class="nav-link" data-route="models">
                 <svg class="nav-icon" aria-hidden="true"><use href="#i-cpu"></use></svg>
-                <span class="nav-label">Modelos</span>
+                <span class="nav-label">Catálogo histórico</span>
                 <span class="nav-counter" id="hdrModelCountBadge">—</span>
               </a>
             </li>
@@ -152,7 +162,7 @@
             <li>
               <a href="#compare" class="nav-link" data-route="compare">
                 <svg class="nav-icon" aria-hidden="true"><use href="#i-compare"></use></svg>
-                <span class="nav-label">Comparar</span>
+                <span class="nav-label">Comparador histórico</span>
               </a>
             </li>
             <li>
@@ -276,38 +286,76 @@
       <!-- ========================================== -->
       <!-- VIEW 1: INÍCIO / DECISION SYSTEM (SEÇÃO 6) -->
       <!-- ========================================== -->
-      <section class="spa-view" id="view-releases"><div class="view-header"><div class="view-title"><h2>Catálogo atual de modelos</h2><p>Lançamentos, versões, ofertas, fontes e dossiês.</p></div></div><div id="releaseCatalogContainer"></div></section>
+      <section class="spa-view" id="view-releases">
+        <div class="workbench-heading">
+          <h2>Explorar modelos</h2>
+          <p>Encontre modelos atuais e históricos, examine os dossiês e monte sua comparação.</p>
+        </div>
+        <div id="releaseCatalogContainer"></div>
+      </section>
       <section class="spa-view" id="view-go-current"><div class="view-header"><div class="view-title"><h2>OpenCode Go — novembro de 2026</h2><p>Planos, ofertas e consumo compartilhado.</p></div></div><div id="goCurrentContainer"></div></section>
       <section class="spa-view" id="view-release-detail"><div id="releaseDetailContainer"></div></section>
+      <section class="spa-view" id="view-task-comparisons">
+        <div class="workbench-heading">
+          <h2>Comparar por tarefa</h2>
+          <p>Escolha uma tarefa, um esforço e um orçamento para confrontar as configurações com evidência disponível.</p>
+        </div>
+        <div id="taskComparisonContainer"></div>
+      </section>
       <section class="spa-view" id="view-november-2026">
-        <div class="view-header"><div class="view-title"><h2>Comparativo — Novembro 2026</h2><p>Benchmarks versionados, Medium/High, custos e engenharia.</p></div></div>
+        <div class="workbench-heading">
+          <h2>Rankings e comparação</h2>
+          <p>Medições de 29/11/2026 por esforço, com custo, tempo e fontes.</p>
+        </div>
         <div id="november2026Container"></div>
       </section>
-      <section class="spa-view active" id="view-dashboard">
-        <div data-release-preview="dashboard"></div>
-        <a class="btn-secondary nov-link" href="#november-2026">Comparativo atualizado: Medium e High ↗</a>
-        <div data-nov-preview="dashboard"></div>
-        <div class="view-header">
-          <div class="view-title-group">
-            <h2>Portal de Inteligência de Modelos de IA</h2>
-            <p class="view-subtitle">Sistema de decisão sustentado por evidências auditáveis, metrologia rigorosa e custo real de tokens (Snapshot Setembro/2026).</p>
-          </div>
-          <div class="view-actions">
-            <a href="#models" class="btn-primary" style="font-size: 0.85rem; padding: 8px 16px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
-              <span>🤖</span> Catálogo de Modelos →
-            </a>
-          </div>
+      <section class="spa-view" id="view-rankings">
+        <div class="workbench-heading">
+          <h2>Centro de rankings</h2>
+          <p>Compare modelos por tarefa, esforço, custo, velocidade e disponibilidade.</p>
         </div>
+        <div id="rankingCenter"></div>
+      </section>
+      <section class="spa-view active" id="view-dashboard">
+        <section class="workbench-hero" aria-labelledby="dashboard-title">
+          <div class="workbench-heading">
+            <h2 id="dashboard-title">Compare modelos de IA</h2>
+            <p>Investigue desempenho, custo e disponibilidade para escolher um modelo para sua tarefa.</p>
+          </div>
+          <nav class="workbench-grid workbench-entry-grid" aria-label="Começar uma análise">
+            <a href="#releases" class="workbench-entry">
+              <svg aria-hidden="true"><use href="#i-cpu"></use></svg>
+              <div><strong>Explorar modelos</strong><span>Busca, especificações e dossiês.</span></div>
+            </a>
+            <a href="#task-comparisons" class="workbench-entry">
+              <svg aria-hidden="true"><use href="#i-target"></use></svg>
+              <div><strong>Comparar por tarefa</strong><span>Programação, specs, guardrails, visão e 3D.</span></div>
+            </a>
+            <a href="#rankings" class="workbench-entry">
+              <svg aria-hidden="true"><use href="#i-compare"></use></svg>
+              <div><strong>Centro de rankings</strong><span>Desempenho, custo, plataformas, perfis e troca de modelo.</span></div>
+            </a>
+            <a href="#go-current" class="workbench-entry">
+              <svg aria-hidden="true"><use href="#i-card"></use></svg>
+              <div><strong>OpenCode Go</strong><span>Ofertas, planos e simulador de franquia.</span></div>
+            </a>
+          </nav>
+        </section>
+        <details class="content-box nov-section workbench-disclosure">
+          <summary>Resultados recentes e cobertura de novembro</summary>
+          <div data-release-preview="dashboard"></div>
+          <div data-nov-preview="dashboard"></div>
+        </details>
 
         <!-- BLOCO 1: O QUE MUDOU? (Seção 6 - Lançamentos & Atualizações Recentes) -->
         <div class="home-block" id="homeBlockWhatsNew">
           <div class="home-block-header">
             <div>
               <h3 style="margin: 0; font-size: 1.15rem; color: var(--text-primary); display: flex; align-items: center; gap: 8px;">
-                O que mudou recentemente?
+                Linha do tempo do catálogo histórico
               </h3>
               <p style="font-size: 0.82rem; color: var(--text-muted); margin: 2px 0 0 0;">
-                Últimos lançamentos de modelos, atualizações de benchmarks e alterações de preço registradas.
+                Lançamentos, benchmarks e alterações de preço registrados no catálogo histórico.
               </p>
             </div>
             <a href="#history" class="btn-secondary btn-sm" style="text-decoration: none;">Ver linha do tempo completa ↗</a>
@@ -2763,6 +2811,17 @@
   <script src="data/release-catalog-2026.js"></script>
   <script src="data/release-catalog-view.js"></script>
   <script src="data/november-2026-view.js"></script>
+  <script src="data/task-benchmark-snapshot-2026.js"></script>
+  <script src="data/practical-benchmark-results-2026.js"></script>
+  <script src="data/practical-benchmark-campaign-2026.js"></script>
+  <script src="data/practical-decision-benchmarks-2026.js"></script>
+  <script src="data/task-comparisons.js"></script>
+  <script src="data/task-comparisons-view.js"></script>
+  <script src="data/ranking-categories.js"></script>
+  <script src="data/ranking-economics.js"></script>
+  <script src="data/ranking-center.js"></script>
+  <script src="data/ranking-center-view.js"></script>
+  <script src="data/ranking-cost-view.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

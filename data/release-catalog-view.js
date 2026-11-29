@@ -4,16 +4,28 @@
   const node=typeof module!=='undefined'&&module.exports;
   const d=node?require('./release-catalog-2026.js'):root.RELEASE_CATALOG_2026;
   const prior=node?require('./november-2026.js'):root.NOVEMBER_2026_DATA;
+  const historical = Object.values(node ? require('../data.js').AI_MODELS_DATA : AI_MODELS_DATA);
   const families={'OpenAI':'GPT','Anthropic':'Claude','Google':'Gemini','DeepSeek':'DeepSeek','xAI':'Grok'};
-  const original=prior.models.map(m=>({...m,family:families[m.provider]||m.provider,status:'released',released:null,contextTokens:null,maxOutputTokens:null,modalities:m.vision?['text','image']:null,openWeights:null,sourceIds:['prior:'+m.source],notes:m.summary,extraBenchmarks:[]}));
+  const original = prior.models.map(model => {
+    const api = prior.apiSpecifications?.[model.id];
+    return {
+      ...model, api, family: families[model.provider] ?? model.provider, status: 'released',
+      released: api?.released ?? null, contextTokens: api?.contextTokens ?? null,
+      maxOutputTokens: api?.maxOutputTokens ?? null, modalities: api?.input ?? (model.vision ? ['text', 'image'] : null),
+      openWeights: null, sourceIds: [model.source, api?.source].filter(Boolean).map(id => 'prior:' + id),
+      notes: model.summary, extraBenchmarks: []
+    };
+  });
   const currentModels=[...original,...d.records];
   const byId=new Map(currentModels.map(m=>[m.id,m]));
   const offers=[...d.go.offers,...d.go.utility];
   const statusLabels={released:'Lançado',preview:'Preview',provisional:'Provisório',specialized:'Especializado',temporary:'Temporário'};
+  const historicalStatus = { active: 'Ativo', stable: 'Estável', legacy: 'Legado', superseded: 'Substituído' };
+  const modalityLabels = { text: 'Texto', image: 'Imagem', audio: 'Áudio', video: 'Vídeo', pdf: 'PDF' };
   const esc=v=>String(v??'N/D').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmt=v=>v==null?'N/D':typeof v==='number'?v.toLocaleString('pt-BR',{maximumFractionDigits:5}):String(v);
   const usd=v=>v==null?'N/D':'US$ '+fmt(v);
-  const src=id=>{const s=id?.startsWith('prior:')?{url:prior.sources[id.slice(6)],kind:'Snapshot anterior'}:d.sources[id];return s?.url?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(id)+' ↗</a>':'Fonte pendente';};
+  const src=(id,label=id)=>{const s=id?.startsWith('prior:')?{url:prior.sources[id.slice(6)],kind:'Snapshot anterior'}:d.sources[id];return s?.url?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>':'Fonte pendente';};
   const modelLink=(id,label)=>'<a href="#model/'+encodeURIComponent(id)+'">'+esc(label??byId.get(id)?.name??id)+'</a>';
   const section=(title,body)=>'<section class="content-box nov-section"><h3>'+esc(title)+'</h3>'+body+'</section>';
   const table=(cols,rows)=>'<div class="table-responsive"><table class="data-table nov-table"><thead><tr>'+cols.map(v=>'<th scope="col">'+esc(v)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map((v,i)=>'<'+(i?'td':'th scope="row"')+'>'+(v&&typeof v==='object'&&'html'in v?v.html:esc(fmt(v)))+'</'+(i?'td':'th')+'>').join('')+'</tr>').join('')+'</tbody></table></div>';
@@ -37,21 +49,169 @@
     return {valid:true,fraction,percent:fraction*100,remaining:Math.max(0,1-fraction),overLimit:fraction>1+1e-10};
   }
   const score=(m,e)=>m.efforts?.[e]?.intelligence??null;
+  const hasMeasurement = m => Object.values(m.efforts ?? {}).some(run => Number.isFinite(run?.intelligence));
+  const providerName = m => m.providerName ?? m.provider;
+  const modelStatus = m => statusLabels[m.status] ?? historicalStatus[m.status] ?? m.status;
+  const modelPath = id => '#model/' + encodeURIComponent(id);
+  const comparisonPath = (route, ids) => route + '?models=' + encodeURIComponent(ids.join(','));
+  const linkTo = (href, label, css = 'workbench-button') =>
+    '<a class="' + css + '" href="' + esc(href) + '">' + esc(label) + '</a>';
+  const valueGrid = entries => '<dl class="workbench-values">' + entries.map(([label, value]) =>
+    '<div><dt>' + esc(label) + '</dt><dd>' + esc(fmt(value)) + '</dd></div>').join('') + '</dl>';
+  const disclosure = (title, body) => '<details class="content-box nov-section workbench-disclosure"><summary>' +
+    esc(title) + '</summary>' + body + '</details>';
+  const options = entries => entries.map(([value, label]) =>
+    '<option value="' + esc(value) + '">' + esc(label) + '</option>').join('');
+  const modelInputs = m => Array.isArray(m.modalities) ? m.modalities : m.modalities?.input ?? [];
+  const formatModalities = values => values?.length ? values.map(value => modalityLabels[value] ?? value).join(', ') : null;
   function catalogRows(models){return models.map(m=>[link(modelLink(m.id,m.name)),m.provider,statusLabels[m.status]??m.status,m.released,m.contextTokens,m.modalities?.join(', '),score(m,'medium'),score(m,'high'),score(m,'reported'),offerFor(m.id)?(offerFor(m.id).availability==='conflicting'?'Divergente':'Listado'):'—']);}
   function catalogTable(models){return table(['Modelo','Provedor','Status','Lançamento','Contexto aprox.','Entrada','AA M','AA H','AA sem equivalência','Go'],catalogRows(models));}
   const sourcesTable=()=>table(['Fonte','Tipo','Data da coleta'],Object.entries(d.sources).map(([id,s])=>[link(src(id)),s.kind,s.date]));
-  function renderCatalog(){
-    const el=document.getElementById('releaseCatalogContainer');if(!el)return;
-    el.innerHTML='<p>Snapshot '+esc(d.date)+' · '+currentModels.length+' registros atuais (inclui os nove do comparativo anterior). N/D significa dado não confirmado. Consulte também o <a href="#models">catálogo histórico</a>.</p>'+
-      section('Catálogo pesquisável','<div class="nov-controls"><label>Buscar <input data-query type="search" placeholder="Kimi, Gemini, GLM..."></label><label>Família <select data-family><option value="">Todas</option>'+Array.from(new Set(currentModels.map(m=>m.family))).sort().map(v=>'<option>'+esc(v)+'</option>').join('')+'</select></label><label>Status <select data-status><option value="">Todos</option>'+Object.entries(statusLabels).map(([k,v])=>'<option value="'+k+'">'+esc(v)+'</option>').join('')+'</select></label></div><p data-count aria-live="polite"></p><div data-results></div>')+
-      section('Mídia e serviços especializados (fora do ranking de LLMs)',table(['Serviço','Provedor','Tipo','Detalhes','Fonte'],d.specials.map(s=>[s.name,s.provider,s.type,s.notes,link(src(s.source))])))+
-      section('Famílias auditadas',table(['Provedor','Família','Resultado'],d.familyAudit))+
-      section('Variantes e lançamentos sob observação',table(['Modelo','Situação','Fonte'],d.watch.map(([a,b,c])=>[a,b,link(src(c))])))+
-      section('Tarifas e mudanças programadas',table(['Modelo','Condição','Fonte'],d.pricingNotes.map(([a,b,c])=>[a,b,link(src(c))])))+
-      section('Metodologia e fontes','<ul>'+d.methodology.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul>'+sourcesTable());
-    const find=s=>el.querySelector(s);
-    const update=()=>{const models=filterModels(find('[data-query]').value,find('[data-family]').value,find('[data-status]').value);find('[data-count]').textContent=models.length+' registros encontrados';find('[data-results]').innerHTML=catalogTable(models);};
-    ['[data-query]','[data-family]','[data-status]'].forEach(s=>find(s).addEventListener('input',update));update();
+  function catalogCard(m) {
+    const isCurrent = byId.has(m.id);
+    const price = isCurrent ? m.pricing?.input : m.pricing?.standard?.input;
+    const scores = ['medium', 'high'].map(effort => score(m, effort));
+    const measurements = scores.some(Number.isFinite)
+      ? [['AA Medium', scores[0]], ['AA High', scores[1]]]
+      : Number.isFinite(score(m, 'reported'))
+        ? [['AA sem equivalência', score(m, 'reported')], ['Contexto', m.contextTokens]]
+        : [['Contexto', m.contextTokens ?? m.contextWindow], ['Entrada', formatModalities(modelInputs(m))]];
+    const meta = [providerName(m), modelStatus(m), isCurrent ? null : 'Histórico'].filter(Boolean).join(' · ');
+    return '<article class="workbench-card"><div><h3>' + modelLink(m.id, m.name) +
+      '</h3><span class="workbench-meta">' + esc(meta) + '</span></div>' +
+      valueGrid([...measurements, ['Entrada / 1M tokens', price == null ? null : usd(price)]]) +
+      '<button type="button" class="workbench-button" data-pick="' + esc(m.id) +
+      '" aria-pressed="false" aria-label="Incluir ' + esc(m.name) + ' na comparação">Comparar</button></article>';
+  }
+
+  function renderCatalog() {
+    const el = document.getElementById('releaseCatalogContainer');
+    if (!el || el.dataset.rendered === 'true') return;
+    el.dataset.rendered = 'true';
+    const all = [...currentModels, ...historical.filter(m => !byId.has(m.id))];
+    const groups = new Map([['all', all], ['current', currentModels], ['historical', historical]]);
+    const providers = [...new Set(all.map(providerName))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    const statuses = [...new Map(all.map(m => [m.status, modelStatus(m)]))].sort((a, b) => a[1].localeCompare(b[1], 'pt-BR'));
+    const groupLabels = { all: 'Todos', current: 'Atuais', historical: 'Históricos' };
+    const pageSize = 12;
+
+    el.innerHTML = '<section class="workbench-panel" aria-label="Busca e filtros"><div class="workbench-actions" role="group" aria-label="Catálogo">' +
+      [...groups].map(([key, models]) => '<button type="button" class="workbench-button" data-group="' + key +
+        '" aria-pressed="' + (key === 'all') + '">' + groupLabels[key] + ' · ' + models.length + '</button>').join('') +
+      '</div><div class="workbench-controls"><label class="workbench-wide">Buscar modelo<input type="search" data-query placeholder="Nome, ID ou família"></label>' +
+      '<label>Provedor<select data-provider>' + options([['', 'Todos'], ...providers.map(p => [p, p])]) + '</select></label>' +
+      '<label>Status<select data-model-status>' + options([['', 'Todos'], ...statuses]) + '</select></label>' +
+      '<label>Modalidade de entrada<select data-modality>' + options([['', 'Todas'], ...Object.entries(modalityLabels)]) + '</select></label>' +
+      '<label>Ordenar por<select data-sort>' + options([['default', 'Catálogo'], ['name', 'Nome'], ['medium', 'AA Medium'], ['high', 'AA High']]) + '</select></label>' +
+      '<label class="workbench-check"><input type="checkbox" data-measured> Com medição AA v5.0.2</label></div></section>' +
+      '<div class="workbench-compare-bar" data-shortlist hidden><div class="workbench-actions" data-selected-models></div>' +
+      '<div class="workbench-toolbar"><span class="workbench-meta" data-pick-hint role="status"></span><div class="workbench-actions" data-compare-links></div></div></div>' +
+      '<div class="workbench-toolbar"><p class="workbench-meta" role="status" data-count></p><button type="button" class="workbench-button" data-reset hidden>Limpar filtros</button></div>' +
+      '<div class="workbench-grid" data-results></div><div class="workbench-toolbar"><button type="button" class="workbench-button" data-more hidden>Mostrar mais modelos</button></div>' +
+      disclosure('Mídia e serviços especializados',table(['Serviço','Provedor','Tipo','Detalhes','Fonte'],d.specials.map(s=>[s.name,s.provider,s.type,s.notes,link(src(s.source))]))) +
+      disclosure('Famílias auditadas e variantes em observação',table(['Provedor','Família','Resultado'],d.familyAudit) +
+        table(['Modelo','Situação','Fonte'],d.watch.map(([a,b,c])=>[a,b,link(src(c))]))) +
+      disclosure('Tarifas e mudanças programadas',table(['Modelo','Condição','Fonte'],d.pricingNotes.map(([a,b,c])=>[a,b,link(src(c))]))) +
+      disclosure('Metodologia e fontes','<ul>'+d.methodology.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul>'+sourcesTable());
+
+    const find = selector => el.querySelector(selector);
+    const fields = [...el.querySelectorAll('input, select')];
+    const buttons = [...el.querySelectorAll('[data-group]')];
+    const selected = new Map();
+    let group = 'all';
+    let limit = pageSize;
+
+    function updateSelection() {
+      const ids = [...selected.keys()];
+      const currentIds = ids.filter(id => byId.has(id));
+      const historicalIds = ids.filter(id => !byId.has(id));
+      find('[data-shortlist]').hidden = ids.length === 0;
+      find('[data-selected-models]').innerHTML = ids.map(id => '<button type="button" class="workbench-button" data-remove="' +
+        esc(id) + '" aria-label="Remover ' + esc(selected.get(id)) + '">' + esc(selected.get(id)) + ' ×</button>').join('');
+      const counts = ids.length + '/4 selecionados';
+      const compareLinks = [
+        [currentIds, '#november-2026', 'Comparar atuais'],
+        [historicalIds, '#compare', 'Comparar históricos']
+      ].filter(([list]) => list.length >= 2);
+      find('[data-pick-hint]').textContent = compareLinks.length
+        ? counts : counts + ' · escolha dois do mesmo catálogo para comparar.';
+      find('[data-compare-links]').innerHTML = compareLinks.map(([ids, route, label]) =>
+        linkTo(comparisonPath(route, ids), label, 'workbench-button workbench-button-primary')).join('');
+      for (const button of el.querySelectorAll('[data-pick]')) {
+        const id = button.dataset.pick;
+        const isSelected = selected.has(id);
+        button.textContent = isSelected ? 'Incluído' : 'Comparar';
+        button.setAttribute('aria-pressed', String(isSelected));
+        button.disabled = !isSelected && ids.length === 4;
+      }
+    }
+
+    function updateResults() {
+      const query = find('[data-query]').value;
+      const provider = find('[data-provider]').value;
+      const status = find('[data-model-status]').value;
+      const modality = find('[data-modality]').value;
+      const sort = find('[data-sort]').value;
+      const measured = find('[data-measured]').checked;
+      const models = groups.get(group).filter(m =>
+        (!provider || providerName(m) === provider) && (!status || m.status === status) &&
+        (!modality || modelInputs(m).includes(modality)) && (!measured || hasMeasurement(m)) &&
+        searchMatch(query, [m.name, providerName(m), m.id, m.family]));
+      if (sort === 'name') models.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+      if (sort === 'medium' || sort === 'high') {
+        models.sort((a, b) => (score(b, sort) ?? -Infinity) - (score(a, sort) ?? -Infinity) || a.name.localeCompare(b.name, 'pt-BR'));
+      }
+      const shown = Math.min(limit, models.length);
+      find('[data-count]').textContent = models.length ? shown + ' de ' + models.length + ' modelos' : 'Nenhum modelo encontrado';
+      find('[data-reset]').hidden = !(query || provider || status || modality || measured || sort !== 'default' || group !== 'all');
+      find('[data-more]').hidden = shown === models.length;
+      find('[data-results]').innerHTML = shown ? models.slice(0, shown).map(catalogCard).join('') :
+        '<p class="workbench-empty">Tente outro termo ou limpe os filtros.</p>';
+      updateSelection();
+    }
+
+    fields.forEach(field => field.addEventListener('input', () => {
+      limit = pageSize;
+      updateResults();
+    }));
+    function setGroup(next) {
+      group = next;
+      buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.group === group)));
+      limit = pageSize;
+      updateResults();
+    }
+
+    el.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      if (button.dataset.group) setGroup(button.dataset.group);
+      if (button.hasAttribute('data-reset')) {
+        fields.forEach(field => {
+          if (field.type === 'checkbox') field.checked = false;
+          else if (field.tagName === 'SELECT') field.selectedIndex = 0;
+          else field.value = '';
+        });
+        setGroup('all');
+        find('[data-query]').focus();
+      }
+      if (button.hasAttribute('data-more')) {
+        const previous = limit;
+        limit += pageSize;
+        updateResults();
+        el.querySelectorAll('[data-results] article h3 a')[previous]?.focus();
+      }
+      const id = button.dataset.remove ?? button.dataset.pick;
+      if (id) {
+        if (selected.has(id)) selected.delete(id);
+        else if (selected.size < 4) selected.set(id, all.find(m => m.id === id).name);
+        updateSelection();
+        if (button.dataset.remove) {
+          const replacement = [...el.querySelectorAll('[data-pick]')].find(x => x.dataset.pick === id);
+          (replacement ?? find('[data-query]')).focus();
+        }
+      }
+    });
+    updateResults();
   }
   function offersTable(list,plan,window){
     const factor=d.go.windows[window]??1;
@@ -70,7 +230,7 @@
       section('Simulador de uso proporcional','<p>Informe o valor em USD efetivamente consumido por cada modelo na janela escolhida, não o valor da mensalidade. A soma das frações é comparada a 100%; os limites não são independentes.</p><div class="nov-controls">'+[0,1,2].map((n)=>'<label>Modelo '+(n+1)+' <select data-mix-model>'+paid.map(o=>'<option value="'+esc(o.id)+'">'+esc(o.name)+'</option>').join('')+'</select></label><label>Consumo USD '+(n+1)+' <input data-mix-spend type="number" min="0" step="0.01" value="0"></label>').join('')+'</div><p data-mix-result aria-live="polite"></p>')+
       section('APIs, clientes e mudanças','<p>Catálogo: <a href="'+esc(d.go.api)+'">'+esc(d.go.api)+'</a> · Uso: <a href="'+esc(d.go.usage)+'">'+esc(d.go.usage)+'</a>. Consulta autenticada não realizada. Endpoint não confirmado permanece N/D.</p>'+table(['Serviço','API ID','Endpoint','Fonte'],offers.map(o=>[o.name,o.apiId,o.endpoint,link(src(o.source))]))+
       table(['Modelo removido ou não listado','Observação'],d.go.removedOrUnlisted)+table(['Cliente / ferramenta','Observação'],d.go.clients)+
-      '<p>'+esc(d.go.note)+'</p>')+section('Fontes Go',d.go.sourceIds.map(src).join(' · '));
+      '<p>'+esc(d.go.note)+'</p>')+section('Fontes Go',d.go.sourceIds.map(id => src(id)).join(' · '));
     const find=s=>el.querySelector(s);
     const update=()=>{const plan=find('[data-plan]').value,window=find('[data-window]').value;
       find('[data-offers]').innerHTML=offersTable(filterOffers(find('[data-query]').value,find('[data-kind]').value),plan,window);
@@ -81,20 +241,98 @@
     el.querySelectorAll('input,select').forEach(x=>x.addEventListener('input',update));update();
   }
   function detailHtml(id){
-    const m=byId.get(id);if(!m)return '<p>Modelo não encontrado.</p>';
-    const p=m.pricing,o=offerFor(id);
-    const extra=m.extraBenchmarks||[];
-    const observations=[m.notes,m.summary].filter((v,i,a)=>v&&a.indexOf(v)===i);
-    return '<p><a href="#releases">← Catálogo atual</a> · <a href="#november-2026">Comparativo AA</a></p>'+
-      section(m.name,table(['Campo','Valor'],[['Provedor',m.provider],['Família',m.family],['Status',statusLabels[m.status]],['Lançamento',m.released],['Contexto aproximado',m.contextTokens],['Saída máxima',m.maxOutputTokens],['Arquitetura / parâmetros',m.parameters?JSON.stringify(m.parameters):m.architecture],['Modalidades de entrada',m.modalities?.join(', ')],['Pesos abertos',m.openWeights==null?null:m.openWeights?'Sim':'Não'],['Predecessor',m.predecessor?link(modelLink(m.predecessor)):null],['Perfil / esforço recomendado',m.recommended],['Harness sugerido',m.harness]])+'<p>'+esc(observations.join(' '))+'</p>')+
-      section('Medições por esforço — AA v5.0.2',table(['Esforço','Índice','USD/tarefa','Min/tarefa','Terminal 4.1 %','Frontier 2.0 %','Automation %','Fonte'],d.efforts.map(e=>{const s=m.efforts?.[e];return [e==='reported'?'Publicado (sem equivalência)':e,s?.intelligence,s?.costUsd,s?.minutes,s?.terminal,s?.frontier,s?.automation,s?link(src(s.source??'prior:'+m.source)):null];})))+
-      section('Benchmarks de outras versões',extra.length?table(['Benchmark','Resultado','Fonte'],extra.map(b=>[b.benchmark??b.name,(b.value??b.score)+' '+(b.unit==='percent'?'%':(b.unit??'')),link(src(b.source))])):'<p>Sem medição adicional confirmada nesta coleta. Consulte o comparativo anterior para as avaliações especializadas já disponíveis.</p>')+
-      section('API direta',p?table(['Entrada USD/M','Cache lido','Saída USD/M','Fonte'],[[usd(p.input),usd(p.cacheRead),usd(p.output),link(src(p.source??'prior:'+m.source))]])+(Object.keys(p).filter(k=>k.startsWith('cacheWrite')).length?table(['Gravação de cache','USD/M'],Object.entries(p).filter(([k])=>k.startsWith('cacheWrite')).map(([k,v])=>[k,usd(v)])):''):'<p>Preço direto N/D. Não substituir por tarifa Go.</p>')+
-      (p?.next?section('Mudança anunciada de tarifa',table(['Campo','Valor'],Object.entries(p.next))):'')+
-      section('OpenCode Go',o?offersTable([o],'go','monthly'):'<p>Sem oferta confirmada pelo ID nesta coleta.</p>')+
-      section('Fontes e lacunas','<p>'+m.sourceIds.map(src).join(' · ')+'</p><p>N/D não equivale a zero. Sem novas notas qualitativas inferidas para visão, design, 3D ou guardrails.</p>');
+    const m = byId.get(id);
+    if (!m) return '<p>Modelo não encontrado.</p>';
+    const p = m.pricing;
+    const matchingOffers = d.go.offers.filter(offer => offer.modelId === id);
+    const effortNames = {
+      none: 'Sem raciocínio', low: 'Low', medium: 'Medium', high: 'High',
+      xhigh: 'XHigh', max: 'Max', reported: 'Publicado (sem equivalência)'
+    };
+    const effortRows = d.efforts.filter(e => m.efforts?.[e]).map(e => {
+      const run = m.efforts[e];
+      return [effortNames[e], run.intelligence, run.costUsd, run.minutes, run.terminal, run.frontier, run.automation,
+        link(src(run.source ?? 'prior:' + m.source)), run.codingStatus === 'provisional' ? 'Código provisório' : null];
+    });
+    const detailTables = prior.tables.map(t => ({ ...t, rows: t.rows.filter(row => row[0] === id) }))
+      .filter(t => t.rows.length);
+    const extra = m.extraBenchmarks ?? [];
+    const variants = prior.pricingVariants.filter(variant => variant.id === id);
+    const observations = [...new Set([m.notes, m.summary].filter(Boolean))];
+    const measuredSummary = [
+      ['AA Medium', score(m, 'medium')], ['AA High', score(m, 'high')],
+      ['USD/tarefa Medium', m.efforts?.medium?.costUsd == null ? null : usd(m.efforts.medium.costUsd)],
+      ['USD/tarefa High', m.efforts?.high?.costUsd == null ? null : usd(m.efforts.high.costUsd)]
+    ];
+    const summary = measuredSummary.some(([, value]) => value != null) ? measuredSummary : [
+      ['AA sem equivalência', score(m, 'reported')], ['Contexto', m.contextTokens],
+      ['Entrada / 1M tokens', p?.input == null ? null : usd(p.input)],
+      ['Modalidades de entrada', formatModalities(modelInputs(m))]
+    ];
+    const priceLabels = {
+      input: 'Entrada', cacheRead: 'Leitura de cache', output: 'Saída',
+      cacheWrite5m: 'Gravação de cache (5 min)', cacheWrite30m: 'Gravação de cache (30 min)',
+      cacheWrite1h: 'Gravação de cache (1 h)', cacheWrite12h: 'Gravação de cache (12 h)'
+    };
+    const priceBody = p ? table(['Tarifa da API', 'USD por milhão de tokens'],
+      Object.entries(priceLabels).map(([key, label]) => [label, p[key] == null ? null : usd(p[key])])
+        .filter(([label, value], i) => i < 3 || value != null)) +
+      (p.surface ? '<p>Acesso: ' + esc(p.surface) + '.</p>' : '') +
+      (p.validThrough ? '<p>Tarifa válida até ' + esc(p.validThrough) + '.</p>' : '') +
+      '<p>' + src(p.source ?? 'prior:' + m.source) + '</p>' :
+      '<p>Tarifa de API direta indisponível nesta coleta.</p>';
+    return '<nav class="workbench-actions workbench-detail-links" aria-label="Ações do dossiê">' +
+      linkTo('#releases', 'Voltar para modelos') +
+      linkTo(comparisonPath('#november-2026', [id]), 'Comparar este modelo', 'workbench-button workbench-button-primary') +
+      linkTo(comparisonPath('#task-comparisons', [id]), 'Resultados por tarefa') +
+      '</nav><div class="workbench-heading"><h2>' + esc(m.name) + '</h2><p>' +
+      esc([providerName(m), m.family, modelStatus(m)].filter(Boolean).join(' · ')) + '</p></div>' +
+      '<section class="workbench-panel" aria-label="Resumo do modelo">' + valueGrid(summary) +
+      observations.map(note => '<p class="workbench-meta">' + esc(note) + '</p>').join('') +
+      '<p class="workbench-meta">Dados de ' + esc(d.date) + ' · N/D = dado indisponível.</p></section>' +
+      '<div data-model-task-evidence></div>' +
+      disclosure('Desempenho por esforço', effortRows.length
+        ? '<p>Índice, custo e tempo do AA v5.0.2. As colunas de programação indicam suítes independentes.</p>' +
+          table(['Esforço','Índice AA','USD/tarefa AA','Min/tarefa AA','Terminal 4.1 %','Frontier 2.0 %','Automation %','Fonte','Observação'], effortRows)
+        : '<p>Sem execução comparável registrada para este modelo.</p>') +
+      disclosure('Especificações e capacidades', table(['Campo','Valor'], [
+        ['ID no catálogo', m.id], ['Lançamento',m.released], ['Contexto aproximado (tokens)',m.contextTokens],
+        ['Saída máxima no modo padrão (tokens)',m.maxOutputTokens], ['Modalidades de entrada',formatModalities(modelInputs(m))],
+        ...(m.api ? [
+          ['ID na API do provedor', m.api.id], ['Modalidades de saída', formatModalities(m.api.output)],
+          ...(m.api.maxInputTokens ? [['Entrada máxima (tokens)', m.api.maxInputTokens]] : []),
+          ...(m.api.longDecodeTokens ? [['Saída no modo long decode (tokens, dentro do contexto total)', m.api.longDecodeTokens]] : []),
+          ...(m.api.defaultEffort ? [['Esforço padrão da API', m.api.defaultEffort]] : []),
+          ['Proveniência', link(src('prior:' + m.api.source, 'Documentação do provedor'))]
+        ] : []),
+        ['Pesos abertos',m.openWeights == null ? null : m.openWeights ? 'Sim' : 'Não'],
+        ['Arquitetura / parâmetros',m.parameters ? JSON.stringify(m.parameters) : m.architecture],
+        ['Predecessor',m.predecessor ? link(modelLink(m.predecessor)) : null],
+        ['Esforço recomendado no snapshot',m.recommended], ['Harness sugerido no snapshot',m.harness]
+      ])) +
+      disclosure('Tarifas de API e variantes', priceBody +
+        (variants.length ? table(['Variante','Entrada (USD/M)','Cache lido (USD/M)','Saída (USD/M)','Fonte'],
+          variants.map(v => [v.label,usd(v.input),usd(v.cacheRead),usd(v.output),link(src('prior:' + v.source))])) : '') +
+        (p?.next ? table(['Mudança de tarifa','Valor'],Object.entries(p.next).map(([key,value]) =>
+          [priceLabels[key] ?? key, priceLabels[key] && typeof value === 'number' ? usd(value) : value])) : '')) +
+      disclosure('Visão, 3D, agentes e outros benchmarks',
+        (extra.length ? table(['Benchmark','Resultado','Esforço','Fonte'], extra.map(b =>
+          [b.benchmark ?? b.name, (b.value ?? b.score) + ' ' + (b.unit === 'percent' ? '%' : (b.unit ?? '')),
+            effortNames[b.effort] ?? b.effort, link(src(b.source))])) : '') +
+        detailTables.map(t => section(t.title, '<p>' + esc(t.status === 'verified' ? 'Verificado. ' : 'Provisório. ') +
+          esc(t.note) + ' ' + src(t.source ? 'prior:' + t.source : null) + '</p>' +
+          table(t.columns.slice(1),t.rows.map(row => row.slice(1))))).join('') +
+        (!extra.length && !detailTables.length ? '<p>Sem avaliação especializada registrada para este modelo.</p>' : '')) +
+      disclosure('Acesso pelo OpenCode Go', (matchingOffers.length ? offersTable(matchingOffers,'go','monthly') :
+        '<p>Sem oferta confirmada pelo ID nesta coleta.</p>') + '<p><a href="#go-current">Consultar ofertas e simulador Go</a></p>') +
+      disclosure('Fontes e lacunas', '<p>' + m.sourceIds.map(id => src(id)).join(' · ') + '</p><p>N/D indica que a coleta não fornece o valor. Os dados especializados preservam o status e as limitações da fonte.</p>');
   }
-  function renderDetail(id){const el=document.getElementById('releaseDetailContainer');if(el)el.innerHTML=detailHtml(id);}
+  function renderDetail(id) {
+    const el = document.getElementById('releaseDetailContainer');
+    if (!el) return;
+    el.innerHTML = detailHtml(id);
+    root.TaskComparisonsView?.renderModelEvidence(el, id);
+  }
   function renderPreview(route){
     const el=document.querySelector('[data-release-preview="'+route+'"]');if(!el||el.dataset.rendered==='true')return;
     let body='';

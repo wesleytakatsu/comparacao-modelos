@@ -406,6 +406,9 @@
       if (detailView) {
         detailView.classList.add('active');
         renderModelDossier(param);
+        if (typeof TaskComparisonsView !== 'undefined') {
+          TaskComparisonsView.renderModelEvidence(document.getElementById('modelDetailContainer'), param);
+        }
       }
       window.scrollTo(0, 0);
       return;
@@ -497,7 +500,7 @@
       targetView.classList.add('active');
       if (typeof November2026View !== 'undefined') November2026View.renderPreview(route);
       if (typeof ReleaseCatalogView !== 'undefined') ReleaseCatalogView.renderPreview(route);
-      renderRouteContent(route);
+      renderRouteContent(route, queryPart);
     } else {
       // Fallback para dashboard
       const dashboardView = document.getElementById('view-dashboard');
@@ -508,7 +511,7 @@
     window.scrollTo(0, 0);
   }
 
-  function renderRouteContent(route) {
+  function renderRouteContent(route, queryPart) {
     switch (route) {
       case 'releases':
         if (typeof ReleaseCatalogView !== 'undefined') ReleaseCatalogView.renderCatalog();
@@ -517,7 +520,13 @@
         if (typeof ReleaseCatalogView !== 'undefined') ReleaseCatalogView.renderGo();
         break;
       case 'november-2026':
-        if (typeof November2026View !== 'undefined') November2026View.render();
+        if (typeof November2026View !== 'undefined') November2026View.render(new URLSearchParams(queryPart));
+        break;
+      case 'task-comparisons':
+        if (typeof TaskComparisonsView !== 'undefined') TaskComparisonsView.render(new URLSearchParams(queryPart));
+        break;
+      case 'rankings':
+        if (typeof RankingCenterView !== 'undefined') RankingCenterView.render(new URLSearchParams(queryPart));
         break;
       case 'dashboard':
         renderDashboardHome();
@@ -612,22 +621,33 @@
     const sidebarBackdrop = document.getElementById('sidebarBackdrop');
 
     if (mobileBtn && sidebar && sidebarBackdrop) {
+      function setSidebarOpen(open) {
+        sidebar.classList.toggle('open', open);
+        sidebarBackdrop.classList.toggle('open', open);
+        mobileBtn.setAttribute('aria-expanded', String(open));
+      }
+
       mobileBtn.addEventListener('click', () => {
-        sidebar.classList.toggle('open');
-        sidebarBackdrop.classList.toggle('open');
+        setSidebarOpen(!sidebar.classList.contains('open'));
       });
 
       sidebarBackdrop.addEventListener('click', () => {
-        sidebar.classList.remove('open');
-        sidebarBackdrop.classList.remove('open');
+        setSidebarOpen(false);
+        mobileBtn.focus();
+      });
+
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && window.innerWidth <= 860 && sidebar.classList.contains('open')) {
+          setSidebarOpen(false);
+          mobileBtn.focus();
+        }
       });
 
       // Fecha a sidebar automaticamente ao clicar em qualquer item no mobile
       sidebar.querySelectorAll('.nav-link').forEach(link => {
         link.addEventListener('click', () => {
           if (window.innerWidth <= 860) {
-            sidebar.classList.remove('open');
-            sidebarBackdrop.classList.remove('open');
+            setSidebarOpen(false);
           }
         });
       });
@@ -2300,6 +2320,7 @@
             <button class="btn-secondary" onclick="window.AIApp.toggleModelInComparison('${model.id}')">➕ Bandeja de Comparação</button>
           </div>
         </div>
+        <div data-model-task-evidence></div>
 
         <!-- Indicador de Cobertura e Frescor (Seção 9) -->
         <div class="dossier-evidence-meter" style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 14px 0; font-size: 0.82rem; background: rgba(255,255,255,0.03); padding: 8px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
@@ -3197,20 +3218,17 @@
     }
 
     let scatterData = [];
+    let compareCost = true;
     let xLabel = 'Custo por Tarefa (USD $)';
     let yLabel = 'CursorBench Score (%)';
 
     if (AppState.paretoAxis === 'score_vs_vram') {
       xLabel = 'VRAM Necessária (GB)';
       yLabel = 'SWE-bench Verified (%)';
-      if (insightsBox) {
-        insightsBox.innerHTML = '💡 <strong>Modelos na Fronteira de Eficiência Local:</strong> gpt-oss-20b (16 GB / 60,7%), Nemotron 3.5 Lightning (24 GB) e gpt-oss-120b (80 GB / 62,4%).';
-      }
-
       const openModels = Object.values(AI_MODELS_DATA).filter(m => m.openWeights && m.hardwareRequirements);
       scatterData = openModels.map(m => {
         const ledger = MULTI_BENCHMARK_LEDGER.find(l => l.modelId === m.id);
-        const score = ledger && ledger.sweBenchVerified ? ledger.sweBenchVerified : 50.0;
+        const score = ledger?.sweBenchVerified;
         return {
           x: m.hardwareRequirements.minVramGb,
           y: score,
@@ -3221,10 +3239,6 @@
     } else if (AppState.paretoAxis === 'aa_index_vs_cost') {
       xLabel = 'Custo Médio por Tarefa (USD $ - Metodologia AA)';
       yLabel = 'Artificial Analysis Intelligence Index (v4.1.1)';
-      if (insightsBox) {
-        insightsBox.innerHTML = '🛡️ <strong>Fronteira Auditada Artificial Analysis:</strong> GPT-5.6 Luna Max (Index 52 / $0,05), DeepSeek Flash 0731 (Index 52 / $0,11), Muse Spark 1.2 (Index 57 / $0,40), Kimi K3 Max (Index 60 / $0,84), Grok 4.6 High (Index 61 / $0,84) e Claude Opus 5 Max (Index 63 / $2,34).';
-      }
-
       scatterData = ARTIFICIAL_ANALYSIS_DATA.rankings.map(r => {
         const model = AI_MODELS_DATA[r.modelId];
         return {
@@ -3237,10 +3251,6 @@
     } else if (AppState.paretoAxis === 'aa_index_vs_vram') {
       xLabel = 'VRAM Mínima Necessária (GB Local)';
       yLabel = 'Artificial Analysis Intelligence Index (v4.1.1)';
-      if (insightsBox) {
-        insightsBox.innerHTML = '🛡️ <strong>Densidade de Inteligência por Hardware:</strong> Qwen3.8-27B entrega <strong>Index 52 em apenas 24 GB</strong> (mesmo índice geral do Luna e Flash), superando a relação de modelos de 100B+.';
-      }
-
       const openModels = Object.values(AI_MODELS_DATA).filter(m => m.openWeights && m.hardwareRequirements);
       scatterData = openModels.map(m => {
         const aa = ARTIFICIAL_ANALYSIS_DATA.rankings.find(r => r.modelId === m.id);
@@ -3253,12 +3263,9 @@
         };
       }).filter(Boolean);
     } else if (AppState.paretoAxis === 'gdpval_vs_cost') {
+      compareCost = false;
       xLabel = 'Custo Médio por Tarefa (USD $ - Metodologia AA)';
       yLabel = 'GDPval-AA v2 (Rating Elo - Trabalho Profissional)';
-      if (insightsBox) {
-        insightsBox.innerHTML = '🛡️ <strong>Fronteira Agêntica GDPval-AA v2:</strong> GPT-5.6 Luna Max (1578 Elo / $0,05), GLM-5.3 Max (1769 Elo / $0,68), Grok 4.6 High (1747 Elo / $0,84) e Claude Opus 5 Max (1845 Elo / $2,34).';
-      }
-
       scatterData = ARTIFICIAL_ANALYSIS_DATA.rankings.filter(r => r.gdpvalElo).map(r => {
         const model = AI_MODELS_DATA[r.modelId];
         return {
@@ -3269,11 +3276,7 @@
         };
       });
     } else {
-      if (insightsBox) {
-        insightsBox.innerHTML = '💡 <strong>Modelos na Fronteira de Eficiência Ótima:</strong> Grok 4.6 (Medium), GPT-5.6 Luna (Max), GPT-5.6 Terra (Max), Grok 4.6 (XHigh) e gpt-oss-20b (High).';
-      }
-
-      const runs = CURSORBENCH_32_DATA;
+      const runs = DomainComparison.getCursorParetoRuns();
       scatterData = runs.map(r => {
         const model = AI_MODELS_DATA[r.modelId];
         return {
@@ -3285,14 +3288,25 @@
       });
     }
 
+    scatterData = scatterData.filter(point => Number.isFinite(point.x) && point.x >= 0 && Number.isFinite(point.y));
+    const frontier = compareCost ? DomainComparison.getParetoFront(scatterData.map(point => ({
+      point, score: point.y, costUsd: point.x
+    }))).map(row => row.point) : [];
+    const frontierSet = new Set(frontier);
+    if (insightsBox) {
+      insightsBox.textContent = compareCost
+        ? (frontier.length ? 'Fronteira deste recorte: ' + frontier.map(point => point.modelName).join(' · ') :
+          'Dados insuficientes para calcular a fronteira.')
+        : 'Dispersão informativa. O custo é a média do índice AA e o Elo vem do GDPval.';
+    }
     AppState.charts.paretoScatter = new Chart(ctx, {
       type: 'scatter',
       data: {
         datasets: [{
-          label: 'Fronteira de Modelos',
+          label: 'Configurações avaliadas',
           data: scatterData,
           backgroundColor: scatterData.map(d => d.color),
-          pointRadius: 7,
+          pointRadius: scatterData.map(point => frontierSet.has(point) ? 9 : 5),
           pointHoverRadius: 10
         }]
       },
@@ -3309,7 +3323,7 @@
             callbacks: {
               label: (context) => {
                 const item = context.raw;
-                return `${item.modelName}: ${yLabel} ${item.y.toFixed(1)}% | ${xLabel}: ${item.x}`;
+                return `${item.modelName}: ${yLabel} ${item.y.toFixed(1)} | ${xLabel}: ${item.x}`;
               }
             }
           },
@@ -3640,17 +3654,15 @@
     }
 
     const activeIds = AppState.comparatorModels.filter(Boolean);
-    const allModels = Object.values(AI_MODELS_DATA);
+    const allRuns = DomainComparison.getCursorParetoRuns();
     const backgroundPoints = [];
     const selectedPoints = [];
 
-    allModels.forEach(m => {
-      const topCb = (typeof CURSORBENCH_32_DATA !== 'undefined' ? CURSORBENCH_32_DATA.filter(r => r.modelId === m.id).sort((a, b) => b.score - a.score)[0] : null);
-      const cost = topCb ? topCb.costUsd : (m.pricing.standard ? (m.pricing.standard.input + m.pricing.standard.output) : 1.0);
-      const score = topCb ? topCb.score : ((m.officialBenchmarks && m.officialBenchmarks.sweBenchVerified) ? m.officialBenchmarks.sweBenchVerified : 50);
-
-      const pt = { x: cost, y: score, name: m.name, id: m.id, color: m.color || '#38bdf8' };
-      if (activeIds.includes(m.id)) {
+    allRuns.forEach(run => {
+      const model = AI_MODELS_DATA[run.modelId];
+      const pt = { x: run.costUsd, y: run.score, name: run.modelName + ' · ' + run.effort,
+        color: model?.color || '#38bdf8' };
+      if (activeIds.includes(run.modelId)) {
         selectedPoints.push(pt);
       } else {
         backgroundPoints.push(pt);
@@ -3715,11 +3727,12 @@
               const m = AI_MODELS_DATA[id];
               const pRes = DomainComparison.getParetoExplanation(id);
               const isP = pRes.isPareto;
+              const badge = !pRes.eligible ? 'Dados insuficientes' : isP ? 'Fronteira' : 'Dominado';
               return `
                 <div style="padding: 12px; background: var(--bg-surface); border: 1px solid ${isP ? 'rgba(56, 189, 248, 0.4)' : 'var(--border-subtle)'}; border-left: 4px solid ${isP ? 'var(--accent-cyan)' : 'var(--text-muted)'}; border-radius: var(--radius-xs);">
                   <div style="display: flex; justify-content: space-between; align-items: center;">
                     <strong style="color: var(--text-primary); font-size: 0.9rem;">${m ? m.name : id}</strong>
-                    <span class="badge-tag ${isP ? 'badge-frontier' : 'badge-subdollar'}">${isP ? '✓ Fronteira Ativa' : 'Dominado'}</span>
+                    <span class="badge-tag ${isP ? 'badge-frontier' : 'badge-subdollar'}">${badge}</span>
                   </div>
                   <p style="font-size: 0.8rem; color: var(--text-secondary); margin: 6px 0 0 0; line-height: 1.4;">
                     ${pRes.explanation}
@@ -3731,6 +3744,10 @@
         </div>
       `;
     }
+  }
+
+  function formatMeasurement(value, decimals, prefix = '', suffix = '') {
+    return Number.isFinite(value) ? prefix + value.toFixed(decimals) + suffix : 'N/D';
   }
 
   function renderComparatorAccessMode() {
@@ -3752,11 +3769,11 @@
           <tbody>
             <tr>
               <td><strong>Preço API Standard (In / Out)</strong></td>
-              ${selectedModels.map(m => `<td>$${m.pricing.standard.input.toFixed(2)} / $${m.pricing.standard.output.toFixed(2)}</td>`).join('')}
+              ${selectedModels.map(m => `<td>${formatMeasurement(m.pricing?.standard?.input, 2, '$')} / ${formatMeasurement(m.pricing?.standard?.output, 2, '$')}</td>`).join('')}
             </tr>
             <tr>
               <td><strong>Prompt Cache Read (Hit)</strong></td>
-              ${selectedModels.map(m => `<td>${m.pricing.standard.cacheRead !== null && m.pricing.standard.cacheRead !== undefined ? `$${m.pricing.standard.cacheRead.toFixed(4)}` : 'Padrão'}</td>`).join('')}
+              ${selectedModels.map(m => `<td>${formatMeasurement(m.pricing?.standard?.cacheRead, 4, '$')}</td>`).join('')}
             </tr>
             <tr>
               <td><strong>Cursor IDE</strong></td>
@@ -3837,13 +3854,13 @@
       { label: 'Provedor / Fabricante', get: m => m.providerName },
       { label: 'Arquitetura', get: m => m.architectureType },
       { label: 'Tipo de Atenção', get: m => m.attentionType },
-      { label: 'Janela de Contexto', get: m => `${(m.contextWindow / 1000).toFixed(0)}k tokens` },
-      { label: 'Output Máximo', get: m => `${(m.maxOutputTokens || 16384).toLocaleString()} tokens` },
+      { label: 'Janela de Contexto', get: m => formatMeasurement(Number.isFinite(m.contextWindow) ? m.contextWindow / 1000 : null, 0, '', 'k tokens') },
+      { label: 'Output Máximo', get: m => Number.isFinite(m.maxOutputTokens) ? `${m.maxOutputTokens.toLocaleString('pt-BR')} tokens` : 'N/D' },
       { label: 'Pesos Abertos (Open Weights)', get: m => m.openWeights ? '✅ Sim (Self-Hosted)' : '❌ Não (Nuvem Fechada)' },
       { label: 'Raciocínio (Thinking)', get: m => m.reasoning ? (m.reasoning.mandatory ? 'Mandatório' : 'Opcional') : 'Não' },
-      { label: 'Preço Entrada (Input)', get: m => m.openWeights ? '$0,00' : `$${m.pricing.standard.input.toFixed(2)} / M` },
-      { label: 'Preço Saída (Output)', get: m => m.openWeights ? '$0,00' : `$${m.pricing.standard.output.toFixed(2)} / M` },
-      { label: 'Desconto Cache Hit', get: m => m.pricing.cacheDiscount ? `${m.pricing.cacheDiscount}%` : 'Padrão' },
+      { label: 'Preço Entrada (Input)', get: m => formatMeasurement(m.pricing?.standard?.input, 2, '$', ' / M') },
+      { label: 'Preço Saída (Output)', get: m => formatMeasurement(m.pricing?.standard?.output, 2, '$', ' / M') },
+      { label: 'Desconto Cache Hit', get: m => Number.isFinite(m.pricing?.cacheDiscount) ? `${m.pricing.cacheDiscount}%` : 'N/D' },
       { label: 'Cota no OpenCode Go', get: m => m.openCodeGo && m.openCodeGo.available ? `Classe US$${m.openCodeGo.usageAllowanceUsd} (${m.openCodeGo.quotaBurnMultiplier}× burn • ~${(m.openCodeGo.estReqMonth || 0).toLocaleString()} req/mês)` : 'Não listado' },
       { label: 'Pool no Cursor Pro', get: m => m.cursorPool ? m.cursorPool.poolLabel : 'Via API' },
       { label: '🛡️ Google Antigravity Pool', get: m => m.antigravity ? `<span class="badge-tag ${m.antigravity.pool.includes('Gemini') ? 'badge-subdollar' : 'badge-danger'}">${m.antigravity.poolLabel}</span>` : 'N/D no Seletor Pro' },
@@ -3853,7 +3870,7 @@
       // Métricas Auditadas Artificial Analysis (v4.1.1)
       { label: '🛡️ AA Intelligence Index (v4.1.1)', get: m => {
         const aa = ARTIFICIAL_ANALYSIS_DATA.rankings.find(r => r.modelId === m.id);
-        return aa ? `<strong class="highlight-purple">${aa.aaIndex.toFixed(1)} / 100</strong> (Rank #${aa.rank})` : '<span style="color: var(--text-muted);">N/D público AA</span>';
+        return Number.isFinite(aa?.aaIndex) ? `<strong class="highlight-purple">${aa.aaIndex.toFixed(1)} / 100</strong> (Rank #${aa.rank})` : 'N/D';
       }},
       { label: '🛡️ GDPval-AA v2 (Rating Elo)', get: m => {
         const aa = ARTIFICIAL_ANALYSIS_DATA.rankings.find(r => r.modelId === m.id);
@@ -3861,15 +3878,15 @@
       }},
       { label: '🛡️ Custo / Tarefa (AA Method)', get: m => {
         const aa = ARTIFICIAL_ANALYSIS_DATA.rankings.find(r => r.modelId === m.id);
-        return aa ? `$${aa.costPerTask.toFixed(2)}` : '<span style="color: var(--text-muted);">N/D</span>';
+        return formatMeasurement(aa?.costPerTask, 2, '$');
       }},
       { label: '🛡️ Decode Medido (P50 tok/s)', get: m => {
         const aa = ARTIFICIAL_ANALYSIS_DATA.rankings.find(r => r.modelId === m.id);
-        return aa ? `${aa.throughputTps.toFixed(1)} tok/s` : '<span style="color: var(--text-muted);">N/D</span>';
+        return formatMeasurement(aa?.throughputTps, 1, '', ' tok/s');
       }},
       { label: '🛡️ Long-Context (AA-LCR)', get: m => {
         const lcr = ARTIFICIAL_ANALYSIS_DATA.subBenchmarks.aaLcr.find(l => l.model.toLowerCase().includes(m.name.toLowerCase()));
-        return lcr ? `<strong class="highlight-cyan">${lcr.scorePct.toFixed(1)}%</strong> (${lcr.badge})` : '<span style="color: var(--text-muted);">-</span>';
+        return Number.isFinite(lcr?.scorePct) ? `<strong class="highlight-cyan">${lcr.scorePct.toFixed(1)}%</strong> (${lcr.badge})` : 'N/D';
       }}
     ];
 
@@ -7058,17 +7075,8 @@
         ? DomainRankings.getUseCaseSensitivity(activeCase.id)
         : (activeCase.sensitivityAnalysis || null);
 
-      const topModel = rankings[0] || activeCase.rankings[0];
-      const secondModel = rankings[1] || activeCase.rankings[1];
-      const economicModel = rankings.find(r => {
-        const m = AI_MODELS_DATA[r.modelId];
-        return m && m.pricing && m.pricing.standard && m.pricing.standard.input < 1.5;
-      }) || rankings[rankings.length - 1];
-
-      const localModel = rankings.find(r => {
-        const m = AI_MODELS_DATA[r.modelId];
-        return m && m.openWeights;
-      }) || { modelId: 'glm-5-3-flash', modelName: 'GLM-5.3-Flash / gpt-oss-20b' };
+      const { count, topModel, secondModel, economicModel, localModel } = DomainRankings.getUseCaseHighlights(rankings);
+      const link = model => model ? `<a href="#model/${model.modelId}">${model.modelName}</a>` : 'Dados insuficientes';
 
       const auditFreshness = (typeof DomainFreshness !== 'undefined' && DomainFreshness.formatDynamicFreshness)
         ? DomainFreshness.formatDynamicFreshness(new Date(), 'benchmarks').label
@@ -7088,18 +7096,18 @@
               <p style="font-size: 0.88rem; color: var(--text-secondary); margin: 2px 0 0 0;">${activeCase.description}</p>
             </div>
             <div style="display: flex; gap: 8px; align-items: center;">
-              <button class="btn-primary btn-sm" onclick="window.AIApp.openComparatorWith('${topModel.modelId}')">Comparar Top Modelos</button>
+              ${topModel ? `<button class="btn-primary btn-sm" onclick="window.AIApp.openComparatorWith('${topModel.modelId}')">Comparar modelo</button>` : ''}
             </div>
           </div>
 
           <!-- Metrologia, Cobertura e Confiança -->
           <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin: 16px 0; padding: 10px 14px; background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); font-size: 0.82rem;">
             <div>
-              <strong>Cobertura:</strong> ${Object.keys(AI_MODELS_DATA).length} modelos catalogados (${rankings.length} ranqueados neste perfil)
+              <strong>Cobertura:</strong> ${count} de ${rankings.length} candidatos com nota neste perfil
             </div>
             <span style="color: var(--border-medium);">•</span>
             <div>
-              <strong>🛡️ Confiança:</strong> <span style="color: #10b981;">Alta (Harmonização Multivariada [M] + [C])</span>
+              <strong>Método:</strong> ${activeWeights ? 'Editorial com indicadores disponíveis em todos os eixos ativos' : 'Avaliação editorial calibrada'}
             </div>
             <span style="color: var(--border-medium);">•</span>
             <div>
@@ -7170,25 +7178,24 @@
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px;">
               <div style="padding: 10px; background: rgba(6, 182, 212, 0.06); border: 1px solid rgba(6, 182, 212, 0.3); border-radius: var(--radius-xs);">
                 <div style="font-size: 0.72rem; color: var(--accent-cyan); font-weight: 700;">👑 MELHOR GERAL</div>
-                <div style="font-weight: 700; font-size: 0.9rem; margin-top: 2px;"><a href="#model/${topModel.modelId}" style="color: var(--text-primary); text-decoration: none;">${topModel.modelName}</a></div>
-                <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Fit Score: ${topModel.fitScore}/100</div>
+                <div style="font-weight: 700; font-size: 0.9rem; margin-top: 2px;">${link(topModel)}</div>
+                ${topModel ? `<div class="workbench-meta">Adequação: ${topModel.fitScore}/100</div>` : ''}
               </div>
 
               <div style="padding: 10px; background: rgba(16, 185, 129, 0.06); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: var(--radius-xs);">
-                <div style="font-size: 0.72rem; color: #10b981; font-weight: 700;">💎 MELHOR VALOR / ROI</div>
-                <div style="font-weight: 700; font-size: 0.9rem; margin-top: 2px;"><a href="#model/${secondModel ? secondModel.modelId : topModel.modelId}" style="color: var(--text-primary); text-decoration: none;">${secondModel ? secondModel.modelName : topModel.modelName}</a></div>
-                <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Equilíbrio custo-qualidade</div>
+                <div style="font-size: 0.72rem; color: #10b981; font-weight: 700;">SEGUNDA OPÇÃO DO PERFIL</div>
+                <div style="font-weight: 700; font-size: 0.9rem; margin-top: 2px;">${link(secondModel)}</div>
               </div>
 
               <div style="padding: 10px; background: rgba(245, 158, 11, 0.06); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: var(--radius-xs);">
-                <div style="font-size: 0.72rem; color: #f59e0b; font-weight: 700;">🏷️ MAIS ECONÔMICO</div>
-                <div style="font-weight: 700; font-size: 0.9rem; margin-top: 2px;"><a href="#model/${economicModel.modelId}" style="color: var(--text-primary); text-decoration: none;">${economicModel.modelName}</a></div>
-                <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Sub-dólar por milhão</div>
+                <div style="font-size: 0.72rem; color: #f59e0b; font-weight: 700;">MENOR TARIFA COMBINADA</div>
+                <div style="font-weight: 700; font-size: 0.9rem; margin-top: 2px;">${link(economicModel)}</div>
+                <div class="workbench-meta">1M tokens de entrada + 1M de saída</div>
               </div>
 
               <div style="padding: 10px; background: rgba(168, 85, 247, 0.06); border: 1px solid rgba(168, 85, 247, 0.3); border-radius: var(--radius-xs);">
                 <div style="font-size: 0.72rem; color: #a855f7; font-weight: 700;">🏠 MELHOR LOCAL (PRIVACY)</div>
-                <div style="font-weight: 700; font-size: 0.9rem; margin-top: 2px;"><a href="#model/${localModel.modelId}" style="color: var(--text-primary); text-decoration: none;">${localModel.modelName}</a></div>
+                <div style="font-weight: 700; font-size: 0.9rem; margin-top: 2px;">${link(localModel)}</div>
                 <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Pesos Abertos & Offline</div>
               </div>
             </div>
@@ -7208,15 +7215,15 @@
                 </tr>
               </thead>
               <tbody>
-                ${activeCase.rankings.map(r => `
+                ${rankings.map(r => `
                   <tr>
-                    <td><strong>#${r.rank}</strong></td>
+                    <td><strong>${r.rank == null ? '—' : '#' + r.rank}</strong></td>
                     <td>
                       <strong style="color: var(--text-primary); cursor: pointer;" onclick="location.hash='#model/${r.modelId}'">${r.modelName}</strong>
                     </td>
                     <td>
                       <span class="badge-tag ${r.fitScore >= 95 ? 'badge-frontier' : r.fitScore >= 90 ? 'badge-sweetspot' : 'badge-subdollar'}">
-                        ${r.fitScore} / 100
+                        ${r.fitScore == null ? 'Evidência insuficiente' : r.fitScore + ' / 100'}
                       </span>
                     </td>
                     <td><strong style="color: var(--accent-cyan); font-size: 0.84rem;">${r.role}</strong></td>
@@ -7938,7 +7945,23 @@
     let items = [];
 
     if (AppState.commandPaletteFilter === 'all' || AppState.commandPaletteFilter === 'models') {
+      if (query && typeof ReleaseCatalogView !== 'undefined') {
+        const current = ReleaseCatalogView.filterModels(query);
+        current.sort((a, b) => Number(b.id === query) - Number(a.id === query));
+        current.forEach(model => {
+          const context = Number.isFinite(model.contextTokens)
+            ? ' · ' + model.contextTokens.toLocaleString('pt-BR') + ' tokens de contexto' : '';
+          items.push({
+            group: 'Modelos atuais',
+            icon: '<span class="model-color-dot" style="background-color: var(--accent-cyan);"></span>',
+            title: escapeHtml(model.name),
+            subtitle: escapeHtml(model.provider + context),
+            action: () => { location.hash = '#model/' + encodeURIComponent(model.id); }
+          });
+        });
+      }
       models.forEach(m => {
+        if (typeof ReleaseCatalogView !== 'undefined' && ReleaseCatalogView.hasModel(m.id)) return;
         const provider = AI_PROVIDERS_DATA[m.provider] || {};
         const aliases = [...(m.historicalAliases || []), ...(m.aliases || [])].join(' ');
         const searchCorpus = `${m.id} ${m.name} ${aliases} ${m.providerName} ${m.family} ${m.architectureType || ''} ${m.sweetSpot || ''} ${(m.badges || []).join(' ')} ${m.antigravity ? m.antigravity.poolLabel + ' ' + m.antigravity.role : ''} ${m.openWeights ? 'local open weights gratuito open-source' : 'api cloud pay-as-you-go'}`.toLowerCase();
@@ -7946,11 +7969,14 @@
           const iconSpan = provider.iconSvg 
             ? `<span class="model-brand-icon" style="color: ${m.color || provider.brandColor || '#38bdf8'};">${provider.iconSvg}</span>`
             : '<span class="model-color-dot" style="background-color: #38bdf8;"></span>';
+          const price = m.pricing?.standard;
+          const access = m.openWeights ? 'Pesos abertos' : [price?.input, price?.output].map(rate => formatMeasurement(rate, 2, '$')).join(' / ');
+          const context = Number.isFinite(m.contextWindow) ? (m.contextWindow / 1000).toFixed(0) + 'k ctx' : null;
           items.push({
             group: 'Modelos',
             icon: iconSpan,
             title: m.name,
-            subtitle: `${m.providerName} • ${(m.contextWindow / 1000).toFixed(0)}k ctx • ${m.openWeights ? 'Local (Grátis)' : `$${m.pricing && m.pricing.standard ? `${m.pricing.standard.input.toFixed(2)}/$${m.pricing.standard.output.toFixed(2)}` : 'N/D'}`} • ${(m.badges || []).slice(0, 2).join(' | ')}`,
+            subtitle: [m.providerName, context, access, (m.badges || []).slice(0, 2).join(' | ')].filter(Boolean).join(' · '),
             action: () => { location.hash = `#model/${m.id}`; }
           });
         }
@@ -8033,6 +8059,10 @@
     // Ferramentas & Plataformas (Seção 44)
     if (AppState.commandPaletteFilter === 'all' || AppState.commandPaletteFilter === 'tools') {
       const tools = [
+        { name: 'Explorar modelos', desc: 'Catálogo de modelos atuais e históricos', hash: '#releases', icon: '🔎' },
+        { name: 'Centro de rankings', desc: 'Inteligência, programação, custo e tempo por esforço', hash: '#rankings', icon: '📊' },
+        { name: 'Comparativo de novembro', desc: 'Tabelas originais por esforço e protocolo', hash: '#november-2026', icon: '📊' },
+        { name: 'Comparar por tarefa', desc: 'Programação, specs, guardrails, visão e 3D com custos e fontes', hash: '#task-comparisons', icon: '🎯' },
         { name: 'Hardware & Calculadora VRAM', desc: 'Dimensionamento de GPU, parâmetros e quantização local', hash: '#calculator', icon: '🧮' },
         { name: 'Simulador de Custos de API', desc: 'Simulação de custos mensais por volume de tokens', hash: '#simulator', icon: '💵' },
         { name: 'Calculadora de ROI', desc: 'Cálculo de payback e economia em horas de engenharia', hash: '#roi', icon: '📈' },
