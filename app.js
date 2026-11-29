@@ -386,6 +386,13 @@
 
     // Rota Especial: Dossiê do Modelo (Seção 8)
     if (route === 'model' && param) {
+      if (typeof ReleaseCatalogView !== 'undefined' && ReleaseCatalogView.hasModel(param)) {
+        AppState.activeModelId = param;
+        document.getElementById('view-release-detail').classList.add('active');
+        ReleaseCatalogView.renderDetail(param);
+        window.scrollTo(0, 0);
+        return;
+      }
       if (param === 'ox-alpha' || param === 'stealth-ox-alpha' || param === 'stealth/ox-alpha') {
         location.hash = '#model/glm-5-3-flash';
         return;
@@ -475,6 +482,7 @@
       if (healthView) {
         healthView.classList.add('active');
         if (typeof November2026View !== 'undefined') November2026View.renderPreview(route);
+        if (typeof ReleaseCatalogView !== 'undefined') ReleaseCatalogView.renderPreview(route);
         if (typeof DataHealthView !== 'undefined' && DataHealthView.render) {
           DataHealthView.render();
         }
@@ -488,6 +496,7 @@
     if (targetView) {
       targetView.classList.add('active');
       if (typeof November2026View !== 'undefined') November2026View.renderPreview(route);
+      if (typeof ReleaseCatalogView !== 'undefined') ReleaseCatalogView.renderPreview(route);
       renderRouteContent(route);
     } else {
       // Fallback para dashboard
@@ -501,6 +510,12 @@
 
   function renderRouteContent(route) {
     switch (route) {
+      case 'releases':
+        if (typeof ReleaseCatalogView !== 'undefined') ReleaseCatalogView.renderCatalog();
+        break;
+      case 'go-current':
+        if (typeof ReleaseCatalogView !== 'undefined') ReleaseCatalogView.renderGo();
+        break;
       case 'november-2026':
         if (typeof November2026View !== 'undefined') November2026View.render();
         break;

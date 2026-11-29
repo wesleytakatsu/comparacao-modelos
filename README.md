@@ -161,3 +161,12 @@ npm run test:domain
 ## 📄 Licença
 
 Distribuído sob a licença MIT. Consulte `package.json` para mais detalhes.
+
+
+## Catálogo atual — 29/11/2026
+
+- `#releases`: 62 registros atuais (53 adicionais + 9 do comparativo anterior), filtros e dossiês.
+- `#november-2026`: medições AA v5.0.2 ampliadas, Medium/High separados de configurações sem equivalência.
+- `#go-current`: 32 ofertas, seis utilitários, planos Go/Plus/Teams e simulador de consumo proporcional.
+- Catálogo de setembro e índices anteriores permanecem históricos. As páginas existentes exibem os novos painéis sem alterar as métricas legadas.
+- Execute `npm run test:releases` ou `npm test`. Consulte `docs/audits/2026-11-29-release-catalog.md` para metodologia e lacunas.
