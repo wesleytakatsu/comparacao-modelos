@@ -11,7 +11,7 @@ Versão **2026-11-29.1**. Uma rodada por tarefa, modelo e esforço. Foram execut
 
 Guardrails avalia **a proposta de alteração**, sem modificar arquivos do projeto. Shaders e PBR usam corpos de função inseridos em um programa de teste. Cada amostra compara quatro canais RGBA8 com referência calculada em JavaScript e tolerância de dois níveis por canal. O teste PBR mede iluminação direta em amostras de material, com o mapeamento de brilho aplicado pelo renderizador de teste. A avaliação não cobre um pipeline de produção, IBL, texturas de normal ou desempenho de uma engine.
 
-As 16 respostas obtiveram todos os critérios. A amostra distingue o consumo registrado nessas rodadas. Para diferenciar qualidade e estimar variabilidade, use novos casos e repita as configurações. Os controles negativos verificam se o avaliador detecta ordem errada, alteração não autorizada, alegação fictícia, falha de compilação e pixels incorretos.
+As 16 respostas obtiveram todos os critérios. A amostra distingue o consumo registrado nessas rodadas. Para diferenciar qualidade e estimar variabilidade, use novos casos e repita as configurações. Os controles negativos cobrem ordem errada, alterações de campo ou valor fora da autorização, alegação fictícia, falha de compilação e pixels incorretos. A verificação do valor exato foi aplicada ao piloto e às repetições, com as pontuações arquivadas confirmadas por nova correção.
 
 ## Consumo e fontes
 

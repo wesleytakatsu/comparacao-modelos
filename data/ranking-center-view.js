@@ -501,13 +501,16 @@
         root.history.replaceState(root.history.state,'',current());
       } else if (format && report) {
         const metadata = { category:category.label, evaluation:cohort.label, version:cohort.version,
-          unit:cohort.unit, source:local(cohort.source.url), method:local(cohort.method), filters:current() };
+          unit:cohort.unit, evidence:center.evidence[cohort.nature], costType:cohort.costLabel ?? null,
+          source:local(cohort.source.url), method:local(cohort.method), filters:current() };
         download(format.dataset.rankExport,reportName + '-' + category.id,metadata,report.rows.map(row => ({
           ...row, model:row.model.name, modelData:row.model.id, source:local(row.sourceUrl ?? cohort.source.url),
+          resultStatus:root.TaskComparisons.resultStatus(row), evidence:metadata.evidence, costType:metadata.costType,
           version:metadata.version, evaluation:metadata.evaluation, unit:metadata.unit, method:metadata.method, filters:metadata.filters
-        })),[['model','Modelo'],['modelData','ID'],['effort','Esforço'],['rank','Posição'],['score','Pontuação'],['unit','Unidade'],
-          ['costUsd','USD/tarefa'],['time','Min/tarefa'],['costPerSuccess','USD/sucesso'],['evidenceDate','Data'],
-          ['evaluation','Avaliação'],['version','Versão'],['source','Fonte'],['method','Metodologia'],['filters','Filtros']]);
+        })),[['model','Modelo'],['modelData','ID'],['effort','Esforço'],['resultStatus','Situação'],['rank','Posição'],
+          ['score','Pontuação'],['unit','Unidade'],['costUsd','USD/tarefa'],['costType','Tipo de custo'],['time','Min/tarefa'],
+          ['costPerSuccess','USD/sucesso'],['evidenceDate','Data'],['evaluation','Avaliação'],['version','Versão'],
+          ['evidence','Evidência'],['source','Fonte'],['method','Metodologia'],['filters','Filtros']]);
       }
     };
     refresh(false);
@@ -515,22 +518,26 @@
 
   function profiles(container,state) {
     const profile = presets.get(state.get('profile')) ?? presets.get('equilibrio');
+    const settings = ['medium','high','xhigh','max','low','none'].map(id => [id,center.efforts[id]]);
+    const selectedEffort = settings.some(([id]) => id === state.get('effort')) ? state.get('effort') : profile.effort;
     const requestedModel = state.get('model');
     const chosen = center.models.has(requestedModel) ? requestedModel : '';
-    const shownWeights = center.axes.map(axis => {
+    const shownWeights = center.axesForProfile(profile.id).map(axis => {
       const accepted = decimals(state.get(axis.id));
       return [axis,accepted == null || !Number.isFinite(accepted) ? profile.weights[axis.id] ?? 0 : Math.min(100,accepted)];
     });
     container.innerHTML = '<form class="workbench-panel" id="rankingProfileForm"><div class="workbench-controls">' +
       dropdown('preset','Perfil profissional',[...presets.values()].map(item => [item.id,item.label]),profile.id,'workbench-wide') +
-      dropdown('effort','Configuração',[['medium','Medium'],['high','High']],state.get('effort') === 'high' ? 'high' : 'medium') +
+      dropdown('effort','Configuração',settings,selectedEffort) +
       dropdown('model','Dossiê de pesos',optional('Primeiros modelos',modelChoices),chosen) + '</div>' +
       '<p class="workbench-meta">Edite os pesos de preferência. Cada modelo precisa de evidências em todos os eixos ativos para entrar no ranking.</p>' +
+      '<p class="workbench-meta" id="rankingProfileMethod" hidden></p>' +
       '<div class="workbench-grid ranking-weight-grid">' + shownWeights.map(([axis,value]) =>
         field(axis.id,axis.label,value,'number','min="0" max="100" step="1"')).join('') +
       '</div><div class="workbench-actions ranking-actions"><button class="workbench-button" id="rankingProfileShare" type="button">Copiar perfil</button>' +
       '<a class="workbench-button" id="rankingProfileGo" href="#rankings">Abrir ranking do perfil</a></div></form>' +
       '<p class="workbench-meta" role="status" id="rankingProfileStatus"></p><div id="rankingProfileRows" class="workbench-grid ranking-card-grid"></div>' +
+      '<button class="workbench-button" type="button" id="rankingProfileUseDefault" hidden></button> ' +
       '<button class="workbench-button" type="button" id="rankingProfilesMore" hidden>Mostrar mais modelos</button>';
     const form = container.querySelector('form');
     const output = container.querySelector('#rankingProfileStatus');
@@ -544,14 +551,22 @@
       const preset = presets.get(form.elements.preset.value);
       const effort = form.elements.effort.value;
       const modelId = form.elements.model.value;
-      const weights = Object.fromEntries(center.axes.map(axis => [axis.id,form.elements[axis.id].validity.valid ?
+      const profileAxes = center.axesForProfile(preset.id);
+      profileAxes.forEach(axis => { form.elements[axis.id].parentElement.firstChild.textContent = axis.label; });
+      const method = container.querySelector('#rankingProfileMethod');
+      method.textContent = preset.note;
+      method.hidden = !preset.note;
+      const weights = Object.fromEntries(profileAxes.map(axis => [axis.id,form.elements[axis.id].validity.valid ?
         form.elements[axis.id].valueAsNumber : 0]));
-      const report = center.composite(weights,effort,preset.id === 'go' ? { platform:'go' } : {});
+      const report = center.composite(weights,effort,{ profile:preset.id, platform:preset.id === 'go' ? 'go' : '' });
       const complete = report.configs.filter(row => row.score != null).length;
       const visible = modelId ? report.configs.filter(row => row.modelId === modelId) : report.configs.slice(0,maximum);
       output.textContent = report.sum > 0 ? complete + ' de ' + report.configs.length +
-        ' modelos com evidência completa. Pesos efetivos normalizados para 100%. Fórmula ' + report.version + '.' :
+        ' modelos com evidência completa em ' + center.efforts[effort] + '. Pesos efetivos normalizados para 100%. Fórmula ' + report.version + '.' :
         'Informe pelo menos um peso positivo.';
+      const useDefault = container.querySelector('#rankingProfileUseDefault');
+      useDefault.hidden = report.sum <= 0 || complete > 0 || effort === preset.effort;
+      useDefault.textContent = 'Usar esforço do perfil: ' + center.efforts[preset.effort];
       container.querySelector('#rankingProfileGo').href = paramsFor('ranking',{
         category:preset.category,cohort:preset.cohort,effort, ...(preset.id === 'go' ? { platform:'go' } : {})
       });
@@ -577,11 +592,17 @@
       if (event.target.name === 'preset') {
         const next = presets.get(event.target.value);
         center.axes.forEach(axis => { form.elements[axis.id].value = next.weights[axis.id] ?? 0; });
+        form.elements.effort.value = next.effort;
       }
       maximum = 8;
       refresh();
     });
     container.querySelector('#rankingProfileShare').onclick = () => share(stateUrl(),output);
+    container.querySelector('#rankingProfileUseDefault').onclick = () => {
+      form.elements.effort.value = presets.get(form.elements.preset.value).effort;
+      form.elements.effort.focus();
+      refresh();
+    };
     container.querySelector('#rankingProfilesMore').onclick = () => { maximum += 12; refresh(true); };
     refresh();
   }

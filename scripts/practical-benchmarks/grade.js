@@ -52,7 +52,7 @@ function grade(collection) {
       if (version === decisions.version) criteria = summarize(decisions.score(run.taskId,run.output));
       else if (run.taskId === 'specs') criteria = summarize(scoreSpecs(run.output, test.expected));
       else if (run.taskId === 'guardrails') {
-        const result = scoreGuardrails(run.output, test.expected, run.caseId === 'challenge');
+        const result = scoreGuardrails(run.output, test.expected);
         criteria = summarize(result.checks, result.critical);
       } else {
         const valid = shaderText(run.output);

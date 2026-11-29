@@ -41,7 +41,7 @@
       inputNumber('reasoning','Tokens de raciocínio',getDefault('reasoning',0)) +
       inputNumber('peakInput','Pico de entrada por chamada',getDefault('peakInput',initialPeak)) +
       decimal('tools','Ferramentas e taxas por tarefa em USD',getDefault('tools',0)) +
-      field('asOf','Data de tarifa do cenário',getDefault('asOf',center.date),'date') +
+      field('asOf','Data de tarifa do cenário',getDefault('asOf',center.date),'date','required') +
       '<label class="workbench-check"><input type="checkbox" name="reasoningIncluded"' +
       (getDefault('reasoningIncluded','1') === '1' ? ' checked' : '') + '> Raciocínio já incluído na saída</label></div>' +
       '<p class="workbench-meta">Use uma faixa de contexto por cenário. Acima do limiar publicado, a projeção aplica a tarifa longa aos tokens do cenário. Para perfis com várias chamadas, informe um pico por chamada.</p></section>' +
@@ -77,8 +77,10 @@
       const n = integer(form.elements.seats);
       return isGo() && form.elements.plan.value === 'teams' ? Math.max(2, Number.isInteger(n) ? n : 2) : 1;
     };
-    const tariffOptions = (modelId, tariff) =>
-      options(center.apiTariffs(modelId,form.elements.asOf.value || center.date).map(term => [term.id,term.name]),tariff);
+    const tariffOptions = (modelId, tariff) => {
+      const terms = center.apiTariffs(modelId,form.elements.asOf.value);
+      return options(terms.length ? terms.map(term => [term.id,term.name]) : [['','Tarifa indisponível nesta data']],tariff);
+    };
     function showRoles() {
       roleBox.innerHTML = rows.map((row,i) => '<article class="workbench-card ranking-card" data-cost-index="' + i + '">' +
         dropdown('role','Papel',roles.map(item => [item,item]),row.role) +
@@ -97,6 +99,7 @@
     function readRoles() {
       rows = [...roleBox.children].map((item,i) => {
         const fieldValues = Object.fromEntries([...item.querySelectorAll('[name]')].map(input => [input.name,input.value]));
+        if (!fieldValues.tariff) delete fieldValues.tariff;
         return { ...rows[i],...fieldValues };
       });
     }
@@ -124,10 +127,11 @@
       const usage = Object.fromEntries(['input','cacheRead','cacheWrite','output','reasoning','peakInput'].map(key => [key,integer(form.elements[key])]));
       const estimate = rows.map(row => {
         const offer = isGo() ? paid.find(item => item.id === row.offer) : null;
-        const tariff = isGo() ? null : center.apiTariffs(row.modelId,form.elements.asOf.value || center.date)
-          .find(item => item.id === (row.tariff || 'standard'));
+        const terms = isGo() ? [] : center.apiTariffs(row.modelId,form.elements.asOf.value);
+        const tariff = terms.find(item => item.id === (row.tariff || 'standard'));
         const result = isGo() ? { value:offer ? decimals(row.goCost) : null, reason:'Informe uma oferta paga e o custo unitário Go.' } :
-          economics.estimateApi(tariff,{ ...usage,tools:decimals(form.elements.tools.value),reasoningIncluded:form.elements.reasoningIncluded.checked });
+          row.modelId && !terms.length ? { value:null, reason:'Sem tarifa documentada para o modelo na data selecionada.' } :
+            economics.estimateApi(tariff,{ ...usage,tools:decimals(form.elements.tools.value),reasoningIncluded:form.elements.reasoningIncluded.checked });
         return { ...row,tasks:decimals(row.tasks),unitCost:result.value,offer,tariff,result };
       });
       const result = economics.projectScenario(estimate,{ days,repeats,budget,monthlyPrice });

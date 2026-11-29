@@ -209,34 +209,57 @@
 
   function nonnegativeCost(value) { return economics.nonnegative(value); }
 
+  const openAIContextRate = {
+    threshold: 272000, multiplier: { input: 2, cacheRead: 2, cacheWrite: 2, output: 1.5 }
+  };
+  const contextRates = new Map([
+    ...['gpt-6-2-astra','gpt-6-2-sol','gpt-6-1-terra','gpt-6-luna'].map(id => [id, openAIContextRate]),
+    ['claude-haiku-5-5', { threshold: 100000, multiplier: { input: 5, cacheRead: 5, cacheWrite: 5, output: 5 } }]
+  ]);
+
   function apiTariffs(modelId, asOf = date) {
     const model = models.get(modelId);
-    if (!model) return [];
-    const published = model.pricing;
-    if (!published) return [];
+    const published = model?.pricing;
+    if (!published || !/^\d{4}-\d{2}-\d{2}$/.test(asOf)) return [];
+    const day = new Date(asOf + 'T00:00:00Z');
+    if (!finite(day.getTime()) || day.toISOString().slice(0, 10) !== asOf) return [];
     const historical = !currentIds.has(modelId);
     const standard = published.standard ?? published;
     const observed = historical ? historyDate : date;
+    const releaseDay = (model.api?.released ?? model.released ?? model.releaseDate)?.match(/^\d{4}-\d{2}(?:-\d{2})?$/)?.[0];
+    const validFrom = standard.effectiveFrom ?? observed;
+    if (asOf < validFrom || releaseDay && asOf.slice(0, releaseDay.length) < releaseDay) return [];
     const primary = sourceFor(model.api?.source ?? standard.source ?? model.sources?.[0] ??
       model.sourceIds?.find(id => ['openai','claude','google','deepseek','xai'].includes(id)) ?? model.source);
     const windowDocumentation = ['gpt-6-2-sol','gpt-6-1-terra','gpt-6-2-astra'].includes(modelId) ?
       { name:'Ficha da API OpenAI',url:'https://developers.openai.com/api/docs/models/' + modelId,date } : null;
     const shortIsVerified = Boolean(windowDocumentation);
     const maxInput = model.api?.maxInputTokens ?? (modelId === 'gpt-6-2-astra' ? 922000 : model.contextTokens ?? model.contextWindow);
-    const threshold = published.longContextThreshold ?? (shortIsVerified ? 272000 : null);
-    const multiplier = published.longContextMultiplier ?? (shortIsVerified ? { input: 2, cacheRead: 2, cacheWrite: 2, output: 1.5 } : null);
+    const contextRate = contextRates.get(modelId);
+    const threshold = published.longContextThreshold ?? contextRate?.threshold ?? null;
+    const multiplier = published.longContextMultiplier ?? contextRate?.multiplier;
     const upcoming = standard.next;
-    const activeStandard = upcoming?.effectiveFrom && upcoming.effectiveFrom <= asOf ?
-      { input: upcoming.input, cacheRead: upcoming.cacheRead, output: upcoming.output } : standard;
-    const observedStatus = asOf > (standard.validThrough ?? date) && !upcoming ? 'reference' : 'documented';
+    const nextIsActive = upcoming?.effectiveFrom && upcoming.effectiveFrom <= asOf;
+    if (!nextIsActive && standard.validThrough && asOf > standard.validThrough) return [];
+    const activeStandard = nextIsActive ? upcoming : standard;
+    const activeThrough = activeStandard.validThrough ?? null;
+    const observedStatus = asOf > (activeThrough ?? observed) && !nextIsActive ? 'reference' : 'documented';
     const out = [];
     function add(id, label, rates, source = primary, longMultiplier = null, status = observedStatus) {
       if (!source || ![rates.input, rates.output].some(nonnegativeCost)) return;
       out.push({ id, name: label, rates, source, observed, historical, threshold, multiplier: longMultiplier,
-        status, maxInput, validThrough: rates.validThrough ?? standard.validThrough,
-        next: upcoming?.effectiveFrom ?? null });
+        status, maxInput, validThrough: rates.validThrough ?? activeThrough,
+        effectiveFrom: activeStandard.effectiveFrom ?? validFrom,
+        next: nextIsActive ? null : upcoming?.effectiveFrom ?? null });
     }
     add('standard', 'Standard', { ...activeStandard, cacheWrite: null }, windowDocumentation ?? primary, multiplier);
+    if (modelId === 'claude-haiku-5-5') {
+      add('write-5m', 'Standard · gravação 5 min', { ...activeStandard, cacheWrite: .125 }, primary, multiplier);
+      add('write-1h', 'Standard · gravação 1 h', { ...activeStandard, cacheWrite: .20 }, primary, multiplier);
+    }
+    if (modelId === 'gpt-6-luna') {
+      add('write-default', 'Standard · gravação de cache', { ...activeStandard, cacheWrite: .125 }, primary, multiplier);
+    }
     for (const [id, label, field] of [
       ['write-5m', 'Standard · gravação 5 min', 'cacheWrite5m'],
       ['write-30m', 'Standard · gravação 30 min', 'cacheWrite30m'],
@@ -372,13 +395,25 @@
   }
   const plans = shared.SUBSCRIPTION_PLANS_DATA.filter(plan => plan.current !== false)
     .filter(plan => plan.modelAccess?.some(item => item.available === true && models.has(item.modelId)));
+  function platformForSurface(plan, surface) {
+    if (surface === 'opencode-ide' && plan.id.startsWith('opencode-go-')) return 'go';
+    return ({
+      'codex': 'codex', 'claude-code': 'claude-code', 'kimi-code': 'kimi-code',
+      'github-copilot': 'github-copilot', 'camelcode-workspace': 'camelai', 'camelstream-api': 'camelai',
+      'antigravity': 'antigravity', 'zai-code': 'zai', 'cursor-ide': 'cursor',
+      'deepseek-harness': 'deepseek-harness'
+    })[surface];
+  }
+  const planOffer = (plan, item) => ({
+    source: '#plan/' + plan.id, date: plan.verifiedAt, status: item.billingMode,
+    notes: item.notes, surface: item.surface
+  });
+  const planAccess = (plan, modelId, platform, effort) => plan.modelAccess.find(item =>
+    item.modelId === modelId && item.available === true && (!platform || platformForSurface(plan,item.surface) === platform) &&
+    (!effort || ['reported','aggregate'].includes(effort) || item.efforts?.some(value => validEffort(value) === effort)));
   for (const plan of plans) for (const item of plan.modelAccess) {
-    const aliases = { 'codex': 'codex', 'claude-code': 'claude-code', 'kimi-code': 'kimi-code',
-      'github-copilot': 'github-copilot', 'camelai': 'camelai', 'antigravity': 'antigravity', 'zai': 'zai', 'cursor': 'cursor',
-      'deepseek-harness': 'deepseek-harness' };
-    const key = aliases[item.surface];
-    if (key && item.available === true) addAccess(item.modelId, key,
-      { source: '#plan/' + plan.id, date: plan.verifiedAt, status: item.billingMode, notes: item.notes });
+    const key = platformForSurface(plan,item.surface);
+    if (key && key !== 'go' && item.available === true) addAccess(item.modelId, key, planOffer(plan,item));
   }
   for (const item of domain.NORMALIZED_AVAILABILITY_DATA) {
     const key = ({ 'openai-api': 'directApi', 'opencode-zen': 'zen' })[item.platformId] ?? item.platformId;
@@ -405,7 +440,7 @@
       if (query && !clean([model.id, model.name, provider(model), filterFamily(model)].join(' ')).includes(query)) return false;
       if (platform && !access.get(model.id)?.has(platform)) return false;
       if (fixedPlatform && !access.get(model.id)?.has(fixedPlatform)) return false;
-      if (plan && !plan.modelAccess.some(item => item.modelId === model.id && item.available === true)) return false;
+      if (plan && !planAccess(plan,model.id,platform || fixedPlatform)) return false;
       if (filter.status && model.status !== filter.status) return false;
       if (filter.open && model.openWeights !== true) return false;
       if (filter.license && !clean(model.license).includes(clean(filter.license))) return false;
@@ -443,14 +478,14 @@
     const eligible = eligibility(category, filter);
     const ids = new Set(eligible.map(model => model.id));
     const plan = plans.find(item => item.id === filter.plan);
+    const platform = filter.platform || category.scope;
     const metric = filter.metric ?? category.metric ?? 'score';
     const ascending = metric !== 'pareto' && (['time','cost','successCost'].includes(metric) || metric === 'score' && cohort.direction === 'asc');
     const coverage = new Set();
     const observations = cohort.rows.filter(row => {
       if (!ids.has(row.modelId) || !validEffortMatch(row, filter.effort) || !filter.preliminary && row.status === 'preliminary') return false;
       if ((filter.platform === 'directApi' || plan) && row.evaluationOnly) return false;
-      if (plan && !['reported', 'aggregate'].includes(row.effort) && !plan.modelAccess.some(item =>
-        item.modelId === row.modelId && item.available && item.efforts?.map(validEffort).includes(row.effort))) return false;
+      if (plan && !planAccess(plan,row.modelId,platform,row.effort)) return false;
       if (filter.evidence && cohort.nature !== filter.evidence) return false;
       if (filter.since && (!row.evidenceDate || row.evidenceDate < filter.since)) return false;
       if (finite(filter.cost) && (!nonnegativeCost(row.costUsd) || row.costUsd > filter.cost)) return false;
@@ -481,8 +516,10 @@
         if (lastValue !== value) lastRank = position;
         lastValue = value;
       }
+      const offer = access.get(row.modelId)?.get(platform);
       return { ...row, value, rank: officialRank ? lastRank : null, frontier: frontier.has(row),
-        offer: access.get(row.modelId)?.get(category.scope || filter.platform), model: models.get(row.modelId) };
+        offer: plan ? { ...offer, ...planOffer(plan,planAccess(plan,row.modelId,platform,row.effort)) } : offer,
+        model: models.get(row.modelId) };
     });
     return { rows, eligible: eligible.length, covered: coverage.size,
       missing: eligible.filter(model => !coverage.has(model.id)), metric, ascending };
@@ -499,9 +536,23 @@
     ['vision', 'Visão', 'vials', 'score', value => value, '% de acerto nas três repetições do VIALS']
   ].map(([id, label, cohort, field, normalize, formula]) => ({ id, label, cohort, field, normalize, formula }));
   const defaultWeights = profiles.find(profile => profile.id === 'equilibrio').weights;
+  const profileAxes = {
+    frontend: {
+      vision: { label: 'Fidelidade de reprodução da interface', cohort: 'arena-image-web',
+        normalize: value => (value - 1000) / 10, formula: '(Elo − 1000) ÷ 10, limitado a 0–100' },
+      cost: { label: 'Custo de reprodução da interface', cohort: 'arena-image-web', formula: '100 ÷ (1 + USD/tarefa)' }
+    },
+    jogos: {
+      implementation: { label: 'Aprovação em PBR', cohort: 'campaign-pbr', formula: '% de aprovação no caso de PBR' },
+      programming: { label: 'Aprovação em shaders', cohort: 'campaign-shaders', formula: '% de aprovação no caso de shaders' },
+      cost: { label: 'Custo estimado de PBR', cohort: 'campaign-pbr', formula: '100 ÷ (1 + USD estimado/tentativa sem cache)' }
+    }
+  };
+  const axesForProfile = id => axes.map(axis => ({ ...axis, ...profileAxes[id]?.[axis.id] }));
 
   function composite(weightInput, effort, filter = {}) {
-    const weights = axes.map(axis => ({ ...axis, weight: finite(weightInput[axis.id]) && weightInput[axis.id] > 0 ? weightInput[axis.id] : 0 }));
+    const weights = axesForProfile(filter.profile).map(axis => ({ ...axis,
+      weight: finite(weightInput[axis.id]) && weightInput[axis.id] > 0 ? weightInput[axis.id] : 0 }));
     const sum = weights.reduce((total, axis) => total + axis.weight, 0);
     const active = weights.filter(axis => axis.weight > 0).map(axis => ({ ...axis, weight: axis.weight / sum }));
     const indexed = active.map(axis => {
@@ -520,7 +571,7 @@
         pieces.reduce((total, piece) => total + piece.normalized * piece.weight, 0) : null;
       return { modelId: model.id, effort, score, coverage, pieces };
     }).sort((a, b) => (b.score ?? -Infinity) - (a.score ?? -Infinity) || b.coverage - a.coverage || name(a.modelId).localeCompare(name(b.modelId), 'pt-BR'));
-    return { active, configs, version: 'preferência 1.0', sum };
+    return { active, configs, version: 'preferência 1.1', sum };
   }
 
   function changes(cohort, baselineId, baselineEffort = 'medium', selected = null) {
@@ -563,7 +614,7 @@
 
   const api = { categories, groups, profiles, allCohorts, availableCohorts, efforts, models, providers: [...new Set([...models.values()].map(provider))].sort(),
     families, filterFamily, platforms, access, plans, currencies, hardware, name, date, historyDate, categoryStatus,
-    eligibility, rank, apiTariffs, rowsForEffort: validEffortMatch, changes, axes, defaultWeights, composite,
+    eligibility, rank, apiTariffs, rowsForEffort: validEffortMatch, changes, axes, axesForProfile, defaultWeights, composite,
     goOffers: release.go.offers, goPlans: release.go.plans, goUsage, workloads: shared.STANDARDIZED_WORKLOADS_DATA.workloads,
     benchmarkHistory: shared.BENCHMARK_HISTORY_DATA, sourceFor, evidence, audit };
   if (node) module.exports = api;

@@ -70,7 +70,7 @@
       '<details class="workbench-disclosure" id="novMatrix" hidden><summary>Todas as métricas dos selecionados</summary><div id="novMatrixRows"></div></details>' +
       '<p class="workbench-meta">N/D = sem medição disponível. A variação é High menos Medium. Resultados provisórios ficam fora das posições.</p></section>' +
       details('Tarifas por milhão de tokens', '<p>Tarifas-base da API em USD.</p>'+table(['Modelo','Entrada','Cache lido','Saída'],data.models.map(m=>[modelLink(m.id),usd(m.pricing.input),usd(m.pricing.cacheRead),usd(m.pricing.output)]))+table(['Modelo / variante','Entrada','Cache lido','Saída'],data.pricingVariants.map(p=>[name(p.id)+' — '+p.label,usd(p.input),usd(p.cacheRead),usd(p.output)])))+
-      details('Simulador de custo mensal','<p>Estimativa de API para o mesmo consumo de tokens. Gravação de cache, ferramentas e sobretaxas ficam fora deste cenário.</p><div class="workbench-controls">'+[['novInput','Entrada sem cache',200000],['novCache','Entrada em cache',800000],['novOutput','Saída + raciocínio',30000],['novDaily','Tarefas/dia',20],['novDays','Dias/mês',22]].map(([id,label,value])=>'<label>'+label+' <input id="'+id+'" type="number" min="0" max="1000000000" value="'+value+'"></label>').join('')+'</div><div id="novSimulation"></div>')+
+      details('Simulador de custo mensal','<p>Estimativa com as tarifas de novembro. Informe o pico de entrada por chamada para aplicar a faixa de contexto da API. Para outra data, gravação de cache e ferramentas, abra <a href="#rankings?view=cost">Custos e equipes</a>.</p><div class="workbench-controls">'+[['novInput','Entrada sem cache',200000],['novCache','Entrada em cache',800000],['novOutput','Saída + raciocínio',30000],['novPeak','Pico de entrada por chamada',''],['novDaily','Tarefas/dia',20],['novDays','Dias/mês',22]].map(([id,label,value])=>'<label>'+label+' <input id="'+id+'" type="number" min="0" max="1000000000" value="'+value+'"></label>').join('')+'</div><div id="novSimulation" role="status"></div>')+
       details('Programação e automação — Medium / High',table(['Modelo','Terminal M','Terminal H','FrontierCode M','FrontierCode H','Automation M','Automation H'],data.models.map(m=>[modelLink(m.id),...[...codingMetrics].flatMap(k=>['medium','high'].map(e=>m.efforts[e]?.[k]==null?null:fmt(m.efforts[e][k])+'%'+(isProvisional(m.efforts[e],k)?' (provisório)':'')))]),[2,4,6])+'<p>As três suítes têm metodologias distintas.</p>')+
       details('Perfis dos modelos',table(['Modelo','Provedor','Entrada de imagens','Esforço recomendado','Harness recomendado','Perfil de engenharia'],data.models.map(m=>[modelLink(m.id),m.provider,m.vision?'Sim':'N/D',m.recommended,m.harness,m.summary]))+'<p>Entrada de imagens, geração e edição visual são capacidades distintas.</p>')+
       details('Benchmarks de visão, design, 3D, agentes e alinhamento',data.tables.map(t=>details(t.title+' · '+(t.status==='verified'?'Verificado':'Provisório'),'<p>'+esc(t.note)+' '+source(t.source)+'</p>'+table(t.columns,t.rows.map(r=>[modelLink(r[0]),...r.slice(1)])))).join(''))+
@@ -198,15 +198,28 @@
         esc(id) + '" aria-label="Remover ' + esc(name(id)) + '">' + esc(name(id)) + ' ×</button>').join('');
       updatePicker();
     }
+    const simulationFields = ['novInput','novCache','novOutput','novPeak','novDaily','novDays'];
     function updateSimulation() {
-      const fields=['novInput','novCache','novOutput','novDaily','novDays'];
-      const values=fields.map(id=>Number(byId(id).value));
-      if(fields.some(id=>byId(id).value===''||!byId(id).checkValidity())||!values.every(n=>Number.isFinite(n)&&n>=0)) {byId('novSimulation').textContent='Informe valores válidos, maiores ou iguais a zero.';return;}
-      const [i,c,o,q,d]=values;
-      const variants=data.pricingVariants.filter(p=>p.source&&p.label!=='Pico');
-      const list=[...data.models.map(m=>({name:m.name,pricing:m.pricing})),...variants.map(p=>({name:name(p.id)+' — '+p.label,pricing:p}))];
-      const rows=list.map(m=>({name:m.name,value:cost(m.pricing,i,c,o)})).sort((a,b)=>(a.value==null)-(b.value==null)||a.value-b.value);
-      byId('novSimulation').innerHTML=table(['Modelo / tarifa','USD/tarefa','USD/mês'],rows.map(m=>[m.name,usd(m.value),usd(m.value==null?null:m.value*q*d)]));
+      const [input, cacheRead, output, peakInput, tasks, days] = simulationFields.map(id => byId(id).valueAsNumber);
+      if (simulationFields.some(id => byId(id).value === '' || !byId(id).checkValidity())) {
+        byId('novSimulation').textContent = 'Informe valores inteiros e o pico de entrada por chamada.';
+        return;
+      }
+      if (peakInput > input + cacheRead || (input + cacheRead > 0 && peakInput === 0)) {
+        byId('novSimulation').textContent = 'O pico por chamada deve ser positivo quando houver entrada e caber no total de entrada.';
+        return;
+      }
+      const scenario = { input, cacheRead, output, peakInput, cacheWrite:0, reasoning:0, reasoningIncluded:true, tools:0 };
+      const rows = data.models.flatMap(model => {
+        const tariffs = root.RankingCenter.apiTariffs(model.id,releases.date).filter(tariff => ['standard','off-peak','peak'].includes(tariff.id));
+        if (!tariffs.length) return [{ name:model.name,value:null }];
+        return tariffs.map(tariff => {
+          const estimate = root.RankingEconomics.estimateApi(tariff,scenario);
+          return { name:model.name + ' · ' + (estimate.band ?? tariff.name),value:estimate.value };
+        });
+      }).sort((a,b) => (a.value == null) - (b.value == null) || a.value - b.value);
+      byId('novSimulation').innerHTML = table(['Modelo / tarifa','USD/tarefa','USD/mês'],rows.map(row =>
+        [row.name,usd(row.value),usd(row.value == null ? null : row.value * tasks * days)]));
     }
     [metricInput, effortInput, showMissing, showOtherEfforts, volumeInput].forEach(input =>
       input.addEventListener('input', () => updateComparison()));
@@ -247,7 +260,7 @@
         byId('novShareStatus').textContent = 'O link está disponível na barra de endereço.';
       }
     });
-    ['novInput','novCache','novOutput','novDaily','novDays'].forEach(id=>byId(id).addEventListener('input',updateSimulation));
+    simulationFields.forEach(id => byId(id).addEventListener('input',updateSimulation));
     renderSelection();
     updateComparison(false);
     updateSimulation();

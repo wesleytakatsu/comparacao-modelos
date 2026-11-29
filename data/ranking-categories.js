@@ -205,16 +205,19 @@
     ['economico', 'Desenvolvedor econômico', 'valor-code', { programming: 20, cost: 50, speed: 30 }, 'frontier'],
     ['senior', 'Engenheiro de software sênior', 'repositorios', { implementation: 40, scope: 20, specs: 20, programming: 20 }, 'frontier'],
     ['specs', 'Desenvolvimento orientado a specs', 'specs', { specs: 45, scope: 30, implementation: 25 }, 'campaign-specs'],
-    ['frontend', 'Frontend e UI/UX', 'fidelidade-visual', { vision: 50, programming: 30, cost: 20 }, 'arena-image-web'],
+    ['frontend', 'Frontend e UI/UX', 'fidelidade-visual', { vision: 80, cost: 20 }, 'arena-image-web', 'max',
+      'Fidelidade de reprodução de interfaces, com nota e custo da mesma avaliação da Arena.'],
     ['backend', 'Desenvolvimento backend', 'backend', { implementation: 55, programming: 30, scope: 15 }, 'deep-swe'],
-    ['jogos', 'Jogos e computação gráfica', 'apps-3d', { programming: 45, vision: 35, cost: 20 }, 'arena-3d'],
+    ['jogos', 'Jogos e computação gráfica', 'pbr', { implementation: 40, programming: 40, cost: 20 }, 'campaign-pbr', 'medium',
+      'Shaders e PBR em exercícios práticos. O custo é a mediana estimada de PBR sem cache.'],
     ['arquitetura', 'Arquitetura e planejamento', 'arquitetura', { implementation: 60, specs: 25, scope: 15 }, 'frontier'],
     ['orquestrador', 'Orquestrador multiagente', 'orquestracao', { automation: 60, specs: 20, implementation: 20 }, 'automation'],
     ['subagente', 'Subagente econômico', 'executor', { cost: 50, speed: 15, scope: 35 }, 'terminal'],
     ['go', 'OpenCode Go', 'go-inteligencia', { cost: 40, implementation: 40, speed: 20 }, 'aa-current'],
     ['qualidade', 'Máxima qualidade', 'geral', { implementation: 50, programming: 25, specs: 15, automation: 10 }, 'aa-current'],
-    ['equilibrio', 'Melhor equilíbrio profissional', 'geral', { implementation: 20, programming: 20, specs: 15, cost: 15, scope: 10, automation: 10, speed: 5, vision: 5 }, 'aa-current']
-  ].map(([id, label, category, weights, cohort]) => ({ id, label, category, weights, cohort }));
+    ['equilibrio', 'Melhor equilíbrio profissional', 'geral',
+      { implementation: 25, programming: 20, specs: 10, cost: 15, scope: 10, automation: 10, speed: 10 }, 'aa-current']
+  ].map(([id, label, category, weights, cohort, effort = 'medium', note = '']) => ({ id, label, category, weights, cohort, effort, note }));
 
   const result = { groups, profiles };
   if (typeof module !== 'undefined' && module.exports) module.exports = result;

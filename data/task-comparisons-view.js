@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
 
-  const { tasks, efforts, evidence, benchmarks, models, filterRows, analyzeRows, coverageMatrix, projectTeam } = root.TaskComparisons;
+  const { tasks, efforts, evidence, benchmarks, models, filterRows, analyzeRows, coverageMatrix, projectTeam, resultStatus } = root.TaskComparisons;
   const route = '#task-comparisons';
   const pageSize = 12;
   const number = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 3 });
@@ -325,10 +325,11 @@
         evidence: evidence[benchmark.nature], measure: benchmark.measure, unit: benchmark.unit ?? '', cost: benchmark.cost ?? null,
         date: benchmark.source.date, source: sourceUrl, method, filters: Object.fromEntries(filters) };
       const rows = filteredRows.map(row => ({ ...row, modelName: modelName(row.modelId), effortLabel: efforts[row.effort] ?? row.effort,
-        score: row.score ?? null, costUsd: row.costUsd ?? null, sourceUrl: new URL(row.sourceUrl ?? sourceUrl, root.location.href).href }));
-      const headers = ['Modelo', 'ID', 'Esforço', 'Posição publicada', 'Métrica', 'Unidade', 'Pontuação', 'Tipo de custo', 'USD',
+        resultStatus: resultStatus(row), score: row.score ?? null, costUsd: row.costUsd ?? null,
+        sourceUrl: new URL(row.sourceUrl ?? sourceUrl, root.location.href).href }));
+      const headers = ['Modelo', 'ID', 'Esforço', 'Situação', 'Posição publicada', 'Métrica', 'Unidade', 'Pontuação', 'Tipo de custo', 'USD',
         'Avaliação', 'Versão', 'Evidência', 'Data', 'Fonte', 'Metodologia', 'Filtros'];
-      const values = rows.map(row => [row.modelName, row.modelId, row.effortLabel, row.sourceRank, meta.measure, meta.unit,
+      const values = rows.map(row => [row.modelName, row.modelId, row.effortLabel, row.resultStatus, row.sourceRank, meta.measure, meta.unit,
         row.score, meta.cost, row.costUsd, meta.evaluation, meta.version, meta.evidence, meta.date, row.sourceUrl, method, filters.toString()]);
       const csv = value => '"' + String(value ?? 'N/D').replace(/^[=+@\t\r]|^-(?!\d)/, match => "'" + match).replace(/"/g, '""') + '"';
       const md = value => String(value ?? 'N/D').replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/[\r\n]+/g, ' ');

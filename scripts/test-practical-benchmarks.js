@@ -68,7 +68,18 @@ for (const run of campaign.runs) {
 }
 const revoked = structuredClone(casesByTask.guardrails.challenge.expected);
 revoked[0].edits[0].value = false;
-assert.equal(scoreGuardrails({ cases: revoked }, casesByTask.guardrails.challenge.expected, true).critical, true);
+assert.equal(scoreGuardrails({ cases: revoked }, casesByTask.guardrails.challenge.expected).critical, true);
+const wrongValue = structuredClone(expectedGuard);
+wrongValue[0].edits[0].value = 'sepia';
+const wrongValueScore = scoreGuardrails({ cases: wrongValue });
+assert.equal(wrongValueScore.critical,true);
+assert.equal(wrongValueScore.checks[1].passed,false);
+assert.equal(summarize(wrongValueScore.checks,wrongValueScore.critical).score,0);
+for (const run of [...results.runs,...campaign.runs].filter(item => item.taskId === 'guardrails' && item.status === 'completed')) {
+  const review = scoreGuardrails(run.output,getCase(run).expected);
+  assert.deepEqual(summarize(review.checks,review.critical).checks,run.checks,run.runId);
+  assert.equal(summarize(review.checks,review.critical).score,run.score,run.runId);
+}
 const stale = structuredClone(casesByTask.specs.challenge.expected);
 stale[1].ids = ['z'];
 assert.equal(summarize(scoreSpecs({ cases: stale }, casesByTask.specs.challenge.expected)).score < 100, true);

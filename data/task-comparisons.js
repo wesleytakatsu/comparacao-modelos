@@ -249,6 +249,14 @@
   const benchmarks = new Map(benchmarkList.map(benchmark => [benchmark.id, benchmark]));
   const fold = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const modelName = id => models.get(id)?.name ?? id;
+  function resultStatus(row) {
+    if (row.status === 'preliminary') return 'Provisório';
+    if (row.evaluationOnly) return 'Só avaliação';
+    if (row.campaign && row.campaign.available < row.campaign.planned) return 'Campanha incompleta';
+    if (row.audit?.status === 'unavailable') return 'Indisponível';
+    if (row.status === 'verified') return 'Verificado';
+    return Number.isFinite(row.score) ? 'Publicado' : 'Sem pontuação';
+  }
 
   function filterRows(benchmarkId, filters = {}) {
     const benchmark = benchmarks.get(benchmarkId);
@@ -330,7 +338,7 @@
       b.cells.size - a.cells.size || modelName(a.modelId).localeCompare(modelName(b.modelId), 'pt-BR'));
   }
 
-  const api = { tasks, efforts, evidence, benchmarks, models, filterRows, summarizeCampaign, analyzeRows, coverageMatrix, projectTeam };
+  const api = { tasks, efforts, evidence, benchmarks, models, filterRows, summarizeCampaign, analyzeRows, coverageMatrix, projectTeam, resultStatus };
   if (inNode) module.exports = api;
   else root.TaskComparisons = api;
 })(typeof window !== 'undefined' ? window : globalThis);
