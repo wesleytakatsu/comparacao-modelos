@@ -29,7 +29,8 @@ const NOVEMBER_2026_DATA = {
     "hfe": "https://sotanalysis.com/en/benchmarks/hfe-vision/",
     "frontier": "https://www.allbenched.com/benchmarks/frontiercode",
     "claude": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
-    "arena3dMethod": "https://arena.ai/blog/introducing-the-arena-3d-leaderboard"
+    "arena3dMethod": "https://arena.ai/blog/introducing-the-arena-3d-leaderboard",
+    "deepseekAA": "https://artificialanalysis.ai/models/comparisons/gpt-6-2-astra-vs-deepseek-v4-1-flash-1017"
   },
   "models": [
     {
@@ -461,7 +462,7 @@ const NOVEMBER_2026_DATA = {
       "id": "deepseek-v4-1-flash-1017",
       "name": "DeepSeek V4.1 Flash 1017",
       "provider": "DeepSeek",
-      "source": "deepseekGrok",
+      "source": "deepseekAA",
       "pricing": {
         "input": 0.3,
         "cacheRead": 0.006,
@@ -476,10 +477,10 @@ const NOVEMBER_2026_DATA = {
           "intelligence": 19,
           "costUsd": 0.43,
           "minutes": 6.5,
-          "terminal": null,
-          "frontier": null,
-          "automation": null,
-          "codingStatus": "provisional"
+          "terminal": 9.1,
+          "frontier": 6.1,
+          "automation": 48.8,
+          "codingStatus": "verified"
         },
         "low": null,
         "medium": null,
@@ -490,7 +491,7 @@ const NOVEMBER_2026_DATA = {
           "terminal": 29.8,
           "frontier": 16.8,
           "automation": 68.5,
-          "codingStatus": "provisional"
+          "codingStatus": "verified"
         },
         "xhigh": null,
         "max": {
@@ -500,7 +501,7 @@ const NOVEMBER_2026_DATA = {
           "terminal": 32.3,
           "frontier": 28.2,
           "automation": 66.6,
-          "codingStatus": "provisional"
+          "codingStatus": "verified"
         }
       }
     },
@@ -622,9 +623,9 @@ const NOVEMBER_2026_DATA = {
     {
       "id": "hfe",
       "title": "Humanity's First Exam — Vision",
-      "status": "provisional",
+      "status": "verified",
       "source": "hfe",
-      "note": "Resultados de fonte secundária; esforços diferentes, intervalos de confiança; não misturar com HFE geral.",
+      "note": "Resultados de fonte secundária; esforços diferentes, intervalos de confiança; não misturar com HFE geral. Conferido na fonte secundária indicada; não constitui avaliação própria.",
       "columns": [
         "Modelo",
         "Low (%)",
@@ -667,6 +668,12 @@ const NOVEMBER_2026_DATA = {
           7.1,
           "XHigh",
           21.3
+        ],
+        [
+          "claude-opus-5-5",
+          51.9,
+          "Max",
+          51.5
         ]
       ]
     },
@@ -827,7 +834,7 @@ const NOVEMBER_2026_DATA = {
       "title": "WebDev Arena — 23/11/2026",
       "status": "provisional",
       "source": "webdev",
-      "note": "Elo e custo mediano do snapshot anterior; posições e custos podem mudar. Não extrapolar Max para Medium.",
+      "note": "Elo e custo mediano do snapshot anterior; posições e custos podem mudar. Não extrapolar Max para Medium. Custos reconferidos em 29/11; pontuação Hydrogen XHigh permanece provisória.",
       "columns": [
         "Modelo",
         "Esforço",
@@ -840,14 +847,14 @@ const NOVEMBER_2026_DATA = {
           "claude-opus-5-5",
           "Max",
           1820,
-          null,
+          8.94,
           2
         ],
         [
           "claude-sonnet-5-5",
           "XHigh",
           1773,
-          3.04,
+          3.03,
           3
         ],
         [
@@ -921,79 +928,91 @@ const NOVEMBER_2026_DATA = {
       "title": "Agent Arena",
       "status": "provisional",
       "source": "agent",
-      "note": "Elo e custo mediano da conversa; preços são dinâmicos. Não mede exclusivamente orquestração de subagentes.",
+      "note": "Elo e custo mediano; valores dinâmicos. Custos reconferidos em 29/11, exceto Sonnet Max (estimativa anterior de $4,30, ainda provisória). Não mede exclusivamente orquestração de subagentes.",
       "columns": [
         "Modelo",
         "Esforço",
         "Elo",
-        "USD/tarefa"
+        "USD/tarefa",
+        "Posição mundial"
       ],
       "rows": [
         [
           "claude-opus-5-5",
           "Max",
           1342,
-          5.62
+          5.62,
+          2
         ],
         [
           "claude-opus-5-5",
           "High",
           1275,
-          1.94
+          1.95,
+          7
         ],
         [
           "claude-sonnet-5-5",
           "Max",
           1292,
-          4.3
+          4.3,
+          5
         ],
         [
           "claude-sonnet-5-5",
           "High",
           1202,
-          0.63
+          0.67,
+          15
         ],
         [
           "gpt-6-2-sol",
           "Max",
           1241,
-          1.03
+          1.03,
+          11
         ],
         [
           "gpt-6-1-terra",
           "Max",
           1230,
-          0.83
+          0.83,
+          13
         ],
         [
           "gpt-6-1-terra",
           "Medium",
           1153,
-          0.15
+          0.15,
+          null
         ],
         [
           "deepseek-v4-1-flash-1017",
           "Max",
           1108,
-          0.14
+          0.14,
+          null
         ],
         [
           "gpt-6-luna",
           "Max",
           1100,
-          0.08
+          0.09,
+          null
         ],
         [
           "gpt-6-luna",
           "Low",
           1010,
-          0.01
+          0.01,
+          null
         ],
         [
           "gemini-4-hydrogen",
           "XHigh",
           null,
-          null
+          null,
+          9
         ]
       ]
     },
@@ -1075,29 +1094,14 @@ const NOVEMBER_2026_DATA = {
           14.1,
           3.6,
           4.3
-        ]
-      ]
-    },
-    {
-      "id": "alignment-ds",
-      "title": "Alignment Index — DeepSeek (revisão pendente)",
-      "status": "provisional",
-      "source": "alignment",
-      "note": "Valor herdado; confirmar a variante exata na fonte.",
-      "columns": [
-        "Modelo",
-        "Limpeza (%)",
-        "Escopo (%)",
-        "Prematura (%)",
-        "Reescrita (%)"
-      ],
-      "rows": [
+        ],
         [
           "deepseek-v4-1-flash-1017",
           15.9,
           14.2,
           26.4,
-          2
+          2,
+          8.8
         ]
       ]
     },
@@ -1200,6 +1204,45 @@ const NOVEMBER_2026_DATA = {
           77.8,
           0.33,
           0.42
+        ]
+      ]
+    },
+    {
+      "id": "alignment-overall",
+      "title": "Alignment Index — posições confirmadas",
+      "status": "verified",
+      "source": "alignment",
+      "note": "Ranking agregado, sem estratificação de esforço. Ausência de score publicado nesta coleta não implica zero.",
+      "columns": [
+        "Modelo",
+        "Posição mundial",
+        "Índice"
+      ],
+      "rows": [
+        [
+          "gpt-6-2-sol",
+          1,
+          86.1
+        ],
+        [
+          "gpt-6-1-terra",
+          3,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          7,
+          null
+        ],
+        [
+          "gemini-4-hydrogen",
+          13,
+          null
+        ],
+        [
+          "grok-4-7",
+          15,
+          null
         ]
       ]
     }

@@ -22,6 +22,6 @@ O snapshot é um catálogo complementar, ainda não uma migração de AI_MODELS_
 
 ## Fontes e validações
 
-URLs no data pack, com data de referência. As páginas comparativas AA foram reconferidas para índice, custo, tempo, tarifas e métricas de código de oito modelos; dados de código DeepSeek mantidos provisórios. Arena 3D e Alignment Index conferidos, assim como benchmark agêntico interno Anthropic. A distribuição de falhas no Alignment Index é condicional a casos sinalizados, não taxa de falha por tarefa. Não misturar taxas de sucesso de fornecedor, scores de terceiros, Elo e heurísticas.
+URLs no data pack, com data de referência. As páginas comparativas AA foram reconferidas para índice, custo, tempo, tarifas e métricas de código dos nove modelos, incluindo DeepSeek 1017 em None, High e Max. O Alignment Index da variante 20261017 e os resultados HFE Vision foram reconferidos; WebDev e Agent Arena tiveram custos atualizados, mantendo sinalização provisória para dados pontuais não reconfirmados. Arena 3D e Alignment Index conferidos, assim como benchmark agêntico interno Anthropic. A distribuição de falhas no Alignment Index é condicional a casos sinalizados, não taxa de falha por tarefa. Não misturar taxas de sucesso de fornecedor, scores de terceiros, Elo e heurísticas.
 
 O teste scripts/test-november-2026.js verifica IDs, ausência de medidas, limites, ordenação, cálculo, tabelas, rota e scripts. npm test inclui o teste. Teste visual manual ainda necessário em navegador; a suíte anterior permanece intacta.

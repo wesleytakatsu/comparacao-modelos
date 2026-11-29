@@ -22,7 +22,7 @@ assert.equal(v.compare('intelligence','medium',ids)[0].id,'gpt-6-2-sol');
 assert.equal(v.compare('intelligence','high',ids)[0].value,55);
 assert.equal(v.compare('costUsd','medium',ids)[0].id,'gpt-6-luna');
 assert.equal(v.compare('intelligence','medium',ids).filter(x=>x.value===null).length,2);
-assert.equal(v.compare('terminal','high',ids).find(x=>x.id==='deepseek-v4-1-flash-1017').provisional,true);
+assert.equal(v.compare('terminal','high',ids).find(x=>x.id==='deepseek-v4-1-flash-1017').provisional,false);
 assert.equal(v.compare('intelligence','high',[]).length,0);
 assert.equal(v.cost({input:2,cacheRead:.1,output:10},200000,800000,30000),.78);
 assert.equal(v.cost({input:.5,cacheRead:null,output:2.5},1,1,1),null);
@@ -32,6 +32,8 @@ for(const t of [...d.tables,...d.qualitative]){
   if(t.source)assert.ok(d.sources[t.source]);
 }
 assert.ok(d.tables.some(t=>t.id==='alignment'&&t.note.includes('casos sinalizados')));
+assert.equal(d.tables.find(t=>t.id==='alignment').rows.length,9);
+assert.equal(d.models.find(m=>m.id==='deepseek-v4-1-flash-1017').efforts.none.terminal,9.1);
 assert.ok(d.tables.some(t=>t.id==='arena3d'));
 assert.ok(d.tables.some(t=>t.id==='claude'));
 assert.equal(d.distribution.models.reduce((s,r)=>s+r[1],0),100);
