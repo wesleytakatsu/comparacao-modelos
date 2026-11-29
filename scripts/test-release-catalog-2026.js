@@ -5,7 +5,7 @@ const path=require('node:path');
 const d=require('../data/release-catalog-2026.js');
 const v=require('../data/release-catalog-view.js');
 const nov=require('../data/november-2026-view.js');
-const historical=require('../data/domain.js').AI_MODELS_DATA;
+const historical=require('../data.js').AI_MODELS_DATA;
 assert.equal(d.records.length,53);
 assert.equal(v.currentModels.length,62);
 assert.equal(new Set(v.currentModels.map(m=>m.id)).size,v.currentModels.length);

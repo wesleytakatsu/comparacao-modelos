@@ -482,7 +482,7 @@
       if (healthView) {
         healthView.classList.add('active');
         if (typeof November2026View !== 'undefined') November2026View.renderPreview(route);
-      if (typeof ReleaseCatalogView !== 'undefined') ReleaseCatalogView.renderPreview(route);
+        if (typeof ReleaseCatalogView !== 'undefined') ReleaseCatalogView.renderPreview(route);
         if (typeof DataHealthView !== 'undefined' && DataHealthView.render) {
           DataHealthView.render();
         }

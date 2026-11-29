@@ -14,7 +14,7 @@
   function cost(pricing, input, cache, output) {
     if (![input,cache,output].every(n=>Number.isFinite(n)&&n>=0)) return null;
     if (!pricing || [[input,pricing.input],[cache,pricing.cacheRead],[output,pricing.output]].some(([n,p])=>n>0&&(p==null||!Number.isFinite(p)||p<0))) return null;
-    return (input*pricing.input + cache*(pricing.cacheRead ?? 0) + output*pricing.output)/1e6;
+    return (input*(pricing.input ?? 0) + cache*(pricing.cacheRead ?? 0) + output*(pricing.output ?? 0))/1e6;
   }
   function compare(metric, effort, selected) {
     const lower = ['costUsd','minutes'].includes(metric);
