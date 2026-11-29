@@ -1,14 +1,14 @@
 /**
  * AI INTELLIGENCE PORTAL 2026 - SMOKE TEST SUITE (scripts/smoke-test.js)
  * Conforme Plano 09 (Seção 75)
- * Validação automatizada das 13 rotas e vistas canônicas
+ * Validação automatizada das 14 rotas e vistas canônicas
  */
 
 const fs = require('fs');
 const path = require('path');
 
 console.log('====================================================');
-console.log('🧪 INICIANDO SMOKE TESTS DAS 13 ROTAS CANÔNICAS');
+console.log('🧪 INICIANDO SMOKE TESTS DAS 14 ROTAS CANÔNICAS');
 console.log('====================================================\n');
 
 const errors = [];
@@ -22,7 +22,7 @@ function assert(condition, message) {
   }
 }
 
-// 1. Verificação do index.html e containers das 13 rotas
+// 1. Verificação do index.html e containers das 14 rotas
 const htmlPath = path.join(__dirname, '..', 'index.html');
 const htmlContent = fs.readFileSync(htmlPath, 'utf8');
 
@@ -39,10 +39,11 @@ const requiredRouteContainers = [
   { route: '#benchmark/:id', viewId: 'view-benchmark-detail' },
   { route: '#provider/:id', viewId: 'view-provider-detail' },
   { route: '#platform/:id', viewId: 'view-platform-detail' },
-  { route: '#data-health', viewId: 'view-data-health' }
+  { route: '#data-health', viewId: 'view-data-health' },
+  { route: '#november-2026', viewId: 'view-november-2026' }
 ];
 
-console.log('1. Validando presença física dos 13 containers de view no index.html:');
+console.log('1. Validando presença física dos 14 containers de view no index.html:');
 requiredRouteContainers.forEach(({ route, viewId }) => {
   const exists = htmlContent.includes(`id="${viewId}"`);
   assert(exists, `Rota ${route} possui container correspondente #${viewId}`);
@@ -55,6 +56,8 @@ const requiredScripts = [
   'data/plan-dossier.js',
   'data/entity-views.js',
   'data/data-health-view.js',
+  'data/november-2026.js',
+  'data/november-2026-view.js',
   'app.js'
 ];
 requiredScripts.forEach(script => {
@@ -107,5 +110,5 @@ if (errors.length > 0) {
   console.log(`❌ SMOKE TEST FALHOU COM ${errors.length} ERROS!`);
   process.exit(1);
 } else {
-  console.log('✅ TODOS OS SMOKE TESTS DAS 13 ROTAS CANÔNICAS PASSARAM COM SUCESSO!');
+  console.log('✅ TODOS OS SMOKE TESTS DAS 14 ROTAS CANÔNICAS PASSARAM COM SUCESSO!');
 }

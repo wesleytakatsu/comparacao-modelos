@@ -46,7 +46,7 @@
     function updateComparison() {
       const metric=byId('novMetric').value, effort=byId('novEffort').value;
       const selected=Array.from(el.querySelectorAll('.nov-model:checked'), x=>x.value);
-      const levels=byId('novAllEfforts').checked?data.efforts:['medium','high'];
+      const levels=byId('novAllEfforts').checked?data.efforts:data.efforts.filter(e=>['medium','high',effort].includes(e));
       const volume=Number(byId('novTaskCount').value);
       const validVolume=byId('novTaskCount').value!==''&&Number.isInteger(volume)&&volume>=1&&volume<=1000000;
       const results=compare(metric,effort,selected);
@@ -79,7 +79,35 @@
     ['novInput','novCache','novOutput','novDaily','novDays'].forEach(id=>byId(id).addEventListener('input',updateSimulation));
     updateComparison();updateSimulation();
   }
-  const api={render,compare,cost};
+
+  // Compact cross-section summaries from the same dataset; do not duplicate canonical scores.
+  function renderPreview(route) {
+    const el=document.querySelector('[data-nov-preview="'+route+'"]');
+    if(!el || el.dataset.rendered==='true')return;
+    const pair=(m,k)=>['medium','high'].map(e=>m.efforts[e]?.[k] ?? null);
+    let content='';
+    const ranked=data.models.slice().sort((a,b)=>(b.efforts.high?.intelligence??-1)-(a.efforts.high?.intelligence??-1));
+    if(['models','dashboard','comparator','benchmarks'].includes(route)) {
+      const list=route==='dashboard'?ranked.slice(0,5):ranked;
+      content=table(['Modelo','AA Medium','AA High','USD/tarefa M','USD/tarefa H'],list.map(m=>[m.name,...pair(m,'intelligence'),...pair(m,'costUsd').map(usd)]),[1,2]);
+    } else if(route==='simulator') {
+      content=table(['Modelo','Entrada USD/M','Cache USD/M','Saída USD/M'],data.models.map(m=>[m.name,...['input','cacheRead','output'].map(k=>m.pricing[k])]));
+    } else if(route==='use-cases') {
+      content=table(['Atividade','Primeira escolha','Alternativa'],data.recommendations.slice(0,18).map(r=>r.slice(0,3)));
+    } else if(route==='harnesses') {
+      content=table(['Harness','Principal','Difíceis','Subagente'],data.harnesses);
+    } else if(route==='community') {
+      const t=data.tables.find(t=>t.id==='alignment');
+      content='<p>'+esc(t.note)+'</p>'+table(t.columns,t.rows.map(r=>[name(r[0]),...r.slice(1)]));
+    } else if(route==='sources') {
+      content='<ul>'+Object.keys(data.sources).map(k=>'<li>'+esc(k)+': '+source(k)+'</li>').join('')+'</ul>';
+    } else if(route==='data-health') {
+      content='<p>9 modelos · snapshot '+esc(data.date)+' · '+data.tables.filter(t=>t.status==='provisional').length+' tabelas especializadas provisórias. Não incluído nos KPIs do catálogo histórico.</p>';
+    }
+    if(content)el.innerHTML=details('Dados de novembro — snapshot complementar', '<p>AA v5.0.2 e avaliações de novembro. Não somar aos rankings históricos.</p>'+content+'<p><a href="#november-2026">Abrir comparativo completo ↗</a></p>');
+    el.dataset.rendered='true';
+  }
+  const api={render,compare,cost,renderPreview};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   else root.November2026View=api;
 })(typeof window!=='undefined'?window:globalThis);

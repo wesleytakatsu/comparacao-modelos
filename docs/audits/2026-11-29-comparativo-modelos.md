@@ -16,7 +16,7 @@ Data de coleta: 29/11/2026. O catálogo principal foi auditado por busca de IDs 
 
 ## Decisão arquitetural
 
-A versão 5.0.2 do AA não pode substituir scores 4.1.1 nas funções de ranking histórico; o mesmo vale para Terminal-Bench 4.1 e FrontierCode-AA 2.0. O novo snapshot usa IDs e níveis explícitos, dados ausentes como null e fonte por família/avaliação. Foi adicionado à SPA em #november-2026, com links nas rotas de catálogo, comparação, benchmarks, custos, casos de uso, comunidade, harnesses, fontes e saúde. Nenhum dado anterior foi apagado.
+A versão 5.0.2 do AA não pode substituir scores 4.1.1 nas funções de ranking histórico; o mesmo vale para Terminal-Bench 4.1 e FrontierCode-AA 2.0. O novo snapshot usa IDs e níveis explícitos, dados ausentes como null e fonte por família/avaliação. Foi adicionado à SPA em #november-2026, com painéis compactos alimentados pelo mesmo data pack e links nas rotas de catálogo, comparação, benchmarks, custos, casos de uso, comunidade, harnesses, fontes e saúde. Nenhum dado anterior foi apagado.
 
 O snapshot é um catálogo complementar, ainda não uma migração de AI_MODELS_DATA, dossiês, planos, ofertas, histórico ou Data Health canônico. A integração plena exigirá auditoria de SKUs, datas, limites, planos e versões de suites; não preencher lacunas com suposições. As notas qualitativas da conversa são heurísticas A e não entram em rankings de medições. Tabelas especializadas com fonte pontual não reconfirmada são provisórias; seus números ficam visíveis apenas para revisão. Rankings AA não usam métricas especializadas provisórias.
 
