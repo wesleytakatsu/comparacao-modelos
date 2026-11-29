@@ -3,7 +3,8 @@
 const fs = require('node:fs');
 const { createHash } = require('node:crypto');
 const { version: pilotVersion, tasks, shaderText, scoreSpecs, scoreGuardrails, scoreGraphics, summarize } = require('./tasks.js');
-const { campaignVersion, casesByTask, repetitions, budgetUsd, jobsForVersion, runKey, getCase } = require('./campaign.js');
+const { casesForVersion, repetitions, budgetUsd, jobsForVersion, runKey, getCase } = require('./campaign.js');
+const decisions = require('./decision-tasks.js');
 const { renderGraphics } = require('./webgl.js');
 
 const rates = {
@@ -23,7 +24,7 @@ function estimateUsd(usage, rate) {
 
 function grade(collection) {
   const { version } = collection;
-  const campaign = version === campaignVersion;
+  const campaign = version !== pilotVersion;
   const planned = new Set(jobsForVersion(version).map(runKey));
   const seen = new Set();
   for (const run of collection.runs) {
@@ -48,7 +49,8 @@ function grade(collection) {
     if (campaign && run.status === 'protocol_failure') {
       criteria = summarize([{ label: 'Executou apenas a tarefa, sem usar ferramentas', passed: false }], true);
     } else if (['completed', 'invalid_output'].includes(run.status)) {
-      if (run.taskId === 'specs') criteria = summarize(scoreSpecs(run.output, test.expected));
+      if (version === decisions.version) criteria = summarize(decisions.score(run.taskId,run.output));
+      else if (run.taskId === 'specs') criteria = summarize(scoreSpecs(run.output, test.expected));
       else if (run.taskId === 'guardrails') {
         const result = scoreGuardrails(run.output, test.expected, run.caseId === 'challenge');
         criteria = summarize(result.checks, result.critical);
@@ -78,12 +80,12 @@ function grade(collection) {
     environment,
     ...(campaign ? {
       repetitions, budgetUsd, scheduled: planned.size,
-      cases: Object.fromEntries(Object.entries(casesByTask).map(([id, variants]) => [id,
+      cases: Object.fromEntries(Object.entries(casesForVersion(version)).map(([id, variants]) => [id,
         Object.fromEntries(Object.entries(variants).map(([caseId, test]) => [caseId, {
           label: test.label, sha256: createHash('sha256').update(test.prompt).digest('hex')
         }]))]))
     } : {}),
-    prompts: Object.fromEntries(Object.entries(tasks).map(([id, task]) => [id, {
+    prompts: Object.fromEntries(Object.entries(version === decisions.version ? decisions.tasks : tasks).map(([id, task]) => [id, {
       label: task.label, sha256: createHash('sha256').update(task.prompt).digest('hex')
     }])),
     runs: graded
@@ -94,7 +96,8 @@ if (require.main === module) {
   if (process.argv.length !== 4) throw new Error('Uso: node scripts/practical-benchmarks/grade.js <coleta.json> <resultado.js>');
   const collection = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
   const result = grade(collection);
-  const globalName = result.version === pilotVersion ? 'PRACTICAL_BENCHMARK_RESULTS_2026' : 'PRACTICAL_BENCHMARK_CAMPAIGN_2026';
+  const globalName = result.version === decisions.version ? 'PRACTICAL_DECISION_BENCHMARKS_2026' :
+    result.version === pilotVersion ? 'PRACTICAL_BENCHMARK_RESULTS_2026' : 'PRACTICAL_BENCHMARK_CAMPAIGN_2026';
   const output = '/* Gerado por scripts/practical-benchmarks/grade.js. Resultados da suíte prática. */\n' +
     '(function (root) {\n  \'use strict\';\n  const result = ' + JSON.stringify(result, null, 2) + ';\n' +
     '  if (typeof module !== \'undefined\' && module.exports) module.exports = result;\n' +

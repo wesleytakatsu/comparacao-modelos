@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js",
-    "test": "node scripts/audit-data.js && node scripts/smoke-test.js && node scripts/test-links.js && node scripts/test-history.js && npm run test:november && npm run test:releases && npm run test:tasks && npm run test:practical && npm run test:decision",
+    "test": "node scripts/audit-data.js && node scripts/smoke-test.js && node scripts/test-links.js && node scripts/test-history.js && npm run test:november && npm run test:releases && npm run test:tasks && npm run test:practical && npm run test:decision && npm run test:rankings",
     "test:data": "node scripts/audit-data.js",
     "test:domain": "node -e \"require('./data/domain.js'); console.log('Domain v2 OK');\"",
     "test:routes": "node scripts/smoke-test.js",
@@ -20,7 +20,8 @@
     "test:tasks": "node scripts/test-task-comparisons.js",
     "test:practical": "node scripts/test-practical-benchmarks.js",
     "test:practical:graphics": "node scripts/test-practical-benchmarks.js --graphics",
-    "test:decision": "node scripts/test-decision-rankings.js"
+    "test:decision": "node scripts/test-decision-rankings.js",
+    "test:rankings": "node scripts/test-ranking-center.js"
   },
   "keywords": [
     "ai",

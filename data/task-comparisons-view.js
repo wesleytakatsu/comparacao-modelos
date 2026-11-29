@@ -193,6 +193,7 @@
     costInput.value = params.get('budget') ?? '';
     includePreliminary.checked = params.get('preliminary') === '1';
     get('taskAdvanced').open = !root.matchMedia('(max-width: 560px)').matches;
+    get('taskMatrix').open = params.get('matrix') === '1';
 
     function currentHash() {
       const state = new URLSearchParams({ task: task.id, bench: benchmark.id, effort: effortInput.value, order: orderInput.value });
@@ -205,6 +206,7 @@
         if (!selectedOnly) state.set('scope', 'all');
       }
       if (!includePreliminary.disabled && includePreliminary.checked) state.set('preliminary', '1');
+      if (get('taskMatrix').open) state.set('matrix', '1');
       return route + '?' + state;
     }
 
@@ -269,7 +271,7 @@
             const bench = cell.has(evaluation.id) ? evaluation.id : [...cell].find(([, measured]) => measured)?.[0] ?? [...cell.keys()][0];
             const href = route + '?' + new URLSearchParams({ task: item.id, bench, effort, models: modelId, order: 'model' });
             const metrics = readings.map(row => (efforts[row.effort] ?? row.effort) + ' ' + displayNumber(row.score, evaluation.unit)).join(' · ');
-            return '<td><a href="' + esc(href) + '" aria-label="' +
+            return '<td class="' + (metrics ? 'ranking-valued-cell' : '') + '"><a href="' + esc(href) + '" aria-label="' +
               esc(modelName(modelId) + ' · ' + item.label + ' · ' + cell.size + ' avaliações' + (metrics ? ' · ' + metrics : '')) + '">' +
               esc(metrics || (cell.size + (cell.size === 1 ? ' avaliação' : ' avaliações'))) + '</a></td>';
           }).join('') + '</tr>').join('') + '</tbody></table></div>' : '<p class="workbench-meta">Sem cobertura para este esforço.</p>';
@@ -480,7 +482,8 @@
       '<h3>Avaliações por tarefa</h3><nav class="workbench-actions" aria-label="Tarefas com evidência">' +
       items.map(({ task, candidates }) => '<a class="workbench-button" href="' + route + '?' +
         esc(new URLSearchParams({ task: task.id, bench: candidates[0], models: modelId, effort: 'all' }).toString()) + '">' +
-        esc(task.label) + ' · ' + candidates.length + '</a>').join('') + '</nav></section>';
+        esc(task.label) + ' · ' + candidates.length + '</a>').join('') + '<a class="workbench-button" href="#rankings?models=' +
+        encodeURIComponent(modelId) + '&amp;effort=all">Centro de rankings</a></nav></section>';
   }
 
   root.TaskComparisonsView = { render, renderModelEvidence };

@@ -13,6 +13,11 @@ const RELEASE_CATALOG_2026 = {
     "reported"
   ],
   "sources": {
+    "apiAstra62": {
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+      "kind": "official",
+      "date": "2026-11-29"
+    },
     "aa": {
       "url": "https://artificialanalysis.ai/models/releases",
       "kind": "independent",
@@ -136,8 +141,17 @@ const RELEASE_CATALOG_2026 = {
       "family": "GPT",
       "provider": "OpenAI",
       "released": "2026-11",
-      "contextTokens": 1000000,
-      "maxOutputTokens": null,
+      "contextTokens": 1050000,
+      "maxOutputTokens": 128000,
+      "api": {
+        "id": "gpt-6.2-astra",
+        "source": "apiAstra62",
+        "contextTokens": 1050000,
+        "maxInputTokens": 922000,
+        "maxOutputTokens": 128000,
+        "input": ["text", "image"],
+        "output": ["text"]
+      },
       "modalities": [
         "text",
         "image"
@@ -147,7 +161,8 @@ const RELEASE_CATALOG_2026 = {
       "sourceIds": [
         "aa",
         "aaOpenAI",
-        "openai"
+        "openai",
+        "apiAstra62"
       ],
       "predecessor": "gpt-6-astra",
       "notes": "Flagship; API Standard. Benchmark em execução padrão, não Fast/Ultrafast.",

@@ -42,6 +42,7 @@ const requiredRouteContainers = [
   { route: '#data-health', viewId: 'view-data-health' },
   { route: '#november-2026', viewId: 'view-november-2026' },
   { route: '#task-comparisons', viewId: 'view-task-comparisons' },
+  { route: '#rankings', viewId: 'view-rankings' },
   { route: '#releases', viewId: 'view-releases' },
   { route: '#go-current', viewId: 'view-go-current' }
 ];
@@ -66,8 +67,14 @@ const requiredScripts = [
   'data/task-benchmark-snapshot-2026.js',
   'data/practical-benchmark-results-2026.js',
   'data/practical-benchmark-campaign-2026.js',
+  'data/practical-decision-benchmarks-2026.js',
   'data/task-comparisons.js',
   'data/task-comparisons-view.js',
+  'data/ranking-categories.js',
+  'data/ranking-economics.js',
+  'data/ranking-center.js',
+  'data/ranking-center-view.js',
+  'data/ranking-cost-view.js',
   'app.js'
 ];
 requiredScripts.forEach(script => {

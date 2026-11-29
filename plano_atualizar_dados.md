@@ -12,14 +12,16 @@ O portal deve permitir chegar a uma decisão rapidamente e investigar cada dado 
 
 ### Estado atual e critérios de liberação
 
+O centro `#rankings` implementa o registro central de 159 categorias, com 104 recortes, cobertura auditável, filtros, perfis editáveis, visualizações, comparação de mudanças, simulação de tarifas e equipes, projeção proporcional do Go e exportação. As áreas de catálogo, dossiês, comparativo de novembro e avaliação por tarefa continuam acessíveis. A campanha 2026-11-29.3 acrescentou 72 tentativas em seis recortes de decisão. [Metodologia, casos, resultados e lacunas](docs/audits/ranking-center.md)
+
 | Área | Disponível localmente | Critério para ampliar |
 | --- | --- | --- |
 | Catálogo e comparação | Busca unificada, dossiês e comparação de novembro. Sete áreas por tarefa, incluindo recortes explícitos de design e agentes. | Cada recorte novo documenta cobertura, lacunas, versão e fonte. |
 | Suíte prática | Piloto preservado. Campanha repetida com 96 tentativas, dois modelos e dois esforços. Critérios, consumo e custos auditáveis no painel. | Protocolo fixo, novos casos com maior poder de discriminação, amostra informada e critério de publicação definido antes da coleta. |
-| Análise operacional | Pareto por coorte, comparação Medium × High, matriz de cobertura, exportação e projeção de equipe por recorte. Ofertas, assinaturas e OpenCode Go continuam disponíveis nas áreas existentes. | Ranking composto, comparação entre harnesses e planejamento com franquia exigem regras e evidências próprias. |
+| Análise operacional | Pareto por coorte, comparação Medium × High, troca de modelo, matriz de cobertura, pesos personalizáveis, exportação e projeções de API, equipes e franquia Go. | Desempenho entre harnesses e recomendações de configuração específica exigem medições no protocolo correspondente. |
 | Navegação móvel | Tarefa, avaliação, esforço e orçamento ficam no fluxo principal. Fontes e critérios ficam junto aos resultados. | Aceitar o fluxo em 360 e 390 px com toque e teclado, tablet e desktop. Tabelas largas usam rolagem local. |
 
-A entrega atual apresenta resultados observados por avaliação e as lacunas por modelo. O roteiro abaixo lista expansões condicionadas à cobertura, com prioridade para precisão e utilidade do comparativo. O estado de publicação é acompanhado no Git.
+A tela Cobertura apresenta o estado de cada categoria do plano. A operação usa as fontes existentes e mantém lacunas onde faltam medições comparáveis. O estado de publicação é acompanhado no Git.
 
 ### Linha de base auditada
 

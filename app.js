@@ -525,6 +525,9 @@
       case 'task-comparisons':
         if (typeof TaskComparisonsView !== 'undefined') TaskComparisonsView.render(new URLSearchParams(queryPart));
         break;
+      case 'rankings':
+        if (typeof RankingCenterView !== 'undefined') RankingCenterView.render(new URLSearchParams(queryPart));
+        break;
       case 'dashboard':
         renderDashboardHome();
         updateEstimatorResults();
@@ -8057,7 +8060,8 @@
     if (AppState.commandPaletteFilter === 'all' || AppState.commandPaletteFilter === 'tools') {
       const tools = [
         { name: 'Explorar modelos', desc: 'Catálogo de modelos atuais e históricos', hash: '#releases', icon: '🔎' },
-        { name: 'Rankings e comparação', desc: 'Inteligência, programação, custo e tempo por esforço', hash: '#november-2026', icon: '📊' },
+        { name: 'Centro de rankings', desc: 'Inteligência, programação, custo e tempo por esforço', hash: '#rankings', icon: '📊' },
+        { name: 'Comparativo de novembro', desc: 'Tabelas originais por esforço e protocolo', hash: '#november-2026', icon: '📊' },
         { name: 'Comparar por tarefa', desc: 'Programação, specs, guardrails, visão e 3D com custos e fontes', hash: '#task-comparisons', icon: '🎯' },
         { name: 'Hardware & Calculadora VRAM', desc: 'Dimensionamento de GPU, parâmetros e quantização local', hash: '#calculator', icon: '🧮' },
         { name: 'Simulador de Custos de API', desc: 'Simulação de custos mensais por volume de tokens', hash: '#simulator', icon: '💵' },

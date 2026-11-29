@@ -127,9 +127,15 @@
               <a href="#go-current" class="nav-link" data-route="go-current"><svg class="nav-icon" aria-hidden="true"><use href="#i-chart"></use></svg><span class="nav-label">OpenCode Go atual</span></a>
             </li>
             <li>
-              <a href="#november-2026" class="nav-link" data-route="november-2026">
+              <a href="#rankings" class="nav-link" data-route="rankings">
                 <svg class="nav-icon" aria-hidden="true"><use href="#i-chart"></use></svg>
-                <span class="nav-label">Rankings e comparação</span>
+                <span class="nav-label">Centro de rankings</span>
+              </a>
+            </li>
+            <li>
+              <a href="#november-2026" class="nav-link" data-route="november-2026">
+                <svg class="nav-icon" aria-hidden="true"><use href="#i-compare"></use></svg>
+                <span class="nav-label">Comparativo de novembro</span>
               </a>
             </li>
             <li>
@@ -303,6 +309,13 @@
         </div>
         <div id="november2026Container"></div>
       </section>
+      <section class="spa-view" id="view-rankings">
+        <div class="workbench-heading">
+          <h2>Centro de rankings</h2>
+          <p>Compare modelos por tarefa, esforço, custo, velocidade e disponibilidade.</p>
+        </div>
+        <div id="rankingCenter"></div>
+      </section>
       <section class="spa-view active" id="view-dashboard">
         <section class="workbench-hero" aria-labelledby="dashboard-title">
           <div class="workbench-heading">
@@ -318,9 +331,9 @@
               <svg aria-hidden="true"><use href="#i-target"></use></svg>
               <div><strong>Comparar por tarefa</strong><span>Programação, specs, guardrails, visão e 3D.</span></div>
             </a>
-            <a href="#november-2026" class="workbench-entry">
+            <a href="#rankings" class="workbench-entry">
               <svg aria-hidden="true"><use href="#i-compare"></use></svg>
-              <div><strong>Rankings e comparação</strong><span>Inteligência, código, custo e tempo por esforço.</span></div>
+              <div><strong>Centro de rankings</strong><span>Desempenho, custo, plataformas, perfis e troca de modelo.</span></div>
             </a>
             <a href="#go-current" class="workbench-entry">
               <svg aria-hidden="true"><use href="#i-card"></use></svg>
@@ -2801,8 +2814,14 @@
   <script src="data/task-benchmark-snapshot-2026.js"></script>
   <script src="data/practical-benchmark-results-2026.js"></script>
   <script src="data/practical-benchmark-campaign-2026.js"></script>
+  <script src="data/practical-decision-benchmarks-2026.js"></script>
   <script src="data/task-comparisons.js"></script>
   <script src="data/task-comparisons-view.js"></script>
+  <script src="data/ranking-categories.js"></script>
+  <script src="data/ranking-economics.js"></script>
+  <script src="data/ranking-center.js"></script>
+  <script src="data/ranking-center-view.js"></script>
+  <script src="data/ranking-cost-view.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

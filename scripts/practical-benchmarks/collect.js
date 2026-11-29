@@ -7,6 +7,7 @@ const { spawn } = require('node:child_process');
 const { version: pilotVersion } = require('./tasks.js');
 const { budgetUsd, reserveUsd, campaignVersion, jobsForVersion, runKey, getCase } = require('./campaign.js');
 const { estimateUsd, rates } = require('./grade.js');
+const decisions = require('./decision-tasks.js');
 
 const codexPath = process.env.PRACTICAL_CODEX_PATH || process.env.CODEX_APP_RUNTIME_CLI_PATH || 'codex';
 const toolEvents = new Set(['command_execution', 'file_change', 'mcp_tool_call', 'web_search', 'collab_tool_call', 'image_view']);
@@ -80,12 +81,12 @@ function budgetDebit(run) {
 }
 
 async function main() {
-  if (process.argv.length < 3 || process.argv.length > 4 || (process.argv[3] && process.argv[3] !== '--campaign')) {
-    throw new Error('Uso: node scripts/practical-benchmarks/collect.js <coleta.json> [--campaign]');
+  if (process.argv.length < 3 || process.argv.length > 4 || (process.argv[3] && !['--campaign','--decisions'].includes(process.argv[3]))) {
+    throw new Error('Uso: node scripts/practical-benchmarks/collect.js <coleta.json> [--campaign|--decisions]');
   }
   const outputPath = path.resolve(process.argv[2]);
-  const campaign = process.argv[3] === '--campaign';
-  const version = campaign ? campaignVersion : pilotVersion;
+  const campaign = Boolean(process.argv[3]);
+  const version = process.argv[3] === '--decisions' ? decisions.version : campaign ? campaignVersion : pilotVersion;
   const jobs = jobsForVersion(version);
   const collection = fs.existsSync(outputPath) ? JSON.parse(fs.readFileSync(outputPath, 'utf8')) : { version, runs: [] };
   if (collection.version !== version) throw new Error('A versão da coleta diverge da suíte.');

@@ -2,6 +2,7 @@
 
 const { createHash } = require('node:crypto');
 const { version: pilotVersion, tasks, graphics, pbrCase } = require('./tasks.js');
+const decisions = require('./decision-tasks.js');
 
 const campaignVersion = '2026-11-29.2';
 const models = ['gpt-6.2-sol', 'gpt-6.1-terra'];
@@ -145,12 +146,16 @@ const casesByTask = Object.fromEntries(Object.entries(tasks).map(([taskId, task]
   reference: { ...task, graphics: graphics[taskId] },
   challenge: advanced[taskId]
 }]));
+const decisionCases = Object.fromEntries(Object.entries(decisions.tasks).map(([id, task]) => [id, { challenge:task }]));
+const casesForVersion = version => version === decisions.version ? decisionCases : casesByTask;
 
 function jobsForVersion(version) {
-  const jobs = Object.keys(tasks).flatMap(taskId => models.flatMap(apiModel => efforts.map(effort => ({ taskId, apiModel, effort }))));
+  const jobs = Object.keys(version === decisions.version ? decisionCases : tasks)
+    .flatMap(taskId => models.flatMap(apiModel => efforts.map(effort => ({ taskId, apiModel, effort }))));
   if (version === pilotVersion) return jobs;
-  if (version !== campaignVersion) throw new Error('Versão de campanha desconhecida: ' + version);
-  return Array.from({ length: repetitions }, (_, i) => ['challenge', 'reference'].flatMap(caseId =>
+  if (version !== campaignVersion && version !== decisions.version) throw new Error('Versão de campanha desconhecida: ' + version);
+  const cases = version === decisions.version ? ['challenge'] : ['challenge','reference'];
+  return Array.from({ length: repetitions }, (_, i) => cases.flatMap(caseId =>
     jobs.map(job => ({ ...job, caseId, attempt: i + 1 })))).flat();
 }
 
@@ -158,7 +163,8 @@ function runKey({ taskId, apiModel, effort, caseId, attempt }) {
   return [taskId, apiModel, effort, ...(caseId ? [caseId, attempt] : [])].join(':');
 }
 
-const getCase = ({ taskId, caseId }) => caseId ? casesByTask[taskId]?.[caseId] : { ...tasks[taskId], graphics: graphics[taskId] };
+const getCase = ({ taskId, caseId }) => caseId ? (casesByTask[taskId] ?? decisionCases[taskId])?.[caseId] :
+  { ...tasks[taskId], graphics: graphics[taskId] };
 const promptHash = prompt => createHash('sha256').update(prompt).digest('hex');
 
-module.exports = { campaignVersion, casesByTask, repetitions, budgetUsd, reserveUsd, jobsForVersion, runKey, getCase, promptHash };
+module.exports = { campaignVersion, casesByTask, casesForVersion, repetitions, budgetUsd, reserveUsd, jobsForVersion, runKey, getCase, promptHash };

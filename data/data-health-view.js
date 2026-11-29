@@ -142,6 +142,7 @@
         </div>
       </div>
 
+      ${typeof RankingCenter !== 'undefined' ? '<p><a class="workbench-button" href="#rankings?view=coverage">Cobertura do plano de rankings</a></p>' : ''}
       ${taskCoverage ? `<details class="content-box workbench-disclosure">
         <summary>Cobertura das avaliações por tarefa</summary>
         <div class="table-responsive" role="region" aria-label="Cobertura das avaliações por tarefa" tabindex="0">
