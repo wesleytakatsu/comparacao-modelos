@@ -231,9 +231,8 @@
     if (asOf < validFrom || releaseDay && asOf.slice(0, releaseDay.length) < releaseDay) return [];
     const primary = sourceFor(model.api?.source ?? standard.source ?? model.sources?.[0] ??
       model.sourceIds?.find(id => ['openai','claude','google','deepseek','xai'].includes(id)) ?? model.source);
-    const windowDocumentation = ['gpt-6-2-sol','gpt-6-1-terra','gpt-6-2-astra'].includes(modelId) ?
+    const windowDocumentation = ['gpt-6-2-sol','gpt-6-1-terra','gpt-6-2-astra','gpt-6-luna'].includes(modelId) ?
       { name:'Ficha da API OpenAI',url:'https://developers.openai.com/api/docs/models/' + modelId,date } : null;
-    const shortIsVerified = Boolean(windowDocumentation);
     const maxInput = model.api?.maxInputTokens ?? (modelId === 'gpt-6-2-astra' ? 922000 : model.contextTokens ?? model.contextWindow);
     const contextRate = contextRates.get(modelId);
     const threshold = published.longContextThreshold ?? contextRate?.threshold ?? null;
@@ -252,10 +251,18 @@
         effectiveFrom: activeStandard.effectiveFrom ?? validFrom,
         next: nextIsActive ? null : upcoming?.effectiveFrom ?? null });
     }
+    function scale(factor, cacheWrite) {
+      return Object.fromEntries(Object.entries({ input:activeStandard.input, cacheRead:activeStandard.cacheRead,
+        cacheWrite, output:activeStandard.output }).map(([key,value]) => [key,finite(value) ? value * factor : null]));
+    }
     add('standard', 'Standard', { ...activeStandard, cacheWrite: null }, windowDocumentation ?? primary, multiplier);
     if (modelId === 'claude-haiku-5-5') {
-      add('write-5m', 'Standard · gravação 5 min', { ...activeStandard, cacheWrite: .125 }, primary, multiplier);
-      add('write-1h', 'Standard · gravação 1 h', { ...activeStandard, cacheWrite: .20 }, primary, multiplier);
+      const batchSource = { name:'Tarifas Claude API',url:'https://platform.claude.com/docs/en/about-claude/pricing#batch-processing',date };
+      add('batch','Batch',scale(0.5),batchSource,multiplier);
+      for (const [id,label,cacheWrite] of [['5m','5 min',.125],['1h','1 h',.20]]) {
+        add('write-' + id,'Standard · gravação ' + label,{ ...activeStandard, cacheWrite },primary,multiplier);
+        add('batch-write-' + id,'Batch · gravação ' + label,scale(0.5,cacheWrite),batchSource,multiplier);
+      }
     }
     if (modelId === 'gpt-6-luna') {
       add('write-default', 'Standard · gravação de cache', { ...activeStandard, cacheWrite: .125 }, primary, multiplier);
@@ -275,24 +282,22 @@
     ]) {
       if (entry) add(id, label, entry);
     }
-    if (shortIsVerified && !historical && primary) {
+    if (windowDocumentation && !historical && primary) {
       const source = windowDocumentation;
       const writePrices = modelId === 'gpt-6-1-terra' ? [1.25, 2.50] : modelId === 'gpt-6-2-sol' ? [2.50, 5] : null;
       if (writePrices) {
         add('write-30m', 'Standard · gravação 30 min', { ...activeStandard, cacheWrite: writePrices[0] }, source, multiplier);
         add('write-12h', 'Standard · gravação 12 h', { ...activeStandard, cacheWrite: writePrices[1] }, source, multiplier);
       }
-      const scale = factor => Object.fromEntries(['input','cacheRead','output'].map(key => [key,
-        finite(activeStandard[key]) ? activeStandard[key] * factor : null]));
       add('fast','Fast',scale(2),source,multiplier);
       add('batch','Batch',scale(0.5),source,multiplier);
-      if (modelId === 'gpt-6-1-terra') {
+      if (modelId === 'gpt-6-1-terra' || modelId === 'gpt-6-luna') {
         add('flex','Flex',scale(0.5),source,multiplier);
         add('regional','Standard · processamento regional',scale(1.1),source,multiplier);
       } else {
         add('ultrafast','Ultrafast',scale(asOf < '2027-03-01' ? 3 : 6),source,multiplier);
       }
-      const background = { name:'Tarifas OpenAI para conclusão em Background',url:'https://developers.openai.com/api/docs/pricing#background-processing',date };
+      const background = { name:'Tarifas OpenAI para conclusão em Background',url:'https://developers.openai.com/api/docs/guides/background#use-discounted-completion-windows',date };
       add('background-2h','Background elegível · 2 h',scale(0.7),background,multiplier);
       add('background-8h','Background elegível · 8 h',scale(0.6),background,multiplier);
     }

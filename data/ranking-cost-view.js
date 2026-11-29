@@ -153,7 +153,7 @@
       }).join('') : '';
       const budgetBasis = isGo() ? monthlyPrice : result?.total;
       resultBox.innerHTML = '<div class="workbench-panel ranking-meta"><h3>Projeção</h3>' +
-        (result ? '<dl class="workbench-values">' + costText('Volume',num(result.volume,' tarefas')) +
+        (result ? '<dl class="workbench-values">' + costText('Volume',num(result.volume,result.volume === 1 ? ' tarefa' : ' tarefas')) +
           costText(isGo() ? 'Equivalente de uso no Go' : 'Total previsto por API',format(result.total)) +
           (isGo() ? costText('Mensalidade da configuração',format(monthlyPrice)) +
             costText('Mensalidade por tarefa do cenário',format(result.effectiveSubscription)) : '') +
@@ -167,7 +167,8 @@
           const id = item.offer?.modelId ?? item.modelId;
           return '<article class="workbench-card ranking-card"><h4>' + esc(item.role) + '</h4><p>' +
             (id ? model(id) : 'Selecione um modelo') + ' · ' + esc(center.efforts[item.effort] ?? '') + '</p><dl class="workbench-values">' +
-            costText('Custo equivalente por tarefa',format(item.unitCost)) + costText('Custo equivalente no cenário',format(item.cost)) +
+            costText(isGo() ? 'Uso equivalente por tarefa' : 'Estimativa por tarefa',format(item.unitCost)) +
+            costText(isGo() ? 'Uso equivalente no cenário' : 'Estimativa no cenário',format(item.cost)) +
             (item.result.band ? costText('Tarifa',item.result.band) : '') + '</dl>' +
             (!Number.isFinite(item.unitCost) ? '<p class="workbench-meta">' + esc(item.result.reason) + '</p>' : '') +
             (item.tariff ? '<p class="workbench-meta">Tarifa consultada em ' + esc(item.tariff.observed) +
