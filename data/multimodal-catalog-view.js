@@ -57,6 +57,29 @@
   const allText=new Map(Object.entries(legacy.AI_MODELS_DATA??{}).map(([id,m])=>[id,{...m,id:m.id??id}]));
   for(const m of release.currentModels)allText.set(m.id,m);
   const legacyHardware=new Map((legacy.HARDWARE_LOCAL_MODELS_DATA??[]).map(x=>[x.modelId,x]));
+  function creditScenario({monthlyUsd,credits,creditsPerOutput,outputs,extraCreditUsd=null,seatUsd=0}){
+    if(![monthlyUsd,credits,creditsPerOutput,outputs,seatUsd].every(x=>finite(x)&&x>=0)||creditsPerOutput<=0||!Number.isSafeInteger(outputs)||outputs<1||extraCreditUsd!=null&&(!finite(extraCreditUsd)||extraCreditUsd<0))return null;
+    const required=creditsPerOutput*outputs, shortfall=Math.max(0,required-credits);
+    const totalUsd=shortfall&&extraCreditUsd==null?null:monthlyUsd+seatUsd+shortfall*(extraCreditUsd??0);
+    return {required,shortfall,unused:Math.max(0,credits-required),includedOutputs:Math.floor(credits/creditsPerOutput),totalUsd,usdPerOutput:totalUsd==null?null:totalUsd/outputs};
+  }
+  function compareExecution({outputs,batch,minutesPerBatch,loadMinutes,unitsPerHour,usdPerCU,apiUsdPerOutput,attempts=1,extraUsd=0,brlPerUsd=null}){
+    if(![outputs,batch].every(x=>Number.isSafeInteger(x)&&x>0)||![minutesPerBatch,loadMinutes,unitsPerHour,usdPerCU,apiUsdPerOutput,extraUsd].every(x=>finite(x)&&x>=0)||!finite(attempts)||attempts<1||brlPerUsd!=null&&(!finite(brlPerUsd)||brlPerUsd<=0))return null;
+    const jobs=Math.ceil(outputs*attempts/batch), hourly=unitsPerHour*usdPerCU;
+    const localUsd=(loadMinutes+jobs*minutesPerBatch)*hourly/60+extraUsd,apiUsd=outputs*attempts*apiUsdPerOutput;
+    const saving=attempts*(apiUsdPerOutput-minutesPerBatch*hourly/(60*batch)),fixed=loadMinutes*hourly/60+extraUsd;
+    return {jobs,localUsd,apiUsd,localPerOutput:localUsd/outputs,apiPerOutput:apiUsd/outputs,localBrl:brlPerUsd==null?null:localUsd*brlPerUsd,apiBrl:brlPerUsd==null?null:apiUsd*brlPerUsd,breakEvenApprox:saving>0?Math.max(1,Math.ceil(fixed/saving)):null};
+  }
+  function completeness(){
+    const out={};
+    for(const [k,name] of Object.entries(d.categories)){
+      const a=d.models.filter(m=>m.category===k), applicable={models:()=>true,open:m=>m.openWeights===true,closed:m=>m.openWeights===false,prices:m=>m.prices.length>0,apiId:m=>!!m.apiId,released:m=>!!m.released,license:m=>!!m.license,benchmark:m=>d.cohorts.some(c=>c.rows.some(r=>r.modelId===m.id)),resolution:m=>m.resolutions.length>0,duration:m=>m.duration!=null,languages:m=>m.languages.length>0,watermark:m=>!!m.watermarkPolicy,formats:m=>m.formats.length>0,hardware:m=>m.profiles.length>0,speed:m=>m.profiles.some(p=>!!p.speed)};
+      const base=d.completenessBaseline?.categories?.[k];
+      const fields=Object.entries(applicable).filter(([key])=>!(key==='resolution'&&!['image','video','3d'].includes(k)||key==='duration'&&!['video','speech','music','sound'].includes(k)||key==='languages'&&!['speech','transcription','music'].includes(k)));
+      const counts=Object.fromEntries(fields.map(([key,test])=>[key,{count:a.filter(test).length,denominator:a.length,before:base?.[key]??null,beforeDenominator:base?.models??null}]));
+      out[k]={name,counts,profiles:a.reduce((n,m)=>n+m.profiles.length,0),facts:a.reduce((n,m)=>n+(m.technicalFacts?.length??0),0)};
+    }return out;
+  }
   function totalB(m){
     const p=m.parameters?.totalBillions;
     if(finite(p))return p+(m.parameters?.ngramEmbeddingBillions??0)+(m.parameters?.mtpBillions??0);
@@ -85,6 +108,7 @@
     if(profile.evidence==='lower-bound')return profile.vramGb>=gpu.vramGb?'Pesos atingem/excedem VRAM':'Somente piso de pesos';
     if(profile.vramGb>gpu.vramGb)return 'Acima da memória selecionada';
     if(profile.vramGb===gpu.vramGb)return 'No limite de memória';
+    if(profile.testedGpuIds&&!profile.testedGpuIds.includes(gpu.id))return 'GPU não validada pelo fornecedor; verificar runtime';
     if(gpu.architecture==='Turing'||gpu.architecture==='Volta')return 'Verificar arquitetura/dtype';
     return profile.evidence==='vendor'?'Receita cabe na memória nominal':profile.evidence==='historical'?'Estimativa histórica':'Estimativa não medida';
   }
@@ -96,6 +120,10 @@
       return profiles.map(p=>({model:m,profile:p,gpu,result:compatibility(m,gpu,p)})).filter(x=>!f.evidence||x.profile?.evidence===f.evidence).filter(x=>!f.fit||x.profile&&x.model.openWeights===true&&x.profile.vramGb<=gpu.vramGb&&!(x.profile.gpuCount>1)&&x.profile.evidence!=='lower-bound');
     });
   }
+  const notebookBase='https://colab.research.google.com/github/wesleytakatsu/comparacao-modelos/blob/';
+  // Pin the commit containing both notebooks, even after the review branch is deleted.
+  const notebookRef='4f897f7ec3c5c956e795cad5a1fcd17e11fa78bf';
+  const notebooks=[['Whisper','notebooks/colab-whisper-benchmark.ipynb'],['MusicGen','notebooks/colab-musicgen-benchmark.ipynb']];
   function modelDetail(m){
     const wm=policies.get(m.watermarkPolicy);
     return details(m.name+' — '+m.provider,
@@ -103,7 +131,9 @@
         ['Categoria',cat(m)],['Status',m.status],['Lançamento',m.released],['API ID',m.apiId],['Pesos',m.openWeights===true?'Abertos':m.openWeights===false?'Fechados':'N/D'],['Licença',m.license],['Parâmetros B',m.parametersBillions],['Capacidades',m.capabilities.join(' · ')||null],['Idiomas documentados',m.languages.join(', ')+(m.languagesPartial?' (lista parcial)':'')||null],['Quantidade declarada de idiomas',m.languageCount],['Resoluções',m.resolutions.join(' · ')||null],['Duração',m.duration],['Modos de qualidade',(m.qualityModes??[]).join(', ')||null],['Formatos',m.formats.join(', ')||null],['Latência do fornecedor (ms)',m.latencyMs],['Limite caracteres',m.maxCharacters],['Marca visível / política',wm?.notes],['Proveniência invisível',wm?.invisible==='yes'?'Presente':null],['Notas',m.notes]])+
       (m.prices.length?table(['Superfície','Variante','Preço','Unidade','Fonte'],m.prices.map(p=>[p.surface,p.variant,p.amount,p.unit,html(source(p.source))])):'<p>Preço não confirmado.</p>')+
       (m.profiles.length?table(['VRAM GB','Configuração / qualidade','Precisão','Velocidade (contexto da fonte)','Evidência','Runtime','Fonte'],m.profiles.map(p=>[p.vramGb,p.quality,p.precision,p.speed,p.evidence,p.runtime,html(source(p.source))])):'')+
-      '<p>'+sources(m.sourceIds)+'</p>');
+      (m.technicalFacts?.length?table(['Dado técnico','Valor','Unidade','Escopo / configuração','Fonte'],m.technicalFacts.map(f=>[f.key,Array.isArray(f.value)?f.value.join(', '):f.value,f.unit,f.scope,html(source(f.source))])):'')+
+      ((m.id.startsWith('whisper-')||['musicgen-small','musicgen-stereo-small'].includes(m.id))?'<p>'+link(notebookBase+notebookRef+'/'+notebooks[m.id.startsWith('whisper-')?0:1][1],'Notebook Colab — não executado nesta revisão')+'</p>':'')+
+      '<p><a href="#multimodal?category='+encodeURIComponent(m.category)+'&amp;model='+encodeURIComponent(m.id)+'">Link direto para este modelo</a> · '+sources(m.sourceIds)+'</p>');
   }
   function renderMedia(params=new URLSearchParams()){
     const el=document.getElementById('multimodalContainer');if(!el)return;
@@ -119,37 +149,64 @@
       '<label>Marca d’água <select data-media="watermark">'+choice([['','Todas'],['conditional','Sem marca visível em condições documentadas'],['visible','Com marca visível em alguma condição'],['invisible','Proveniência invisível presente'],['unknown','Política visual N/D']],'')+'</select></label>'+
       '<label>Status <select data-media="status">'+choice([['','Todos'],['released','Lançado'],['preview','Preview'],['legacy','Legado'],['retired','Retirado']],'')+'</select></label>'+
       '<label>Licença <input data-media="license" placeholder="MIT, Apache..."></label><label><input type="checkbox" data-media-api> Com tarifa API documentada</label></div>'+
-      '<div data-media-list></div>'+
+      '<div data-media-list></div><div class="nov-controls"><button type="button" data-prev>Anterior</button><span data-page></span><button type="button" data-next>Próxima</button><button type="button" data-export>Exportar JSON filtrado</button></div>'+
       section('Comparador de qualidade — escolha uma suíte','<div class="nov-controls"><label>Avaliação <select data-cohort>'+choice(d.cohorts.map(c=>[c.id,c.name]),d.cohorts.find(c=>c.category===category)?.id??d.cohorts[0].id)+'</select></label></div><div data-media-rank></div>')+
       section('Simulador de custo por unidade','<p>Informe blocos da unidade selecionada: por exemplo, 0,001 de USD/1000 imagens equivale a uma imagem. Créditos web/API não são dólares; não converte automaticamente tokens, créditos ou minutos em imagens.</p><div class="nov-controls"><label>Tarifa <select data-price>'+choice(d.models.flatMap(m=>m.prices.map((p,i)=>[m.id+'|'+i,m.name+' — '+p.variant+' ('+p.unit+')'])), '')+'</select></label><label>Quantidade <input data-qty type="number" min="0" step="any" value="1"></label></div><div data-cost></div>')+
-      details('Planos de assinatura e créditos',table(['Provedor','Plano','USD/mês','USD/mês no anual','Créditos','Período','Concorrência','Condições','Fonte'],d.plans.map(p=>[p.provider,p.name,p.monthlyUsd,p.annualMonthlyUsd,p.credits,p.period,p.concurrency,p.notes,html(source(p.source))])))+
+      section('Simulador 3D — créditos e assinatura Meshy','<p>Uma mensalidade, créditos mensais sem rollover. Tarifas de API completas, não adicionais isolados. O custo de excedentes precisa ser informado; não é presumido. Studio exige informar assentos separadamente.</p><div class="nov-controls"><label>Plano <select data-3d-plan>'+choice(d.plans.filter(p=>p.provider==='Meshy'&&p.apiAccess&&finite(p.monthlyUsd)&&finite(p.credits)).map(p=>[p.name,p.name]),'Pro')+'</select></label><label>Tarifa <select data-3d-rate>'+choice(d.models.filter(m=>m.provider==='Meshy').flatMap(m=>m.prices.map((p,i)=>({m,p,i})).filter(x=>x.p.surface==='API'&&x.p.unit==='créditos API/requisição'&&!norm(x.p.variant).startsWith('adicional')).map(x=>[x.m.id+'|'+x.i,x.m.name+' — '+x.p.variant])),'')+'</select></label><label>USD/crédito excedente <input data-3d-extra type="number" min="0" step="any" placeholder="N/D"></label><label>USD adicionais (assentos etc.) <input data-3d-seat type="number" min="0" step="any" value="0"></label></div><div data-3d-results></div>')+
+      details('Auditoria de completude — antes e depois',table(['Categoria','Campo','Anterior','Atual','Cobertura atual'],Object.values(completeness()).flatMap(c=>Object.entries(c.counts).map(([k,x])=>[c.name,k,x.before==null?'N/D':x.before+' / '+x.beforeDenominator,x.count+' / '+x.denominator,x.denominator?fmt(100*x.count/x.denominator)+'%':'N/A'])))+'<p>Percentuais sobre todos os registros da categoria, inclusive fechados; hardware e velocidade não equivalem a taxa de sucesso de execução. Preço significa alguma tarifa registrada, não verificação integral. Datas parciais contam como documentadas.</p>')+
+      details('Planos de assinatura e créditos',table(['Provedor','Plano','USD/mês','USD/mês no anual','Créditos','Período','Concorrência','Condições','Fonte'],d.plans.map(p=>[p.provider,p.name,p.monthlyUsd,p.annualMonthlyUsd,p.credits,p.period,p.concurrency,(p.notes??'')+(p.maxAssetsAdvertised!=null?' · Até '+p.maxAssetsAdvertised+' assets anunciados':'')+(p.freeRetriesPerTask!=null?' · '+p.freeRetriesPerTask+' retries/tarefa':'')+(p.outputLicense?' · '+p.outputLicense:''),html(source(p.source))])))+
       details('Marcas visíveis e proveniência invisível',table(['Superfície','Condições','Fonte'],d.watermarks.map(w=>[w.name,w.notes,html(sources(w.sources))])))+
       '<p><a href="#colab">Ver matriz de GPUs do Google Colab ↗</a></p>'+
       details('Fontes e metodologia',table(['Fonte','Tipo','Coleta'],Object.entries(d.sources).map(([id,s])=>[html(source(id)),s.kind,s.date])));
     const fields=[...el.querySelectorAll('[data-media]')];
     function get(){return {...Object.fromEntries(fields.map(x=>[x.dataset.media,x.value])),api:el.querySelector('[data-media-api]').checked}}
+    let page=0,modelId=params.get('model')??'';
+    const getRows=()=>filterModels(get()).filter(m=>!modelId||m.id===modelId);
     function refresh(){
-      const f=get();const rows=filterModels(f);
-      el.querySelector('[data-media-list]').innerHTML='<p><strong>'+rows.length+'</strong> modelos encontrados. Abra um dossiê para preços e detalhes.</p>'+rows.map(modelDetail).join('');
-      const c=d.cohorts.find(c=>c.id===el.querySelector('[data-cohort]').value);const rankFilter={...f,category:c.category};const results=rank(c.id,rankFilter);
+      const f=get();const rows=getRows(),size=24,pages=Math.max(1,Math.ceil(rows.length/size));page=Math.max(0,Math.min(page,pages-1));
+      el.querySelector('[data-media-list]').innerHTML='<p><strong>'+rows.length+'</strong> modelos encontrados. Abra um dossiê para preços e detalhes.</p>'+rows.slice(page*size,(page+1)*size).map(modelDetail).join('');
+      if(modelId)el.querySelector('[data-media-list] details')?.setAttribute('open','');
+      el.querySelector('[data-page]').textContent=(page+1)+' / '+pages;
+      el.querySelector('[data-prev]').disabled=page===0;el.querySelector('[data-next]').disabled=page===pages-1;
+      const c=d.cohorts.find(c=>c.id===el.querySelector('[data-cohort]').value);const rankFilter={...f,category:c.category};const results=f.category&&f.category!==c.category?[]:rank(c.id,rankFilter);
       el.querySelector('[data-media-rank]').innerHTML='<p>'+esc(c.name)+' · '+esc(c.unit)+' · '+esc(c.date)+' · '+source(c.source)+'. A classificação usa somente a suíte escolhida. Intervalos sobrepostos não provam diferença significativa.</p>'+table(['Modelo','Configuração','Pontuação','IC95% ±',c.priceUnit?'Referência ('+c.priceUnit+')':'Preço N/D'],results.map(r=>[map.get(r.modelId).name,r.config,r.score,r.ci,r.priceUsd]))+(results.length?'':'<p>Sem resultados compatíveis com os filtros.</p>');
     }
     function calc(){const [id,i]=el.querySelector('[data-price]').value.split('|');const p=map.get(id)?.prices[Number(i)];const raw=el.querySelector('[data-qty]').value;const n=raw===''?NaN:Number(raw);const val=cost(p,n);const unit=p?.unit??'';el.querySelector('[data-cost]').textContent=val==null?'Quantidade ou tarifa indisponível.':fmt(val)+' '+(unit.startsWith('USD')?'USD':'créditos')+' · '+fmt(n)+' unidade(s) de '+unit+' (sem impostos ou custos adicionais).';}
-    fields.forEach(x=>x.addEventListener(x.tagName==='INPUT'?'input':'change',()=>{if(x.dataset.media==='category'){const c=d.cohorts.find(c=>c.category===x.value);if(c)el.querySelector('[data-cohort]').value=c.id;}refresh();}));
-    el.querySelector('[data-media-api]').addEventListener('change',refresh);el.querySelector('[data-cohort]').addEventListener('change',refresh);el.querySelector('[data-price]').addEventListener('change',calc);el.querySelector('[data-qty]').addEventListener('input',calc);refresh();calc();
+    function calc3d(){
+      const p=d.plans.find(x=>x.provider==='Meshy'&&x.name===el.querySelector('[data-3d-plan]').value);
+      const [id,i]=el.querySelector('[data-3d-rate]').value.split('|'),rate=map.get(id)?.prices[Number(i)];
+      const extra=el.querySelector('[data-3d-extra]').value,seat=el.querySelector('[data-3d-seat]').value;
+      const rows=[1,10,100,1000].map(outputs=>{const v=creditScenario({monthlyUsd:p?.monthlyUsd,credits:p?.credits,creditsPerOutput:rate?.amount,outputs,extraCreditUsd:extra===''?null:Number(extra),seatUsd:seat===''?0:Number(seat)});return [outputs,v?.required,v?.shortfall,v?.unused,v?.totalUsd,v?.usdPerOutput]});
+      el.querySelector('[data-3d-results]').innerHTML=table(['Objetos','Créditos necessários','Excedentes','Não usados','USD total','USD/objeto'],rows);
+    }
+    for(const k of ['plan','rate','extra','seat'])el.querySelector('[data-3d-'+k+']').addEventListener(['plan','rate'].includes(k)?'change':'input',calc3d);
+    el.querySelector('[data-prev]').addEventListener('click',()=>{page--;refresh()});
+    el.querySelector('[data-next]').addEventListener('click',()=>{page++;refresh()});
+    el.querySelector('[data-export]').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({revision:d.revision,models:getRows()},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='multimodal.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+    fields.forEach(x=>x.addEventListener(x.tagName==='INPUT'?'input':'change',()=>{page=0;modelId='';if(x.dataset.media==='category'){const c=d.cohorts.find(c=>c.category===x.value);if(c)el.querySelector('[data-cohort]').value=c.id;}refresh();}));
+    el.querySelector('[data-media-api]').addEventListener('change',refresh);el.querySelector('[data-cohort]').addEventListener('change',refresh);el.querySelector('[data-price]').addEventListener('change',calc);el.querySelector('[data-qty]').addEventListener('input',calc);refresh();calc();calc3d();
   }
   function renderColab(){
     const el=document.getElementById('colabContainer');if(!el)return;
     el.innerHTML='<p>Planejamento de GPU única, não garantia de execução. A memória nominal não é a memória disponível do runtime. Perfis de fabricante, estimativas e piso teórico são distinguidos.</p>'+section('Regras do serviço e GPUs',d.colab.notes.map(x=>'<p>'+esc(x)+'</p>').join('')+'<p>'+sources(d.colab.sourceIds)+'</p>'+table(['GPU','VRAM nominal (GB)','Arquitetura','Observação'],d.gpus.map(g=>[g.name,g.vramGb,g.architecture,g.notes])))+
       '<div class="nov-controls"><label>GPU <select data-colab="gpu">'+choice(d.gpus.map(g=>[g.id,g.name]),'t4')+'</select></label><label>Categoria <select data-colab="category">'+choice([['','Todas'],['llm','LLM'],...Object.entries(d.categories)],'')+'</select></label><label>Buscar <input type="search" data-colab="query"></label><label>Evidência <select data-colab="evidence">'+choice([['','Todas'],['vendor','Receita publicada'],['estimate','Estimativa de planejamento'],['historical','Estimativa histórica'],['lower-bound','Apenas piso de pesos']],'')+'</select></label><label><input type="checkbox" data-open checked> Somente pesos abertos</label><label><input type="checkbox" data-fit> Só perfis dentro da memória nominal (não piso teórico)</label></div><div data-colab-list></div>'+
       section('Custo Colab — unidades de computação','<p>Use a taxa CU/h exibida na sua sessão e o custo efetivo de cada unidade. O preço da GPU não é fixo nem garantido; não confundir CU com tokens.</p><div class="nov-controls"><label>CU/h <input data-cu type="number" min="0" step="any" placeholder="Taxa observada"></label><label>Minutos <input data-min type="number" min="0" step="any" value="60"></label><label>USD/CU <input data-usd type="number" min="0" step="any" placeholder="Seu pacote"></label></div><p data-colab-cost></p>')+
+      section('Comparador Colab × API — custo de mesma unidade','<p>Use a mesma saída e qualidade nos dois lados: imagem, segundo de vídeo, minuto de fala, música, objeto ou milhão de tokens. Informe taxas observadas; BRL é opcional e depende do câmbio informado por você.</p><div class="nov-controls">'+[['outputs','Saídas','10'],['batch','Saídas/lote','1'],['minutesPerBatch','Min/lote',''],['loadMinutes','Min carregamento','0'],['unitsPerHour','CU/h',''],['usdPerCU','USD/CU',''],['apiUsdPerOutput','API USD/saída',''],['attempts','Tentativas/saída','1'],['extraUsd','Outros USD locais','0'],['brlPerUsd','BRL/USD','']].map(([k,label,value])=>'<label>'+esc(label)+' <input type="number" min="0" step="any" data-compare="'+k+'" value="'+value+'"></label>').join('')+'<label>Data do câmbio <input type="date" data-fx-date></label></div><div data-compare-result></div>')+
+      section('Notebooks reproduzíveis — aguardam execução real',notebooks.map(([name,path])=>'<p>'+link(notebookBase+notebookRef+'/'+path,name+' — abrir no Colab')+'</p>').join('')+'<p>Os notebooks geram métricas próprias em JSON; nenhuma medição Colab está incorporada ainda.</p>')+
       details('Como medir no notebook','<p>Registre GPU, VRAM livre, RAM, versão do CUDA, dtype/quantização, resolução/duração, seed, passos, batch e versão dos pesos. Cronometre carregamento, warm-up e geração separadamente; para LLM, TTFT e tok/s; para áudio, fator de tempo real; para vídeo, frames/s e segundos por clipe; para 3D, segundos por malha.</p><pre>!nvidia-smi\nimport torch, time\nprint(torch.cuda.get_device_name(0) if torch.cuda.is_available() else "CPU")\nprint(torch.cuda.mem_get_info() if torch.cuda.is_available() else None)</pre>');
     const fields=[...el.querySelectorAll('[data-colab]')];
     function refresh(){const f={...Object.fromEntries(fields.map(x=>[x.dataset.colab,x.value])),open:el.querySelector('[data-open]').checked,fit:el.querySelector('[data-fit]').checked};const rows=colabRows(f);
       el.querySelector('[data-colab-list]').innerHTML='<p>'+rows.length+' perfis / registros. Um modelo pode ter vários perfis. N/D permanece visível sem filtro de ajuste.</p>'+table(['Modelo','Categoria','VRAM / piso GB','Precisão','Qualidade / configuração','Velocidade contextualizada','Evidência','Triagem GPU','Runtime','Fonte'],rows.map(x=>[x.model.name,cat(x.model),x.profile?.vramGb,x.profile?.precision,x.profile?.quality,x.profile?.speed,x.profile?.evidence,x.result,x.profile?.runtime,html(x.profile?.source==='historical-hardware'?'<a href="#calculator">Base histórica ↗</a>':source(x.profile?.source))]));}
     function calc(){const vals=['cu','min','usd'].map(k=>{const x=el.querySelector('[data-'+k+']').value;return x===''?NaN:Number(x)});const r=estimateColab({unitsPerHour:vals[0],minutes:vals[1],pricePerUnit:vals[2]});el.querySelector('[data-colab-cost]').textContent=r?fmt(r.units)+' CU · US$ '+fmt(r.usd)+' (projeção de consumo)':'Preencha os três valores não negativos.';}
+    function compare(){
+      const fields=[...el.querySelectorAll('[data-compare]')],args=Object.fromEntries(fields.map(x=>[x.dataset.compare,x.value===''?(x.dataset.compare==='brlPerUsd'?null:NaN):Number(x.value)]));
+      if(!el.querySelector('[data-fx-date]').value)args.brlPerUsd=null;
+      const r=compareExecution(args);
+      el.querySelector('[data-compare-result]').innerHTML=r?table(['Método','USD total','USD/saída','BRL total'],[['Colab',r.localUsd,r.localPerOutput,r.localBrl],['API',r.apiUsd,r.apiPerOutput,r.apiBrl]])+'<p>Lotes: '+fmt(r.jobs)+' · Equilíbrio aproximado: '+fmt(r.breakEvenApprox)+' saídas (desconsidera arredondamento de lote). BRL só com taxa e data preenchidas.</p>':'<p>Preencha os valores válidos para comparar.</p>';
+    }
+    el.querySelectorAll('[data-compare],[data-fx-date]').forEach(x=>x.addEventListener('input',compare));compare();
     fields.forEach(x=>x.addEventListener(x.tagName==='INPUT'?'input':'change',refresh));el.querySelector('[data-open]').addEventListener('change',refresh);el.querySelector('[data-fit]').addEventListener('change',refresh);['cu','min','usd'].forEach(k=>el.querySelector('[data-'+k+']').addEventListener('input',calc));refresh();calc();
   }
-  const api={filterModels,rank,cost,pricePerUnit,estimateColab,llmRows,colabRows,compatibility,modelDetail,renderMedia,renderColab};
+  const api={filterModels,rank,cost,pricePerUnit,estimateColab,creditScenario,compareExecution,completeness,llmRows,colabRows,compatibility,modelDetail,renderMedia,renderColab};
   if(node)module.exports=api;else root.MultimodalCatalogView=api;
 })(typeof window!=='undefined'?window:globalThis);
