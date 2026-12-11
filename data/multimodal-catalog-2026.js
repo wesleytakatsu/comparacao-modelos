@@ -2,7 +2,7 @@
 // Catálogo de modalidades e hardware; medições não equivalem ao índice LLM.
 const MULTIMODAL_CATALOG_2026 = {
   "date": "2026-12-11",
-  "revision": "2026-12-11.5",
+  "revision": "2026-12-11.6",
   "categories": {
     "image": "Imagens",
     "video": "Vídeo",
@@ -490,6 +490,46 @@ const MULTIMODAL_CATALOG_2026 = {
     },
     "hunyuanPaint": {
       "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1/blob/main/hy3dpaint/README.md",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "wan21": {
+      "url": "https://github.com/Wan-Video/Wan2.1",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "wanDiffusers": {
+      "url": "https://huggingface.co/docs/diffusers/api/pipelines/wan",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "demucs": {
+      "url": "https://github.com/facebookresearch/demucs",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "aceInference": {
+      "url": "https://github.com/ACE-Music/ACE-Step-1.5/blob/main/docs/en/INFERENCE.md",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "aceInstall": {
+      "url": "https://github.com/ACE-Music/ACE-Step-1.5/blob/main/docs/en/INSTALL.md",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "fluxDiffusers": {
+      "url": "https://huggingface.co/docs/diffusers/api/pipelines/flux",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "zDiffusers": {
+      "url": "https://huggingface.co/docs/diffusers/api/pipelines/z_image",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "stableAudioDiffusers": {
+      "url": "https://huggingface.co/docs/diffusers/api/pipelines/stable_audio",
       "kind": "official",
       "date": "2026-12-11"
     }
@@ -9178,6 +9218,121 @@ const MULTIMODAL_CATALOG_2026 = {
           "evidence": "vendor"
         }
       ]
+    },
+    {
+      "id": "wan-2-1-t2v-1-3b",
+      "name": "Wan 2.1 T2V 1.3B",
+      "provider": "Alibaba",
+      "category": "video",
+      "status": "released",
+      "openWeights": true,
+      "license": "Apache-2.0",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [
+        "480p"
+      ],
+      "formats": [
+        "MP4"
+      ],
+      "capabilities": [
+        "text-to-video"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 8.19,
+          "evidence": "vendor",
+          "source": "wan21",
+          "precision": null,
+          "quality": "Implementação original, offload; 480p",
+          "runtime": "Wan2.1",
+          "speed": null,
+          "notes": "Não equivale ao pico do Diffusers nem a teste Colab."
+        }
+      ],
+      "sourceIds": [
+        "wan21"
+      ],
+      "parametersBillions": 1.3
+    },
+    {
+      "id": "htdemucs",
+      "name": "HTDemucs",
+      "provider": "Meta",
+      "category": "sound",
+      "status": "released",
+      "openWeights": true,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [
+        "WAV"
+      ],
+      "capabilities": [
+        "stem separation",
+        "isolamento vocal",
+        "remix"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "demucs"
+      ],
+      "notes": "Código MIT; licença dos pesos precisa de verificação separada. Modelo 6s experimental; qualidade de piano pode ser limitada."
+    },
+    {
+      "id": "htdemucs-ft",
+      "name": "HTDemucs fine-tuned",
+      "provider": "Meta",
+      "category": "sound",
+      "status": "released",
+      "openWeights": true,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [
+        "WAV"
+      ],
+      "capabilities": [
+        "stem separation",
+        "isolamento vocal",
+        "remix"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "demucs"
+      ],
+      "notes": "Código MIT; licença dos pesos precisa de verificação separada. Modelo 6s experimental; qualidade de piano pode ser limitada."
+    },
+    {
+      "id": "htdemucs-6s",
+      "name": "HTDemucs 6 stems",
+      "provider": "Meta",
+      "category": "sound",
+      "status": "released",
+      "openWeights": true,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [
+        "WAV"
+      ],
+      "capabilities": [
+        "stem separation",
+        "isolamento vocal",
+        "remix"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "demucs"
+      ],
+      "notes": "Código MIT; licença dos pesos precisa de verificação separada. Modelo 6s experimental; qualidade de piano pode ser limitada."
     }
   ],
   "cohorts": [
@@ -10476,6 +10631,2193 @@ const MULTIMODAL_CATALOG_2026 = {
         "facts": 0
       }
     }
+  },
+  "colabTutorials": {
+    "revision": "2026-12-11.6",
+    "notebookRef": "e940909f64cea07dc7f3d67d51ebbc6d44822db0",
+    "tasks": {
+      "image": "Gerar imagens",
+      "imageEdit": "Editar imagens",
+      "video": "Gerar vídeos",
+      "videoEdit": "Editar vídeos",
+      "tts": "Gerar voz",
+      "clone": "Clonar voz autorizada",
+      "music": "Gerar música",
+      "musicEdit": "Editar música / stems",
+      "sound": "Gerar efeitos sonoros",
+      "mesh": "Gerar modelos 3D",
+      "transcribe": "Transcrever áudio"
+    },
+    "entries": [
+      {
+        "id": "sdxl-turbo-image",
+        "modelId": "sdxl-turbo",
+        "task": "image",
+        "notebook": "colab-image-diffusers.ipynb",
+        "sourceIds": [
+          "sdxlTurbo"
+        ],
+        "checkpoint": "stabilityai/sdxl-turbo",
+        "setup": "pip install diffusers==0.36.0 transformers==4.57.1 accelerate==1.11.0 sentencepiece safetensors",
+        "run": "mode=\"sdxl-turbo\"; edit=False; execute a célula de geração.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "FP16",
+            "quality": "512×512; 4 passos; batch 1",
+            "notes": "Offload CPU; aumente resolução só após testar a configuração inicial.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Edição img2img transforma a imagem inteira; não é inpainting seletivo.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "sdxl-turbo-imageEdit",
+        "modelId": "sdxl-turbo",
+        "task": "imageEdit",
+        "notebook": "colab-image-diffusers.ipynb",
+        "sourceIds": [
+          "sdxlTurbo"
+        ],
+        "checkpoint": "stabilityai/sdxl-turbo",
+        "setup": "pip install diffusers==0.36.0 transformers==4.57.1 accelerate==1.11.0 sentencepiece safetensors",
+        "run": "mode=\"sdxl-turbo\"; edit=True; execute a célula de geração.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "FP16",
+            "quality": "512×512; 4 passos; batch 1",
+            "notes": "Offload CPU; aumente resolução só após testar a configuração inicial.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Edição img2img transforma a imagem inteira; não é inpainting seletivo.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "sdxl-base-1-image",
+        "modelId": "sdxl-base-1",
+        "task": "image",
+        "notebook": "colab-image-diffusers.ipynb",
+        "sourceIds": [
+          "sdxl"
+        ],
+        "checkpoint": "stabilityai/stable-diffusion-xl-base-1.0",
+        "setup": "pip install diffusers==0.36.0 transformers==4.57.1 accelerate==1.11.0 sentencepiece safetensors",
+        "run": "mode=\"sdxl-base\"; edit=False; execute a célula de geração.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "FP16",
+            "quality": "768×768; 25 passos; batch 1",
+            "notes": "Offload CPU; aumente resolução só após testar a configuração inicial.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Edição img2img transforma a imagem inteira; não é inpainting seletivo.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "sdxl-base-1-imageEdit",
+        "modelId": "sdxl-base-1",
+        "task": "imageEdit",
+        "notebook": "colab-image-diffusers.ipynb",
+        "sourceIds": [
+          "sdxl"
+        ],
+        "checkpoint": "stabilityai/stable-diffusion-xl-base-1.0",
+        "setup": "pip install diffusers==0.36.0 transformers==4.57.1 accelerate==1.11.0 sentencepiece safetensors",
+        "run": "mode=\"sdxl-base\"; edit=True; execute a célula de geração.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "FP16",
+            "quality": "768×768; 25 passos; batch 1",
+            "notes": "Offload CPU; aumente resolução só após testar a configuração inicial.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Edição img2img transforma a imagem inteira; não é inpainting seletivo.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "flux-1-schnell-image",
+        "modelId": "flux-1-schnell",
+        "task": "image",
+        "notebook": "colab-image-diffusers.ipynb",
+        "sourceIds": [
+          "fluxDiffusers"
+        ],
+        "checkpoint": "black-forest-labs/FLUX.1-schnell",
+        "setup": "pip install diffusers==0.36.0 transformers==4.57.1 accelerate==1.11.0 sentencepiece safetensors",
+        "run": "mode=\"flux-schnell\"; edit=False",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16",
+            "quality": "768×768; 4 passos; batch 1",
+            "notes": "CPU offload; L4 pode exigir mais RAM ou offload sequencial. T4 não faz parte desta receita.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Verificar licença dos pesos e espaço livre.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "flux-1-dev-image",
+        "modelId": "flux-1-dev",
+        "task": "image",
+        "notebook": "colab-image-diffusers.ipynb",
+        "sourceIds": [
+          "fluxDiffusers"
+        ],
+        "checkpoint": "black-forest-labs/FLUX.1-dev",
+        "setup": "pip install diffusers==0.36.0 transformers==4.57.1 accelerate==1.11.0 sentencepiece safetensors",
+        "run": "mode=\"flux-dev\"; edit=False",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16",
+            "quality": "768×768; 25 passos; batch 1",
+            "notes": "CPU offload; L4 pode exigir mais RAM ou offload sequencial. T4 não faz parte desta receita.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Verificar licença dos pesos e espaço livre.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "z-image-turbo-image",
+        "modelId": "z-image-turbo",
+        "task": "image",
+        "notebook": "colab-image-diffusers.ipynb",
+        "sourceIds": [
+          "zDiffusers"
+        ],
+        "checkpoint": "Tongyi-MAI/Z-Image-Turbo",
+        "setup": "pip install diffusers==0.36.0 transformers==4.57.1 accelerate==1.11.0 sentencepiece safetensors",
+        "run": "mode=\"z-image-turbo\"; edit=False",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16",
+            "quality": "768×768; 9 passos; batch 1",
+            "notes": "CPU offload; L4 pode exigir mais RAM ou offload sequencial. T4 não faz parte desta receita.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Verificar licença dos pesos e espaço livre.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "flux-2-klein-4b-image",
+        "modelId": "flux-2-klein-4b",
+        "task": "image",
+        "notebook": null,
+        "sourceIds": [
+          "flux2"
+        ],
+        "checkpoint": "black-forest-labs/FLUX.2-klein-4B",
+        "setup": "Siga a instalação do repositório FLUX.2; use release Diffusers compatível com Flux2KleinPipeline.",
+        "run": "Carregue black-forest-labs/FLUX.2-klein-4B; use exemplo oficial de inferência/edição; comece com 512×512 e 4 passos.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16",
+            "quality": "512×512; 4 passos; batch 1",
+            "notes": "Offload; não extrapolar requisitos das versões distilled para base.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Receita de orientação, sem notebook dedicado; a versão base não é a versão distilled.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "flux-2-klein-9b-image",
+        "modelId": "flux-2-klein-9b",
+        "task": "image",
+        "notebook": null,
+        "sourceIds": [
+          "flux2"
+        ],
+        "checkpoint": "black-forest-labs/FLUX.2-klein-9B",
+        "setup": "Siga a instalação do repositório FLUX.2; use release Diffusers compatível com Flux2KleinPipeline.",
+        "run": "Carregue black-forest-labs/FLUX.2-klein-9B; use exemplo oficial de inferência/edição; comece com 512×512 e 4 passos.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16",
+            "quality": "512×512; 4 passos; batch 1",
+            "notes": "Offload; não extrapolar requisitos das versões distilled para base.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Receita de orientação, sem notebook dedicado; a versão base não é a versão distilled.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "flux-2-klein-base-4b-image",
+        "modelId": "flux-2-klein-base-4b",
+        "task": "image",
+        "notebook": null,
+        "sourceIds": [
+          "flux2"
+        ],
+        "checkpoint": "black-forest-labs/FLUX.2-klein-base-4B",
+        "setup": "Siga a instalação do repositório FLUX.2; use release Diffusers compatível com Flux2KleinPipeline.",
+        "run": "Carregue black-forest-labs/FLUX.2-klein-base-4B; use exemplo oficial de inferência/edição; comece com 512×512 e 50 passos.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16",
+            "quality": "512×512; 50 passos; batch 1",
+            "notes": "Offload; não extrapolar requisitos das versões distilled para base.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Receita de orientação, sem notebook dedicado; a versão base não é a versão distilled.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "flux-2-klein-base-9b-image",
+        "modelId": "flux-2-klein-base-9b",
+        "task": "image",
+        "notebook": null,
+        "sourceIds": [
+          "flux2"
+        ],
+        "checkpoint": "black-forest-labs/FLUX.2-klein-base-9B",
+        "setup": "Siga a instalação do repositório FLUX.2; use release Diffusers compatível com Flux2KleinPipeline.",
+        "run": "Carregue black-forest-labs/FLUX.2-klein-base-9B; use exemplo oficial de inferência/edição; comece com 512×512 e 50 passos.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16",
+            "quality": "512×512; 50 passos; batch 1",
+            "notes": "Offload; não extrapolar requisitos das versões distilled para base.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Receita de orientação, sem notebook dedicado; a versão base não é a versão distilled.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "sd-3-5-medium-image",
+        "modelId": "sd-3-5-medium",
+        "task": "image",
+        "notebook": null,
+        "sourceIds": [
+          "sd35Medium"
+        ],
+        "checkpoint": "stabilityai/stable-diffusion-3.5-medium",
+        "setup": "Instale Diffusers e aceite os termos do checkpoint.",
+        "run": "Use StableDiffusion3Pipeline com offload, prompt e seed.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16",
+            "quality": "768×768; 28 passos; batch 1",
+            "notes": "Estimativa inicial, memória não medida.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Código do fabricante; licença Community.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "z-image-base-image",
+        "modelId": "z-image-base",
+        "task": "image",
+        "notebook": null,
+        "sourceIds": [
+          "zImage"
+        ],
+        "checkpoint": "Tongyi-MAI/Z-Image",
+        "setup": "Instale Diffusers compatível com a versão base.",
+        "run": "Use pipeline e parâmetros do model card da versão Base, não os 9 passos Turbo.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16",
+            "quality": "512–768 px; batch 1",
+            "notes": "Offload e verificação de requisitos; não validado.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "A versão base não foi incluída no notebook Turbo.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "qwen-image-open-image",
+        "modelId": "qwen-image-open",
+        "task": "image",
+        "notebook": null,
+        "sourceIds": [
+          "qwenImageCard",
+          "qwenImage"
+        ],
+        "checkpoint": "Qwen/Qwen-Image",
+        "setup": "Instale Diffusers compatível e confira RAM/disco dos encoders.",
+        "run": "Use QwenImagePipeline, offload e exemplo oficial.",
+        "configs": [
+          {
+            "gpus": [
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16",
+            "quality": "512–768 px; batch 1",
+            "notes": "L4/T4 exigem quantização/offload verificados separadamente.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Não confundir pesos abertos com API comercial.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "wan-2-1-t2v-1-3b-video",
+        "modelId": "wan-2-1-t2v-1-3b",
+        "task": "video",
+        "notebook": "colab-wan-video.ipynb",
+        "sourceIds": [
+          "wan21",
+          "wanDiffusers"
+        ],
+        "checkpoint": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+        "setup": "pip install diffusers==0.36.0 transformers==4.57.1 accelerate==1.11.0 sentencepiece safetensors",
+        "run": "mode='wan21'; 480×320, 33 frames, 16 FPS, 25 passos.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "v100"
+            ],
+            "precision": "FP16 experimental",
+            "quality": "480×320; 33 frames; 16 FPS",
+            "notes": "Offload CPU e VAE tiling; dtype e RAM precisam de validação.",
+            "evidence": "estimate"
+          },
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16",
+            "quality": "480×320; 33 frames; 16 FPS",
+            "notes": "Depois teste 480p, 81 frames; não é benchmark.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "8,19 GB refere-se ao runtime original, não ao notebook.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "wan-2-2-ti2v-5b-video",
+        "modelId": "wan-2-2-ti2v-5b",
+        "task": "video",
+        "notebook": "colab-wan-video.ipynb",
+        "sourceIds": [
+          "wan22",
+          "wanDiffusers"
+        ],
+        "checkpoint": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+        "setup": "pip install diffusers==0.36.0 transformers==4.57.1 accelerate==1.11.0 sentencepiece safetensors",
+        "run": "mode='wan22'; 704×480, 49 frames, 24 FPS, 30 passos.",
+        "configs": [
+          {
+            "gpus": [
+              "l4"
+            ],
+            "precision": "BF16",
+            "quality": "704×480; 49 frames",
+            "notes": "24 GB nominal no limite do requisito publicado; offload, RAM alta.",
+            "evidence": "estimate"
+          },
+          {
+            "gpus": [
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16",
+            "quality": "704×480; 49 frames",
+            "notes": "Aumente depois para 720p; notebook ainda não mede.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Esta receita gera por texto; image-to-video está documentado pelo fabricante, não implementado aqui.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "wan-2-2-t2v-a14b-video",
+        "modelId": "wan-2-2-t2v-a14b",
+        "task": "video",
+        "notebook": null,
+        "sourceIds": [
+          "wan22"
+        ],
+        "checkpoint": "Wan-AI/Wan2.2-T2V-A14B",
+        "setup": "Instale o repositório Wan2.2 e baixe o checkpoint específico.",
+        "run": "Execute generate.py com --task e --ckpt_dir da variante oficial; use offload conforme README.",
+        "configs": [
+          {
+            "gpus": [
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16",
+            "quality": "480p ou 720p; batch 1",
+            "notes": "80 GB na receita single-GPU oficial; RAM e arquitetura continuam relevantes.",
+            "evidence": "vendor"
+          }
+        ],
+        "notes": "Não presumir viabilidade T4.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "wan-2-2-i2v-a14b-video",
+        "modelId": "wan-2-2-i2v-a14b",
+        "task": "video",
+        "notebook": null,
+        "sourceIds": [
+          "wan22"
+        ],
+        "checkpoint": "Wan-AI/Wan2.2-I2V-A14B",
+        "setup": "Instale o repositório Wan2.2 e baixe o checkpoint específico.",
+        "run": "Execute generate.py com --task e --ckpt_dir da variante oficial; use offload conforme README.",
+        "configs": [
+          {
+            "gpus": [
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16",
+            "quality": "480p ou 720p; batch 1",
+            "notes": "80 GB na receita single-GPU oficial; RAM e arquitetura continuam relevantes.",
+            "evidence": "vendor"
+          }
+        ],
+        "notes": "Não presumir viabilidade T4.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "cogvideox-2b-video",
+        "modelId": "cogvideox-2b",
+        "task": "video",
+        "notebook": null,
+        "sourceIds": [
+          "cogDiffusers"
+        ],
+        "checkpoint": "THUDM/CogVideoX-2b",
+        "setup": "Instale Diffusers e dependências; siga exemplo do checkpoint.",
+        "run": "Use CogVideoXPipeline, enable_model_cpu_offload, VAE tiling/slicing; 49 frames a 8 FPS.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "FP16",
+            "quality": "720×480; 49 frames (referência)",
+            "notes": "Reduza frames ou use receita quantizada se OOM; T4 é tentativa, VAE decode pode exceder memória.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "VRAM depende do pipeline e da decodificação VAE; não extrapolar.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "cogvideox-5b-video",
+        "modelId": "cogvideox-5b",
+        "task": "video",
+        "notebook": null,
+        "sourceIds": [
+          "cogDiffusers"
+        ],
+        "checkpoint": "THUDM/CogVideoX-5b",
+        "setup": "Instale Diffusers e dependências; siga exemplo do checkpoint.",
+        "run": "Use CogVideoXPipeline, enable_model_cpu_offload, VAE tiling/slicing; 49 frames a 8 FPS.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16",
+            "quality": "720×480; 49 frames (referência)",
+            "notes": "Reduza frames ou use receita quantizada se OOM; T4 é tentativa, VAE decode pode exceder memória.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "VRAM depende do pipeline e da decodificação VAE; não extrapolar.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "hunyuanvideo-1-5-video",
+        "modelId": "hunyuanvideo-1-5",
+        "task": "video",
+        "notebook": null,
+        "sourceIds": [
+          "hyVideo15"
+        ],
+        "checkpoint": "tencent/HunyuanVideo-1.5",
+        "setup": "Siga a instalação específica do repositório oficial.",
+        "run": "Execute o exemplo de inferência correspondente à variante; comece com um clipe curto e batch 1.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16 quando suportado",
+            "quality": "Clipes curtos; resolução do exemplo oficial",
+            "notes": "Depende de offload, kernels e pesos; orientação, não teste.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Não usar configuração de outra versão ou considerar 4K nativo por upscale.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "hunyuanvideo-1-video",
+        "modelId": "hunyuanvideo-1",
+        "task": "video",
+        "notebook": null,
+        "sourceIds": [
+          "hyVideo"
+        ],
+        "checkpoint": "tencent/HunyuanVideo",
+        "setup": "Siga a instalação específica do repositório oficial.",
+        "run": "Execute o exemplo de inferência correspondente à variante; comece com um clipe curto e batch 1.",
+        "configs": [
+          {
+            "gpus": [
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16 quando suportado",
+            "quality": "Clipes curtos; resolução do exemplo oficial",
+            "notes": "Depende de offload, kernels e pesos; orientação, não teste.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Não usar configuração de outra versão ou considerar 4K nativo por upscale.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "ltx-2-5-fast-video",
+        "modelId": "ltx-2-5-fast",
+        "task": "video",
+        "notebook": null,
+        "sourceIds": [
+          "ltx25"
+        ],
+        "checkpoint": "Consultar versão oficial LTX 2.5 Fast",
+        "setup": "Siga a instalação específica do repositório oficial.",
+        "run": "Execute o exemplo de inferência correspondente à variante; comece com um clipe curto e batch 1.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16 quando suportado",
+            "quality": "Clipes curtos; resolução do exemplo oficial",
+            "notes": "Depende de offload, kernels e pesos; orientação, não teste.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Não usar configuração de outra versão ou considerar 4K nativo por upscale.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "ltx-video-0-9-8-2b-distilled-video",
+        "modelId": "ltx-video-0-9-8-2b-distilled",
+        "task": "video",
+        "notebook": null,
+        "sourceIds": [
+          "ltxLegacy"
+        ],
+        "checkpoint": "LTX-Video 0.9.8 2B Distilled",
+        "setup": "Siga a instalação específica do repositório oficial.",
+        "run": "Execute o exemplo de inferência correspondente à variante; comece com um clipe curto e batch 1.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16 quando suportado",
+            "quality": "Clipes curtos; resolução do exemplo oficial",
+            "notes": "Depende de offload, kernels e pesos; orientação, não teste.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Não usar configuração de outra versão ou considerar 4K nativo por upscale.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "ltx-video-0-9-8-13b-distilled-video",
+        "modelId": "ltx-video-0-9-8-13b-distilled",
+        "task": "video",
+        "notebook": null,
+        "sourceIds": [
+          "ltxLegacy"
+        ],
+        "checkpoint": "LTX-Video 0.9.8 13B Distilled",
+        "setup": "Siga a instalação específica do repositório oficial.",
+        "run": "Execute o exemplo de inferência correspondente à variante; comece com um clipe curto e batch 1.",
+        "configs": [
+          {
+            "gpus": [
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16 quando suportado",
+            "quality": "Clipes curtos; resolução do exemplo oficial",
+            "notes": "Depende de offload, kernels e pesos; orientação, não teste.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Não usar configuração de outra versão ou considerar 4K nativo por upscale.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "mochi-1-preview-video",
+        "modelId": "mochi-1-preview",
+        "task": "video",
+        "notebook": null,
+        "sourceIds": [
+          "mochi"
+        ],
+        "checkpoint": "genmo/mochi-1-preview",
+        "setup": "Siga a instalação específica do repositório oficial.",
+        "run": "Execute o exemplo de inferência correspondente à variante; comece com um clipe curto e batch 1.",
+        "configs": [
+          {
+            "gpus": [
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16 quando suportado",
+            "quality": "Clipes curtos; resolução do exemplo oficial",
+            "notes": "Depende de offload, kernels e pesos; orientação, não teste.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Não usar configuração de outra versão ou considerar 4K nativo por upscale.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "kokoro-82m-tts",
+        "modelId": "kokoro-82m",
+        "task": "tts",
+        "notebook": "colab-kokoro-voice.ipynb",
+        "sourceIds": [
+          "kokoro",
+          "kokoroVoices"
+        ],
+        "checkpoint": "hexgrad/Kokoro-82M",
+        "setup": "pip install kokoro==0.9.4 soundfile; apt-get install espeak-ng",
+        "run": "lang_code='p'; voice='pf_dora'; speed=1.0",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "Padrão do pipeline",
+            "quality": "24 kHz; voz pronta; texto curto",
+            "notes": "Também possível em CPU; GPU não obrigatória para o modelo.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Vozes pt-BR prontas; não clona voz.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "qwen3-tts-0-6b-base-clone",
+        "modelId": "qwen3-tts-0-6b-base",
+        "task": "clone",
+        "notebook": "colab-qwen3-tts.ipynb",
+        "sourceIds": [
+          "qwenTTS"
+        ],
+        "checkpoint": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+        "setup": "pip install qwen-tts==0.1.1 soundfile; apt-get install sox",
+        "run": "mode=\"clone\"; size=\"0.6B\"; language=\"Portuguese\"; envie áudio autorizado e transcrição exata.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "v100"
+            ],
+            "precision": "FP16 / SDPA",
+            "quality": "Batch 1; frase curta",
+            "notes": "Experimental, não usar FlashAttention-2 na T4.",
+            "evidence": "estimate"
+          },
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16 / SDPA",
+            "quality": "Batch 1; frase curta",
+            "notes": "Use referência autorizada apenas no modo Base.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Português genérico; não equivale a sotaque brasileiro garantido.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "qwen3-tts-0-6b-customvoice-tts",
+        "modelId": "qwen3-tts-0-6b-customvoice",
+        "task": "tts",
+        "notebook": "colab-qwen3-tts.ipynb",
+        "sourceIds": [
+          "qwenTTS"
+        ],
+        "checkpoint": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+        "setup": "pip install qwen-tts==0.1.1 soundfile; apt-get install sox",
+        "run": "mode=\"custom\"; size=\"0.6B\"; language=\"Portuguese\"; configure texto e voz/instrução.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "v100"
+            ],
+            "precision": "FP16 / SDPA",
+            "quality": "Batch 1; frase curta",
+            "notes": "Experimental, não usar FlashAttention-2 na T4.",
+            "evidence": "estimate"
+          },
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16 / SDPA",
+            "quality": "Batch 1; frase curta",
+            "notes": "Use referência autorizada apenas no modo Base.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Português genérico; não equivale a sotaque brasileiro garantido.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "qwen3-tts-1-7b-base-clone",
+        "modelId": "qwen3-tts-1-7b-base",
+        "task": "clone",
+        "notebook": "colab-qwen3-tts.ipynb",
+        "sourceIds": [
+          "qwenTTS"
+        ],
+        "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "setup": "pip install qwen-tts==0.1.1 soundfile; apt-get install sox",
+        "run": "mode=\"clone\"; size=\"1.7B\"; language=\"Portuguese\"; envie áudio autorizado e transcrição exata.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "v100"
+            ],
+            "precision": "FP16 / SDPA",
+            "quality": "Batch 1; frase curta",
+            "notes": "Experimental, não usar FlashAttention-2 na T4.",
+            "evidence": "estimate"
+          },
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16 / SDPA",
+            "quality": "Batch 1; frase curta",
+            "notes": "Use referência autorizada apenas no modo Base.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Português genérico; não equivale a sotaque brasileiro garantido.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "qwen3-tts-1-7b-customvoice-tts",
+        "modelId": "qwen3-tts-1-7b-customvoice",
+        "task": "tts",
+        "notebook": "colab-qwen3-tts.ipynb",
+        "sourceIds": [
+          "qwenTTS"
+        ],
+        "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+        "setup": "pip install qwen-tts==0.1.1 soundfile; apt-get install sox",
+        "run": "mode=\"custom\"; size=\"1.7B\"; language=\"Portuguese\"; configure texto e voz/instrução.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "v100"
+            ],
+            "precision": "FP16 / SDPA",
+            "quality": "Batch 1; frase curta",
+            "notes": "Experimental, não usar FlashAttention-2 na T4.",
+            "evidence": "estimate"
+          },
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16 / SDPA",
+            "quality": "Batch 1; frase curta",
+            "notes": "Use referência autorizada apenas no modo Base.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Português genérico; não equivale a sotaque brasileiro garantido.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "qwen3-tts-1-7b-voicedesign-tts",
+        "modelId": "qwen3-tts-1-7b-voicedesign",
+        "task": "tts",
+        "notebook": "colab-qwen3-tts.ipynb",
+        "sourceIds": [
+          "qwenTTS"
+        ],
+        "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "setup": "pip install qwen-tts==0.1.1 soundfile; apt-get install sox",
+        "run": "mode=\"design\"; size=\"1.7B\"; language=\"Portuguese\"; configure texto e voz/instrução.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "v100"
+            ],
+            "precision": "FP16 / SDPA",
+            "quality": "Batch 1; frase curta",
+            "notes": "Experimental, não usar FlashAttention-2 na T4.",
+            "evidence": "estimate"
+          },
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16 / SDPA",
+            "quality": "Batch 1; frase curta",
+            "notes": "Use referência autorizada apenas no modo Base.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Português genérico; não equivale a sotaque brasileiro garantido.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "chatterbox-multilingual-v3-tts",
+        "modelId": "chatterbox-multilingual-v3",
+        "task": "tts",
+        "notebook": null,
+        "sourceIds": [
+          "chatterboxReadme"
+        ],
+        "checkpoint": "Checkpoint oficial Chatterbox",
+        "setup": "Instale conforme README, verificando versão de torch/torchaudio.",
+        "run": "Use exemplo Python do checkpoint; amostra de voz autorizada se necessário.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "Padrão do runtime",
+            "quality": "Batch 1; frase curta",
+            "notes": "Perfil existente estimado; dependências podem exigir runtime específico.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Chatterbox Turbo é inglês; F5-TTS tem licença de pesos não comercial e idioma depende do checkpoint.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "chatterbox-turbo-tts",
+        "modelId": "chatterbox-turbo",
+        "task": "tts",
+        "notebook": null,
+        "sourceIds": [
+          "chatterboxReadme"
+        ],
+        "checkpoint": "Checkpoint oficial Chatterbox",
+        "setup": "Instale conforme README, verificando versão de torch/torchaudio.",
+        "run": "Use exemplo Python do checkpoint; amostra de voz autorizada se necessário.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "Padrão do runtime",
+            "quality": "Batch 1; frase curta",
+            "notes": "Perfil existente estimado; dependências podem exigir runtime específico.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Chatterbox Turbo é inglês; F5-TTS tem licença de pesos não comercial e idioma depende do checkpoint.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "f5-tts-base-clone",
+        "modelId": "f5-tts-base",
+        "task": "clone",
+        "notebook": null,
+        "sourceIds": [
+          "f5TTS"
+        ],
+        "checkpoint": "SWivid/F5-TTS",
+        "setup": "Instale conforme README, verificando versão de torch/torchaudio.",
+        "run": "Use exemplo Python do checkpoint; amostra de voz autorizada se necessário.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "Padrão do runtime",
+            "quality": "Batch 1; frase curta",
+            "notes": "Perfil existente estimado; dependências podem exigir runtime específico.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Chatterbox Turbo é inglês; F5-TTS tem licença de pesos não comercial e idioma depende do checkpoint.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "whisper-tiny-transcribe",
+        "modelId": "whisper-tiny",
+        "task": "transcribe",
+        "notebook": "colab-whisper-benchmark.ipynb",
+        "sourceIds": [
+          "whisper",
+          "whisperTokenizer"
+        ],
+        "checkpoint": "whisper-tiny",
+        "setup": "pip install openai-whisper==20250625; FFmpeg disponível",
+        "run": "model_name=\"tiny\"; language=\"pt\"; envie áudio.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "FP16",
+            "quality": "Batch 1; VRAM de referência 1 GB",
+            "notes": "Fornecedor documenta VRAM da implementação; velocidade Colab ainda N/D.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Turbo não traduz para inglês; o notebook é de transcrição.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "whisper-base-transcribe",
+        "modelId": "whisper-base",
+        "task": "transcribe",
+        "notebook": "colab-whisper-benchmark.ipynb",
+        "sourceIds": [
+          "whisper",
+          "whisperTokenizer"
+        ],
+        "checkpoint": "whisper-base",
+        "setup": "pip install openai-whisper==20250625; FFmpeg disponível",
+        "run": "model_name=\"base\"; language=\"pt\"; envie áudio.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "FP16",
+            "quality": "Batch 1; VRAM de referência 1 GB",
+            "notes": "Fornecedor documenta VRAM da implementação; velocidade Colab ainda N/D.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Turbo não traduz para inglês; o notebook é de transcrição.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "whisper-small-transcribe",
+        "modelId": "whisper-small",
+        "task": "transcribe",
+        "notebook": "colab-whisper-benchmark.ipynb",
+        "sourceIds": [
+          "whisper",
+          "whisperTokenizer"
+        ],
+        "checkpoint": "whisper-small",
+        "setup": "pip install openai-whisper==20250625; FFmpeg disponível",
+        "run": "model_name=\"small\"; language=\"pt\"; envie áudio.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "FP16",
+            "quality": "Batch 1; VRAM de referência 2 GB",
+            "notes": "Fornecedor documenta VRAM da implementação; velocidade Colab ainda N/D.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Turbo não traduz para inglês; o notebook é de transcrição.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "whisper-medium-transcribe",
+        "modelId": "whisper-medium",
+        "task": "transcribe",
+        "notebook": "colab-whisper-benchmark.ipynb",
+        "sourceIds": [
+          "whisper",
+          "whisperTokenizer"
+        ],
+        "checkpoint": "whisper-medium",
+        "setup": "pip install openai-whisper==20250625; FFmpeg disponível",
+        "run": "model_name=\"medium\"; language=\"pt\"; envie áudio.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "FP16",
+            "quality": "Batch 1; VRAM de referência 5 GB",
+            "notes": "Fornecedor documenta VRAM da implementação; velocidade Colab ainda N/D.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Turbo não traduz para inglês; o notebook é de transcrição.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "whisper-large-v3-transcribe",
+        "modelId": "whisper-large-v3",
+        "task": "transcribe",
+        "notebook": "colab-whisper-benchmark.ipynb",
+        "sourceIds": [
+          "whisper",
+          "whisperTokenizer"
+        ],
+        "checkpoint": "whisper-large-v3",
+        "setup": "pip install openai-whisper==20250625; FFmpeg disponível",
+        "run": "model_name=\"large-v3\"; language=\"pt\"; envie áudio.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "FP16",
+            "quality": "Batch 1; VRAM de referência 10 GB",
+            "notes": "Fornecedor documenta VRAM da implementação; velocidade Colab ainda N/D.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Turbo não traduz para inglês; o notebook é de transcrição.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "whisper-turbo-transcribe",
+        "modelId": "whisper-turbo",
+        "task": "transcribe",
+        "notebook": "colab-whisper-benchmark.ipynb",
+        "sourceIds": [
+          "whisper",
+          "whisperTokenizer"
+        ],
+        "checkpoint": "whisper-turbo",
+        "setup": "pip install openai-whisper==20250625; FFmpeg disponível",
+        "run": "model_name=\"turbo\"; language=\"pt\"; envie áudio.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "FP16",
+            "quality": "Batch 1; VRAM de referência 6 GB",
+            "notes": "Fornecedor documenta VRAM da implementação; velocidade Colab ainda N/D.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Turbo não traduz para inglês; o notebook é de transcrição.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "ace-step-1-5-turbo-music",
+        "modelId": "ace-step-1-5-turbo",
+        "task": "music",
+        "notebook": "colab-ace-step-music.ipynb",
+        "sourceIds": [
+          "aceInstall",
+          "aceInference"
+        ],
+        "checkpoint": "acestep-v15-turbo",
+        "setup": "git clone https://github.com/ACE-Music/ACE-Step-1.5; uv sync; uv run acestep-download",
+        "run": "mode='text2music'; 30 s; 8 passos; batch 1; thinking=False.",
+        "configs": [
+          {
+            "gpus": [
+              "t4"
+            ],
+            "precision": "dtype automático do runtime",
+            "quality": "30 s; batch 1; 8 passos; sem LM",
+            "notes": "Offload CPU; Turing exige teste de dtype e dependências.",
+            "evidence": "estimate"
+          },
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "dtype automático do runtime",
+            "quality": "30 s; batch 1; 8 passos; sem LM",
+            "notes": "Para maior duração/LM, seguir tabela oficial de VRAM.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Cover muda estilo; repaint regenera trecho. Não promete preservar perfeitamente conteúdo externo.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "ace-step-1-5-turbo-musicEdit",
+        "modelId": "ace-step-1-5-turbo",
+        "task": "musicEdit",
+        "notebook": "colab-ace-step-music.ipynb",
+        "sourceIds": [
+          "aceInstall",
+          "aceInference"
+        ],
+        "checkpoint": "acestep-v15-turbo",
+        "setup": "git clone https://github.com/ACE-Music/ACE-Step-1.5; uv sync; uv run acestep-download",
+        "run": "mode='cover' ou 'repaint'; envie áudio autorizado; intervalo inicial 5–10 s.",
+        "configs": [
+          {
+            "gpus": [
+              "t4"
+            ],
+            "precision": "dtype automático do runtime",
+            "quality": "30 s; batch 1; 8 passos; sem LM",
+            "notes": "Offload CPU; Turing exige teste de dtype e dependências.",
+            "evidence": "estimate"
+          },
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "dtype automático do runtime",
+            "quality": "30 s; batch 1; 8 passos; sem LM",
+            "notes": "Para maior duração/LM, seguir tabela oficial de VRAM.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Cover muda estilo; repaint regenera trecho. Não promete preservar perfeitamente conteúdo externo.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "ace-step-1-5-xl-turbo-music",
+        "modelId": "ace-step-1-5-xl-turbo",
+        "task": "music",
+        "notebook": null,
+        "sourceIds": [
+          "aceInstall",
+          "aceInference"
+        ],
+        "checkpoint": "acestep-v15-xl-turbo",
+        "setup": "Instale ACE-Step 1.5 em uv; baixe checkpoint da variante.",
+        "run": "Inicialize AceStepHandler com config_path do checkpoint; configure batch 1; consulte a matriz de tarefas e passos.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "dtype do runtime",
+            "quality": "30 s; batch 1; turbo 8 passos / base 64",
+            "notes": "20 GB recomendado no catálogo; offload; não presumir XL em T4.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Versões XL não fazem parte do notebook Turbo.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "ace-step-1-5-xl-base-music",
+        "modelId": "ace-step-1-5-xl-base",
+        "task": "music",
+        "notebook": null,
+        "sourceIds": [
+          "aceInstall",
+          "aceInference"
+        ],
+        "checkpoint": "acestep-v15-xl-base",
+        "setup": "Instale ACE-Step 1.5 em uv; baixe checkpoint da variante.",
+        "run": "Inicialize AceStepHandler com config_path do checkpoint; configure batch 1; consulte a matriz de tarefas e passos.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "dtype do runtime",
+            "quality": "30 s; batch 1; turbo 8 passos / base 64",
+            "notes": "20 GB recomendado no catálogo; offload; não presumir XL em T4.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Versões XL não fazem parte do notebook Turbo.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "ace-step-1-5-xl-sft-music",
+        "modelId": "ace-step-1-5-xl-sft",
+        "task": "music",
+        "notebook": null,
+        "sourceIds": [
+          "aceInstall",
+          "aceInference"
+        ],
+        "checkpoint": "acestep-v15-xl-sft",
+        "setup": "Instale ACE-Step 1.5 em uv; baixe checkpoint da variante.",
+        "run": "Inicialize AceStepHandler com config_path do checkpoint; configure batch 1; consulte a matriz de tarefas e passos.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "dtype do runtime",
+            "quality": "30 s; batch 1; turbo 8 passos / base 64",
+            "notes": "20 GB recomendado no catálogo; offload; não presumir XL em T4.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Versões XL não fazem parte do notebook Turbo.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "musicgen-small-music",
+        "modelId": "musicgen-small",
+        "task": "music",
+        "notebook": "colab-musicgen-benchmark.ipynb",
+        "sourceIds": [
+          "musicgenDocs",
+          "musicgenCard"
+        ],
+        "checkpoint": "facebook/musicgen-small",
+        "setup": "pip install transformers==4.46.2 sentencepiece==0.2.0",
+        "run": "model_id=\"facebook/musicgen-small\"; duration=8",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "FP16",
+            "quality": "8 s; 32 kHz; batch 1",
+            "notes": "Geração instrumental; aumentar duração até ~29 s por chamada.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Pesos CC BY-NC 4.0; não comercial.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "musicgen-stereo-small-music",
+        "modelId": "musicgen-stereo-small",
+        "task": "music",
+        "notebook": "colab-musicgen-benchmark.ipynb",
+        "sourceIds": [
+          "musicgenDocs",
+          "musicgenCard"
+        ],
+        "checkpoint": "facebook/musicgen-stereo-small",
+        "setup": "pip install transformers==4.46.2 sentencepiece==0.2.0",
+        "run": "model_id=\"facebook/musicgen-stereo-small\"; duration=8",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "FP16",
+            "quality": "8 s; 32 kHz; batch 1",
+            "notes": "Geração instrumental; aumentar duração até ~29 s por chamada.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Pesos CC BY-NC 4.0; não comercial.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "musicgen-medium-music",
+        "modelId": "musicgen-medium",
+        "task": "music",
+        "notebook": null,
+        "sourceIds": [
+          "musicgenDocs",
+          "musicgenCard"
+        ],
+        "checkpoint": "facebook/musicgen-medium",
+        "setup": "Use AudioCraft ou Transformers conforme model card (melody/style precisam do pipeline específico).",
+        "run": "Execute o exemplo de geração por prompt ou áudio de referência; 8 s inicialmente.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "FP16 quando compatível",
+            "quality": "8 s; batch 1",
+            "notes": "Verifique encoders, duração e memória.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Pesos não comerciais; não use a receita Small sem adaptar condicionamento.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "musicgen-large-music",
+        "modelId": "musicgen-large",
+        "task": "music",
+        "notebook": null,
+        "sourceIds": [
+          "musicgenDocs",
+          "musicgenCard"
+        ],
+        "checkpoint": "facebook/musicgen-large",
+        "setup": "Use AudioCraft ou Transformers conforme model card (melody/style precisam do pipeline específico).",
+        "run": "Execute o exemplo de geração por prompt ou áudio de referência; 8 s inicialmente.",
+        "configs": [
+          {
+            "gpus": [
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "FP16 quando compatível",
+            "quality": "8 s; batch 1",
+            "notes": "Verifique encoders, duração e memória.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Pesos não comerciais; não use a receita Small sem adaptar condicionamento.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "musicgen-melody-music",
+        "modelId": "musicgen-melody",
+        "task": "music",
+        "notebook": null,
+        "sourceIds": [
+          "musicgenDocs",
+          "musicgenCard"
+        ],
+        "checkpoint": "facebook/musicgen-melody",
+        "setup": "Use AudioCraft ou Transformers conforme model card (melody/style precisam do pipeline específico).",
+        "run": "Execute o exemplo de geração por prompt ou áudio de referência; 8 s inicialmente.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "FP16 quando compatível",
+            "quality": "8 s; batch 1",
+            "notes": "Verifique encoders, duração e memória.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Pesos não comerciais; não use a receita Small sem adaptar condicionamento.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "musicgen-stereo-medium-music",
+        "modelId": "musicgen-stereo-medium",
+        "task": "music",
+        "notebook": null,
+        "sourceIds": [
+          "musicgenDocs",
+          "musicgenCard"
+        ],
+        "checkpoint": "facebook/musicgen-stereo-medium",
+        "setup": "Use AudioCraft ou Transformers conforme model card (melody/style precisam do pipeline específico).",
+        "run": "Execute o exemplo de geração por prompt ou áudio de referência; 8 s inicialmente.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "FP16 quando compatível",
+            "quality": "8 s; batch 1",
+            "notes": "Verifique encoders, duração e memória.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Pesos não comerciais; não use a receita Small sem adaptar condicionamento.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "musicgen-stereo-large-music",
+        "modelId": "musicgen-stereo-large",
+        "task": "music",
+        "notebook": null,
+        "sourceIds": [
+          "musicgenDocs",
+          "musicgenCard"
+        ],
+        "checkpoint": "facebook/musicgen-stereo-large",
+        "setup": "Use AudioCraft ou Transformers conforme model card (melody/style precisam do pipeline específico).",
+        "run": "Execute o exemplo de geração por prompt ou áudio de referência; 8 s inicialmente.",
+        "configs": [
+          {
+            "gpus": [
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "FP16 quando compatível",
+            "quality": "8 s; batch 1",
+            "notes": "Verifique encoders, duração e memória.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Pesos não comerciais; não use a receita Small sem adaptar condicionamento.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "musicgen-stereo-melody-music",
+        "modelId": "musicgen-stereo-melody",
+        "task": "music",
+        "notebook": null,
+        "sourceIds": [
+          "musicgenDocs",
+          "musicgenCard"
+        ],
+        "checkpoint": "facebook/musicgen-stereo-melody",
+        "setup": "Use AudioCraft ou Transformers conforme model card (melody/style precisam do pipeline específico).",
+        "run": "Execute o exemplo de geração por prompt ou áudio de referência; 8 s inicialmente.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "FP16 quando compatível",
+            "quality": "8 s; batch 1",
+            "notes": "Verifique encoders, duração e memória.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Pesos não comerciais; não use a receita Small sem adaptar condicionamento.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "musicgen-stereo-melody-large-music",
+        "modelId": "musicgen-stereo-melody-large",
+        "task": "music",
+        "notebook": null,
+        "sourceIds": [
+          "musicgenDocs",
+          "musicgenCard"
+        ],
+        "checkpoint": "facebook/musicgen-stereo-melody-large",
+        "setup": "Use AudioCraft ou Transformers conforme model card (melody/style precisam do pipeline específico).",
+        "run": "Execute o exemplo de geração por prompt ou áudio de referência; 8 s inicialmente.",
+        "configs": [
+          {
+            "gpus": [
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "FP16 quando compatível",
+            "quality": "8 s; batch 1",
+            "notes": "Verifique encoders, duração e memória.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Pesos não comerciais; não use a receita Small sem adaptar condicionamento.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "musicgen-style-music",
+        "modelId": "musicgen-style",
+        "task": "music",
+        "notebook": null,
+        "sourceIds": [
+          "musicgenDocs",
+          "musicgenCard"
+        ],
+        "checkpoint": "facebook/musicgen-style",
+        "setup": "Use AudioCraft ou Transformers conforme model card (melody/style precisam do pipeline específico).",
+        "run": "Execute o exemplo de geração por prompt ou áudio de referência; 8 s inicialmente.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "FP16 quando compatível",
+            "quality": "8 s; batch 1",
+            "notes": "Verifique encoders, duração e memória.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Pesos não comerciais; não use a receita Small sem adaptar condicionamento.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "htdemucs-musicEdit",
+        "modelId": "htdemucs",
+        "task": "musicEdit",
+        "notebook": "colab-demucs-music-edit.ipynb",
+        "sourceIds": [
+          "demucs"
+        ],
+        "checkpoint": "htdemucs",
+        "setup": "pip install demucs==4.0.1 soundfile; apt-get install ffmpeg",
+        "run": "model=\"htdemucs\"; envie música; ajuste gains (0 remove, 1 mantém).",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "Padrão do Demucs",
+            "quality": "segment=7 s; WAV; batch 1",
+            "notes": "Runtime legado; se memória insuficiente reduza segmento suportado. Não medido.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Separa stems e recombina com ganho; não é edição generativa. 6s é experimental.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "htdemucs-ft-musicEdit",
+        "modelId": "htdemucs-ft",
+        "task": "musicEdit",
+        "notebook": "colab-demucs-music-edit.ipynb",
+        "sourceIds": [
+          "demucs"
+        ],
+        "checkpoint": "htdemucs_ft",
+        "setup": "pip install demucs==4.0.1 soundfile; apt-get install ffmpeg",
+        "run": "model=\"htdemucs_ft\"; envie música; ajuste gains (0 remove, 1 mantém).",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "Padrão do Demucs",
+            "quality": "segment=7 s; WAV; batch 1",
+            "notes": "Runtime legado; se memória insuficiente reduza segmento suportado. Não medido.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Separa stems e recombina com ganho; não é edição generativa. 6s é experimental.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "htdemucs-6s-musicEdit",
+        "modelId": "htdemucs-6s",
+        "task": "musicEdit",
+        "notebook": "colab-demucs-music-edit.ipynb",
+        "sourceIds": [
+          "demucs"
+        ],
+        "checkpoint": "htdemucs_6s",
+        "setup": "pip install demucs==4.0.1 soundfile; apt-get install ffmpeg",
+        "run": "model=\"htdemucs_6s\"; envie música; ajuste gains (0 remove, 1 mantém).",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "Padrão do Demucs",
+            "quality": "segment=7 s; WAV; batch 1",
+            "notes": "Runtime legado; se memória insuficiente reduza segmento suportado. Não medido.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Separa stems e recombina com ganho; não é edição generativa. 6s é experimental.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "stable-audio-open-1-sound",
+        "modelId": "stable-audio-open-1",
+        "task": "sound",
+        "notebook": "colab-stable-audio.ipynb",
+        "sourceIds": [
+          "stableAudioOpen",
+          "stableAudioDiffusers"
+        ],
+        "checkpoint": "stabilityai/stable-audio-open-1.0",
+        "setup": "pip install diffusers==0.36.0 transformers==4.57.1 accelerate==1.11.0 sentencepiece safetensors",
+        "run": "duration=8; steps=50; prompt de efeito ou loop.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "FP16",
+            "quality": "8 s; batch 1",
+            "notes": "CPU offload; T4 experimental, aceite licença HF.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Não é modelo de músicas cantadas.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "audiogen-medium-sound",
+        "modelId": "audiogen-medium",
+        "task": "sound",
+        "notebook": null,
+        "sourceIds": [
+          "audiogenDocs"
+        ],
+        "checkpoint": "facebook/audiogen-medium",
+        "setup": "Instale AudioCraft seguindo versão recomendada no README.",
+        "run": "Use AudioGen.get_pretrained e generate com duração curta.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "Padrão AudioCraft",
+            "quality": "5 s; 16 kHz; batch 1",
+            "notes": "Memória e dependências específicas; sem teste.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Verificar licença dos pesos.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "triposr-mesh",
+        "modelId": "triposr",
+        "task": "mesh",
+        "notebook": "colab-triposr-3d.ipynb",
+        "sourceIds": [
+          "triposr"
+        ],
+        "checkpoint": "stabilityai/TripoSR",
+        "setup": "git clone https://github.com/VAST-AI-Research/TripoSR; pip install -r requirements.txt",
+        "run": "Envie uma imagem; texture=True; resolution=1024; python run.py IMAGE --output-dir output --bake-texture --texture-resolution 1024",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "Padrão do repositório",
+            "quality": "Uma imagem; textura 1024; OBJ",
+            "notes": "6 GB declarados, compilação torchmcubes e CUDA precisam combinar.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Não garante topologia para impressão 3D.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "stable-fast-3d-mesh",
+        "modelId": "stable-fast-3d",
+        "task": "mesh",
+        "notebook": "colab-stability-3d.ipynb",
+        "sourceIds": [
+          "sf3d"
+        ],
+        "checkpoint": "stabilityai/stable-fast-3d",
+        "setup": "Clone repositório, pip install -r requirements.txt, aceite termos HF e notebook_login.",
+        "run": "model=\"sf3d\"; envie imagem; low_vram=True no SPAR3D.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "Padrão do repositório",
+            "quality": "Uma imagem; GLB",
+            "notes": "SF3D ~6 GB; SPAR3D ~7 GB low VRAM / 10,5 GB padrão. Compilação CUDA não validada.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Aceite de licença obrigatório se gated; não presumir impressão 3D.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "spar3d-mesh",
+        "modelId": "spar3d",
+        "task": "mesh",
+        "notebook": "colab-stability-3d.ipynb",
+        "sourceIds": [
+          "spar3d"
+        ],
+        "checkpoint": "stabilityai/stable-point-aware-3d",
+        "setup": "Clone repositório, pip install -r requirements.txt, aceite termos HF e notebook_login.",
+        "run": "model=\"spar3d\"; envie imagem; low_vram=True no SPAR3D.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "Padrão do repositório",
+            "quality": "Uma imagem; GLB",
+            "notes": "SF3D ~6 GB; SPAR3D ~7 GB low VRAM / 10,5 GB padrão. Compilação CUDA não validada.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Aceite de licença obrigatório se gated; não presumir impressão 3D.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "hunyuan3d-2-mesh",
+        "modelId": "hunyuan3d-2",
+        "task": "mesh",
+        "notebook": null,
+        "sourceIds": [
+          "hunyuan2"
+        ],
+        "checkpoint": "tencent/Hunyuan3D-2",
+        "setup": "Siga instalação oficial do repositório e as versões CUDA/PyTorch exigidas.",
+        "run": "Execute o exemplo Python da variante oficial; forneça imagem ou prompt conforme checkpoint.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "Padrão da implementação",
+            "quality": "Somente geometria 6 GB",
+            "notes": "Textura + geometria 16 GB; prefira L4.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Guia de orientação; notebook dedicado ainda pendente.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "hunyuan3d-2-1-mesh",
+        "modelId": "hunyuan3d-2-1",
+        "task": "mesh",
+        "notebook": null,
+        "sourceIds": [
+          "hunyuan21"
+        ],
+        "checkpoint": "tencent/Hunyuan3D-2.1",
+        "setup": "Siga instalação oficial do repositório e as versões CUDA/PyTorch exigidas.",
+        "run": "Execute o exemplo Python da variante oficial; forneça imagem ou prompt conforme checkpoint.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "Padrão da implementação",
+            "quality": "Somente geometria 10 GB",
+            "notes": "Textura 21 GB; completo 29 GB, preferir A100/H100.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Guia de orientação; notebook dedicado ainda pendente.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "trellis-image-large-mesh",
+        "modelId": "trellis-image-large",
+        "task": "mesh",
+        "notebook": null,
+        "sourceIds": [
+          "trellis"
+        ],
+        "checkpoint": "microsoft/TRELLIS-image-large",
+        "setup": "Siga instalação oficial do repositório e as versões CUDA/PyTorch exigidas.",
+        "run": "Execute o exemplo Python da variante oficial; forneça imagem ou prompt conforme checkpoint.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "Padrão da implementação",
+            "quality": "Imagem → malha/Gaussian; 16 GB",
+            "notes": "L4 ou superior; instalação CUDA customizada.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Guia de orientação; notebook dedicado ainda pendente.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "trellis-text-xlarge-mesh",
+        "modelId": "trellis-text-xlarge",
+        "task": "mesh",
+        "notebook": null,
+        "sourceIds": [
+          "trellis"
+        ],
+        "checkpoint": "microsoft/TRELLIS-text-xlarge",
+        "setup": "Siga instalação oficial do repositório e as versões CUDA/PyTorch exigidas.",
+        "run": "Execute o exemplo Python da variante oficial; forneça imagem ou prompt conforme checkpoint.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "Padrão da implementação",
+            "quality": "Texto → 3D; 16 GB",
+            "notes": "L4 ou superior; instalação CUDA customizada.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Guia de orientação; notebook dedicado ainda pendente.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "trellis-2-4b-mesh",
+        "modelId": "trellis-2-4b",
+        "task": "mesh",
+        "notebook": null,
+        "sourceIds": [
+          "trellis2Readme"
+        ],
+        "checkpoint": "microsoft/TRELLIS.2-4B",
+        "setup": "Siga instalação oficial do repositório e as versões CUDA/PyTorch exigidas.",
+        "run": "Execute o exemplo Python da variante oficial; forneça imagem ou prompt conforme checkpoint.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "Padrão da implementação",
+            "quality": "512³ inicial; 24 GB mínimo",
+            "notes": "Fornecedor testou A100/H100; L4 no limite não validada.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Guia de orientação; notebook dedicado ainda pendente.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "triposg-1-5b-mesh",
+        "modelId": "triposg-1-5b",
+        "task": "mesh",
+        "notebook": null,
+        "sourceIds": [
+          "tripoSG"
+        ],
+        "checkpoint": "VAST-AI/TripoSG",
+        "setup": "Siga instalação oficial do repositório e as versões CUDA/PyTorch exigidas.",
+        "run": "Execute o exemplo Python da variante oficial; forneça imagem ou prompt conforme checkpoint.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "Padrão da implementação",
+            "quality": "Imagem → geometria; 8 GB",
+            "notes": "CUDA/PyTorch específicos.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Guia de orientação; notebook dedicado ainda pendente.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "instantmesh-mesh",
+        "modelId": "instantmesh",
+        "task": "mesh",
+        "notebook": null,
+        "sourceIds": [
+          "instantMesh"
+        ],
+        "checkpoint": "TencentARC/InstantMesh",
+        "setup": "Siga instalação oficial do repositório e as versões CUDA/PyTorch exigidas.",
+        "run": "python run.py configs/instant-mesh-large.yaml IMAGE",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "Padrão da implementação",
+            "quality": "Imagem → multiview → mesh",
+            "notes": "VRAM N/D; escolha L4/A100 para tentativa.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Guia de orientação; notebook dedicado ainda pendente.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "triposplat-mesh",
+        "modelId": "triposplat",
+        "task": "mesh",
+        "notebook": null,
+        "sourceIds": [
+          "tripoSplat"
+        ],
+        "checkpoint": "VAST-AI/TripoSplat",
+        "setup": "Siga instalação oficial do repositório e as versões CUDA/PyTorch exigidas.",
+        "run": "Execute o exemplo Python da variante oficial; forneça imagem ou prompt conforme checkpoint.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "Padrão da implementação",
+            "quality": "Imagem → Gaussian Splatting",
+            "notes": "VRAM N/D; não é malha de impressão.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Guia de orientação; notebook dedicado ainda pendente.",
+        "status": "official-guide-unverified"
+      }
+    ]
   }
 };
 if(typeof module!=='undefined'&&module.exports)module.exports=MULTIMODAL_CATALOG_2026;
