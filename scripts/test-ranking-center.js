@@ -108,7 +108,10 @@ assert.equal(comparisons.options.find(item => item.row.effort === 'high').qualit
 assert.equal(center.apiTariffs('muse-ember-1-1','2026-12-11').find(item=>item.id==='standard').rates.input,0);
 assert.equal(center.apiTariffs('muse-ember-1-1','2026-12-16').find(item=>item.id==='standard').rates.input,.07);
 assert.equal(center.apiTariffs('minimax-m4').length,0);
-assert.equal(center.apiTariffs('glm-5-4').length,0);
+assert.equal(center.apiTariffs('glm-5-4').find(item=>item.id==='standard').rates.input,1.4);
+assert.equal(center.apiTariffs('glm-5-4').find(item=>item.id==='standard').rates.cacheRead,.26);
+assert.equal(center.apiTariffs('glm-5-3').find(item=>item.id==='standard').rates.output,4.4);
+assert.ok(center.plans.some(p=>p.id==='opencode-go-teams'&&p.modelAccess.some(m=>m.modelId==='minimax-m4')));
 assert.ok(aa.rows.some(row=>row.modelId==='minimax-m4'&&row.score===47&&row.evidenceDate==='2026-12-11'));
 assert.ok(aa.rows.some(row=>row.modelId==='step-5'&&row.score===40));
 assert.ok(!center.access.get('hy3-tencent')?.has('go'));
