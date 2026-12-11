@@ -58,7 +58,7 @@ assert.equal(v.colabRows({gpu:'t4',query:'TRELLIS.2',fit:true}).length,0);
 assert.ok(v.colabRows({gpu:'l4',query:'TRELLIS.2'}).some(x=>x.result==='No limite de memória'));
 assert.ok(v.modelDetail(d.models.find(m=>m.id==='trellis-2-4b')).includes('geometrySeconds'));
 assert.equal(v.completeness()['3d'].counts.models.before,16);
-assert.equal(v.completeness()['3d'].counts.models.count,22);
+assert.equal(v.completeness()['3d'].counts.models.count,46);
 assert.equal(v.creditScenario({monthlyUsd:20,credits:1000,creditsPerOutput:30,outputs:10}).totalUsd,20);
 assert.equal(v.creditScenario({monthlyUsd:20,credits:1000,creditsPerOutput:30,outputs:100}).totalUsd,null);
 assert.equal(v.creditScenario({monthlyUsd:20,credits:1000,creditsPerOutput:30,outputs:100,extraCreditUsd:.01}).totalUsd,40);
@@ -112,3 +112,31 @@ assert.ok(v.tutorialDetail(tutorials.find(t=>t.modelId==='kokoro-82m'),'t4').inc
 assert.ok(v.modelDetail(d.models.find(m=>m.id==='kokoro-82m')).includes('#colab?model=kokoro-82m'));
 assert.ok(fs.readFileSync(path.join(__dirname,'../app.js'),'utf8').includes('renderColab(new URLSearchParams(queryPart))'));
 console.log('Tutoriais Colab: '+tutorials.length+' receitas, '+new Set(tutorials.map(t=>t.modelId)).size+' modelos, '+new Set(tutorials.filter(t=>t.notebook).map(t=>t.notebook)).size+' notebooks, filtros e referências OK');
+
+const threeD=d.cohorts.filter(c=>c.category==='3d');
+assert.equal(threeD.length,34);
+assert.equal(threeD.reduce((n,c)=>n+c.rows.length,0),255);
+assert.equal(new Set(d.cohorts.map(c=>c.id)).size,d.cohorts.length);
+for(const c of threeD){
+  assert.ok(c.scope&&['independent','vendor','official'].includes(d.sources[c.source].kind),c.id);
+  assert.equal(new Set(c.rows.map(r=>r.modelId)).size,c.rows.length,c.id);
+  assert.ok(['asc','desc'].includes(c.direction));
+  for(const row of c.rows)assert.ok(row.config&&row.priceUsd===null,c.id);
+}
+assert.equal(v.rank('3d-spar-gso-cd')[0].modelId,'spar3d');
+assert.equal(v.rank('3d-spar-gso-time')[0].modelId,'triposr');
+assert.equal(v.rank('3d-spar-omni-fs01')[0].modelId,'spar3d');
+assert.equal(v.rank('3d-rapidata-live-overall',{open:'yes'})[0].modelId,'trellis-2-4b');
+assert.equal(v.rank('3d-rapidata-snapshot-geometry',{open:'yes'})[0].score,1056);
+assert.ok(v.modelBenchmarks('hunyuan3d-2-1').some(x=>x.kind==='independent'));
+assert.ok(v.modelBenchmarks('hunyuan3d-2-1').some(x=>x.kind==='vendor'||x.kind==='official'));
+assert.equal(v.modelBenchmarks('pixal3d-multiview').length,0);
+assert.ok(v.modelDetail(d.models.find(m=>m.id==='trellis-2-4b')).includes('Rapidata'));
+assert.ok(v.modelDetail(d.models.find(m=>m.id==='trellis-2-4b')).includes('Avaliar a malha'));
+assert.equal(v.filterTutorials({modelId:'sam-3d-objects',gpu:'t4'}).length,0);
+assert.ok(v.filterTutorials({modelId:'pixal3d',gpu:'a100-40'}).length);
+assert.equal(v.filterTutorials({modelId:'pixal3d',gpu:'t4'}).length,0);
+const meshNb=JSON.parse(fs.readFileSync(path.join(__dirname,'../notebooks',d.meshQuality.notebook),'utf8'));
+assert.equal(meshNb.nbformat,4);
+assert.ok(meshNb.cells.filter(c=>c.cell_type==='code').every(c=>c.execution_count===null&&c.outputs.length===0));
+console.log('3D: '+threeD.length+' coortes, '+threeD.reduce((n,c)=>n+c.rows.length,0)+' resultados e avaliador de malhas OK');
