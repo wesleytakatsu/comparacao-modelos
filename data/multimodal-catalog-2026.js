@@ -9744,14 +9744,16 @@ const MULTIMODAL_CATALOG_2026 = {
       "category": "3d",
       "status": "released",
       "openWeights": true,
-      "license": null,
+      "license": "MIT (projeto; verificar termos de pesos/dependências)",
       "languages": [],
       "languageCount": null,
       "resolutions": [
         "512³ geometria",
         "1024³ geometria"
       ],
-      "formats": [],
+      "formats": [
+        "OBJ"
+      ],
       "capabilities": [
         "image-to-3d",
         "mesh"
@@ -9870,7 +9872,9 @@ const MULTIMODAL_CATALOG_2026 = {
       "languages": [],
       "languageCount": null,
       "resolutions": [],
-      "formats": [],
+      "formats": [
+        "PLY (Gaussian Splatting)"
+      ],
       "capabilities": [
         "image-to-3d",
         "mesh",
@@ -9896,7 +9900,8 @@ const MULTIMODAL_CATALOG_2026 = {
         "sam3dCard",
         "rapidata3dSnapshot"
       ],
-      "notes": "Pesos com termos SAM; setup oficial >=32 GB, não assumir T4/L4."
+      "notes": "Pesos com termos SAM; setup oficial >=32 GB, não assumir T4/L4.",
+      "released": "2025-11-19"
     },
     {
       "id": "hi3dgen",
@@ -11387,7 +11392,7 @@ const MULTIMODAL_CATALOG_2026 = {
           "score": 633,
           "ci": null,
           "priceUsd": null,
-          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live. Identificação pela família; variante do baseline não explicitada na tabela."
         }
       ]
     },
@@ -11491,7 +11496,7 @@ const MULTIMODAL_CATALOG_2026 = {
           "score": 650,
           "ci": null,
           "priceUsd": null,
-          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live. Identificação pela família; variante do baseline não explicitada na tabela."
         }
       ]
     },
@@ -11595,7 +11600,7 @@ const MULTIMODAL_CATALOG_2026 = {
           "score": 609,
           "ci": null,
           "priceUsd": null,
-          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live. Identificação pela família; variante do baseline não explicitada na tabela."
         }
       ]
     },
@@ -12733,28 +12738,28 @@ const MULTIMODAL_CATALOG_2026 = {
           "score": 0.0767,
           "ci": null,
           "priceUsd": null,
-          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "step1x-3d",
           "score": 0.0735,
           "ci": null,
           "priceUsd": null,
-          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "trellis-image-large",
           "score": 0.0769,
           "ci": null,
           "priceUsd": null,
-          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "direct3d-s2",
           "score": 0.0706,
           "ci": null,
           "priceUsd": null,
-          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "hunyuan3d-2-1",
@@ -12795,28 +12800,28 @@ const MULTIMODAL_CATALOG_2026 = {
           "score": 0.1225,
           "ci": null,
           "priceUsd": null,
-          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "step1x-3d",
           "score": 0.1183,
           "ci": null,
           "priceUsd": null,
-          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "trellis-image-large",
           "score": 0.1267,
           "ci": null,
           "priceUsd": null,
-          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "direct3d-s2",
           "score": 0.1134,
           "ci": null,
           "priceUsd": null,
-          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "hunyuan3d-2-1",
@@ -12857,28 +12862,28 @@ const MULTIMODAL_CATALOG_2026 = {
           "score": 0.2506,
           "ci": null,
           "priceUsd": null,
-          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "step1x-3d",
           "score": 0.2554,
           "ci": null,
           "priceUsd": null,
-          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "trellis-image-large",
           "score": 0.2496,
           "ci": null,
           "priceUsd": null,
-          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "direct3d-s2",
           "score": 0.2346,
           "ci": null,
           "priceUsd": null,
-          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "hunyuan3d-2-1",
@@ -12919,28 +12924,28 @@ const MULTIMODAL_CATALOG_2026 = {
           "score": 0.3129,
           "ci": null,
           "priceUsd": null,
-          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "step1x-3d",
           "score": 0.3195,
           "ci": null,
           "priceUsd": null,
-          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "trellis-image-large",
           "score": 0.3116,
           "ci": null,
           "priceUsd": null,
-          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "direct3d-s2",
           "score": 0.293,
           "ci": null,
           "priceUsd": null,
-          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "hunyuan3d-2-1",
@@ -13131,14 +13136,14 @@ const MULTIMODAL_CATALOG_2026 = {
           "score": 0.876,
           "ci": null,
           "priceUsd": null,
-          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "step1x-3d",
           "score": 0.875,
           "ci": null,
           "priceUsd": null,
-          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "hunyuan3d-2-1",
@@ -13172,7 +13177,7 @@ const MULTIMODAL_CATALOG_2026 = {
           "score": 0.748,
           "ci": null,
           "priceUsd": null,
-          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "hi3dgen",
@@ -13186,14 +13191,14 @@ const MULTIMODAL_CATALOG_2026 = {
           "score": 0.746,
           "ci": null,
           "priceUsd": null,
-          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "step1x-3d",
           "score": 0.738,
           "ci": null,
           "priceUsd": null,
-          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "hunyuan3d-2-1",
@@ -13227,7 +13232,7 @@ const MULTIMODAL_CATALOG_2026 = {
           "score": 0.47,
           "ci": null,
           "priceUsd": null,
-          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "hi3dgen",
@@ -13241,14 +13246,14 @@ const MULTIMODAL_CATALOG_2026 = {
           "score": 0.42,
           "ci": null,
           "priceUsd": null,
-          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "step1x-3d",
           "score": 0.464,
           "ci": null,
           "priceUsd": null,
-          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "hunyuan3d-2-1",
@@ -13282,7 +13287,7 @@ const MULTIMODAL_CATALOG_2026 = {
           "score": 0.414,
           "ci": null,
           "priceUsd": null,
-          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "hi3dgen",
@@ -13296,14 +13301,14 @@ const MULTIMODAL_CATALOG_2026 = {
           "score": 0.392,
           "ci": null,
           "priceUsd": null,
-          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "step1x-3d",
           "score": 0.411,
           "ci": null,
           "priceUsd": null,
-          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "hunyuan3d-2-1",
@@ -13337,14 +13342,14 @@ const MULTIMODAL_CATALOG_2026 = {
           "score": 6.4,
           "ci": null,
           "priceUsd": null,
-          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "step1x-3d",
           "score": 11.8,
           "ci": null,
           "priceUsd": null,
-          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "hunyuan3d-2-1",
@@ -13378,7 +13383,7 @@ const MULTIMODAL_CATALOG_2026 = {
           "score": 2.82,
           "ci": null,
           "priceUsd": null,
-          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "hi3dgen",
@@ -13392,14 +13397,14 @@ const MULTIMODAL_CATALOG_2026 = {
           "score": 12.2,
           "ci": null,
           "priceUsd": null,
-          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "step1x-3d",
           "score": 0.469,
           "ci": null,
           "priceUsd": null,
-          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
         },
         {
           "modelId": "hunyuan3d-2-1",
@@ -16017,7 +16022,255 @@ const MULTIMODAL_CATALOG_2026 = {
         ],
         "notes": "Guia de orientação; notebook dedicado ainda pendente.",
         "status": "official-guide-unverified"
+      },
+      {
+        "id": "pixal3d-mesh",
+        "modelId": "pixal3d",
+        "task": "mesh",
+        "notebook": null,
+        "sourceIds": [
+          "pixal3d",
+          "pixal3dCard"
+        ],
+        "checkpoint": "TencentARC/Pixal3D",
+        "setup": "Instale TRELLIS.2 primeiro; depois requirements.txt do Pixal3D, NATTEN 0.21.0 compilado para sua arquitetura e utils3d conforme README.",
+        "run": "ATTN_BACKEND=sdpa python inference.py --image input.png --output output.glb --low_vram --resolution 1024",
+        "configs": [
+          {
+            "gpus": [
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "Padrão upstream",
+            "quality": "1024³ low_vram; GLB PBR",
+            "notes": "A100/H100 candidatas; VRAM mínima desconhecida. Não declarar L4/T4 suportadas.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Main baseada em TRELLIS.2; paper usa outro backbone.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "pixal3d-multiview-mesh",
+        "modelId": "pixal3d-multiview",
+        "task": "mesh",
+        "notebook": null,
+        "sourceIds": [
+          "pixal3d"
+        ],
+        "checkpoint": "TencentARC/Pixal3D (pipeline_mv.json)",
+        "setup": "Mesmo ambiente Pixal3D; preparar views_dir com imagens, máscaras opcionais e transforms.json calibrado.",
+        "run": "ATTN_BACKEND=sdpa python inference_mv.py --views_dir input_views --output output.glb --low_vram --resolution 1024",
+        "configs": [
+          {
+            "gpus": [
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "Padrão upstream",
+            "quality": "1024³; multiview; GLB",
+            "notes": "Checkpoint separado; primeira vista canônica; custo varia com número de imagens.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Não atribuir scores de single-view ao modelo multiview.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "step1x-3d-mesh",
+        "modelId": "step1x-3d",
+        "task": "mesh",
+        "notebook": null,
+        "sourceIds": [
+          "step1x3d"
+        ],
+        "checkpoint": "stepfun-ai/Step1X-3D / Step1X-3D-Geometry-1300m + Step1X-3D-Texture",
+        "setup": "Python 3.10, CUDA 12.4, PyTorch 2.5.1; instalar extensões rasterizer, renderer e pytorch3d conforme README.",
+        "run": "Executar exemplo oficial de Step1X3DGeometryPipeline e Step1X3DTexturePipeline em sequência; exportar GLB.",
+        "configs": [
+          {
+            "gpus": [
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "Padrão upstream",
+            "quality": "50 passos, forma + textura",
+            "notes": "27 GB (normal) ou 29 GB (label) documentados; sem GPU exata/Colab.",
+            "evidence": "vendor"
+          }
+        ],
+        "notes": "Não presumir texturização completa na L4.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "step1x-3d-label-mesh",
+        "modelId": "step1x-3d-label",
+        "task": "mesh",
+        "notebook": null,
+        "sourceIds": [
+          "step1x3d"
+        ],
+        "checkpoint": "stepfun-ai/Step1X-3D / Step1X-3D-Geometry-Label-1300m + Step1X-3D-Texture",
+        "setup": "Python 3.10, CUDA 12.4, PyTorch 2.5.1; instalar extensões rasterizer, renderer e pytorch3d conforme README.",
+        "run": "Executar exemplo oficial de Step1X3DGeometryPipeline e Step1X3DTexturePipeline em sequência; exportar GLB.",
+        "configs": [
+          {
+            "gpus": [
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "Padrão upstream",
+            "quality": "50 passos, forma + textura",
+            "notes": "27 GB (normal) ou 29 GB (label) documentados; sem GPU exata/Colab.",
+            "evidence": "vendor"
+          }
+        ],
+        "notes": "Não presumir texturização completa na L4.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "direct3d-s2-mesh",
+        "modelId": "direct3d-s2",
+        "task": "mesh",
+        "notebook": null,
+        "sourceIds": [
+          "direct3ds2"
+        ],
+        "checkpoint": "wushuang98/Direct3D-S2 / direct3d-s2-v-1-1",
+        "setup": "Instale torchsparse, dependências e pip install -e . no repositório oficial.",
+        "run": "from direct3d_s2.pipeline import Direct3DS2Pipeline\npipe=Direct3DS2Pipeline.from_pretrained('wushuang98/Direct3D-S2',subfolder='direct3d-s2-v-1-1').to('cuda:0')\nmesh=pipe('input.png',sdf_resolution=512,remove_interior=True,remesh=False)['mesh']\nmesh.export('output.obj')",
+        "configs": [
+          {
+            "gpus": [
+              "t4"
+            ],
+            "precision": "Padrão upstream",
+            "quality": "512³; OBJ",
+            "notes": "10 GB declarados; Turing/kernel não verificado, qualidade inferior.",
+            "evidence": "estimate"
+          },
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "Padrão upstream",
+            "quality": "1024³; OBJ",
+            "notes": "24 GB aprox.; L4 no limite, A100/H100 preferíveis.",
+            "evidence": "vendor"
+          }
+        ],
+        "notes": "Mude sdf_resolution para 1024 na GPU apropriada; remesh=True reduz triângulos conforme upstream.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "direct3d-v3-mesh",
+        "modelId": "direct3d-v3",
+        "task": "mesh",
+        "notebook": null,
+        "sourceIds": [
+          "direct3dv3"
+        ],
+        "checkpoint": "Direct3D-V3 + VecShape",
+        "setup": "Siga README para dependências, checkpoints e versões CUDA.",
+        "run": "python infer.py --image input.png --no-enhance",
+        "configs": [
+          {
+            "gpus": [
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "Padrão upstream",
+            "quality": "512/1024³; GLB; geometria",
+            "notes": "VRAM desconhecida; candidato experimental, não medido.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Sem --no-enhance, Qwen-Image-2.1-Turbo tem licença de pesquisa própria; texturizador não liberado no README.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "sam-3d-objects-mesh",
+        "modelId": "sam-3d-objects",
+        "task": "mesh",
+        "notebook": null,
+        "sourceIds": [
+          "sam3d",
+          "sam3dSetup"
+        ],
+        "checkpoint": "facebook/sam-3d-objects",
+        "setup": "Siga doc/setup.md; aceite termos dos pesos HF; prepare imagem e máscara do objeto.",
+        "run": "Execute demo.py ou notebook oficial; output['gs'].save_ply('splat.ply').",
+        "configs": [
+          {
+            "gpus": [
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "Padrão upstream",
+            "quality": "Objeto com máscara; PLY splat",
+            "notes": "Mínimo oficial 32 GB; A100/H100 candidatas, não Colab.",
+            "evidence": "vendor"
+          }
+        ],
+        "notes": "PLY de Gaussian Splatting não é malha triangular para impressão.",
+        "status": "official-guide-unverified"
       }
+    ]
+  },
+  "meshQuality": {
+    "notebookRef": "a106171a7f0dd57824a2378ffc1a8aac772e5c53",
+    "notebook": "colab-mesh-quality.ipynb",
+    "status": "notebook-unverified",
+    "metrics": [
+      [
+        "Elo",
+        "Preferência humana relativa, não percentual",
+        "desc"
+      ],
+      [
+        "Chamfer Distance",
+        "Distância bidirecional entre superfícies amostradas",
+        "asc"
+      ],
+      [
+        "F-score",
+        "Precisão/recall de pontos a um limiar explícito",
+        "desc"
+      ],
+      [
+        "PSNR",
+        "Fidelidade de renderização em dB",
+        "desc"
+      ],
+      [
+        "SSIM",
+        "Similaridade estrutural da imagem renderizada",
+        "desc"
+      ],
+      [
+        "LPIPS",
+        "Distância perceptual entre renderizações",
+        "asc"
+      ],
+      [
+        "ULIP / Uni3D / CLIP",
+        "Alinhamento semântico; não certifica topologia",
+        "desc"
+      ],
+      [
+        "Tempo",
+        "Tempo reportado no protocolo; não transferir para outra GPU",
+        "asc"
+      ]
     ]
   }
 };
