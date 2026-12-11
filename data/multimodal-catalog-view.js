@@ -21,7 +21,7 @@
   const section=(title,body)=>'<section class="content-box nov-section"><h3>'+esc(title)+'</h3>'+body+'</section>';
   const choice=(opts,value)=>opts.map(([id,name])=>'<option value="'+esc(id)+'"'+(id===value?' selected':'')+'>'+esc(name)+'</option>').join('');
   const cat=m=>d.categories[m.category]??'LLM';
-  const langMatch=(m,lang)=>!lang||m.languages?.some(x=>x===lang||x.startsWith(lang+'-')||lang.startsWith(x+'-'));
+  const langMatch=(m,lang)=>!lang||m.languages?.some(x=>x===lang||(!lang.includes('-')&&x.startsWith(lang+'-')));
   const pricePerUnit=p=>p.unit==='USD/1000 imagens'?{amount:p.amount/1000,unit:'USD/imagem'}:p.unit==='USD/min vídeo'?{amount:p.amount/60,unit:'USD/s vídeo'}:p;
   function filterModels(f={}){
     return d.models.filter(m=>{
@@ -31,7 +31,7 @@
       if(f.open==='yes'&&m.openWeights!==true||f.open==='no'&&m.openWeights!==false||f.open==='unknown'&&m.openWeights!=null)return false;
       if(f.language&&!langMatch(m,f.language))return false;
       if(f.resolution&&!m.resolutions.includes(f.resolution))return false;
-      if(f.watermark==='conditional'&&wm?.visible!=='conditional'||f.watermark==='invisible'&&wm?.invisible!=='yes'||f.watermark==='unknown'&&wm?.visible&&wm.visible!=='unknown')return false;
+      if(f.watermark==='conditional'&&!['conditional','no'].includes(wm?.visible)||f.watermark==='visible'&&!['conditional','yes'].includes(wm?.visible)||f.watermark==='invisible'&&wm?.invisible!=='yes'||f.watermark==='unknown'&&wm?.visible&&wm.visible!=='unknown')return false;
       if(f.status&&m.status!==f.status)return false;
       if(f.license&&!norm(m.license).includes(norm(f.license)))return false;
       if(f.api&&!(m.prices??[]).some(p=>p.surface==='API'))return false;
@@ -54,7 +54,7 @@
     const units=unitsPerHour*minutes/60;
     return {units,usd:units*pricePerUnit};
   }
-  const allText=new Map(Object.entries(legacy.AI_MODELS_DATA??{}));
+  const allText=new Map(Object.entries(legacy.AI_MODELS_DATA??{}).map(([id,m])=>[id,{...m,id:m.id??id}]));
   for(const m of release.currentModels)allText.set(m.id,m);
   const legacyHardware=new Map((legacy.HARDWARE_LOCAL_MODELS_DATA??[]).map(x=>[x.modelId,x]));
   function totalB(m){
@@ -68,7 +68,7 @@
       const old=legacyHardware.get(m.id);
       const meta=releases.legacyModelMetadata?.[m.id]??{};
       const p=totalB({...m,...meta});
-      const profiles=(m.hardwareProfiles??[]).map(x=>({vramGb:x.gpuMemoryGb,quality:fmt(x.contextTokens)+' tokens; concorrência '+x.concurrency,precision:m.quantization??null,runtime:m.localRuntimes?.join(', '),source:x.source,evidence:'vendor',notes:'Receita declarada; não teste Colab.',speed:null})).filter(x=>finite(x.vramGb));
+      const profiles=(m.hardwareProfiles??[]).map(x=>({vramGb:x.gpuMemoryGb,quality:(x.contextTokens==null?'Contexto N/D':fmt(x.contextTokens)+' tokens')+'; concorrência '+(x.concurrency??'N/D'),precision:m.quantization??null,runtime:m.localRuntimes?.join(', '),source:x.source,evidence:'vendor',notes:x.notes??'Receita declarada; não teste Colab.',speed:x.speed??null,gpuCount:x.gpuCount})).filter(x=>finite(x.vramGb));
       if(old&&finite(old.minVramGb))profiles.push({vramGb:old.minVramGb,quality:old.minVramInt4,precision:'Quantização / perfil legado',runtime:null,source:'historical-hardware',evidence:'historical',notes:old.notes,speed:old.estimatedDecodeTps?'Estimativa histórica fora do Colab: '+old.estimatedDecodeTps:null,gpuCount:old.gpuCount});
       if(m.openWeights===true&&finite(p)&&p>0&&!profiles.length){
         // Decimal GB lower bound; this is not an inference memory measurement.
@@ -100,7 +100,7 @@
     const wm=policies.get(m.watermarkPolicy);
     return details(m.name+' — '+m.provider,
       table(['Campo','Valor'],[
-        ['Categoria',cat(m)],['Status',m.status],['Lançamento',m.released],['API ID',m.apiId],['Pesos',m.openWeights===true?'Abertos':m.openWeights===false?'Fechados':'N/D'],['Licença',m.license],['Parâmetros B',m.parametersBillions],['Capacidades',m.capabilities.join(' · ')||null],['Idiomas documentados',m.languages.join(', ')+(m.languagesPartial?' (lista parcial)':'')||null],['Quantidade declarada de idiomas',m.languageCount],['Resoluções',m.resolutions.join(' · ')||null],['Duração',m.duration],['Formatos',m.formats.join(', ')||null],['Latência do fornecedor (ms)',m.latencyMs],['Limite caracteres',m.maxCharacters],['Marca visível / política',wm?.notes],['Proveniência invisível',wm?.invisible==='yes'?'Presente':null],['Notas',m.notes]])+
+        ['Categoria',cat(m)],['Status',m.status],['Lançamento',m.released],['API ID',m.apiId],['Pesos',m.openWeights===true?'Abertos':m.openWeights===false?'Fechados':'N/D'],['Licença',m.license],['Parâmetros B',m.parametersBillions],['Capacidades',m.capabilities.join(' · ')||null],['Idiomas documentados',m.languages.join(', ')+(m.languagesPartial?' (lista parcial)':'')||null],['Quantidade declarada de idiomas',m.languageCount],['Resoluções',m.resolutions.join(' · ')||null],['Duração',m.duration],['Modos de qualidade',(m.qualityModes??[]).join(', ')||null],['Formatos',m.formats.join(', ')||null],['Latência do fornecedor (ms)',m.latencyMs],['Limite caracteres',m.maxCharacters],['Marca visível / política',wm?.notes],['Proveniência invisível',wm?.invisible==='yes'?'Presente':null],['Notas',m.notes]])+
       (m.prices.length?table(['Superfície','Variante','Preço','Unidade','Fonte'],m.prices.map(p=>[p.surface,p.variant,p.amount,p.unit,html(source(p.source))])):'<p>Preço não confirmado.</p>')+
       (m.profiles.length?table(['VRAM GB','Configuração / qualidade','Precisão','Velocidade (contexto da fonte)','Evidência','Runtime','Fonte'],m.profiles.map(p=>[p.vramGb,p.quality,p.precision,p.speed,p.evidence,p.runtime,html(source(p.source))])):'')+
       '<p>'+sources(m.sourceIds)+'</p>');
@@ -116,12 +116,12 @@
       '<label>Idioma <select data-media="language">'+choice([['','Todos'],['pt','Português (qualquer variante)'],['pt-BR','Português do Brasil'],...[...new Set(d.models.flatMap(m=>m.languages))].sort().filter(x=>!['pt','pt-BR'].includes(x)).map(x=>[x,x])],'')+'</select></label>'+
       '<label>Resolução <select data-media="resolution">'+choice([['','Todas'],...[...new Set(d.models.flatMap(m=>m.resolutions))].sort().map(x=>[x,x])],'')+'</select></label>'+
       '<label>Capacidade <select data-media="capability">'+choice([['','Todas'],...[...new Set(d.models.flatMap(m=>m.capabilities))].sort().map(x=>[x,x])],'')+'</select></label>'+
-      '<label>Marca d’água <select data-media="watermark">'+choice([['','Todas'],['conditional','Sem marca visível em condições documentadas'],['invisible','Proveniência invisível presente'],['unknown','Política visual N/D']],'')+'</select></label>'+
+      '<label>Marca d’água <select data-media="watermark">'+choice([['','Todas'],['conditional','Sem marca visível em condições documentadas'],['visible','Com marca visível em alguma condição'],['invisible','Proveniência invisível presente'],['unknown','Política visual N/D']],'')+'</select></label>'+
       '<label>Status <select data-media="status">'+choice([['','Todos'],['released','Lançado'],['preview','Preview'],['legacy','Legado'],['retired','Retirado']],'')+'</select></label>'+
       '<label>Licença <input data-media="license" placeholder="MIT, Apache..."></label><label><input type="checkbox" data-media-api> Com tarifa API documentada</label></div>'+
       '<div data-media-list></div>'+
       section('Comparador de qualidade — escolha uma suíte','<div class="nov-controls"><label>Avaliação <select data-cohort>'+choice(d.cohorts.map(c=>[c.id,c.name]),d.cohorts.find(c=>c.category===category)?.id??d.cohorts[0].id)+'</select></label></div><div data-media-rank></div>')+
-      section('Simulador de custo por unidade','<p>Informe o número de unidades da tarifa selecionada. Créditos web/API não são dólares; não converte automaticamente tokens, créditos ou minutos em imagens.</p><div class="nov-controls"><label>Tarifa <select data-price>'+choice(d.models.flatMap(m=>m.prices.map((p,i)=>[m.id+'|'+i,m.name+' — '+p.variant+' ('+p.unit+')'])), '')+'</select></label><label>Quantidade <input data-qty type="number" min="0" step="any" value="1"></label></div><div data-cost></div>')+
+      section('Simulador de custo por unidade','<p>Informe blocos da unidade selecionada: por exemplo, 0,001 de USD/1000 imagens equivale a uma imagem. Créditos web/API não são dólares; não converte automaticamente tokens, créditos ou minutos em imagens.</p><div class="nov-controls"><label>Tarifa <select data-price>'+choice(d.models.flatMap(m=>m.prices.map((p,i)=>[m.id+'|'+i,m.name+' — '+p.variant+' ('+p.unit+')'])), '')+'</select></label><label>Quantidade <input data-qty type="number" min="0" step="any" value="1"></label></div><div data-cost></div>')+
       details('Planos de assinatura e créditos',table(['Provedor','Plano','USD/mês','USD/mês no anual','Créditos','Período','Concorrência','Condições','Fonte'],d.plans.map(p=>[p.provider,p.name,p.monthlyUsd,p.annualMonthlyUsd,p.credits,p.period,p.concurrency,p.notes,html(source(p.source))])))+
       details('Marcas visíveis e proveniência invisível',table(['Superfície','Condições','Fonte'],d.watermarks.map(w=>[w.name,w.notes,html(sources(w.sources))])))+
       '<p><a href="#colab">Ver matriz de GPUs do Google Colab ↗</a></p>'+
@@ -132,7 +132,7 @@
       const f=get();const rows=filterModels(f);
       el.querySelector('[data-media-list]').innerHTML='<p><strong>'+rows.length+'</strong> modelos encontrados. Abra um dossiê para preços e detalhes.</p>'+rows.map(modelDetail).join('');
       const c=d.cohorts.find(c=>c.id===el.querySelector('[data-cohort]').value);const rankFilter={...f,category:c.category};const results=rank(c.id,rankFilter);
-      el.querySelector('[data-media-rank]').innerHTML='<p>'+esc(c.name)+' · '+esc(c.unit)+' · '+esc(c.date)+' · '+source(c.source)+'. A classificação usa somente a suíte escolhida. Intervalos sobrepostos não provam diferença significativa.</p>'+table(['Modelo','Configuração','Pontuação','IC95% ±','Preço de referência da suíte (USD)'],results.map(r=>[map.get(r.modelId).name,r.config,r.score,r.ci,r.priceUsd]))+(results.length?'':'<p>Sem resultados compatíveis com os filtros.</p>');
+      el.querySelector('[data-media-rank]').innerHTML='<p>'+esc(c.name)+' · '+esc(c.unit)+' · '+esc(c.date)+' · '+source(c.source)+'. A classificação usa somente a suíte escolhida. Intervalos sobrepostos não provam diferença significativa.</p>'+table(['Modelo','Configuração','Pontuação','IC95% ±',c.priceUnit?'Referência ('+c.priceUnit+')':'Preço N/D'],results.map(r=>[map.get(r.modelId).name,r.config,r.score,r.ci,r.priceUsd]))+(results.length?'':'<p>Sem resultados compatíveis com os filtros.</p>');
     }
     function calc(){const [id,i]=el.querySelector('[data-price]').value.split('|');const p=map.get(id)?.prices[Number(i)];const raw=el.querySelector('[data-qty]').value;const n=raw===''?NaN:Number(raw);const val=cost(p,n);const unit=p?.unit??'';el.querySelector('[data-cost]').textContent=val==null?'Quantidade ou tarifa indisponível.':fmt(val)+' '+(unit.startsWith('USD')?'USD':'créditos')+' · '+fmt(n)+' unidade(s) de '+unit+' (sem impostos ou custos adicionais).';}
     fields.forEach(x=>x.addEventListener(x.tagName==='INPUT'?'input':'change',()=>{if(x.dataset.media==='category'){const c=d.cohorts.find(c=>c.category===x.value);if(c)el.querySelector('[data-cohort]').value=c.id;}refresh();}));
