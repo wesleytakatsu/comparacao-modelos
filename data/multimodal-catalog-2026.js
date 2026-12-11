@@ -2,14 +2,15 @@
 // Catálogo de modalidades e hardware; medições não equivalem ao índice LLM.
 const MULTIMODAL_CATALOG_2026 = {
   "date": "2026-12-11",
-  "revision": "2026-12-11.4",
+  "revision": "2026-12-11.5",
   "categories": {
     "image": "Imagens",
     "video": "Vídeo",
     "speech": "Fala / TTS",
     "transcription": "Transcrição / STT",
     "music": "Música",
-    "3d": "Modelos 3D"
+    "3d": "Modelos 3D",
+    "sound": "Efeitos sonoros"
   },
   "sources": {
     "aaImage": {
@@ -379,6 +380,116 @@ const MULTIMODAL_CATALOG_2026 = {
     },
     "flux1Schnell": {
       "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "trellis2Readme": {
+      "url": "https://github.com/microsoft/TRELLIS.2",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "spar3d": {
+      "url": "https://github.com/Stability-AI/stable-point-aware-3d",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "spar3dCard": {
+      "url": "https://huggingface.co/stabilityai/stable-point-aware-3d",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "tripoSG": {
+      "url": "https://github.com/VAST-AI-Research/TripoSG",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "tripoSGCard": {
+      "url": "https://huggingface.co/VAST-AI/TripoSG",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "instantMesh": {
+      "url": "https://github.com/TencentARC/InstantMesh",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "meshModels": {
+      "url": "https://docs.meshy.ai/en/api/models",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "meshPlanCurrent": {
+      "url": "https://www.meshy.ai/pricing",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "meshPriceCurrent": {
+      "url": "https://docs.meshy.ai/pt-BR/api/pricing",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "whisperTokenizer": {
+      "url": "https://github.com/openai/whisper/blob/main/whisper/tokenizer.py",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "chatterboxCode": {
+      "url": "https://github.com/resemble-ai/chatterbox/blob/master/src/chatterbox/mtl_tts.py",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "chatterboxReadme": {
+      "url": "https://github.com/resemble-ai/chatterbox",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "musicgenDocs": {
+      "url": "https://github.com/facebookresearch/audiocraft/blob/main/docs/MUSICGEN.md",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "musicgenCard": {
+      "url": "https://github.com/facebookresearch/audiocraft/blob/main/model_cards/MUSICGEN_MODEL_CARD.md",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "musicgenStyle": {
+      "url": "https://github.com/facebookresearch/audiocraft/blob/main/docs/MUSICGEN_STYLE.md",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "audiogenDocs": {
+      "url": "https://github.com/facebookresearch/audiocraft/blob/main/docs/AUDIOGEN.md",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "mochi": {
+      "url": "https://github.com/genmoai/mochi",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "flux1Dev": {
+      "url": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "sd35Medium": {
+      "url": "https://huggingface.co/stabilityai/stable-diffusion-3.5-medium",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "ltxLegacy": {
+      "url": "https://github.com/Lightricks/LTX-Video",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "tripoSplat": {
+      "url": "https://github.com/VAST-AI-Research/TripoSplat",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "hunyuanPaint": {
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1/blob/main/hy3dpaint/README.md",
       "kind": "official",
       "date": "2026-12-11"
     }
@@ -2387,7 +2498,41 @@ const MULTIMODAL_CATALOG_2026 = {
       "sourceIds": [
         "wan22"
       ],
-      "notes": "GPU NVIDIA, arquitetura compatível; T4 não comprovada."
+      "notes": "GPU NVIDIA, arquitetura compatível; T4 não comprovada.",
+      "technicalFacts": [
+        {
+          "key": "fps",
+          "value": 24,
+          "unit": "fps",
+          "source": "wan22",
+          "scope": "720p; TI2V",
+          "evidence": "vendor"
+        },
+        {
+          "key": "nativeWidth",
+          "value": 1280,
+          "unit": "px",
+          "source": "wan22",
+          "scope": "Paisagem, 720p",
+          "evidence": "vendor"
+        },
+        {
+          "key": "nativeHeight",
+          "value": 704,
+          "unit": "px",
+          "source": "wan22",
+          "scope": "Paisagem, 720p",
+          "evidence": "vendor"
+        },
+        {
+          "key": "offloadRequiredAt24GB",
+          "value": true,
+          "unit": null,
+          "source": "wan22",
+          "scope": "Comando oficial com offload e T5 CPU",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "wan-2-2-t2v-a14b",
@@ -3625,7 +3770,25 @@ const MULTIMODAL_CATALOG_2026 = {
       "sourceIds": [
         "qwenTTS"
       ],
-      "parametersBillions": 0.6
+      "parametersBillions": 0.6,
+      "technicalFacts": [
+        {
+          "key": "architecture",
+          "value": "Discrete multi-codebook LM",
+          "unit": null,
+          "source": "qwenTTS",
+          "scope": "Família Qwen3-TTS",
+          "evidence": "vendor"
+        },
+        {
+          "key": "firstAudioLatencyReported",
+          "value": 97,
+          "unit": "ms",
+          "source": "qwenTTS",
+          "scope": "Melhor caso da família; não extrapolar para GPU/variante específica",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "qwen3-tts-0-6b-customvoice",
@@ -3671,7 +3834,25 @@ const MULTIMODAL_CATALOG_2026 = {
       "sourceIds": [
         "qwenTTS"
       ],
-      "parametersBillions": 0.6
+      "parametersBillions": 0.6,
+      "technicalFacts": [
+        {
+          "key": "architecture",
+          "value": "Discrete multi-codebook LM",
+          "unit": null,
+          "source": "qwenTTS",
+          "scope": "Família Qwen3-TTS",
+          "evidence": "vendor"
+        },
+        {
+          "key": "firstAudioLatencyReported",
+          "value": 97,
+          "unit": "ms",
+          "source": "qwenTTS",
+          "scope": "Melhor caso da família; não extrapolar para GPU/variante específica",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "qwen3-tts-1-7b-base",
@@ -3717,7 +3898,25 @@ const MULTIMODAL_CATALOG_2026 = {
       "sourceIds": [
         "qwenTTS"
       ],
-      "parametersBillions": 1.7
+      "parametersBillions": 1.7,
+      "technicalFacts": [
+        {
+          "key": "architecture",
+          "value": "Discrete multi-codebook LM",
+          "unit": null,
+          "source": "qwenTTS",
+          "scope": "Família Qwen3-TTS",
+          "evidence": "vendor"
+        },
+        {
+          "key": "firstAudioLatencyReported",
+          "value": 97,
+          "unit": "ms",
+          "source": "qwenTTS",
+          "scope": "Melhor caso da família; não extrapolar para GPU/variante específica",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "qwen3-tts-1-7b-customvoice",
@@ -3763,7 +3962,25 @@ const MULTIMODAL_CATALOG_2026 = {
       "sourceIds": [
         "qwenTTS"
       ],
-      "parametersBillions": 1.7
+      "parametersBillions": 1.7,
+      "technicalFacts": [
+        {
+          "key": "architecture",
+          "value": "Discrete multi-codebook LM",
+          "unit": null,
+          "source": "qwenTTS",
+          "scope": "Família Qwen3-TTS",
+          "evidence": "vendor"
+        },
+        {
+          "key": "firstAudioLatencyReported",
+          "value": 97,
+          "unit": "ms",
+          "source": "qwenTTS",
+          "scope": "Melhor caso da família; não extrapolar para GPU/variante específica",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "qwen3-tts-1-7b-voicedesign",
@@ -3809,7 +4026,25 @@ const MULTIMODAL_CATALOG_2026 = {
       "sourceIds": [
         "qwenTTS"
       ],
-      "parametersBillions": 1.7
+      "parametersBillions": 1.7,
+      "technicalFacts": [
+        {
+          "key": "architecture",
+          "value": "Discrete multi-codebook LM",
+          "unit": null,
+          "source": "qwenTTS",
+          "scope": "Família Qwen3-TTS",
+          "evidence": "vendor"
+        },
+        {
+          "key": "firstAudioLatencyReported",
+          "value": 97,
+          "unit": "ms",
+          "source": "qwenTTS",
+          "scope": "Melhor caso da família; não extrapolar para GPU/variante específica",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "kokoro-82m",
@@ -3864,10 +4099,107 @@ const MULTIMODAL_CATALOG_2026 = {
       "openWeights": true,
       "license": "MIT",
       "languages": [
+        "en",
+        "zh",
+        "de",
+        "es",
+        "ru",
+        "ko",
+        "fr",
+        "ja",
         "pt",
-        "en"
+        "tr",
+        "pl",
+        "ca",
+        "nl",
+        "ar",
+        "sv",
+        "it",
+        "id",
+        "hi",
+        "fi",
+        "vi",
+        "he",
+        "uk",
+        "el",
+        "ms",
+        "cs",
+        "ro",
+        "da",
+        "hu",
+        "ta",
+        "no",
+        "th",
+        "ur",
+        "hr",
+        "bg",
+        "lt",
+        "la",
+        "mi",
+        "ml",
+        "cy",
+        "sk",
+        "te",
+        "fa",
+        "lv",
+        "bn",
+        "sr",
+        "az",
+        "sl",
+        "kn",
+        "et",
+        "mk",
+        "br",
+        "eu",
+        "is",
+        "hy",
+        "ne",
+        "mn",
+        "bs",
+        "kk",
+        "sq",
+        "sw",
+        "gl",
+        "mr",
+        "pa",
+        "si",
+        "km",
+        "sn",
+        "yo",
+        "so",
+        "af",
+        "oc",
+        "ka",
+        "be",
+        "tg",
+        "sd",
+        "gu",
+        "am",
+        "yi",
+        "lo",
+        "uz",
+        "fo",
+        "ht",
+        "ps",
+        "tk",
+        "nn",
+        "mt",
+        "sa",
+        "lb",
+        "my",
+        "bo",
+        "tl",
+        "mg",
+        "as",
+        "tt",
+        "haw",
+        "ln",
+        "ha",
+        "ba",
+        "jw",
+        "su"
       ],
-      "languageCount": null,
+      "languageCount": 99,
       "resolutions": [],
       "formats": [],
       "capabilities": [
@@ -3888,11 +4220,22 @@ const MULTIMODAL_CATALOG_2026 = {
         }
       ],
       "sourceIds": [
-        "whisper"
+        "whisper",
+        "whisperTokenizer"
       ],
       "parametersBillions": 0.039,
-      "languagesPartial": true,
-      "notes": "Não é síntese de fala; desempenho varia conforme idioma."
+      "languagesPartial": false,
+      "notes": "Não é síntese de fala; desempenho varia conforme idioma.",
+      "technicalFacts": [
+        {
+          "key": "languageScope",
+          "value": "Tokens de idioma; qualidade varia",
+          "unit": null,
+          "source": "whisperTokenizer",
+          "scope": "Não equivale a garantia de sotaque ou precisão",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "whisper-base",
@@ -3903,10 +4246,107 @@ const MULTIMODAL_CATALOG_2026 = {
       "openWeights": true,
       "license": "MIT",
       "languages": [
+        "en",
+        "zh",
+        "de",
+        "es",
+        "ru",
+        "ko",
+        "fr",
+        "ja",
         "pt",
-        "en"
+        "tr",
+        "pl",
+        "ca",
+        "nl",
+        "ar",
+        "sv",
+        "it",
+        "id",
+        "hi",
+        "fi",
+        "vi",
+        "he",
+        "uk",
+        "el",
+        "ms",
+        "cs",
+        "ro",
+        "da",
+        "hu",
+        "ta",
+        "no",
+        "th",
+        "ur",
+        "hr",
+        "bg",
+        "lt",
+        "la",
+        "mi",
+        "ml",
+        "cy",
+        "sk",
+        "te",
+        "fa",
+        "lv",
+        "bn",
+        "sr",
+        "az",
+        "sl",
+        "kn",
+        "et",
+        "mk",
+        "br",
+        "eu",
+        "is",
+        "hy",
+        "ne",
+        "mn",
+        "bs",
+        "kk",
+        "sq",
+        "sw",
+        "gl",
+        "mr",
+        "pa",
+        "si",
+        "km",
+        "sn",
+        "yo",
+        "so",
+        "af",
+        "oc",
+        "ka",
+        "be",
+        "tg",
+        "sd",
+        "gu",
+        "am",
+        "yi",
+        "lo",
+        "uz",
+        "fo",
+        "ht",
+        "ps",
+        "tk",
+        "nn",
+        "mt",
+        "sa",
+        "lb",
+        "my",
+        "bo",
+        "tl",
+        "mg",
+        "as",
+        "tt",
+        "haw",
+        "ln",
+        "ha",
+        "ba",
+        "jw",
+        "su"
       ],
-      "languageCount": null,
+      "languageCount": 99,
       "resolutions": [],
       "formats": [],
       "capabilities": [
@@ -3927,11 +4367,22 @@ const MULTIMODAL_CATALOG_2026 = {
         }
       ],
       "sourceIds": [
-        "whisper"
+        "whisper",
+        "whisperTokenizer"
       ],
       "parametersBillions": 0.074,
-      "languagesPartial": true,
-      "notes": "Não é síntese de fala; desempenho varia conforme idioma."
+      "languagesPartial": false,
+      "notes": "Não é síntese de fala; desempenho varia conforme idioma.",
+      "technicalFacts": [
+        {
+          "key": "languageScope",
+          "value": "Tokens de idioma; qualidade varia",
+          "unit": null,
+          "source": "whisperTokenizer",
+          "scope": "Não equivale a garantia de sotaque ou precisão",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "whisper-small",
@@ -3942,10 +4393,107 @@ const MULTIMODAL_CATALOG_2026 = {
       "openWeights": true,
       "license": "MIT",
       "languages": [
+        "en",
+        "zh",
+        "de",
+        "es",
+        "ru",
+        "ko",
+        "fr",
+        "ja",
         "pt",
-        "en"
+        "tr",
+        "pl",
+        "ca",
+        "nl",
+        "ar",
+        "sv",
+        "it",
+        "id",
+        "hi",
+        "fi",
+        "vi",
+        "he",
+        "uk",
+        "el",
+        "ms",
+        "cs",
+        "ro",
+        "da",
+        "hu",
+        "ta",
+        "no",
+        "th",
+        "ur",
+        "hr",
+        "bg",
+        "lt",
+        "la",
+        "mi",
+        "ml",
+        "cy",
+        "sk",
+        "te",
+        "fa",
+        "lv",
+        "bn",
+        "sr",
+        "az",
+        "sl",
+        "kn",
+        "et",
+        "mk",
+        "br",
+        "eu",
+        "is",
+        "hy",
+        "ne",
+        "mn",
+        "bs",
+        "kk",
+        "sq",
+        "sw",
+        "gl",
+        "mr",
+        "pa",
+        "si",
+        "km",
+        "sn",
+        "yo",
+        "so",
+        "af",
+        "oc",
+        "ka",
+        "be",
+        "tg",
+        "sd",
+        "gu",
+        "am",
+        "yi",
+        "lo",
+        "uz",
+        "fo",
+        "ht",
+        "ps",
+        "tk",
+        "nn",
+        "mt",
+        "sa",
+        "lb",
+        "my",
+        "bo",
+        "tl",
+        "mg",
+        "as",
+        "tt",
+        "haw",
+        "ln",
+        "ha",
+        "ba",
+        "jw",
+        "su"
       ],
-      "languageCount": null,
+      "languageCount": 99,
       "resolutions": [],
       "formats": [],
       "capabilities": [
@@ -3966,11 +4514,22 @@ const MULTIMODAL_CATALOG_2026 = {
         }
       ],
       "sourceIds": [
-        "whisper"
+        "whisper",
+        "whisperTokenizer"
       ],
       "parametersBillions": 0.244,
-      "languagesPartial": true,
-      "notes": "Não é síntese de fala; desempenho varia conforme idioma."
+      "languagesPartial": false,
+      "notes": "Não é síntese de fala; desempenho varia conforme idioma.",
+      "technicalFacts": [
+        {
+          "key": "languageScope",
+          "value": "Tokens de idioma; qualidade varia",
+          "unit": null,
+          "source": "whisperTokenizer",
+          "scope": "Não equivale a garantia de sotaque ou precisão",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "whisper-medium",
@@ -3981,10 +4540,107 @@ const MULTIMODAL_CATALOG_2026 = {
       "openWeights": true,
       "license": "MIT",
       "languages": [
+        "en",
+        "zh",
+        "de",
+        "es",
+        "ru",
+        "ko",
+        "fr",
+        "ja",
         "pt",
-        "en"
+        "tr",
+        "pl",
+        "ca",
+        "nl",
+        "ar",
+        "sv",
+        "it",
+        "id",
+        "hi",
+        "fi",
+        "vi",
+        "he",
+        "uk",
+        "el",
+        "ms",
+        "cs",
+        "ro",
+        "da",
+        "hu",
+        "ta",
+        "no",
+        "th",
+        "ur",
+        "hr",
+        "bg",
+        "lt",
+        "la",
+        "mi",
+        "ml",
+        "cy",
+        "sk",
+        "te",
+        "fa",
+        "lv",
+        "bn",
+        "sr",
+        "az",
+        "sl",
+        "kn",
+        "et",
+        "mk",
+        "br",
+        "eu",
+        "is",
+        "hy",
+        "ne",
+        "mn",
+        "bs",
+        "kk",
+        "sq",
+        "sw",
+        "gl",
+        "mr",
+        "pa",
+        "si",
+        "km",
+        "sn",
+        "yo",
+        "so",
+        "af",
+        "oc",
+        "ka",
+        "be",
+        "tg",
+        "sd",
+        "gu",
+        "am",
+        "yi",
+        "lo",
+        "uz",
+        "fo",
+        "ht",
+        "ps",
+        "tk",
+        "nn",
+        "mt",
+        "sa",
+        "lb",
+        "my",
+        "bo",
+        "tl",
+        "mg",
+        "as",
+        "tt",
+        "haw",
+        "ln",
+        "ha",
+        "ba",
+        "jw",
+        "su"
       ],
-      "languageCount": null,
+      "languageCount": 99,
       "resolutions": [],
       "formats": [],
       "capabilities": [
@@ -4005,11 +4661,22 @@ const MULTIMODAL_CATALOG_2026 = {
         }
       ],
       "sourceIds": [
-        "whisper"
+        "whisper",
+        "whisperTokenizer"
       ],
       "parametersBillions": 0.769,
-      "languagesPartial": true,
-      "notes": "Não é síntese de fala; desempenho varia conforme idioma."
+      "languagesPartial": false,
+      "notes": "Não é síntese de fala; desempenho varia conforme idioma.",
+      "technicalFacts": [
+        {
+          "key": "languageScope",
+          "value": "Tokens de idioma; qualidade varia",
+          "unit": null,
+          "source": "whisperTokenizer",
+          "scope": "Não equivale a garantia de sotaque ou precisão",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "whisper-large-v3",
@@ -4020,10 +4687,108 @@ const MULTIMODAL_CATALOG_2026 = {
       "openWeights": true,
       "license": "MIT",
       "languages": [
+        "en",
+        "zh",
+        "de",
+        "es",
+        "ru",
+        "ko",
+        "fr",
+        "ja",
         "pt",
-        "en"
+        "tr",
+        "pl",
+        "ca",
+        "nl",
+        "ar",
+        "sv",
+        "it",
+        "id",
+        "hi",
+        "fi",
+        "vi",
+        "he",
+        "uk",
+        "el",
+        "ms",
+        "cs",
+        "ro",
+        "da",
+        "hu",
+        "ta",
+        "no",
+        "th",
+        "ur",
+        "hr",
+        "bg",
+        "lt",
+        "la",
+        "mi",
+        "ml",
+        "cy",
+        "sk",
+        "te",
+        "fa",
+        "lv",
+        "bn",
+        "sr",
+        "az",
+        "sl",
+        "kn",
+        "et",
+        "mk",
+        "br",
+        "eu",
+        "is",
+        "hy",
+        "ne",
+        "mn",
+        "bs",
+        "kk",
+        "sq",
+        "sw",
+        "gl",
+        "mr",
+        "pa",
+        "si",
+        "km",
+        "sn",
+        "yo",
+        "so",
+        "af",
+        "oc",
+        "ka",
+        "be",
+        "tg",
+        "sd",
+        "gu",
+        "am",
+        "yi",
+        "lo",
+        "uz",
+        "fo",
+        "ht",
+        "ps",
+        "tk",
+        "nn",
+        "mt",
+        "sa",
+        "lb",
+        "my",
+        "bo",
+        "tl",
+        "mg",
+        "as",
+        "tt",
+        "haw",
+        "ln",
+        "ha",
+        "ba",
+        "jw",
+        "su",
+        "yue"
       ],
-      "languageCount": null,
+      "languageCount": 100,
       "resolutions": [],
       "formats": [],
       "capabilities": [
@@ -4044,11 +4809,22 @@ const MULTIMODAL_CATALOG_2026 = {
         }
       ],
       "sourceIds": [
-        "whisper"
+        "whisper",
+        "whisperTokenizer"
       ],
       "parametersBillions": 1.55,
-      "languagesPartial": true,
-      "notes": "Não é síntese de fala; desempenho varia conforme idioma."
+      "languagesPartial": false,
+      "notes": "Não é síntese de fala; desempenho varia conforme idioma.",
+      "technicalFacts": [
+        {
+          "key": "languageScope",
+          "value": "Tokens de idioma; qualidade varia",
+          "unit": null,
+          "source": "whisperTokenizer",
+          "scope": "Não equivale a garantia de sotaque ou precisão",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "whisper-turbo",
@@ -4059,10 +4835,108 @@ const MULTIMODAL_CATALOG_2026 = {
       "openWeights": true,
       "license": "MIT",
       "languages": [
+        "en",
+        "zh",
+        "de",
+        "es",
+        "ru",
+        "ko",
+        "fr",
+        "ja",
         "pt",
-        "en"
+        "tr",
+        "pl",
+        "ca",
+        "nl",
+        "ar",
+        "sv",
+        "it",
+        "id",
+        "hi",
+        "fi",
+        "vi",
+        "he",
+        "uk",
+        "el",
+        "ms",
+        "cs",
+        "ro",
+        "da",
+        "hu",
+        "ta",
+        "no",
+        "th",
+        "ur",
+        "hr",
+        "bg",
+        "lt",
+        "la",
+        "mi",
+        "ml",
+        "cy",
+        "sk",
+        "te",
+        "fa",
+        "lv",
+        "bn",
+        "sr",
+        "az",
+        "sl",
+        "kn",
+        "et",
+        "mk",
+        "br",
+        "eu",
+        "is",
+        "hy",
+        "ne",
+        "mn",
+        "bs",
+        "kk",
+        "sq",
+        "sw",
+        "gl",
+        "mr",
+        "pa",
+        "si",
+        "km",
+        "sn",
+        "yo",
+        "so",
+        "af",
+        "oc",
+        "ka",
+        "be",
+        "tg",
+        "sd",
+        "gu",
+        "am",
+        "yi",
+        "lo",
+        "uz",
+        "fo",
+        "ht",
+        "ps",
+        "tk",
+        "nn",
+        "mt",
+        "sa",
+        "lb",
+        "my",
+        "bo",
+        "tl",
+        "mg",
+        "as",
+        "tt",
+        "haw",
+        "ln",
+        "ha",
+        "ba",
+        "jw",
+        "su",
+        "yue"
       ],
-      "languageCount": null,
+      "languageCount": 100,
       "resolutions": [],
       "formats": [],
       "capabilities": [
@@ -4082,11 +4956,22 @@ const MULTIMODAL_CATALOG_2026 = {
         }
       ],
       "sourceIds": [
-        "whisper"
+        "whisper",
+        "whisperTokenizer"
       ],
       "parametersBillions": 0.809,
-      "languagesPartial": true,
-      "notes": "Não é síntese de fala; desempenho varia conforme idioma."
+      "languagesPartial": false,
+      "notes": "Não é síntese de fala; desempenho varia conforme idioma.",
+      "technicalFacts": [
+        {
+          "key": "languageScope",
+          "value": "Tokens de idioma; qualidade varia",
+          "unit": null,
+          "source": "whisperTokenizer",
+          "scope": "Não equivale a garantia de sotaque ou precisão",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "ace-music-v1",
@@ -4583,7 +5468,7 @@ const MULTIMODAL_CATALOG_2026 = {
       "category": "music",
       "status": "released",
       "openWeights": null,
-      "license": null,
+      "license": "CC BY-NC 4.0 (pesos)",
       "languages": [],
       "languageCount": null,
       "resolutions": [],
@@ -4595,7 +5480,35 @@ const MULTIMODAL_CATALOG_2026 = {
       "prices": [],
       "profiles": [],
       "sourceIds": [
-        "aaMusicI"
+        "aaMusicI",
+        "musicgenCard",
+        "musicgenDocs"
+      ],
+      "technicalFacts": [
+        {
+          "key": "codeLicense",
+          "value": "MIT",
+          "unit": null,
+          "source": "musicgenCard",
+          "scope": "Código",
+          "evidence": "vendor"
+        },
+        {
+          "key": "weightLicense",
+          "value": "CC BY-NC 4.0",
+          "unit": null,
+          "source": "musicgenCard",
+          "scope": "Pesos",
+          "evidence": "vendor"
+        },
+        {
+          "key": "sampleRate",
+          "value": 32000,
+          "unit": "Hz",
+          "source": "musicgenDocs",
+          "scope": "AudioCraft MusicGen",
+          "evidence": "vendor"
+        }
       ]
     },
     {
@@ -4864,7 +5777,7 @@ const MULTIMODAL_CATALOG_2026 = {
           "quality": "Reconstrução de uma imagem para mesh",
           "evidence": "vendor",
           "precision": null,
-          "speed": null,
+          "speed": "<0,5 s por reconstrução na A100, segundo fornecedor; sem pós-processamento garantido",
           "runtime": "Repositório oficial",
           "notes": "Linux/CUDA e dependências específicas; não teste Colab."
         }
@@ -4872,7 +5785,17 @@ const MULTIMODAL_CATALOG_2026 = {
       "sourceIds": [
         "triposr"
       ],
-      "notes": "Reconstrução de uma imagem para mesh"
+      "notes": "Reconstrução de uma imagem para mesh",
+      "technicalFacts": [
+        {
+          "key": "geometrySecondsUpperBound",
+          "value": 0.5,
+          "unit": "s",
+          "source": "triposr",
+          "scope": "A100, limite superior reportado; não Colab",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "stable-fast-3d",
@@ -4987,17 +5910,143 @@ const MULTIMODAL_CATALOG_2026 = {
       "languages": [],
       "languageCount": null,
       "resolutions": [],
-      "formats": [],
+      "formats": [
+        "GLB"
+      ],
       "capabilities": [
         "image-to-3d",
-        "mesh"
+        "mesh",
+        "PBR",
+        "textura",
+        "remesh"
       ],
       "prices": [],
-      "profiles": [],
-      "sourceIds": [
-        "trellis2"
+      "profiles": [
+        {
+          "vramGb": 24,
+          "source": "trellis2Readme",
+          "quality": "512³–1536³; geometria e material",
+          "evidence": "vendor",
+          "precision": null,
+          "speed": "H100: ~3 s (512³), ~17 s (1024³), ~60 s (1536³); não inclui exportação",
+          "runtime": "TRELLIS.2 / PyTorch 2.6 / CUDA 12.4",
+          "notes": "A100/H100 verificados pelo fornecedor (variante A100 não especificada); mínimo 24 GB não garante L4.",
+          "testedGpuIds": [
+            "a100-40",
+            "a100-80",
+            "h100-80"
+          ]
+        }
       ],
-      "notes": "4B, testado H100 pelo fabricante; VRAM mínima não confirmada nesta coleta. Requisitos de execução não verificados; não presumir compatibilidade Colab."
+      "sourceIds": [
+        "trellis2",
+        "trellis2Readme"
+      ],
+      "notes": "VRAM mínima declarada: 24 GB; fabricante verificou A100/H100 em Linux. L4 não validada; T4 abaixo do requisito. O-Voxel não garante malha fechada para impressão.",
+      "parametersBillions": 4,
+      "technicalFacts": [
+        {
+          "key": "geometrySeconds",
+          "value": 2,
+          "unit": "s",
+          "source": "trellis2Readme",
+          "scope": "H100; 512³; teste do fornecedor, não Colab",
+          "evidence": "vendor"
+        },
+        {
+          "key": "textureSeconds",
+          "value": 1,
+          "unit": "s",
+          "source": "trellis2Readme",
+          "scope": "H100; 512³; teste do fornecedor, não Colab",
+          "evidence": "vendor"
+        },
+        {
+          "key": "totalSeconds",
+          "value": 3,
+          "unit": "s",
+          "source": "trellis2Readme",
+          "scope": "H100; 512³; teste do fornecedor, não Colab",
+          "evidence": "vendor"
+        },
+        {
+          "key": "geometrySeconds",
+          "value": 10,
+          "unit": "s",
+          "source": "trellis2Readme",
+          "scope": "H100; 1024³; teste do fornecedor, não Colab",
+          "evidence": "vendor"
+        },
+        {
+          "key": "textureSeconds",
+          "value": 7,
+          "unit": "s",
+          "source": "trellis2Readme",
+          "scope": "H100; 1024³; teste do fornecedor, não Colab",
+          "evidence": "vendor"
+        },
+        {
+          "key": "totalSeconds",
+          "value": 17,
+          "unit": "s",
+          "source": "trellis2Readme",
+          "scope": "H100; 1024³; teste do fornecedor, não Colab",
+          "evidence": "vendor"
+        },
+        {
+          "key": "geometrySeconds",
+          "value": 35,
+          "unit": "s",
+          "source": "trellis2Readme",
+          "scope": "H100; 1536³; teste do fornecedor, não Colab",
+          "evidence": "vendor"
+        },
+        {
+          "key": "textureSeconds",
+          "value": 25,
+          "unit": "s",
+          "source": "trellis2Readme",
+          "scope": "H100; 1536³; teste do fornecedor, não Colab",
+          "evidence": "vendor"
+        },
+        {
+          "key": "totalSeconds",
+          "value": 60,
+          "unit": "s",
+          "source": "trellis2Readme",
+          "scope": "H100; 1536³; teste do fornecedor, não Colab",
+          "evidence": "vendor"
+        },
+        {
+          "key": "textureExportExample",
+          "value": 4096,
+          "unit": "px",
+          "source": "trellis2Readme",
+          "scope": "Exemplo GLB, não máximo",
+          "evidence": "vendor"
+        },
+        {
+          "key": "decimationTargetExample",
+          "value": 1000000,
+          "unit": "faces",
+          "source": "trellis2Readme",
+          "scope": "Exemplo GLB, não garantia",
+          "evidence": "vendor"
+        },
+        {
+          "key": "materialChannels",
+          "value": [
+            "base color",
+            "roughness",
+            "metallic",
+            "opacity"
+          ],
+          "unit": null,
+          "source": "trellis2Readme",
+          "scope": "O-Voxel",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "hunyuan3d-2",
@@ -5057,7 +6106,9 @@ const MULTIMODAL_CATALOG_2026 = {
       "formats": [],
       "capabilities": [
         "image-to-3d",
-        "mesh"
+        "mesh",
+        "PBR",
+        "textura"
       ],
       "prices": [],
       "profiles": [
@@ -5093,9 +6144,28 @@ const MULTIMODAL_CATALOG_2026 = {
         }
       ],
       "sourceIds": [
-        "hunyuan21"
+        "hunyuan21",
+        "hunyuanPaint"
       ],
-      "notes": "Geometria + textura PBR"
+      "notes": "Geometria + textura PBR",
+      "technicalFacts": [
+        {
+          "key": "textureViewCount",
+          "value": 6,
+          "unit": "views",
+          "source": "hunyuanPaint",
+          "scope": "Receita de textura com 21 GB",
+          "evidence": "vendor"
+        },
+        {
+          "key": "textureViewResolution",
+          "value": 512,
+          "unit": "px",
+          "source": "hunyuanPaint",
+          "scope": "Resolução da vista, não resolução final da textura",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "meshy-7-5",
@@ -5117,7 +6187,10 @@ const MULTIMODAL_CATALOG_2026 = {
         "image-to-3d",
         "mesh",
         "text-to-3d",
-        "textura"
+        "textura",
+        "multi-image-to-3d",
+        "low-poly",
+        "remesh"
       ],
       "prices": [
         {
@@ -5130,42 +6203,42 @@ const MULTIMODAL_CATALOG_2026 = {
         {
           "amount": 20,
           "unit": "créditos API/requisição",
-          "source": "meshyApi",
+          "source": "meshPriceCurrent",
           "variant": "Só malha",
           "surface": "API"
         },
         {
           "amount": 30,
           "unit": "créditos API/requisição",
-          "source": "meshyApi",
+          "source": "meshPriceCurrent",
           "variant": "Malha + textura 2K",
           "surface": "API"
         },
         {
           "amount": 30,
           "unit": "créditos API/requisição",
-          "source": "meshyApi",
+          "source": "meshPriceCurrent",
           "variant": "Malha + textura 4K",
           "surface": "API"
         },
         {
           "amount": 35,
           "unit": "créditos API/requisição",
-          "source": "meshyApi",
+          "source": "meshPriceCurrent",
           "variant": "Malha + textura 8K",
           "surface": "API"
         },
         {
           "amount": 5,
           "unit": "créditos API/requisição",
-          "source": "meshyApi",
+          "source": "meshPriceCurrent",
           "variant": "Adicional Ultra geometria",
           "surface": "API"
         },
         {
           "amount": 10,
           "unit": "créditos API/requisição",
-          "source": "meshyApi",
+          "source": "meshPriceCurrent",
           "variant": "Adicional low-poly",
           "surface": "API"
         }
@@ -5173,9 +6246,53 @@ const MULTIMODAL_CATALOG_2026 = {
       "profiles": [],
       "sourceIds": [
         "meshyWeb",
-        "meshyApi"
+        "meshyApi",
+        "meshModels",
+        "meshPriceCurrent"
       ],
-      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados."
+      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados.",
+      "technicalFacts": [
+        {
+          "key": "apiModelParameter",
+          "value": "meshy-7.5",
+          "unit": null,
+          "source": "meshModels",
+          "scope": "ai_model, não URL de endpoint",
+          "evidence": "vendor"
+        },
+        {
+          "key": "textureModelFor8K",
+          "value": "meshy-7",
+          "unit": null,
+          "source": "meshModels",
+          "scope": "Textura nativa 8K, não upscale",
+          "evidence": "vendor"
+        },
+        {
+          "key": "maxInputImages",
+          "value": 4,
+          "unit": "images",
+          "source": "meshModels",
+          "scope": "Geometria",
+          "evidence": "vendor"
+        },
+        {
+          "key": "ultra4KFacesApprox",
+          "value": 10000000,
+          "unit": "faces",
+          "source": "meshModels",
+          "scope": "Possível malha 4K, não alvo garantido",
+          "evidence": "vendor"
+        },
+        {
+          "key": "ultra4KFileApprox",
+          "value": 490,
+          "unit": "MB",
+          "source": "meshModels",
+          "scope": "Exemplo de malha 4K",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "meshy-7-1",
@@ -5197,7 +6314,8 @@ const MULTIMODAL_CATALOG_2026 = {
         "image-to-3d",
         "mesh",
         "text-to-3d",
-        "textura"
+        "textura",
+        "multi-image-to-3d"
       ],
       "prices": [
         {
@@ -5210,35 +6328,35 @@ const MULTIMODAL_CATALOG_2026 = {
         {
           "amount": 20,
           "unit": "créditos API/requisição",
-          "source": "meshyApi",
+          "source": "meshPriceCurrent",
           "variant": "Só malha",
           "surface": "API"
         },
         {
           "amount": 30,
           "unit": "créditos API/requisição",
-          "source": "meshyApi",
+          "source": "meshPriceCurrent",
           "variant": "Malha + textura 2K",
           "surface": "API"
         },
         {
           "amount": 30,
           "unit": "créditos API/requisição",
-          "source": "meshyApi",
+          "source": "meshPriceCurrent",
           "variant": "Malha + textura 4K",
           "surface": "API"
         },
         {
           "amount": 35,
           "unit": "créditos API/requisição",
-          "source": "meshyApi",
+          "source": "meshPriceCurrent",
           "variant": "Malha + textura 8K",
           "surface": "API"
         },
         {
           "amount": 5,
           "unit": "créditos API/requisição",
-          "source": "meshyApi",
+          "source": "meshPriceCurrent",
           "variant": "Adicional Ultra geometria",
           "surface": "API"
         }
@@ -5246,9 +6364,37 @@ const MULTIMODAL_CATALOG_2026 = {
       "profiles": [],
       "sourceIds": [
         "meshyWeb",
-        "meshyApi"
+        "meshyApi",
+        "meshModels",
+        "meshPriceCurrent"
       ],
-      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados."
+      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados.",
+      "technicalFacts": [
+        {
+          "key": "apiModelParameter",
+          "value": "meshy-7.1",
+          "unit": null,
+          "source": "meshModels",
+          "scope": "ai_model, não URL de endpoint",
+          "evidence": "vendor"
+        },
+        {
+          "key": "textureModelFor8K",
+          "value": "meshy-7",
+          "unit": null,
+          "source": "meshModels",
+          "scope": "Textura nativa 8K, não upscale",
+          "evidence": "vendor"
+        },
+        {
+          "key": "maxInputImages",
+          "value": 4,
+          "unit": "images",
+          "source": "meshModels",
+          "scope": "Geometria",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "meshy-6",
@@ -5270,7 +6416,8 @@ const MULTIMODAL_CATALOG_2026 = {
         "image-to-3d",
         "mesh",
         "text-to-3d",
-        "textura"
+        "textura",
+        "multi-image-to-3d"
       ],
       "prices": [
         {
@@ -5283,28 +6430,28 @@ const MULTIMODAL_CATALOG_2026 = {
         {
           "amount": 20,
           "unit": "créditos API/requisição",
-          "source": "meshyApi",
+          "source": "meshPriceCurrent",
           "variant": "Só malha",
           "surface": "API"
         },
         {
           "amount": 30,
           "unit": "créditos API/requisição",
-          "source": "meshyApi",
+          "source": "meshPriceCurrent",
           "variant": "Malha + textura 2K",
           "surface": "API"
         },
         {
           "amount": 30,
           "unit": "créditos API/requisição",
-          "source": "meshyApi",
+          "source": "meshPriceCurrent",
           "variant": "Malha + textura 4K",
           "surface": "API"
         },
         {
           "amount": 35,
           "unit": "créditos API/requisição",
-          "source": "meshyApi",
+          "source": "meshPriceCurrent",
           "variant": "Malha + textura 8K",
           "surface": "API"
         }
@@ -5312,9 +6459,37 @@ const MULTIMODAL_CATALOG_2026 = {
       "profiles": [],
       "sourceIds": [
         "meshyWeb",
-        "meshyApi"
+        "meshyApi",
+        "meshModels",
+        "meshPriceCurrent"
       ],
-      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados."
+      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados.",
+      "technicalFacts": [
+        {
+          "key": "apiModelParameter",
+          "value": "meshy-6",
+          "unit": null,
+          "source": "meshModels",
+          "scope": "ai_model, não URL de endpoint",
+          "evidence": "vendor"
+        },
+        {
+          "key": "textureModelFor8K",
+          "value": "meshy-7",
+          "unit": null,
+          "source": "meshModels",
+          "scope": "Textura nativa 8K, não upscale",
+          "evidence": "vendor"
+        },
+        {
+          "key": "maxInputImages",
+          "value": 4,
+          "unit": "images",
+          "source": "meshModels",
+          "scope": "Geometria",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "meshy-6-lite",
@@ -5336,7 +6511,8 @@ const MULTIMODAL_CATALOG_2026 = {
         "image-to-3d",
         "mesh",
         "text-to-3d",
-        "textura"
+        "textura",
+        "multi-image-to-3d"
       ],
       "prices": [
         {
@@ -5349,28 +6525,28 @@ const MULTIMODAL_CATALOG_2026 = {
         {
           "amount": 5,
           "unit": "créditos API/requisição",
-          "source": "meshyApi",
+          "source": "meshPriceCurrent",
           "variant": "Só malha",
           "surface": "API"
         },
         {
           "amount": 15,
           "unit": "créditos API/requisição",
-          "source": "meshyApi",
+          "source": "meshPriceCurrent",
           "variant": "Malha + textura 2K",
           "surface": "API"
         },
         {
           "amount": 15,
           "unit": "créditos API/requisição",
-          "source": "meshyApi",
+          "source": "meshPriceCurrent",
           "variant": "Malha + textura 4K",
           "surface": "API"
         },
         {
           "amount": 20,
           "unit": "créditos API/requisição",
-          "source": "meshyApi",
+          "source": "meshPriceCurrent",
           "variant": "Malha + textura 8K",
           "surface": "API"
         }
@@ -5378,9 +6554,37 @@ const MULTIMODAL_CATALOG_2026 = {
       "profiles": [],
       "sourceIds": [
         "meshyWeb",
-        "meshyApi"
+        "meshyApi",
+        "meshModels",
+        "meshPriceCurrent"
       ],
-      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados."
+      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados.",
+      "technicalFacts": [
+        {
+          "key": "apiModelParameter",
+          "value": "meshy-6-lite",
+          "unit": null,
+          "source": "meshModels",
+          "scope": "ai_model, não URL de endpoint",
+          "evidence": "vendor"
+        },
+        {
+          "key": "textureModelFor8K",
+          "value": "meshy-7",
+          "unit": null,
+          "source": "meshModels",
+          "scope": "Textura nativa 8K, não upscale",
+          "evidence": "vendor"
+        },
+        {
+          "key": "maxInputImages",
+          "value": 4,
+          "unit": "images",
+          "source": "meshModels",
+          "scope": "Geometria",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "meshy-t2",
@@ -5416,28 +6620,28 @@ const MULTIMODAL_CATALOG_2026 = {
         {
           "amount": 5,
           "unit": "créditos API/requisição",
-          "source": "meshyApi",
+          "source": "meshPriceCurrent",
           "variant": "Só malha",
           "surface": "API"
         },
         {
           "amount": 15,
           "unit": "créditos API/requisição",
-          "source": "meshyApi",
+          "source": "meshPriceCurrent",
           "variant": "Malha + textura 2K",
           "surface": "API"
         },
         {
           "amount": 15,
           "unit": "créditos API/requisição",
-          "source": "meshyApi",
+          "source": "meshPriceCurrent",
           "variant": "Malha + textura 4K",
           "surface": "API"
         },
         {
           "amount": 20,
           "unit": "créditos API/requisição",
-          "source": "meshyApi",
+          "source": "meshPriceCurrent",
           "variant": "Malha + textura 8K",
           "surface": "API"
         }
@@ -5445,9 +6649,37 @@ const MULTIMODAL_CATALOG_2026 = {
       "profiles": [],
       "sourceIds": [
         "meshyWeb",
-        "meshyApi"
+        "meshyApi",
+        "meshModels",
+        "meshPriceCurrent"
       ],
-      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados."
+      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados.",
+      "technicalFacts": [
+        {
+          "key": "apiModelParameter",
+          "value": "meshy-t2",
+          "unit": null,
+          "source": "meshModels",
+          "scope": "ai_model, não URL de endpoint",
+          "evidence": "vendor"
+        },
+        {
+          "key": "textureModelFor8K",
+          "value": "meshy-7",
+          "unit": null,
+          "source": "meshModels",
+          "scope": "Textura nativa 8K, não upscale",
+          "evidence": "vendor"
+        },
+        {
+          "key": "maxInputImages",
+          "value": 1,
+          "unit": "images",
+          "source": "meshModels",
+          "scope": "Geometria",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "meshy-t2-5",
@@ -5483,28 +6715,28 @@ const MULTIMODAL_CATALOG_2026 = {
         {
           "amount": 5,
           "unit": "créditos API/requisição",
-          "source": "meshyApi",
+          "source": "meshPriceCurrent",
           "variant": "Só malha",
           "surface": "API"
         },
         {
           "amount": 15,
           "unit": "créditos API/requisição",
-          "source": "meshyApi",
+          "source": "meshPriceCurrent",
           "variant": "Malha + textura 2K",
           "surface": "API"
         },
         {
           "amount": 15,
           "unit": "créditos API/requisição",
-          "source": "meshyApi",
+          "source": "meshPriceCurrent",
           "variant": "Malha + textura 4K",
           "surface": "API"
         },
         {
           "amount": 20,
           "unit": "créditos API/requisição",
-          "source": "meshyApi",
+          "source": "meshPriceCurrent",
           "variant": "Malha + textura 8K",
           "surface": "API"
         }
@@ -5512,9 +6744,37 @@ const MULTIMODAL_CATALOG_2026 = {
       "profiles": [],
       "sourceIds": [
         "meshyWeb",
-        "meshyApi"
+        "meshyApi",
+        "meshModels",
+        "meshPriceCurrent"
       ],
-      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados."
+      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados.",
+      "technicalFacts": [
+        {
+          "key": "apiModelParameter",
+          "value": "meshy-t2.5",
+          "unit": null,
+          "source": "meshModels",
+          "scope": "ai_model, não URL de endpoint",
+          "evidence": "vendor"
+        },
+        {
+          "key": "textureModelFor8K",
+          "value": "meshy-7",
+          "unit": null,
+          "source": "meshModels",
+          "scope": "Textura nativa 8K, não upscale",
+          "evidence": "vendor"
+        },
+        {
+          "key": "maxInputImages",
+          "value": 1,
+          "unit": "images",
+          "source": "meshModels",
+          "scope": "Geometria",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "tripo-h3-1",
@@ -6271,37 +7531,65 @@ const MULTIMODAL_CATALOG_2026 = {
         {
           "amount": 10,
           "unit": "créditos API/requisição",
-          "source": "meshyApi",
+          "source": "meshPriceCurrent",
           "variant": "Só malha",
           "surface": "API"
         },
         {
           "amount": 20,
           "unit": "créditos API/requisição",
-          "source": "meshyApi",
+          "source": "meshPriceCurrent",
           "variant": "Malha + textura 2K",
           "surface": "API"
         },
         {
           "amount": 20,
           "unit": "créditos API/requisição",
-          "source": "meshyApi",
+          "source": "meshPriceCurrent",
           "variant": "Malha + textura 4K",
           "surface": "API"
         },
         {
           "amount": 25,
           "unit": "créditos API/requisição",
-          "source": "meshyApi",
+          "source": "meshPriceCurrent",
           "variant": "Malha + textura 8K",
           "surface": "API"
         }
       ],
       "profiles": [],
       "sourceIds": [
-        "meshyApi"
+        "meshyApi",
+        "meshModels",
+        "meshPriceCurrent"
       ],
-      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados."
+      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados.",
+      "technicalFacts": [
+        {
+          "key": "apiModelParameter",
+          "value": "meshy-t3-preview",
+          "unit": null,
+          "source": "meshModels",
+          "scope": "ai_model, não URL de endpoint",
+          "evidence": "vendor"
+        },
+        {
+          "key": "textureModelFor8K",
+          "value": "meshy-7",
+          "unit": null,
+          "source": "meshModels",
+          "scope": "Textura nativa 8K, não upscale",
+          "evidence": "vendor"
+        },
+        {
+          "key": "maxInputImages",
+          "value": 1,
+          "unit": "images",
+          "source": "meshModels",
+          "scope": "Geometria",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "chatterbox-multilingual-v3",
@@ -6341,7 +7629,8 @@ const MULTIMODAL_CATALOG_2026 = {
       "formats": [],
       "capabilities": [
         "text-to-speech",
-        "clonagem de voz"
+        "clonagem de voz",
+        "voice cloning"
       ],
       "prices": [],
       "profiles": [
@@ -6357,10 +7646,14 @@ const MULTIMODAL_CATALOG_2026 = {
         }
       ],
       "sourceIds": [
-        "chatterbox"
+        "chatterbox",
+        "chatterboxCode",
+        "chatterboxReadme"
       ],
       "parametersBillions": 0.5,
-      "notes": "V3 23 idiomas documentados; clones regionais separados."
+      "notes": "V3 23 idiomas documentados; clones regionais separados.",
+      "languagesPartial": true,
+      "watermarkPolicy": "chatterbox-perth"
     },
     {
       "id": "chatterbox-turbo",
@@ -6394,9 +7687,11 @@ const MULTIMODAL_CATALOG_2026 = {
         }
       ],
       "sourceIds": [
-        "chatterbox"
+        "chatterbox",
+        "chatterboxReadme"
       ],
-      "parametersBillions": 0.35
+      "parametersBillions": 0.35,
+      "watermarkPolicy": "chatterbox-perth"
     },
     {
       "id": "f5-tts-base",
@@ -6613,7 +7908,7 @@ const MULTIMODAL_CATALOG_2026 = {
       "category": "music",
       "status": "released",
       "openWeights": true,
-      "license": "CC-BY-NC-4.0 (pesos)",
+      "license": "CC BY-NC 4.0 (pesos)",
       "languages": [],
       "languageCount": null,
       "resolutions": [],
@@ -6635,9 +7930,37 @@ const MULTIMODAL_CATALOG_2026 = {
         }
       ],
       "sourceIds": [
-        "musicGenCard"
+        "musicGenCard",
+        "musicgenCard",
+        "musicgenDocs"
       ],
-      "parametersBillions": 0.3
+      "parametersBillions": 0.3,
+      "technicalFacts": [
+        {
+          "key": "codeLicense",
+          "value": "MIT",
+          "unit": null,
+          "source": "musicgenCard",
+          "scope": "Código",
+          "evidence": "vendor"
+        },
+        {
+          "key": "weightLicense",
+          "value": "CC BY-NC 4.0",
+          "unit": null,
+          "source": "musicgenCard",
+          "scope": "Pesos",
+          "evidence": "vendor"
+        },
+        {
+          "key": "sampleRate",
+          "value": 32000,
+          "unit": "Hz",
+          "source": "musicgenDocs",
+          "scope": "AudioCraft MusicGen",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "musicgen-medium",
@@ -6646,7 +7969,7 @@ const MULTIMODAL_CATALOG_2026 = {
       "category": "music",
       "status": "released",
       "openWeights": true,
-      "license": "CC-BY-NC-4.0 (pesos)",
+      "license": "CC BY-NC 4.0 (pesos)",
       "languages": [],
       "languageCount": null,
       "resolutions": [],
@@ -6669,9 +7992,37 @@ const MULTIMODAL_CATALOG_2026 = {
       ],
       "sourceIds": [
         "musicGen",
-        "musicGenCard"
+        "musicGenCard",
+        "musicgenCard",
+        "musicgenDocs"
       ],
-      "parametersBillions": 1.5
+      "parametersBillions": 1.5,
+      "technicalFacts": [
+        {
+          "key": "codeLicense",
+          "value": "MIT",
+          "unit": null,
+          "source": "musicgenCard",
+          "scope": "Código",
+          "evidence": "vendor"
+        },
+        {
+          "key": "weightLicense",
+          "value": "CC BY-NC 4.0",
+          "unit": null,
+          "source": "musicgenCard",
+          "scope": "Pesos",
+          "evidence": "vendor"
+        },
+        {
+          "key": "sampleRate",
+          "value": 32000,
+          "unit": "Hz",
+          "source": "musicgenDocs",
+          "scope": "AudioCraft MusicGen",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "musicgen-melody",
@@ -6680,7 +8031,7 @@ const MULTIMODAL_CATALOG_2026 = {
       "category": "music",
       "status": "released",
       "openWeights": true,
-      "license": "CC-BY-NC-4.0 (pesos)",
+      "license": "CC BY-NC 4.0 (pesos)",
       "languages": [],
       "languageCount": null,
       "resolutions": [],
@@ -6704,9 +8055,37 @@ const MULTIMODAL_CATALOG_2026 = {
       ],
       "sourceIds": [
         "musicGen",
-        "musicGenCard"
+        "musicGenCard",
+        "musicgenCard",
+        "musicgenDocs"
       ],
-      "parametersBillions": 1.5
+      "parametersBillions": 1.5,
+      "technicalFacts": [
+        {
+          "key": "codeLicense",
+          "value": "MIT",
+          "unit": null,
+          "source": "musicgenCard",
+          "scope": "Código",
+          "evidence": "vendor"
+        },
+        {
+          "key": "weightLicense",
+          "value": "CC BY-NC 4.0",
+          "unit": null,
+          "source": "musicgenCard",
+          "scope": "Pesos",
+          "evidence": "vendor"
+        },
+        {
+          "key": "sampleRate",
+          "value": 32000,
+          "unit": "Hz",
+          "source": "musicgenDocs",
+          "scope": "AudioCraft MusicGen",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "musicgen-large",
@@ -6715,7 +8094,7 @@ const MULTIMODAL_CATALOG_2026 = {
       "category": "music",
       "status": "released",
       "openWeights": true,
-      "license": "CC-BY-NC-4.0 (pesos)",
+      "license": "CC BY-NC 4.0 (pesos)",
       "languages": [],
       "languageCount": null,
       "resolutions": [],
@@ -6737,9 +8116,37 @@ const MULTIMODAL_CATALOG_2026 = {
         }
       ],
       "sourceIds": [
-        "musicGenCard"
+        "musicGenCard",
+        "musicgenCard",
+        "musicgenDocs"
       ],
-      "parametersBillions": 3.3
+      "parametersBillions": 3.3,
+      "technicalFacts": [
+        {
+          "key": "codeLicense",
+          "value": "MIT",
+          "unit": null,
+          "source": "musicgenCard",
+          "scope": "Código",
+          "evidence": "vendor"
+        },
+        {
+          "key": "weightLicense",
+          "value": "CC BY-NC 4.0",
+          "unit": null,
+          "source": "musicgenCard",
+          "scope": "Pesos",
+          "evidence": "vendor"
+        },
+        {
+          "key": "sampleRate",
+          "value": 32000,
+          "unit": "Hz",
+          "source": "musicgenDocs",
+          "scope": "AudioCraft MusicGen",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "stable-audio-open-1",
@@ -6885,6 +8292,891 @@ const MULTIMODAL_CATALOG_2026 = {
       "parametersBillions": 12,
       "qualityModes": [
         "1–4 steps"
+      ]
+    },
+    {
+      "id": "spar3d",
+      "name": "Stable Point-Aware 3D (SPAR3D)",
+      "provider": "Stability AI",
+      "category": "3d",
+      "status": "released",
+      "openWeights": true,
+      "license": "Stability AI Community License",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [
+        "GLB"
+      ],
+      "capabilities": [
+        "image-to-3d",
+        "mesh",
+        "textura",
+        "UV mapping",
+        "remesh",
+        "point-cloud editing"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 10.5,
+          "source": "spar3d",
+          "quality": "Padrão, imagem → malha",
+          "evidence": "vendor",
+          "precision": null,
+          "speed": null,
+          "runtime": "SPAR3D",
+          "notes": "Requisito publicado; não é teste no Colab."
+        },
+        {
+          "vramGb": 7,
+          "source": "spar3d",
+          "quality": "Modo low VRAM; mais lento",
+          "evidence": "vendor",
+          "precision": null,
+          "speed": null,
+          "runtime": "SPAR3D",
+          "notes": "SPAR3D_LOW_VRAM=1; consumo aproximado, não teste Colab."
+        }
+      ],
+      "sourceIds": [
+        "spar3d",
+        "spar3dCard"
+      ],
+      "notes": "Documentação contém valores conflitantes (6 GB na seção de exemplo e 10,5 GB na seção de memória); usa-se a seção explícita de VRAM, com modo reduzido de ~7 GB.",
+      "technicalFacts": [
+        {
+          "key": "commercialLicenseRevenueThreshold",
+          "value": 1000000,
+          "unit": "USD/ano",
+          "source": "spar3dCard",
+          "scope": "Acima ou igual: licença enterprise para uso comercial",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "triposg-1-5b",
+      "name": "TripoSG 1.5B",
+      "provider": "Tripo / VAST",
+      "category": "3d",
+      "status": "released",
+      "openWeights": true,
+      "license": "MIT (checkpoint; dependências com termos próprios)",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d",
+        "mesh"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 8,
+          "source": "tripoSG",
+          "quality": "Geometria a partir de imagem",
+          "evidence": "vendor",
+          "precision": null,
+          "speed": null,
+          "runtime": "TripoSG",
+          "notes": "Requisito publicado; não é teste no Colab."
+        }
+      ],
+      "sourceIds": [
+        "tripoSG",
+        "tripoSGCard"
+      ],
+      "parametersBillions": 1.5,
+      "released": "2025-03",
+      "notes": "A implementação inclui componentes de terceiros; verificar termos separadamente.",
+      "technicalFacts": [
+        {
+          "key": "checkpoint",
+          "value": "VAST-AI/TripoSG",
+          "unit": null,
+          "source": "tripoSGCard",
+          "scope": "Pesos",
+          "evidence": "vendor"
+        },
+        {
+          "key": "latentTokens",
+          "value": 2048,
+          "unit": "tokens",
+          "source": "tripoSG",
+          "scope": "Treinamento",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "instantmesh",
+      "name": "InstantMesh",
+      "provider": "TencentARC",
+      "category": "3d",
+      "status": "released",
+      "openWeights": true,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d",
+        "mesh",
+        "multi-view reconstruction"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "instantMesh"
+      ],
+      "notes": "Código Apache-2.0; licença dos pesos e dependências não confirmada separadamente.",
+      "technicalFacts": [
+        {
+          "key": "codeLicense",
+          "value": "Apache-2.0",
+          "unit": null,
+          "source": "instantMesh",
+          "scope": "Código",
+          "evidence": "vendor"
+        },
+        {
+          "key": "architecture",
+          "value": "LRM/Instant3D",
+          "unit": null,
+          "source": "instantMesh",
+          "scope": "Reconstrução",
+          "evidence": "vendor"
+        },
+        {
+          "key": "pythonMinimum",
+          "value": "3.10",
+          "unit": null,
+          "source": "instantMesh",
+          "scope": "Ambiente recomendado",
+          "evidence": "vendor"
+        },
+        {
+          "key": "cudaMinimum",
+          "value": "12.1",
+          "unit": null,
+          "source": "instantMesh",
+          "scope": "Ambiente recomendado",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "triposplat",
+      "name": "TripoSplat",
+      "provider": "VAST",
+      "category": "3d",
+      "status": "released",
+      "openWeights": true,
+      "license": "MIT",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "Gaussian Splatting"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "tripoSplat"
+      ],
+      "notes": "Código e pesos MIT, conforme README; requisitos não verificados.",
+      "technicalFacts": [
+        {
+          "key": "checkpoint",
+          "value": "VAST-AI/TripoSplat",
+          "unit": null,
+          "source": "tripoSplat",
+          "scope": "Pesos",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "meshy-texture-7",
+      "name": "Meshy 7 (textura)",
+      "provider": "Meshy",
+      "category": "3d",
+      "status": "released",
+      "openWeights": false,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [
+        "2K textura",
+        "4K textura",
+        "8K textura"
+      ],
+      "formats": [],
+      "capabilities": [
+        "textura",
+        "retexture"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "meshModels"
+      ],
+      "notes": "Modelo de textura, separado da geometria.",
+      "technicalFacts": [
+        {
+          "key": "nativeTextureMax",
+          "value": 8192,
+          "unit": "px",
+          "source": "meshModels",
+          "scope": "Textura de cor base",
+          "evidence": "vendor"
+        },
+        {
+          "key": "apiModelParameter",
+          "value": "meshy-7",
+          "unit": null,
+          "source": "meshModels",
+          "scope": "Modelo de textura",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "meshy-texture-n1",
+      "name": "Meshy N1 (textura)",
+      "provider": "Meshy",
+      "category": "3d",
+      "status": "released",
+      "openWeights": false,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [
+        "2K textura"
+      ],
+      "formats": [],
+      "capabilities": [
+        "textura",
+        "retexture"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "meshModels"
+      ],
+      "notes": "Modelo de textura, separado da geometria.",
+      "technicalFacts": [
+        {
+          "key": "nativeTextureMax",
+          "value": 2048,
+          "unit": "px",
+          "source": "meshModels",
+          "scope": "Textura de cor base",
+          "evidence": "vendor"
+        },
+        {
+          "key": "apiModelParameter",
+          "value": "meshy-n1",
+          "unit": null,
+          "source": "meshModels",
+          "scope": "Modelo de textura",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "mochi-1-preview",
+      "name": "Mochi 1 Preview",
+      "provider": "Genmo",
+      "category": "video",
+      "status": "released",
+      "openWeights": true,
+      "license": "Apache-2.0",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [
+        "480p"
+      ],
+      "formats": [],
+      "capabilities": [
+        "text-to-video"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "mochi"
+      ],
+      "parametersBillions": 10,
+      "technicalFacts": [
+        {
+          "key": "architecture",
+          "value": "AsymmDiT",
+          "unit": null,
+          "source": "mochi",
+          "scope": "Modelo de vídeo",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "ltx-video-0-9-8-2b-distilled",
+      "name": "LTX-Video 0.9.8 2B Distilled",
+      "provider": "Lightricks",
+      "category": "video",
+      "status": "released",
+      "openWeights": true,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "text-to-video",
+        "image-to-video"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "ltxLegacy"
+      ],
+      "parametersBillions": 2,
+      "notes": "Versão histórica; requisito de VRAM não confirmado nesta coleta.",
+      "technicalFacts": [
+        {
+          "key": "pipelineConfig",
+          "value": "ltxv-2b-0.9.8-distilled.yaml",
+          "unit": null,
+          "source": "ltxLegacy",
+          "scope": "Receita oficial",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "ltx-video-0-9-8-13b-distilled",
+      "name": "LTX-Video 0.9.8 13B Distilled",
+      "provider": "Lightricks",
+      "category": "video",
+      "status": "released",
+      "openWeights": true,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "text-to-video",
+        "image-to-video"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "ltxLegacy"
+      ],
+      "parametersBillions": 13,
+      "notes": "Versão histórica; requisito de VRAM não confirmado nesta coleta.",
+      "technicalFacts": [
+        {
+          "key": "pipelineConfig",
+          "value": "ltxv-13b-0.9.8-distilled.yaml",
+          "unit": null,
+          "source": "ltxLegacy",
+          "scope": "Receita oficial",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "flux-1-dev",
+      "name": "FLUX.1 [dev]",
+      "provider": "Black Forest Labs",
+      "category": "image",
+      "status": "released",
+      "openWeights": true,
+      "license": "FLUX.1 [dev] Non-Commercial License",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "text-to-image"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "flux1Dev"
+      ],
+      "parametersBillions": 12,
+      "notes": "Licença dos pesos não equivale aos termos de uso das imagens geradas.",
+      "technicalFacts": [
+        {
+          "key": "checkpoint",
+          "value": "black-forest-labs/FLUX.1-dev",
+          "unit": null,
+          "source": "flux1Dev",
+          "scope": "Pesos",
+          "evidence": "vendor"
+        },
+        {
+          "key": "architecture",
+          "value": "Rectified flow transformer",
+          "unit": null,
+          "source": "flux1Dev",
+          "scope": "Modelo",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "sd-3-5-medium",
+      "name": "Stable Diffusion 3.5 Medium",
+      "provider": "Stability AI",
+      "category": "image",
+      "status": "released",
+      "openWeights": true,
+      "license": "Stability AI Community License",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "text-to-image"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "sd35Medium"
+      ],
+      "technicalFacts": [
+        {
+          "key": "checkpoint",
+          "value": "stabilityai/stable-diffusion-3.5-medium",
+          "unit": null,
+          "source": "sd35Medium",
+          "scope": "Pesos",
+          "evidence": "vendor"
+        },
+        {
+          "key": "architecture",
+          "value": "MMDiT-X",
+          "unit": null,
+          "source": "sd35Medium",
+          "scope": "Modelo",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "musicgen-stereo-small",
+      "name": "MusicGen Stereo small",
+      "provider": "Meta",
+      "category": "music",
+      "status": "released",
+      "openWeights": true,
+      "license": "CC BY-NC 4.0 (pesos)",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "text-to-music"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "musicgenDocs",
+        "musicgenCard"
+      ],
+      "parametersBillions": 0.3,
+      "notes": "Instrumental; não presumir vocais inteligíveis.",
+      "technicalFacts": [
+        {
+          "key": "checkpoint",
+          "value": "facebook/musicgen-stereo-small",
+          "unit": null,
+          "source": "musicgenDocs",
+          "scope": "Pesos",
+          "evidence": "vendor"
+        },
+        {
+          "key": "channels",
+          "value": 2,
+          "unit": "channels",
+          "source": "musicgenDocs",
+          "scope": "Estéreo",
+          "evidence": "vendor"
+        },
+        {
+          "key": "sampleRate",
+          "value": 32000,
+          "unit": "Hz",
+          "source": "musicgenDocs",
+          "scope": "MusicGen",
+          "evidence": "vendor"
+        },
+        {
+          "key": "codeLicense",
+          "value": "MIT",
+          "unit": null,
+          "source": "musicgenCard",
+          "scope": "Código",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "musicgen-stereo-medium",
+      "name": "MusicGen Stereo medium",
+      "provider": "Meta",
+      "category": "music",
+      "status": "released",
+      "openWeights": true,
+      "license": "CC BY-NC 4.0 (pesos)",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "text-to-music"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 16,
+          "source": "musicgenDocs",
+          "quality": "Recomendação de memória para modelos médios AudioCraft",
+          "evidence": "vendor",
+          "precision": null,
+          "speed": null,
+          "runtime": "AudioCraft",
+          "notes": "Recomendação da família, não medição da variante estéreo."
+        }
+      ],
+      "sourceIds": [
+        "musicgenDocs",
+        "musicgenCard"
+      ],
+      "parametersBillions": 1.5,
+      "notes": "Instrumental; não presumir vocais inteligíveis.",
+      "technicalFacts": [
+        {
+          "key": "checkpoint",
+          "value": "facebook/musicgen-stereo-medium",
+          "unit": null,
+          "source": "musicgenDocs",
+          "scope": "Pesos",
+          "evidence": "vendor"
+        },
+        {
+          "key": "channels",
+          "value": 2,
+          "unit": "channels",
+          "source": "musicgenDocs",
+          "scope": "Estéreo",
+          "evidence": "vendor"
+        },
+        {
+          "key": "sampleRate",
+          "value": 32000,
+          "unit": "Hz",
+          "source": "musicgenDocs",
+          "scope": "MusicGen",
+          "evidence": "vendor"
+        },
+        {
+          "key": "codeLicense",
+          "value": "MIT",
+          "unit": null,
+          "source": "musicgenCard",
+          "scope": "Código",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "musicgen-stereo-large",
+      "name": "MusicGen Stereo large",
+      "provider": "Meta",
+      "category": "music",
+      "status": "released",
+      "openWeights": true,
+      "license": "CC BY-NC 4.0 (pesos)",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "text-to-music"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "musicgenDocs",
+        "musicgenCard"
+      ],
+      "parametersBillions": 3.3,
+      "notes": "Instrumental; não presumir vocais inteligíveis.",
+      "technicalFacts": [
+        {
+          "key": "checkpoint",
+          "value": "facebook/musicgen-stereo-large",
+          "unit": null,
+          "source": "musicgenDocs",
+          "scope": "Pesos",
+          "evidence": "vendor"
+        },
+        {
+          "key": "channels",
+          "value": 2,
+          "unit": "channels",
+          "source": "musicgenDocs",
+          "scope": "Estéreo",
+          "evidence": "vendor"
+        },
+        {
+          "key": "sampleRate",
+          "value": 32000,
+          "unit": "Hz",
+          "source": "musicgenDocs",
+          "scope": "MusicGen",
+          "evidence": "vendor"
+        },
+        {
+          "key": "codeLicense",
+          "value": "MIT",
+          "unit": null,
+          "source": "musicgenCard",
+          "scope": "Código",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "musicgen-stereo-melody",
+      "name": "MusicGen Stereo melody",
+      "provider": "Meta",
+      "category": "music",
+      "status": "released",
+      "openWeights": true,
+      "license": "CC BY-NC 4.0 (pesos)",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "text-to-music",
+        "melody conditioning"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 16,
+          "source": "musicgenDocs",
+          "quality": "Recomendação de memória para modelos médios AudioCraft",
+          "evidence": "vendor",
+          "precision": null,
+          "speed": null,
+          "runtime": "AudioCraft",
+          "notes": "Recomendação da família, não medição da variante estéreo."
+        }
+      ],
+      "sourceIds": [
+        "musicgenDocs",
+        "musicgenCard"
+      ],
+      "parametersBillions": 1.5,
+      "notes": "Instrumental; não presumir vocais inteligíveis.",
+      "technicalFacts": [
+        {
+          "key": "checkpoint",
+          "value": "facebook/musicgen-stereo-melody",
+          "unit": null,
+          "source": "musicgenDocs",
+          "scope": "Pesos",
+          "evidence": "vendor"
+        },
+        {
+          "key": "channels",
+          "value": 2,
+          "unit": "channels",
+          "source": "musicgenDocs",
+          "scope": "Estéreo",
+          "evidence": "vendor"
+        },
+        {
+          "key": "sampleRate",
+          "value": 32000,
+          "unit": "Hz",
+          "source": "musicgenDocs",
+          "scope": "MusicGen",
+          "evidence": "vendor"
+        },
+        {
+          "key": "codeLicense",
+          "value": "MIT",
+          "unit": null,
+          "source": "musicgenCard",
+          "scope": "Código",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "musicgen-stereo-melody-large",
+      "name": "MusicGen Stereo melody-large",
+      "provider": "Meta",
+      "category": "music",
+      "status": "released",
+      "openWeights": true,
+      "license": "CC BY-NC 4.0 (pesos)",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "text-to-music",
+        "melody conditioning"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "musicgenDocs",
+        "musicgenCard"
+      ],
+      "parametersBillions": 3.3,
+      "notes": "Instrumental; não presumir vocais inteligíveis.",
+      "technicalFacts": [
+        {
+          "key": "checkpoint",
+          "value": "facebook/musicgen-stereo-melody-large",
+          "unit": null,
+          "source": "musicgenDocs",
+          "scope": "Pesos",
+          "evidence": "vendor"
+        },
+        {
+          "key": "channels",
+          "value": 2,
+          "unit": "channels",
+          "source": "musicgenDocs",
+          "scope": "Estéreo",
+          "evidence": "vendor"
+        },
+        {
+          "key": "sampleRate",
+          "value": 32000,
+          "unit": "Hz",
+          "source": "musicgenDocs",
+          "scope": "MusicGen",
+          "evidence": "vendor"
+        },
+        {
+          "key": "codeLicense",
+          "value": "MIT",
+          "unit": null,
+          "source": "musicgenCard",
+          "scope": "Código",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "musicgen-style",
+      "name": "MusicGen-Style",
+      "provider": "Meta",
+      "category": "music",
+      "status": "released",
+      "openWeights": true,
+      "license": "CC BY-NC 4.0 (pesos)",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "text-to-music",
+        "style conditioning"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "musicgenStyle",
+        "musicgenCard"
+      ],
+      "parametersBillions": 1.5,
+      "duration": "30 s (amostra)",
+      "technicalFacts": [
+        {
+          "key": "checkpoint",
+          "value": "facebook/musicgen-style",
+          "unit": null,
+          "source": "musicgenStyle",
+          "scope": "Pesos",
+          "evidence": "vendor"
+        },
+        {
+          "key": "codeLicense",
+          "value": "MIT",
+          "unit": null,
+          "source": "musicgenCard",
+          "scope": "Código",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "audiogen-medium",
+      "name": "AudioGen Medium",
+      "provider": "Meta",
+      "category": "sound",
+      "status": "released",
+      "openWeights": true,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "text-to-sound"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 16,
+          "source": "audiogenDocs",
+          "quality": "Inferência, modelo médio",
+          "evidence": "vendor",
+          "precision": null,
+          "speed": null,
+          "runtime": "AudioCraft",
+          "notes": "Requisito publicado; não é teste no Colab."
+        }
+      ],
+      "sourceIds": [
+        "audiogenDocs"
+      ],
+      "parametersBillions": 1.5,
+      "notes": "Licença dos pesos não revalidada nesta etapa.",
+      "technicalFacts": [
+        {
+          "key": "sampleRate",
+          "value": 16000,
+          "unit": "Hz",
+          "source": "audiogenDocs",
+          "scope": "AudioGen",
+          "evidence": "vendor"
+        },
+        {
+          "key": "architecture",
+          "value": "Autoregressive Transformer / EnCodec",
+          "unit": null,
+          "source": "audiogenDocs",
+          "scope": "Modelo",
+          "evidence": "vendor"
+        }
       ]
     }
   ],
@@ -7778,7 +10070,12 @@ const MULTIMODAL_CATALOG_2026 = {
       "credits": 100,
       "period": "monthly",
       "notes": "CC BY 4.0, uso comercial com atribuição",
-      "source": "meshyWeb"
+      "source": "meshPlanCurrent",
+      "maxAssetsAdvertised": 10,
+      "concurrency": 1,
+      "freeRetriesPerTask": 0,
+      "apiAccess": false,
+      "outputLicense": "CC BY 4.0"
     },
     {
       "provider": "Tripo",
@@ -7862,7 +10159,11 @@ const MULTIMODAL_CATALOG_2026 = {
       "concurrency": 10,
       "period": "monthly",
       "notes": "Preço publicado no guia do fabricante verificado 20/10; franquia na página atual. Créditos de assinatura sem rollover; Studio pool e assentos adicionais; promoções variáveis.",
-      "source": "meshyPlans"
+      "source": "meshPlanCurrent",
+      "maxAssetsAdvertised": 100,
+      "freeRetriesPerTask": 4,
+      "apiAccess": true,
+      "outputLicense": "Private & customer owned"
     },
     {
       "provider": "Meshy",
@@ -7872,7 +10173,11 @@ const MULTIMODAL_CATALOG_2026 = {
       "concurrency": 30,
       "period": "monthly",
       "notes": "Preço publicado no guia do fabricante verificado 20/10; franquia na página atual. Créditos de assinatura sem rollover; Studio pool e assentos adicionais; promoções variáveis.",
-      "source": "meshyPlans"
+      "source": "meshPlanCurrent",
+      "maxAssetsAdvertised": 300,
+      "freeRetriesPerTask": 12,
+      "apiAccess": true,
+      "outputLicense": "Private & customer owned"
     },
     {
       "provider": "Meshy",
@@ -7881,8 +10186,12 @@ const MULTIMODAL_CATALOG_2026 = {
       "credits": 5500,
       "concurrency": 60,
       "period": "monthly",
-      "notes": "Preço publicado no guia do fabricante verificado 20/10; franquia na página atual. Créditos de assinatura sem rollover; Studio pool e assentos adicionais; promoções variáveis.",
-      "source": "meshyPlans"
+      "notes": "Preço publicado no guia do fabricante verificado 20/10; franquia na página atual. Créditos de assinatura sem rollover; Studio pool e assentos adicionais; promoções variáveis.; assentos US$10/mês por assento; pool compartilhado",
+      "source": "meshPlanCurrent",
+      "maxAssetsAdvertised": 550,
+      "freeRetriesPerTask": 24,
+      "apiAccess": true,
+      "outputLicense": "Private & customer owned"
     },
     {
       "provider": "Meshy",
@@ -7892,7 +10201,11 @@ const MULTIMODAL_CATALOG_2026 = {
       "concurrency": 100,
       "period": "monthly",
       "notes": "Preço publicado no guia do fabricante verificado 20/10; franquia na página atual. Créditos de assinatura sem rollover; Studio pool e assentos adicionais; promoções variáveis.",
-      "source": "meshyPlans"
+      "source": "meshPlanCurrent",
+      "maxAssetsAdvertised": 800,
+      "freeRetriesPerTask": 40,
+      "apiAccess": true,
+      "outputLicense": "Private & customer owned"
     },
     {
       "provider": "Meshy",
@@ -7902,7 +10215,7 @@ const MULTIMODAL_CATALOG_2026 = {
       "concurrency": null,
       "period": "monthly",
       "notes": "Preço publicado no guia do fabricante verificado 20/10; franquia na página atual. Créditos de assinatura sem rollover; Studio pool e assentos adicionais; promoções variáveis.",
-      "source": "meshyPlans"
+      "source": "meshPlanCurrent"
     },
     {
       "provider": "Suno",
@@ -7966,6 +10279,16 @@ const MULTIMODAL_CATALOG_2026 = {
       "invisible": "yes",
       "sources": [
         "openaiProvenance"
+      ]
+    },
+    {
+      "id": "chatterbox-perth",
+      "name": "Chatterbox",
+      "notes": "Perth, sinal neural imperceptível nos áudios do runtime oficial; não equivale a logotipo visível.",
+      "visible": "unknown",
+      "invisible": "yes",
+      "sources": [
+        "chatterboxReadme"
       ]
     }
   ],
@@ -8031,8 +10354,128 @@ const MULTIMODAL_CATALOG_2026 = {
       "Free: até 12 h sujeitas a disponibilidade; Pro+ até 24 h com saldo suficiente. Pro/Pro+/PAYG: CU e recursos variáveis.",
       "Colab gerenciado free prioriza notebooks interativos; não implantar servidores persistentes ou contornar restrições. Marketplace/Enterprise ou runtime local são superfícies distintas.",
       "GPU por memória é apenas triagem; runtime, arquitetura, dtype, RAM, disco, encoders, KV cache, resolução, duração e batch determinam execução. Modelos fechados somente via API, não execução de pesos.",
-      "Custos CU/h variam; simulador recebe custo observado e tempo de execução. Nenhum benchmark Colab foi executado neste trabalho."
+      "Custos CU/h variam; simulador recebe custo observado e tempo de execução. Nenhum benchmark Colab foi executado neste trabalho.",
+      "Benefícios Colab também podem vir de planos Google AI elegíveis; verificar assinatura e saldo. Disponibilidade de GPU não garantida, conforme FAQ oficial."
     ]
+  },
+  "completenessBaseline": {
+    "revision": "2026-12-11.4",
+    "categories": {
+      "image": {
+        "models": 45,
+        "open": 11,
+        "closed": 9,
+        "prices": 33,
+        "apiId": 5,
+        "released": 35,
+        "license": 10,
+        "benchmark": 35,
+        "resolution": 11,
+        "duration": 0,
+        "languages": 0,
+        "watermark": 9,
+        "formats": 5,
+        "hardware": 6,
+        "profiles": 6,
+        "speed": 1,
+        "facts": 0
+      },
+      "video": {
+        "models": 25,
+        "open": 10,
+        "closed": 8,
+        "prices": 11,
+        "apiId": 0,
+        "released": 10,
+        "license": 4,
+        "benchmark": 10,
+        "resolution": 12,
+        "duration": 5,
+        "languages": 0,
+        "watermark": 6,
+        "formats": 0,
+        "hardware": 8,
+        "profiles": 12,
+        "speed": 0,
+        "facts": 0
+      },
+      "speech": {
+        "models": 36,
+        "open": 9,
+        "closed": 8,
+        "prices": 24,
+        "apiId": 2,
+        "released": 23,
+        "license": 9,
+        "benchmark": 22,
+        "resolution": 0,
+        "duration": 0,
+        "languages": 17,
+        "watermark": 0,
+        "formats": 0,
+        "hardware": 9,
+        "profiles": 9,
+        "speed": 0,
+        "facts": 0
+      },
+      "transcription": {
+        "models": 19,
+        "open": 9,
+        "closed": 0,
+        "prices": 5,
+        "apiId": 0,
+        "released": 0,
+        "license": 6,
+        "benchmark": 11,
+        "resolution": 0,
+        "duration": 0,
+        "languages": 6,
+        "watermark": 0,
+        "formats": 0,
+        "hardware": 6,
+        "profiles": 6,
+        "speed": 6,
+        "facts": 0
+      },
+      "music": {
+        "models": 32,
+        "open": 9,
+        "closed": 7,
+        "prices": 3,
+        "apiId": 1,
+        "released": 0,
+        "license": 5,
+        "benchmark": 21,
+        "resolution": 0,
+        "duration": 9,
+        "languages": 4,
+        "watermark": 1,
+        "formats": 1,
+        "hardware": 9,
+        "profiles": 9,
+        "speed": 1,
+        "facts": 0
+      },
+      "3d": {
+        "models": 16,
+        "open": 7,
+        "closed": 9,
+        "prices": 8,
+        "apiId": 0,
+        "released": 0,
+        "license": 7,
+        "benchmark": 0,
+        "resolution": 7,
+        "duration": 0,
+        "languages": 0,
+        "watermark": 0,
+        "formats": 0,
+        "hardware": 6,
+        "profiles": 9,
+        "speed": 0,
+        "facts": 0
+      }
+    }
   }
 };
 if(typeof module!=='undefined'&&module.exports)module.exports=MULTIMODAL_CATALOG_2026;
