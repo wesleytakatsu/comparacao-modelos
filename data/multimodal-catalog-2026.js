@@ -321,6 +321,66 @@ const MULTIMODAL_CATALOG_2026 = {
       "url": "https://www.alibabacloud.com/help/en/model-studio/tts-model/",
       "kind": "official",
       "date": "2026-12-11"
+    },
+    "chatterbox": {
+      "url": "https://github.com/resemble-ai/chatterbox",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "f5TTS": {
+      "url": "https://github.com/SWivid/F5-TTS/blob/main/src/f5_tts/infer/SHARED.md",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "hyVideo15": {
+      "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "hyVideo": {
+      "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "cogVideo": {
+      "url": "https://github.com/zai-org/CogVideo",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "cogDiffusers": {
+      "url": "https://github.com/huggingface/diffusers/blob/main/docs/source/en/training/cogvideox.md",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "musicGen": {
+      "url": "https://github.com/facebookresearch/audiocraft/blob/main/docs/MUSICGEN.md",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "musicGenCard": {
+      "url": "https://github.com/facebookresearch/audiocraft/blob/main/model_cards/MUSICGEN_MODEL_CARD.md",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "stableAudioOpen": {
+      "url": "https://huggingface.co/stabilityai/stable-audio-open-1.0",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "sdxl": {
+      "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "sdxlTurbo": {
+      "url": "https://huggingface.co/stabilityai/sdxl-turbo",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "flux1Schnell": {
+      "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+      "kind": "official",
+      "date": "2026-12-11"
     }
   },
   "models": [
@@ -6242,6 +6302,590 @@ const MULTIMODAL_CATALOG_2026 = {
         "meshyApi"
       ],
       "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados."
+    },
+    {
+      "id": "chatterbox-multilingual-v3",
+      "name": "Chatterbox Multilingual V3",
+      "provider": "Resemble AI",
+      "category": "speech",
+      "status": "released",
+      "openWeights": true,
+      "license": "MIT",
+      "languages": [
+        "ar",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fi",
+        "fr",
+        "he",
+        "hi",
+        "it",
+        "ja",
+        "ko",
+        "ms",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ru",
+        "sv",
+        "sw",
+        "tr",
+        "zh"
+      ],
+      "languageCount": 23,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "text-to-speech",
+        "clonagem de voz"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 4,
+          "source": "chatterbox",
+          "quality": "Fala batch 1",
+          "evidence": "estimate",
+          "precision": null,
+          "runtime": "Chatterbox",
+          "notes": "Planejamento, não medição.",
+          "speed": null
+        }
+      ],
+      "sourceIds": [
+        "chatterbox"
+      ],
+      "parametersBillions": 0.5,
+      "notes": "V3 23 idiomas documentados; clones regionais separados."
+    },
+    {
+      "id": "chatterbox-turbo",
+      "name": "Chatterbox Turbo",
+      "provider": "Resemble AI",
+      "category": "speech",
+      "status": "released",
+      "openWeights": true,
+      "license": "MIT",
+      "languages": [
+        "en"
+      ],
+      "languageCount": 1,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "text-to-speech",
+        "clonagem de voz"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 4,
+          "source": "chatterbox",
+          "quality": "Fala inglês batch 1",
+          "evidence": "estimate",
+          "precision": null,
+          "runtime": "Chatterbox",
+          "notes": "Planejamento, não medição.",
+          "speed": null
+        }
+      ],
+      "sourceIds": [
+        "chatterbox"
+      ],
+      "parametersBillions": 0.35
+    },
+    {
+      "id": "f5-tts-base",
+      "name": "F5-TTS Base",
+      "provider": "SWivid",
+      "category": "speech",
+      "status": "released",
+      "openWeights": true,
+      "license": "CC-BY-NC-4.0 (pesos)",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "languageCount": 2,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "text-to-speech",
+        "clonagem de voz"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 6,
+          "source": "f5TTS",
+          "quality": "Fala batch 1",
+          "evidence": "estimate",
+          "precision": null,
+          "runtime": "f5-tts",
+          "notes": "Planejamento; idiomas extras dependem de fine-tune.",
+          "speed": null
+        }
+      ],
+      "sourceIds": [
+        "f5TTS"
+      ]
+    },
+    {
+      "id": "hunyuanvideo-1-5",
+      "name": "HunyuanVideo 1.5",
+      "provider": "Tencent",
+      "category": "video",
+      "status": "released",
+      "openWeights": true,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [
+        "480p",
+        "720p"
+      ],
+      "formats": [],
+      "capabilities": [
+        "text-to-video",
+        "image-to-video"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 14,
+          "source": "hyVideo15",
+          "quality": "Inferência com offloading",
+          "evidence": "vendor",
+          "precision": "offload",
+          "runtime": "HunyuanVideo-1.5",
+          "notes": "Mínimo publicado; não confirma T4.",
+          "speed": null
+        }
+      ],
+      "sourceIds": [
+        "hyVideo15"
+      ],
+      "parametersBillions": 8.3
+    },
+    {
+      "id": "hunyuanvideo-1",
+      "name": "HunyuanVideo",
+      "provider": "Tencent",
+      "category": "video",
+      "status": "released",
+      "openWeights": true,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [
+        "960×544",
+        "1280×720"
+      ],
+      "formats": [],
+      "capabilities": [
+        "text-to-video"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 45,
+          "source": "hyVideo",
+          "quality": "960×544, 129 frames",
+          "evidence": "vendor",
+          "precision": null,
+          "runtime": "HunyuanVideo",
+          "notes": "Mínimo declarado.",
+          "speed": null
+        },
+        {
+          "vramGb": 60,
+          "source": "hyVideo",
+          "quality": "1280×720, 129 frames",
+          "evidence": "vendor",
+          "precision": null,
+          "runtime": "HunyuanVideo",
+          "notes": "Mínimo declarado.",
+          "speed": null
+        }
+      ],
+      "sourceIds": [
+        "hyVideo"
+      ]
+    },
+    {
+      "id": "cogvideox-2b",
+      "name": "CogVideoX 2B",
+      "provider": "Z.ai",
+      "category": "video",
+      "status": "released",
+      "openWeights": true,
+      "license": "Apache-2.0",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [
+        "720×480"
+      ],
+      "formats": [],
+      "capabilities": [
+        "text-to-video"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 12.5,
+          "source": "cogDiffusers",
+          "quality": "Receita Diffusers",
+          "evidence": "vendor",
+          "precision": "FP16",
+          "runtime": "Diffusers",
+          "notes": "VRAM publicada; configuração do guia.",
+          "speed": null
+        },
+        {
+          "vramGb": 7.8,
+          "source": "cogDiffusers",
+          "quality": "Receita quantizada Diffusers",
+          "evidence": "vendor",
+          "precision": "INT8 torchao",
+          "runtime": "Diffusers",
+          "notes": "Runtime/arquitetura devem ser compatíveis.",
+          "speed": null
+        }
+      ],
+      "sourceIds": [
+        "cogDiffusers"
+      ],
+      "parametersBillions": 2
+    },
+    {
+      "id": "cogvideox-5b",
+      "name": "CogVideoX 5B",
+      "provider": "Z.ai",
+      "category": "video",
+      "status": "released",
+      "openWeights": true,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [
+        "720×480"
+      ],
+      "formats": [],
+      "capabilities": [
+        "text-to-video"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 20.7,
+          "source": "cogDiffusers",
+          "quality": "Receita Diffusers",
+          "evidence": "vendor",
+          "precision": "BF16",
+          "runtime": "Diffusers",
+          "notes": "VRAM publicada; GPU BF16.",
+          "speed": null
+        },
+        {
+          "vramGb": 11.4,
+          "source": "cogDiffusers",
+          "quality": "Receita quantizada Diffusers",
+          "evidence": "vendor",
+          "precision": "INT8 torchao",
+          "runtime": "Diffusers",
+          "notes": "Runtime/arquitetura devem ser compatíveis.",
+          "speed": null
+        }
+      ],
+      "sourceIds": [
+        "cogDiffusers"
+      ],
+      "parametersBillions": 5
+    },
+    {
+      "id": "musicgen-small",
+      "name": "MusicGen Small",
+      "provider": "Meta",
+      "category": "music",
+      "status": "released",
+      "openWeights": true,
+      "license": "CC-BY-NC-4.0 (pesos)",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "text-to-music"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 4,
+          "source": "musicGenCard",
+          "quality": "Música curta batch 1",
+          "evidence": "estimate",
+          "precision": null,
+          "runtime": "AudioCraft / Transformers",
+          "notes": "Planejamento, não medição.",
+          "speed": null
+        }
+      ],
+      "sourceIds": [
+        "musicGenCard"
+      ],
+      "parametersBillions": 0.3
+    },
+    {
+      "id": "musicgen-medium",
+      "name": "MusicGen Medium",
+      "provider": "Meta",
+      "category": "music",
+      "status": "released",
+      "openWeights": true,
+      "license": "CC-BY-NC-4.0 (pesos)",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "text-to-music"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 16,
+          "source": "musicGen",
+          "quality": "Inferência",
+          "evidence": "vendor",
+          "precision": null,
+          "runtime": "AudioCraft",
+          "notes": "Memória recomendada no guia.",
+          "speed": null
+        }
+      ],
+      "sourceIds": [
+        "musicGen",
+        "musicGenCard"
+      ],
+      "parametersBillions": 1.5
+    },
+    {
+      "id": "musicgen-melody",
+      "name": "MusicGen Melody",
+      "provider": "Meta",
+      "category": "music",
+      "status": "released",
+      "openWeights": true,
+      "license": "CC-BY-NC-4.0 (pesos)",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "text-to-music",
+        "melody-to-music"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 16,
+          "source": "musicGen",
+          "quality": "Inferência com melodia",
+          "evidence": "vendor",
+          "precision": null,
+          "runtime": "AudioCraft",
+          "notes": "Memória recomendada no guia.",
+          "speed": null
+        }
+      ],
+      "sourceIds": [
+        "musicGen",
+        "musicGenCard"
+      ],
+      "parametersBillions": 1.5
+    },
+    {
+      "id": "musicgen-large",
+      "name": "MusicGen Large",
+      "provider": "Meta",
+      "category": "music",
+      "status": "released",
+      "openWeights": true,
+      "license": "CC-BY-NC-4.0 (pesos)",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "text-to-music"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 24,
+          "source": "musicGenCard",
+          "quality": "Música curta batch 1",
+          "evidence": "estimate",
+          "precision": null,
+          "runtime": "AudioCraft",
+          "notes": "Planejamento, não medição.",
+          "speed": null
+        }
+      ],
+      "sourceIds": [
+        "musicGenCard"
+      ],
+      "parametersBillions": 3.3
+    },
+    {
+      "id": "stable-audio-open-1",
+      "name": "Stable Audio Open 1.0",
+      "provider": "Stability AI",
+      "category": "music",
+      "status": "released",
+      "openWeights": true,
+      "license": "Stability AI Community License",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [
+        "44,1 kHz estéreo"
+      ],
+      "capabilities": [
+        "text-to-audio",
+        "efeitos sonoros"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 16,
+          "source": "stableAudioOpen",
+          "quality": "Áudio curto",
+          "evidence": "estimate",
+          "precision": null,
+          "runtime": "stable-audio-tools / Diffusers",
+          "notes": "Planejamento; não é modelo de canções completas.",
+          "speed": null
+        }
+      ],
+      "sourceIds": [
+        "stableAudioOpen"
+      ],
+      "duration": "até 47 s"
+    },
+    {
+      "id": "sdxl-base-1",
+      "name": "Stable Diffusion XL 1.0 Base",
+      "provider": "Stability AI",
+      "category": "image",
+      "status": "released",
+      "openWeights": true,
+      "license": "CreativeML Open RAIL++-M",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [
+        "1024×1024"
+      ],
+      "formats": [],
+      "capabilities": [
+        "text-to-image"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 8,
+          "source": "sdxl",
+          "quality": "1024px, batch 1",
+          "evidence": "estimate",
+          "precision": "FP16/offload",
+          "runtime": "Diffusers",
+          "notes": "Planejamento; VRAM depende do pipeline.",
+          "speed": null
+        }
+      ],
+      "sourceIds": [
+        "sdxl"
+      ]
+    },
+    {
+      "id": "sdxl-turbo",
+      "name": "SDXL Turbo",
+      "provider": "Stability AI",
+      "category": "image",
+      "status": "released",
+      "openWeights": true,
+      "license": "Consultar licença Stability AI",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [
+        "512×512"
+      ],
+      "formats": [],
+      "capabilities": [
+        "text-to-image",
+        "image-to-image"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 8,
+          "source": "sdxlTurbo",
+          "quality": "512px, 1–4 passos",
+          "evidence": "estimate",
+          "precision": "FP16",
+          "runtime": "Diffusers",
+          "notes": "Planejamento; número de passos não é latência medida.",
+          "speed": null
+        }
+      ],
+      "sourceIds": [
+        "sdxlTurbo"
+      ],
+      "qualityModes": [
+        "1–4 steps"
+      ]
+    },
+    {
+      "id": "flux-1-schnell",
+      "name": "FLUX.1 Schnell",
+      "provider": "Black Forest Labs",
+      "category": "image",
+      "status": "released",
+      "openWeights": true,
+      "license": "Apache-2.0",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [
+        "1024×1024"
+      ],
+      "formats": [],
+      "capabilities": [
+        "text-to-image"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 24,
+          "source": "flux1Schnell",
+          "quality": "1024px, offload / dtype adequado",
+          "evidence": "estimate",
+          "precision": "BF16",
+          "runtime": "Diffusers",
+          "notes": "Pesos e encoders exigem memória adicional; T4 não BF16 nativo.",
+          "speed": null
+        }
+      ],
+      "sourceIds": [
+        "flux1Schnell"
+      ],
+      "parametersBillions": 12,
+      "qualityModes": [
+        "1–4 steps"
+      ]
     }
   ],
   "cohorts": [
