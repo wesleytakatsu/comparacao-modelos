@@ -149,6 +149,17 @@
       '<div class="nov-controls"><label>Tarefa <select data-tutorial="task">'+choice([['','Todas'],...Object.entries(tutorialData.tasks)],'')+'</select></label><label>GPU <select data-tutorial="gpu">'+choice([['','Todas'],...d.gpus.map(g=>[g.id,g.name])],'')+'</select></label><label>Buscar <input data-tutorial="query" type="search" placeholder="Modelo, licença, checkpoint"></label><label><input type="checkbox" data-tutorial-notebook> Somente notebooks criados</label></div><div data-tutorial-list></div><div class="nov-controls"><button type="button" data-tutorial-prev>Anterior</button><span data-tutorial-page></span><button type="button" data-tutorial-next>Próxima</button></div>'+
       '<p>Em caso de OOM: reinicie a sessão, reduza batch/frames/resolução/duração, use offload compatível ou GPU maior; não confunda VRAM nominal com memória disponível. '+source('colabFaq')+'</p>');
   }
+  function modelBenchmarks(id){
+    return d.cohorts.flatMap(c=>c.rows.filter(r=>r.modelId===id).map(r=>({cohortId:c.id,name:c.name,unit:c.unit,direction:c.direction,source:c.source,kind:d.sources[c.source]?.kind,date:c.date,scope:r.config??c.scope,score:r.score,ci:r.ci})));
+  }
+  function benchmarkPanel(m){
+    const rows=modelBenchmarks(m.id);
+    return '<h4>Resultados de testes ('+rows.length+')</h4>'+(rows.length?table(['Avaliação','Valor','Unidade','Melhor','IC95% ±','Evidência','Escopo','Fonte'],rows.map(r=>[r.name,r.score,r.unit,r.direction==='asc'?'Menor':'Maior',r.ci,r.kind==='independent'?'Independente':r.kind==='vendor'||r.kind==='official'?'Fabricante/autores':r.kind,r.scope,html(source(r.source))])):'<p>Sem resultado comparável registrado. N/D não significa nota zero.</p>');
+  }
+  function meshQualityPanel(){
+    if(!d.meshQuality)return '';
+    return details('Qualidade 3D: interpretação das métricas e teste da sua malha','<p>Elo mede preferência, não prontidão para impressão ou jogos. Geometria, textura e tempo são dimensões diferentes; não somar valores entre protocolos. Verifique malha fechada, normais, bordas abertas, componentes e faces degeneradas. Sem referência alinhada não há Chamfer/F-score confiáveis.</p>'+table(['Métrica','O que mede','Melhor'],d.meshQuality.metrics.map(([n,desc,dir])=>[n,desc,dir==='asc'?'Menor':'Maior']))+'<p>'+link(notebookBase+d.meshQuality.notebookRef+'/notebooks/'+d.meshQuality.notebook,'Abrir avaliador de malhas no Colab (CPU ou GPU; ainda não executado)')+'</p>');
+  }
   function modelDetail(m){
     const wm=policies.get(m.watermarkPolicy);
     return details(m.name+' — '+m.provider,
@@ -157,6 +168,8 @@
       (m.prices.length?table(['Superfície','Variante','Preço','Unidade','Fonte'],m.prices.map(p=>[p.surface,p.variant,p.amount,p.unit,html(source(p.source))])):'<p>Preço não confirmado.</p>')+
       (m.profiles.length?table(['VRAM GB','Configuração / qualidade','Precisão','Velocidade (contexto da fonte)','Evidência','Runtime','Fonte'],m.profiles.map(p=>[p.vramGb,p.quality,p.precision,p.speed,p.evidence,p.runtime,html(source(p.source))])):'')+
       (m.technicalFacts?.length?table(['Dado técnico','Valor','Unidade','Escopo / configuração','Fonte'],m.technicalFacts.map(f=>[f.key,Array.isArray(f.value)?f.value.join(', '):f.value,f.unit,f.scope,html(source(f.source))])):'')+
+      benchmarkPanel(m)+
+      (m.category==='3d'&&d.meshQuality?'<p>'+link(notebookBase+d.meshQuality.notebookRef+'/notebooks/'+d.meshQuality.notebook,'Avaliar a malha exportada no Colab')+'</p>':'')+
       (filterTutorials({modelId:m.id}).length?'<h4>Tutoriais Colab</h4><p>'+filterTutorials({modelId:m.id}).map(t=>'<a href="#colab?model='+encodeURIComponent(m.id)+'&amp;task='+encodeURIComponent(t.task)+'">'+esc(tutorialData.tasks[t.task])+'</a>').join(' · ')+'</p>':'')+
       ((m.id.startsWith('whisper-')||['musicgen-small','musicgen-stereo-small'].includes(m.id))?'<p>'+link(notebookBase+notebookRef+'/'+notebooks[m.id.startsWith('whisper-')?0:1][1],'Notebook Colab — não executado nesta revisão')+'</p>':'')+
       '<p><a href="#multimodal?category='+encodeURIComponent(m.category)+'&amp;model='+encodeURIComponent(m.id)+'">Link direto para este modelo</a> · '+sources(m.sourceIds)+'</p>');
@@ -175,6 +188,7 @@
       '<label>Marca d’água <select data-media="watermark">'+choice([['','Todas'],['conditional','Sem marca visível em condições documentadas'],['visible','Com marca visível em alguma condição'],['invisible','Proveniência invisível presente'],['unknown','Política visual N/D']],'')+'</select></label>'+
       '<label>Status <select data-media="status">'+choice([['','Todos'],['released','Lançado'],['preview','Preview'],['legacy','Legado'],['retired','Retirado']],'')+'</select></label>'+
       '<label>Licença <input data-media="license" placeholder="MIT, Apache..."></label><label><input type="checkbox" data-media-api> Com tarifa API documentada</label></div>'+
+      meshQualityPanel()+
       '<div data-media-list></div><div class="nov-controls"><button type="button" data-prev>Anterior</button><span data-page></span><button type="button" data-next>Próxima</button><button type="button" data-export>Exportar JSON filtrado</button></div>'+
       section('Comparador de qualidade — escolha uma suíte','<div class="nov-controls"><label>Avaliação <select data-cohort>'+choice(d.cohorts.map(c=>[c.id,c.name]),d.cohorts.find(c=>c.category===category)?.id??d.cohorts[0].id)+'</select></label></div><div data-media-rank></div>')+
       section('Simulador de custo por unidade','<p>Informe blocos da unidade selecionada: por exemplo, 0,001 de USD/1000 imagens equivale a uma imagem. Créditos web/API não são dólares; não converte automaticamente tokens, créditos ou minutos em imagens.</p><div class="nov-controls"><label>Tarifa <select data-price>'+choice(d.models.flatMap(m=>m.prices.map((p,i)=>[m.id+'|'+i,m.name+' — '+p.variant+' ('+p.unit+')'])), '')+'</select></label><label>Quantidade <input data-qty type="number" min="0" step="any" value="1"></label></div><div data-cost></div>')+
@@ -195,7 +209,7 @@
       el.querySelector('[data-page]').textContent=(page+1)+' / '+pages;
       el.querySelector('[data-prev]').disabled=page===0;el.querySelector('[data-next]').disabled=page===pages-1;
       const c=d.cohorts.find(c=>c.id===el.querySelector('[data-cohort]').value);const rankFilter={...f,category:c.category};const results=f.category&&f.category!==c.category?[]:rank(c.id,rankFilter);
-      el.querySelector('[data-media-rank]').innerHTML='<p>'+esc(c.name)+' · '+esc(c.unit)+' · '+esc(c.date)+' · '+source(c.source)+'. A classificação usa somente a suíte escolhida. Intervalos sobrepostos não provam diferença significativa.</p>'+table(['Modelo','Configuração','Pontuação','IC95% ±',c.priceUnit?'Referência ('+c.priceUnit+')':'Preço N/D'],results.map(r=>[map.get(r.modelId).name,r.config,r.score,r.ci,r.priceUsd]))+(results.length?'':'<p>Sem resultados compatíveis com os filtros.</p>');
+      el.querySelector('[data-media-rank]').innerHTML='<p>'+esc(c.name)+' · '+esc(c.unit)+' · '+esc(c.date)+' · '+source(c.source)+' · '+esc(d.sources[c.source]?.kind??'N/D')+' · '+esc(c.scope??'')+'. '+(c.direction==='asc'?'Menor é melhor. ':'Maior é melhor. ')+'A classificação usa somente a suíte escolhida. Intervalos sobrepostos não provam diferença significativa.</p>'+table(['Modelo','Configuração','Pontuação','IC95% ±',c.priceUnit?'Referência ('+c.priceUnit+')':'Preço N/D'],results.map(r=>[map.get(r.modelId).name,r.config,r.score,r.ci,r.priceUsd]))+(results.length?'':'<p>Sem resultados compatíveis com os filtros.</p>');
     }
     function calc(){const [id,i]=el.querySelector('[data-price]').value.split('|');const p=map.get(id)?.prices[Number(i)];const raw=el.querySelector('[data-qty]').value;const n=raw===''?NaN:Number(raw);const val=cost(p,n);const unit=p?.unit??'';el.querySelector('[data-cost]').textContent=val==null?'Quantidade ou tarifa indisponível.':fmt(val)+' '+(unit.startsWith('USD')?'USD':'créditos')+' · '+fmt(n)+' unidade(s) de '+unit+' (sem impostos ou custos adicionais).';}
     function calc3d(){
@@ -215,7 +229,7 @@
   function renderColab(params=new URLSearchParams()){
     const el=document.getElementById('colabContainer');if(!el)return;
     el.innerHTML='<p>Planejamento de GPU única, não garantia de execução. A memória nominal não é a memória disponível do runtime. Perfis de fabricante, estimativas e piso teórico são distinguidos.</p>'+section('Regras do serviço e GPUs',d.colab.notes.map(x=>'<p>'+esc(x)+'</p>').join('')+'<p>'+sources(d.colab.sourceIds)+'</p>'+table(['GPU','VRAM nominal (GB)','Arquitetura','Observação'],d.gpus.map(g=>[g.name,g.vramGb,g.architecture,g.notes])))+
-      tutorialsPanel()+
+      tutorialsPanel()+meshQualityPanel()+
       '<div class="nov-controls"><label>GPU <select data-colab="gpu">'+choice(d.gpus.map(g=>[g.id,g.name]),'t4')+'</select></label><label>Categoria <select data-colab="category">'+choice([['','Todas'],['llm','LLM'],...Object.entries(d.categories)],'')+'</select></label><label>Buscar <input type="search" data-colab="query"></label><label>Evidência <select data-colab="evidence">'+choice([['','Todas'],['vendor','Receita publicada'],['estimate','Estimativa de planejamento'],['historical','Estimativa histórica'],['lower-bound','Apenas piso de pesos']],'')+'</select></label><label><input type="checkbox" data-open checked> Somente pesos abertos</label><label><input type="checkbox" data-fit> Só perfis dentro da memória nominal (não piso teórico)</label></div><div data-colab-list></div>'+
       section('Custo Colab — unidades de computação','<p>Use a taxa CU/h exibida na sua sessão e o custo efetivo de cada unidade. O preço da GPU não é fixo nem garantido; não confundir CU com tokens.</p><div class="nov-controls"><label>CU/h <input data-cu type="number" min="0" step="any" placeholder="Taxa observada"></label><label>Minutos <input data-min type="number" min="0" step="any" value="60"></label><label>USD/CU <input data-usd type="number" min="0" step="any" placeholder="Seu pacote"></label></div><p data-colab-cost></p>')+
       section('Comparador Colab × API — custo de mesma unidade','<p>Use a mesma saída e qualidade nos dois lados: imagem, segundo de vídeo, minuto de fala, música, objeto ou milhão de tokens. Informe taxas observadas; BRL é opcional e depende do câmbio informado por você.</p><div class="nov-controls">'+[['outputs','Saídas','10'],['batch','Saídas/lote','1'],['minutesPerBatch','Min/lote',''],['loadMinutes','Min carregamento','0'],['unitsPerHour','CU/h',''],['usdPerCU','USD/CU',''],['apiUsdPerOutput','API USD/saída',''],['attempts','Tentativas/saída','1'],['extraUsd','Outros USD locais','0'],['brlPerUsd','BRL/USD','']].map(([k,label,value])=>'<label>'+esc(label)+' <input type="number" min="0" step="any" data-compare="'+k+'" value="'+value+'"></label>').join('')+'<label>Data do câmbio <input type="date" data-fx-date></label></div><div data-compare-result></div>')+
@@ -249,6 +263,6 @@
     el.querySelectorAll('[data-compare],[data-fx-date]').forEach(x=>x.addEventListener('input',compare));compare();
     fields.forEach(x=>x.addEventListener(x.tagName==='INPUT'?'input':'change',refresh));el.querySelector('[data-open]').addEventListener('change',refresh);el.querySelector('[data-fit]').addEventListener('change',refresh);['cu','min','usd'].forEach(k=>el.querySelector('[data-'+k+']').addEventListener('input',calc));refresh();calc();
   }
-  const api={filterModels,rank,cost,pricePerUnit,estimateColab,creditScenario,compareExecution,completeness,llmRows,colabRows,compatibility,modelDetail,filterTutorials,tutorialDetail,notebookUrl,renderMedia,renderColab};
+  const api={filterModels,rank,cost,pricePerUnit,estimateColab,creditScenario,compareExecution,completeness,llmRows,colabRows,compatibility,modelDetail,modelBenchmarks,filterTutorials,tutorialDetail,notebookUrl,renderMedia,renderColab};
   if(node)module.exports=api;else root.MultimodalCatalogView=api;
 })(typeof window!=='undefined'?window:globalThis);
