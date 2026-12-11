@@ -5932,7 +5932,7 @@ const RELEASE_CATALOG_2026 = {
           "status": "provisional"
         },
         "source": "goDec",
-        "notes": "SKU sem revisão explícita; associação ao registro histórico é apenas referência. Confirmar backend. Franquias Go/Plus observadas 11/12; Teams = Go + US$ 5 por membro (regra oficial). ZDR mensal até 31/12/2026. Revalidar ZDR após expiração.",
+        "notes": "SKU sem revisão explícita; associação ao registro histórico é apenas referência. Confirmar backend. Franquias Go/Plus observadas 11/12; Teams = Go + US$ 5 por membro (regra oficial). ZDR mensal até 31/12/2026. Revalidar ZDR após expiração. Configuração Global obrigatória conforme docs.",
         "availability": "listed",
         "endpoint": "https://opencode.ai/inference/go",
         "privacy": {
@@ -5942,7 +5942,11 @@ const RELEASE_CATALOG_2026 = {
           "source": "goDocsDec",
           "validThrough": "2026-12-31"
         },
-        "allowanceSource": "goDocsDec"
+        "allowanceSource": "goDocsDec",
+        "restrictions": {
+          "requiresGlobal": true,
+          "source": "goDocsDec"
+        }
       },
       {
         "id": "go:step-5",
@@ -6414,7 +6418,7 @@ const RELEASE_CATALOG_2026 = {
           "status": "provisional"
         },
         "source": "goDec",
-        "notes": "Regiões limitadas. Franquias Go/Plus observadas 11/12; Teams = Go + US$ 5 por membro (regra oficial). Hospedagem China; requer região Global.",
+        "notes": "Regiões limitadas. Franquias Go/Plus observadas 11/12; Teams = Go + US$ 5 por membro (regra oficial). Hospedagem China; requer região Global. Configuração Global obrigatória conforme docs.",
         "availability": "listed",
         "endpoint": null,
         "privacy": {
@@ -6423,7 +6427,11 @@ const RELEASE_CATALOG_2026 = {
           "training": null,
           "source": "goDocsDec"
         },
-        "allowanceSource": "goDocsDec"
+        "allowanceSource": "goDocsDec",
+        "restrictions": {
+          "requiresGlobal": true,
+          "source": "goDocsDec"
+        }
       },
       {
         "id": "go:mimo-v2-6-flash",
@@ -6488,7 +6496,7 @@ const RELEASE_CATALOG_2026 = {
           "status": "provisional"
         },
         "source": "goDec",
-        "notes": "Go usa tarifa reportada de $0,15/$0,003/$0,60; Console PAYG tem desconto diferente. Franquias Go/Plus observadas 11/12; Teams = Go + US$ 5 por membro (regra oficial). ZDR mensal até 31/12/2026. Revalidar ZDR após expiração.",
+        "notes": "Go usa tarifa reportada de $0,15/$0,003/$0,60; Console PAYG tem desconto diferente. Franquias Go/Plus observadas 11/12; Teams = Go + US$ 5 por membro (regra oficial). ZDR mensal até 31/12/2026. Revalidar ZDR após expiração. Configuração Global obrigatória conforme docs.",
         "availability": "listed",
         "endpoint": "https://opencode.ai/inference/go",
         "privacy": {
@@ -6498,7 +6506,11 @@ const RELEASE_CATALOG_2026 = {
           "source": "goDocsDec",
           "validThrough": "2026-12-31"
         },
-        "allowanceSource": "goDocsDec"
+        "allowanceSource": "goDocsDec",
+        "restrictions": {
+          "requiresGlobal": true,
+          "source": "goDocsDec"
+        }
       },
       {
         "id": "go:muse-spark-1-2",
@@ -6526,7 +6538,7 @@ const RELEASE_CATALOG_2026 = {
           "status": "provisional"
         },
         "source": "goDec",
-        "notes": "Contributor; regiões limitadas. Franquias Go/Plus observadas 11/12; Teams = Go + US$ 5 por membro (regra oficial).",
+        "notes": "Contributor; regiões limitadas. Franquias Go/Plus observadas 11/12; Teams = Go + US$ 5 por membro (regra oficial). Requer autorização de endpoints pagos que treinam com solicitações.",
         "availability": "listed",
         "endpoint": null,
         "privacy": {
@@ -6535,7 +6547,11 @@ const RELEASE_CATALOG_2026 = {
           "training": true,
           "source": "goDocsDec"
         },
-        "allowanceSource": "goDocsDec"
+        "allowanceSource": "goDocsDec",
+        "restrictions": {
+          "requiresTrainingConsent": true,
+          "source": "goDocsDec"
+        }
       },
       {
         "id": "go:muse-spark-1-3",
@@ -6563,7 +6579,7 @@ const RELEASE_CATALOG_2026 = {
           "status": "provisional"
         },
         "source": "goDec",
-        "notes": "Contributor; regiões limitadas. Franquias Go/Plus observadas 11/12; Teams = Go + US$ 5 por membro (regra oficial).",
+        "notes": "Contributor; regiões limitadas. Franquias Go/Plus observadas 11/12; Teams = Go + US$ 5 por membro (regra oficial). Requer autorização de endpoints pagos que treinam com solicitações.",
         "availability": "listed",
         "endpoint": null,
         "privacy": {
@@ -6572,7 +6588,11 @@ const RELEASE_CATALOG_2026 = {
           "training": true,
           "source": "goDocsDec"
         },
-        "allowanceSource": "goDocsDec"
+        "allowanceSource": "goDocsDec",
+        "restrictions": {
+          "requiresTrainingConsent": true,
+          "source": "goDocsDec"
+        }
       },
       {
         "id": "go:hy4-flash",
@@ -6635,13 +6655,17 @@ const RELEASE_CATALOG_2026 = {
           "status": "official"
         },
         "source": "goDocsDec",
-        "notes": "Gratuito temporário; consentimento de treinamento e limitações regionais.",
+        "notes": "Gratuito temporário; consentimento de treinamento e limitações regionais. Requer autorização de endpoints pagos que treinam com solicitações.",
         "availability": "listed",
         "endpoint": null,
         "privacy": {
           "retentionDays": 30,
           "zdr": false,
           "training": true,
+          "source": "goDocsDec"
+        },
+        "restrictions": {
+          "requiresTrainingConsent": true,
           "source": "goDocsDec"
         }
       },
@@ -6892,7 +6916,7 @@ const RELEASE_CATALOG_2026 = {
       "goDec",
       "goDocsDec"
     ],
-    "note": "Franquias por modelo e janela compartilhadas. Teams = Go + US$ 5 por membro, desde 1 membro. Go/Plus: termos 1, 3, 6 e 12 meses; renovação Pix no Brasil conforme termo. Preços por token secundários de novembro não revalidados; IDs Go autenticados ausentes permanecem N/D. Ofertas Free temporárias e divergências não entram na projeção.",
+    "note": "Franquias por modelo e janela compartilhadas. Teams = Go + US$ 5 por membro, desde 1 membro. Go/Plus: termos 1, 3, 6 e 12 meses; renovação Pix no Brasil conforme termo. Preços por token secundários de novembro não revalidados; IDs Go autenticados ausentes permanecem N/D. Ofertas Free temporárias e divergências não entram na projeção. Teams não cobre service accounts. Go/Plus cobrem o assinante e chaves do workspace conforme regras oficiais.",
     "api": "https://opencode.ai/inference/go/v1/models",
     "usage": "https://opencode.ai/inference/go/v1/usage",
     "removedOrUnlisted": [
@@ -9056,6 +9080,34 @@ const RELEASE_CATALOG_2026 = {
       "Agentes de código",
       "GLM-5.4 disponível em todos os planos; 1,5x franquia semanal relativa ao GLM-5.3 nos planos com cota semanal.",
       "zaiGLM54"
+    ],
+    [
+      "OpenAI",
+      "Pro 500",
+      "Work / Codex",
+      "GPT-6.2 Astra e Sol Ultrafast: consumo incluso 6x; créditos promocionais 3x até 28/02/2027. GPT-6 Astra e GPT-6.1 Sol continuam 8x/6x.",
+      "workCodexDec"
+    ],
+    [
+      "OpenAI",
+      "Pro 200",
+      "Codex",
+      "GPT-6.2 Sol Ultrafast: 6x franquia, 3x créditos até 28/02/2027; demais modelos Ultrafast indisponíveis.",
+      "workCodexDec"
+    ],
+    [
+      "OpenAI",
+      "Business Standard e Premium",
+      "Work / Codex",
+      "Fast à taxa Standard até 31/12/2026; depois regras normais. Ultrafast indisponível.",
+      "workCodexDec"
+    ],
+    [
+      "OpenAI",
+      "Enterprise / Edu elegíveis",
+      "Work / Codex",
+      "Ultrafast cobrado em créditos do workspace, sujeito a permissões.",
+      "workCodexDec"
     ]
   ]
 };
