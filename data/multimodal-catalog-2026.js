@@ -2,7 +2,7 @@
 // Catálogo de modalidades e hardware; medições não equivalem ao índice LLM.
 const MULTIMODAL_CATALOG_2026 = {
   "date": "2026-12-11",
-  "revision": "2026-12-11.6",
+  "revision": "2026-12-11.7",
   "categories": {
     "image": "Imagens",
     "video": "Vídeo",
@@ -530,6 +530,101 @@ const MULTIMODAL_CATALOG_2026 = {
     },
     "stableAudioDiffusers": {
       "url": "https://huggingface.co/docs/diffusers/api/pipelines/stable_audio",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "rapidata3dLive": {
+      "url": "https://www.benchmark.ai/image-to-3d",
+      "kind": "independent",
+      "date": "2026-12-11"
+    },
+    "rapidata3dSnapshot": {
+      "url": "https://huggingface.co/datasets/Rapidata/image-to-3d-single-object-human-feedback-benchmark/blob/main/README.md",
+      "kind": "independent",
+      "date": "2026-12-11"
+    },
+    "spar3dPaper": {
+      "url": "https://arxiv.org/html/2501.04689v1",
+      "kind": "vendor",
+      "date": "2026-12-11"
+    },
+    "trellis2Paper": {
+      "url": "https://arxiv.org/html/2512.14692v1",
+      "kind": "vendor",
+      "date": "2026-12-11"
+    },
+    "plant3dStudy": {
+      "url": "https://link.springer.com/article/10.1186/s13007-025-01482-6",
+      "kind": "independent",
+      "date": "2026-12-11"
+    },
+    "pixal3d": {
+      "url": "https://github.com/TencentARC/Pixal3D",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "pixal3dCard": {
+      "url": "https://huggingface.co/TencentARC/Pixal3D",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "step1x3d": {
+      "url": "https://github.com/stepfun-ai/Step1X-3D",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "direct3ds2": {
+      "url": "https://github.com/DreamTechAI/Direct3D-S2",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "direct3dv3": {
+      "url": "https://github.com/DreamTechAI/Direct3D-V3",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "sam3d": {
+      "url": "https://github.com/facebookresearch/sam-3d-objects",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "sam3dSetup": {
+      "url": "https://github.com/facebookresearch/sam-3d-objects/blob/main/doc/setup.md",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "sam3dCard": {
+      "url": "https://huggingface.co/facebook/sam-3d-objects",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "hi3dgen": {
+      "url": "https://github.com/bytedance/Hi3DGen",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "crmCard": {
+      "url": "https://huggingface.co/Zhengyi/CRM",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "crmRepo": {
+      "url": "https://github.com/thu-ml/CRM",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "shapE": {
+      "url": "https://github.com/openai/shap-e",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "lgm": {
+      "url": "https://github.com/3DTopia/LGM",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "ln3diff": {
+      "url": "https://github.com/NIRVANALAN/LN3Diff",
       "kind": "official",
       "date": "2026-12-11"
     }
@@ -5823,7 +5918,8 @@ const MULTIMODAL_CATALOG_2026 = {
         }
       ],
       "sourceIds": [
-        "triposr"
+        "triposr",
+        "spar3dPaper"
       ],
       "notes": "Reconstrução de uma imagem para mesh",
       "technicalFacts": [
@@ -5867,7 +5963,8 @@ const MULTIMODAL_CATALOG_2026 = {
         }
       ],
       "sourceIds": [
-        "sf3d"
+        "sf3d",
+        "spar3dPaper"
       ],
       "notes": "Uma imagem, malha texturizada"
     },
@@ -5901,7 +5998,10 @@ const MULTIMODAL_CATALOG_2026 = {
         }
       ],
       "sourceIds": [
-        "trellis"
+        "trellis",
+        "rapidata3dSnapshot",
+        "hunyuan21",
+        "trellis2Paper"
       ],
       "notes": "Imagem → mesh / Gaussian / radiance field"
     },
@@ -5958,7 +6058,8 @@ const MULTIMODAL_CATALOG_2026 = {
         "mesh",
         "PBR",
         "textura",
-        "remesh"
+        "remesh",
+        "shape-conditioned texture"
       ],
       "prices": [],
       "profiles": [
@@ -5980,7 +6081,10 @@ const MULTIMODAL_CATALOG_2026 = {
       ],
       "sourceIds": [
         "trellis2",
-        "trellis2Readme"
+        "trellis2Readme",
+        "trellis2Paper",
+        "rapidata3dLive",
+        "rapidata3dSnapshot"
       ],
       "notes": "VRAM mínima declarada: 24 GB; fabricante verificou A100/H100 em Linux. L4 não validada; T4 abaixo do requisito. O-Voxel não garante malha fechada para impressão.",
       "parametersBillions": 4,
@@ -6085,6 +6189,22 @@ const MULTIMODAL_CATALOG_2026 = {
           "source": "trellis2Readme",
           "scope": "O-Voxel",
           "evidence": "vendor"
+        },
+        {
+          "key": "representation",
+          "value": "O-Voxel / SC-VAE",
+          "unit": null,
+          "source": "trellis2Paper",
+          "scope": "Representação nativa de geometria e materiais",
+          "evidence": "vendor"
+        },
+        {
+          "key": "limitation",
+          "value": "Pequenos buracos, aliasing em estruturas abaixo de um voxel, sem segmentação explícita de partes",
+          "unit": null,
+          "source": "trellis2Paper",
+          "scope": "Appendix F; não garante malha fechada",
+          "evidence": "vendor"
         }
       ]
     },
@@ -6128,7 +6248,8 @@ const MULTIMODAL_CATALOG_2026 = {
         }
       ],
       "sourceIds": [
-        "hunyuan2"
+        "hunyuan2",
+        "hunyuan21"
       ],
       "notes": "Geometria + textura"
     },
@@ -6185,7 +6306,9 @@ const MULTIMODAL_CATALOG_2026 = {
       ],
       "sourceIds": [
         "hunyuan21",
-        "hunyuanPaint"
+        "hunyuanPaint",
+        "rapidata3dSnapshot",
+        "trellis2Paper"
       ],
       "notes": "Geometria + textura PBR",
       "technicalFacts": [
@@ -6204,8 +6327,42 @@ const MULTIMODAL_CATALOG_2026 = {
           "source": "hunyuanPaint",
           "scope": "Resolução da vista, não resolução final da textura",
           "evidence": "vendor"
+        },
+        {
+          "key": "geometryParameters",
+          "value": 3.3,
+          "unit": "B",
+          "source": "hunyuan21",
+          "scope": "Shape",
+          "evidence": "vendor"
+        },
+        {
+          "key": "textureParameters",
+          "value": 2,
+          "unit": "B",
+          "source": "hunyuan21",
+          "scope": "Paint",
+          "evidence": "vendor"
+        },
+        {
+          "key": "pytorchVersion",
+          "value": "2.5.1+cu124",
+          "unit": null,
+          "source": "hunyuan21",
+          "scope": "Ambiente testado pelo fabricante",
+          "evidence": "vendor"
+        },
+        {
+          "key": "pythonVersion",
+          "value": "3.10",
+          "unit": null,
+          "source": "hunyuan21",
+          "scope": "Ambiente testado",
+          "evidence": "vendor"
         }
-      ]
+      ],
+      "parametersBillions": 5.3,
+      "released": "2025-06-14"
     },
     {
       "id": "meshy-7-5",
@@ -6406,7 +6563,9 @@ const MULTIMODAL_CATALOG_2026 = {
         "meshyWeb",
         "meshyApi",
         "meshModels",
-        "meshPriceCurrent"
+        "meshPriceCurrent",
+        "rapidata3dLive",
+        "rapidata3dSnapshot"
       ],
       "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados.",
       "technicalFacts": [
@@ -6873,7 +7032,9 @@ const MULTIMODAL_CATALOG_2026 = {
       ],
       "profiles": [],
       "sourceIds": [
-        "tripoApi"
+        "tripoApi",
+        "rapidata3dLive",
+        "rapidata3dSnapshot"
       ],
       "notes": "1 crédito API = US$0,01; H3.5 tem preços preview, não herdar H3.1."
     },
@@ -8364,7 +8525,7 @@ const MULTIMODAL_CATALOG_2026 = {
           "quality": "Padrão, imagem → malha",
           "evidence": "vendor",
           "precision": null,
-          "speed": null,
+          "speed": "0,7 s no paper SPAR3D, não medição Colab",
           "runtime": "SPAR3D",
           "notes": "Requisito publicado; não é teste no Colab."
         },
@@ -8381,7 +8542,8 @@ const MULTIMODAL_CATALOG_2026 = {
       ],
       "sourceIds": [
         "spar3d",
-        "spar3dCard"
+        "spar3dCard",
+        "spar3dPaper"
       ],
       "notes": "Documentação contém valores conflitantes (6 GB na seção de exemplo e 10,5 GB na seção de memória); usa-se a seção explícita de VRAM, com modo reduzido de ~7 GB.",
       "technicalFacts": [
@@ -8391,6 +8553,14 @@ const MULTIMODAL_CATALOG_2026 = {
           "unit": "USD/ano",
           "source": "spar3dCard",
           "scope": "Acima ou igual: licença enterprise para uso comercial",
+          "evidence": "vendor"
+        },
+        {
+          "key": "reconstructionSeconds",
+          "value": 0.7,
+          "unit": "s",
+          "source": "spar3dPaper",
+          "scope": "Inferência no paper; GPU e escopo não transferíveis ao Colab",
           "evidence": "vendor"
         }
       ]
@@ -8426,7 +8596,8 @@ const MULTIMODAL_CATALOG_2026 = {
       ],
       "sourceIds": [
         "tripoSG",
-        "tripoSGCard"
+        "tripoSGCard",
+        "hunyuan21"
       ],
       "parametersBillions": 1.5,
       "released": "2025-03",
@@ -8470,7 +8641,8 @@ const MULTIMODAL_CATALOG_2026 = {
       "prices": [],
       "profiles": [],
       "sourceIds": [
-        "instantMesh"
+        "instantMesh",
+        "spar3dPaper"
       ],
       "notes": "Código Apache-2.0; licença dos pesos e dependências não confirmada separadamente.",
       "technicalFacts": [
@@ -9333,6 +9505,808 @@ const MULTIMODAL_CATALOG_2026 = {
         "demucs"
       ],
       "notes": "Código MIT; licença dos pesos precisa de verificação separada. Modelo 6s experimental; qualidade de piano pode ser limitada."
+    },
+    {
+      "id": "pixal3d",
+      "name": "Pixal3D (TRELLIS.2 backbone)",
+      "provider": "Tencent ARC / Tsinghua",
+      "category": "3d",
+      "status": "released",
+      "openWeights": true,
+      "license": "MIT; dependências com termos próprios",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [
+        "1024³ geometria",
+        "1536³ geometria"
+      ],
+      "formats": [
+        "GLB"
+      ],
+      "capabilities": [
+        "image-to-3d",
+        "mesh",
+        "PBR",
+        "textura"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "pixal3d",
+        "pixal3dCard",
+        "rapidata3dLive",
+        "rapidata3dSnapshot"
+      ],
+      "released": "2026-05",
+      "notes": "Main é variante melhorada TRELLIS.2. Paper branch usa Direct3D-S2: não atribuir notas do paper automaticamente à main. VRAM mínima não confirmada.",
+      "technicalFacts": [
+        {
+          "key": "checkpoint",
+          "value": "TencentARC/Pixal3D",
+          "unit": null,
+          "source": "pixal3d",
+          "scope": "Pesos atuais",
+          "evidence": "vendor"
+        },
+        {
+          "key": "defaultGeometryResolution",
+          "value": 1536,
+          "unit": "voxels/eixo",
+          "source": "pixal3d",
+          "scope": "Modo padrão",
+          "evidence": "vendor"
+        },
+        {
+          "key": "lowVramGeometryResolution",
+          "value": 1024,
+          "unit": "voxels/eixo",
+          "source": "pixal3d",
+          "scope": "Modo --low_vram",
+          "evidence": "vendor"
+        },
+        {
+          "key": "attentionBackend",
+          "value": "SDPA",
+          "unit": null,
+          "source": "pixal3d",
+          "scope": "Alternativa documentada a FlashAttention",
+          "evidence": "vendor"
+        },
+        {
+          "key": "nattenVersion",
+          "value": "0.21.0",
+          "unit": null,
+          "source": "pixal3d",
+          "scope": "Compilação por arquitetura CUDA",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "pixal3d-multiview",
+      "name": "Pixal3D Multi-view",
+      "provider": "Tencent ARC / Tsinghua",
+      "category": "3d",
+      "status": "released",
+      "openWeights": true,
+      "license": "MIT; dependências com termos próprios",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [
+        "1024³ geometria",
+        "1536³ geometria"
+      ],
+      "formats": [
+        "GLB"
+      ],
+      "capabilities": [
+        "multi-image-to-3d",
+        "mesh",
+        "PBR",
+        "textura"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "pixal3d"
+      ],
+      "released": "2026-09",
+      "notes": "Checkpoint multiview separado; imagens e câmeras calibradas em transforms.json. Não herda Elo single-view.",
+      "technicalFacts": [
+        {
+          "key": "checkpointConfig",
+          "value": "pipeline_mv.json",
+          "unit": null,
+          "source": "pixal3d",
+          "scope": "ckpts/*_mv",
+          "evidence": "vendor"
+        },
+        {
+          "key": "cameraConvention",
+          "value": "Blender/NeRF Z-up",
+          "unit": null,
+          "source": "pixal3d",
+          "scope": "Matrizes camera-to-world",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "step1x-3d",
+      "name": "Step1X-3D Geometry + Texture",
+      "provider": "StepFun",
+      "category": "3d",
+      "status": "released",
+      "openWeights": true,
+      "license": "Apache-2.0",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [
+        "GLB"
+      ],
+      "capabilities": [
+        "image-to-3d",
+        "mesh",
+        "textura"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 27,
+          "source": "step1x3d",
+          "quality": "Geometria 1,3B + textura 3,5B; 50 passos",
+          "notes": "GPU exata não indicada na tabela; não Colab.",
+          "speed": "152 s / 50 passos, fornecedor",
+          "precision": null,
+          "runtime": "Repositório oficial",
+          "evidence": "vendor"
+        }
+      ],
+      "sourceIds": [
+        "step1x3d",
+        "hunyuan21",
+        "trellis2Paper"
+      ],
+      "released": "2025-05-13",
+      "parametersBillions": 4.8,
+      "notes": "Forma TSDF e textura multiview baseada em SDXL. 4,8 B soma dos dois módulos, não total de todas as dependências. TSDF não garante que toda saída final seja watertight.",
+      "technicalFacts": [
+        {
+          "key": "geometryParameters",
+          "value": 1.3,
+          "unit": "B",
+          "source": "step1x3d",
+          "scope": "Geometria",
+          "evidence": "vendor"
+        },
+        {
+          "key": "textureParameters",
+          "value": 3.5,
+          "unit": "B",
+          "source": "step1x3d",
+          "scope": "Textura",
+          "evidence": "vendor"
+        },
+        {
+          "key": "inferenceSeconds",
+          "value": 152,
+          "unit": "s",
+          "source": "step1x3d",
+          "scope": "50 passos; GPU não especificada na tabela",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "step1x-3d-label",
+      "name": "Step1X-3D Geometry Label + Texture",
+      "provider": "StepFun",
+      "category": "3d",
+      "status": "released",
+      "openWeights": true,
+      "license": "Apache-2.0",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [
+        "GLB"
+      ],
+      "capabilities": [
+        "image-to-3d",
+        "mesh",
+        "textura"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 29,
+          "source": "step1x3d",
+          "quality": "Geometria label 1,3B + textura 3,5B; 50 passos",
+          "notes": "GPU exata não indicada.",
+          "speed": "152 s / 50 passos, fornecedor",
+          "precision": null,
+          "runtime": "Repositório oficial",
+          "evidence": "vendor"
+        }
+      ],
+      "sourceIds": [
+        "step1x3d"
+      ],
+      "released": "2025-05-13",
+      "parametersBillions": 4.8,
+      "notes": "Variante label-conditioned separada da normal."
+    },
+    {
+      "id": "direct3d-s2",
+      "name": "Direct3D-S2 v1.1",
+      "provider": "DreamTech",
+      "category": "3d",
+      "status": "released",
+      "openWeights": true,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [
+        "512³ geometria",
+        "1024³ geometria"
+      ],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d",
+        "mesh"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 10,
+          "source": "direct3ds2",
+          "quality": "512³",
+          "notes": "Mínimo publicado; qualidade reduzida.",
+          "speed": null,
+          "precision": null,
+          "runtime": "Repositório oficial",
+          "evidence": "vendor"
+        },
+        {
+          "vramGb": 24,
+          "source": "direct3ds2",
+          "quality": "1024³",
+          "notes": "Aproximado; preferir GPU com folga.",
+          "speed": null,
+          "precision": null,
+          "runtime": "Repositório oficial",
+          "evidence": "vendor"
+        }
+      ],
+      "sourceIds": [
+        "direct3ds2",
+        "hunyuan21",
+        "trellis2Paper"
+      ],
+      "notes": "512 é estágio intermediário, qualidade menor segundo autor. Não inferir viabilidade T4 por VRAM somente.",
+      "technicalFacts": [
+        {
+          "key": "checkpoint",
+          "value": "wushuang98/Direct3D-S2 / direct3d-s2-v-1-1",
+          "unit": null,
+          "source": "direct3ds2",
+          "scope": "Receita atual; variantes exatas dos papers nem sempre indicadas.",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "direct3d-v3",
+      "name": "Direct3D-V3",
+      "provider": "DreamTech",
+      "category": "3d",
+      "status": "released",
+      "openWeights": true,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [
+        "512³ geometria",
+        "1024³ geometria"
+      ],
+      "formats": [
+        "GLB"
+      ],
+      "capabilities": [
+        "image-to-3d",
+        "mesh",
+        "mesh refinement"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "direct3dv3"
+      ],
+      "notes": "Código MIT; pesos externos têm termos próprios. Qwen Image 2.1 Turbo padrão sob licença de pesquisa, --no-enhance desabilita etapa. Texturizador latent-free ainda anunciado no README; não afirmar textura integrada.",
+      "technicalFacts": [
+        {
+          "key": "targetFacesDefault",
+          "value": 2000000,
+          "unit": "faces",
+          "source": "direct3dv3",
+          "scope": "Alvo padrão de simplificação, não contagem garantida",
+          "evidence": "vendor"
+        },
+        {
+          "key": "codeLicense",
+          "value": "MIT",
+          "unit": null,
+          "source": "direct3dv3",
+          "scope": "Código",
+          "evidence": "vendor"
+        },
+        {
+          "key": "coarseMeshInput",
+          "value": true,
+          "unit": null,
+          "source": "direct3dv3",
+          "scope": "--coarse-mesh",
+          "evidence": "vendor"
+        },
+        {
+          "key": "enhancerOptional",
+          "value": true,
+          "unit": null,
+          "source": "direct3dv3",
+          "scope": "--no-enhance",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "sam-3d-objects",
+      "name": "SAM 3D Objects",
+      "provider": "Meta",
+      "category": "3d",
+      "status": "released",
+      "openWeights": true,
+      "license": "SAM License",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d",
+        "mesh",
+        "Gaussian Splatting",
+        "reconstrução de objeto segmentado"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 32,
+          "source": "sam3dSetup",
+          "quality": "Setup oficial",
+          "notes": "Mínimo documentado; não teste Colab",
+          "speed": null,
+          "precision": null,
+          "runtime": "Repositório oficial",
+          "evidence": "vendor"
+        }
+      ],
+      "sourceIds": [
+        "sam3d",
+        "sam3dSetup",
+        "sam3dCard",
+        "rapidata3dSnapshot"
+      ],
+      "notes": "Pesos com termos SAM; setup oficial >=32 GB, não assumir T4/L4."
+    },
+    {
+      "id": "hi3dgen",
+      "name": "Hi3DGen (2025)",
+      "provider": "ByteDance / CUHK",
+      "category": "3d",
+      "status": "released",
+      "openWeights": true,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d",
+        "mesh",
+        "normal map conditioning"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "hi3dgen",
+        "trellis2Paper"
+      ],
+      "notes": "Geometria por normal bridging, não confundir com Hi3D v3.0 comercial. Código MIT; termos dos pesos ainda N/D.",
+      "technicalFacts": [
+        {
+          "key": "codeLicense",
+          "value": "MIT",
+          "unit": null,
+          "source": "hi3dgen",
+          "scope": "Código",
+          "evidence": "vendor"
+        },
+        {
+          "key": "pytorchVersion",
+          "value": "2.4.0",
+          "unit": null,
+          "source": "hi3dgen",
+          "scope": "Setup recomendado",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "crm",
+      "name": "CRM",
+      "provider": "THU",
+      "category": "3d",
+      "status": "released",
+      "openWeights": true,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d",
+        "mesh",
+        "textura"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "crmCard",
+        "spar3dPaper"
+      ],
+      "notes": "Registro para identificação de baseline acadêmico; requisitos e licença de pesos não auditados nesta rodada."
+    },
+    {
+      "id": "shap-e",
+      "name": "Shap-E",
+      "provider": "OpenAI",
+      "category": "3d",
+      "status": "released",
+      "openWeights": true,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "text-to-3d",
+        "image-to-3d",
+        "mesh"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "shapE",
+        "spar3dPaper"
+      ],
+      "notes": "Registro para identificação de baseline acadêmico; requisitos e licença de pesos não auditados nesta rodada."
+    },
+    {
+      "id": "lgm",
+      "name": "LGM",
+      "provider": "3DTopia",
+      "category": "3d",
+      "status": "released",
+      "openWeights": true,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d",
+        "Gaussian Splatting"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "lgm",
+        "spar3dPaper"
+      ],
+      "notes": "Registro para identificação de baseline acadêmico; requisitos e licença de pesos não auditados nesta rodada."
+    },
+    {
+      "id": "ln3diff",
+      "name": "LN3Diff",
+      "provider": "Research",
+      "category": "3d",
+      "status": "released",
+      "openWeights": true,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "ln3diff",
+        "spar3dPaper"
+      ],
+      "notes": "Registro para identificação de baseline acadêmico; requisitos e licença de pesos não auditados nesta rodada."
+    },
+    {
+      "id": "hi3d-v3",
+      "name": "Hi3D v3.0",
+      "provider": "Hitem3D",
+      "category": "3d",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "rapidata3dLive",
+        "rapidata3dSnapshot"
+      ],
+      "notes": "Entrada avaliada na Rapidata; endpoint, pesos, preços e licença não confirmados nesta coleta. Não inferir execução local."
+    },
+    {
+      "id": "meshy-7",
+      "name": "Meshy 7",
+      "provider": "Meshy",
+      "category": "3d",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "rapidata3dLive",
+        "rapidata3dSnapshot"
+      ],
+      "notes": "Entrada avaliada na Rapidata; endpoint, pesos, preços e licença não confirmados nesta coleta. Não inferir execução local."
+    },
+    {
+      "id": "hunyuan3d-3-6",
+      "name": "Hunyuan3D 3.6",
+      "provider": "Tencent",
+      "category": "3d",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "rapidata3dLive"
+      ],
+      "notes": "Entrada avaliada na Rapidata; endpoint, pesos, preços e licença não confirmados nesta coleta. Não inferir execução local."
+    },
+    {
+      "id": "hunyuan3d-3-1-pro",
+      "name": "Hunyuan3D 3.1 Pro",
+      "provider": "Tencent",
+      "category": "3d",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "rapidata3dLive",
+        "rapidata3dSnapshot"
+      ],
+      "notes": "Entrada avaliada na Rapidata; endpoint, pesos, preços e licença não confirmados nesta coleta. Não inferir execução local."
+    },
+    {
+      "id": "seed3d-2",
+      "name": "Seed3D 2.0",
+      "provider": "ByteDance",
+      "category": "3d",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "rapidata3dLive",
+        "rapidata3dSnapshot"
+      ],
+      "notes": "Entrada avaliada na Rapidata; endpoint, pesos, preços e licença não confirmados nesta coleta. Não inferir execução local."
+    },
+    {
+      "id": "rodin-2-5-high",
+      "name": "Rodin Gen-2.5 High",
+      "provider": "Deemos",
+      "category": "3d",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "rapidata3dLive",
+        "rapidata3dSnapshot"
+      ],
+      "notes": "Entrada avaliada na Rapidata; endpoint, pesos, preços e licença não confirmados nesta coleta. Não inferir execução local."
+    },
+    {
+      "id": "rodin-2-5-low",
+      "name": "Rodin Gen-2.5 Low",
+      "provider": "Deemos",
+      "category": "3d",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "rapidata3dLive",
+        "rapidata3dSnapshot"
+      ],
+      "notes": "Entrada avaliada na Rapidata; endpoint, pesos, preços e licença não confirmados nesta coleta. Não inferir execução local."
+    },
+    {
+      "id": "idol-max",
+      "name": "Idol Max",
+      "provider": "fal.ai",
+      "category": "3d",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "rapidata3dLive"
+      ],
+      "notes": "Entrada avaliada na Rapidata; endpoint, pesos, preços e licença não confirmados nesta coleta. Não inferir execução local."
+    },
+    {
+      "id": "michelangelo",
+      "name": "Michelangelo",
+      "provider": "Research",
+      "category": "3d",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "hunyuan21"
+      ],
+      "notes": "Baseline do relatório Tencent; checkpoint/licença/hardware não verificados."
+    },
+    {
+      "id": "craftsman",
+      "name": "Craftsman",
+      "provider": "Research",
+      "category": "3d",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "hunyuan21"
+      ],
+      "notes": "Baseline do relatório Tencent; checkpoint/licença/hardware não verificados."
+    },
+    {
+      "id": "syncmvd-ipa",
+      "name": "SyncMVD-IPA",
+      "provider": "Research",
+      "category": "3d",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "textura"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "hunyuan21"
+      ],
+      "notes": "Baseline do relatório Tencent; checkpoint/licença/hardware não verificados."
+    },
+    {
+      "id": "texgen",
+      "name": "TexGen",
+      "provider": "Research",
+      "category": "3d",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "textura"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "hunyuan21"
+      ],
+      "notes": "Baseline do relatório Tencent; checkpoint/licença/hardware não verificados."
     }
   ],
   "cohorts": [
@@ -10215,6 +11189,2233 @@ const MULTIMODAL_CATALOG_2026 = {
         }
       ],
       "priceUnit": null
+    },
+    {
+      "id": "3d-rapidata-live-overall",
+      "name": "Rapidata — preferência geral (consulta 11/12/2026)",
+      "category": "3d",
+      "unit": "Elo",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "rapidata3dLive",
+      "priceUnit": null,
+      "scope": "357 imagens; 104.584 comparações; 522.918 respostas; 12 linhas visíveis; IC95% Wald.",
+      "rows": [
+        {
+          "modelId": "hi3d-v3",
+          "score": 1347,
+          "ci": 14,
+          "priceUsd": null,
+          "config": "357 imagens; 104.584 comparações; 522.918 respostas; 12 linhas visíveis; IC95% Wald."
+        },
+        {
+          "modelId": "meshy-7-1",
+          "score": 1325,
+          "ci": 14,
+          "priceUsd": null,
+          "config": "357 imagens; 104.584 comparações; 522.918 respostas; 12 linhas visíveis; IC95% Wald."
+        },
+        {
+          "modelId": "meshy-7",
+          "score": 1280,
+          "ci": 14,
+          "priceUsd": null,
+          "config": "357 imagens; 104.584 comparações; 522.918 respostas; 12 linhas visíveis; IC95% Wald."
+        },
+        {
+          "modelId": "tripo-h3-1",
+          "score": 1237,
+          "ci": 13,
+          "priceUsd": null,
+          "config": "357 imagens; 104.584 comparações; 522.918 respostas; 12 linhas visíveis; IC95% Wald."
+        },
+        {
+          "modelId": "hunyuan3d-3-6",
+          "score": 1234,
+          "ci": 14,
+          "priceUsd": null,
+          "config": "357 imagens; 104.584 comparações; 522.918 respostas; 12 linhas visíveis; IC95% Wald."
+        },
+        {
+          "modelId": "hunyuan3d-3-1-pro",
+          "score": 1127,
+          "ci": 13,
+          "priceUsd": null,
+          "config": "357 imagens; 104.584 comparações; 522.918 respostas; 12 linhas visíveis; IC95% Wald."
+        },
+        {
+          "modelId": "seed3d-2",
+          "score": 1064,
+          "ci": 13,
+          "priceUsd": null,
+          "config": "357 imagens; 104.584 comparações; 522.918 respostas; 12 linhas visíveis; IC95% Wald."
+        },
+        {
+          "modelId": "trellis-2-4b",
+          "score": 992,
+          "ci": 13,
+          "priceUsd": null,
+          "config": "357 imagens; 104.584 comparações; 522.918 respostas; 12 linhas visíveis; IC95% Wald."
+        },
+        {
+          "modelId": "rodin-2-5-high",
+          "score": 944,
+          "ci": 13,
+          "priceUsd": null,
+          "config": "357 imagens; 104.584 comparações; 522.918 respostas; 12 linhas visíveis; IC95% Wald."
+        },
+        {
+          "modelId": "pixal3d",
+          "score": 816,
+          "ci": 16,
+          "priceUsd": null,
+          "config": "357 imagens; 104.584 comparações; 522.918 respostas; 12 linhas visíveis; IC95% Wald."
+        },
+        {
+          "modelId": "idol-max",
+          "score": 776,
+          "ci": 14,
+          "priceUsd": null,
+          "config": "357 imagens; 104.584 comparações; 522.918 respostas; 12 linhas visíveis; IC95% Wald."
+        },
+        {
+          "modelId": "rodin-2-5-low",
+          "score": 775,
+          "ci": 13,
+          "priceUsd": null,
+          "config": "357 imagens; 104.584 comparações; 522.918 respostas; 12 linhas visíveis; IC95% Wald."
+        }
+      ]
+    },
+    {
+      "id": "3d-rapidata-snapshot-overall",
+      "name": "Rapidata dataset — Geral",
+      "category": "3d",
+      "unit": "Elo",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "rapidata3dSnapshot",
+      "priceUnit": null,
+      "scope": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live.",
+      "rows": [
+        {
+          "modelId": "hi3d-v3",
+          "score": 1372,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "meshy-7-1",
+          "score": 1387,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "meshy-7",
+          "score": 1294,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "tripo-h3-1",
+          "score": 1243,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "hunyuan3d-3-1-pro",
+          "score": 1131,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "seed3d-2",
+          "score": 1076,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "trellis-2-4b",
+          "score": 986,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "rodin-2-5-high",
+          "score": 945,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "rodin-2-5-low",
+          "score": 755,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "pixal3d",
+          "score": 811,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 734,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "sam-3d-objects",
+          "score": 632,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "trellis-image-large",
+          "score": 633,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        }
+      ]
+    },
+    {
+      "id": "3d-rapidata-snapshot-geometry",
+      "name": "Rapidata dataset — Geometria",
+      "category": "3d",
+      "unit": "Elo",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "rapidata3dSnapshot",
+      "priceUnit": null,
+      "scope": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live.",
+      "rows": [
+        {
+          "modelId": "hi3d-v3",
+          "score": 1326,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "meshy-7-1",
+          "score": 1366,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "meshy-7",
+          "score": 1270,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "tripo-h3-1",
+          "score": 1226,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "hunyuan3d-3-1-pro",
+          "score": 1108,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "seed3d-2",
+          "score": 1017,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "trellis-2-4b",
+          "score": 1056,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "rodin-2-5-high",
+          "score": 1116,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "rodin-2-5-low",
+          "score": 828,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "pixal3d",
+          "score": 787,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 727,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "sam-3d-objects",
+          "score": 666,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "trellis-image-large",
+          "score": 650,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        }
+      ]
+    },
+    {
+      "id": "3d-rapidata-snapshot-appearance",
+      "name": "Rapidata dataset — Aparência",
+      "category": "3d",
+      "unit": "Elo",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "rapidata3dSnapshot",
+      "priceUnit": null,
+      "scope": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live.",
+      "rows": [
+        {
+          "modelId": "hi3d-v3",
+          "score": 1430,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "meshy-7-1",
+          "score": 1418,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "meshy-7",
+          "score": 1326,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "tripo-h3-1",
+          "score": 1269,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "hunyuan3d-3-1-pro",
+          "score": 1160,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "seed3d-2",
+          "score": 1140,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "trellis-2-4b",
+          "score": 917,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "rodin-2-5-high",
+          "score": 770,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "rodin-2-5-low",
+          "score": 676,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "pixal3d",
+          "score": 833,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 737,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "sam-3d-objects",
+          "score": 590,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "trellis-image-large",
+          "score": 609,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-gso-cd",
+      "name": "SPAR3D paper — GSO — Chamfer Distance",
+      "category": "3d",
+      "unit": "distância",
+      "direction": "asc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 0.204,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 0.174,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 0.196,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 0.161,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 0.145,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 0.135,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 0.137,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 0.12,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-gso-fs01",
+      "name": "SPAR3D paper — GSO — F-score @0.1",
+      "category": "3d",
+      "unit": "fração",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 0.359,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 0.422,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 0.356,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 0.437,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 0.501,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 0.545,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 0.54,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 0.584,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-gso-fs02",
+      "name": "SPAR3D paper — GSO — F-score @0.2",
+      "category": "3d",
+      "unit": "fração",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 0.638,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 0.703,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 0.635,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 0.735,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 0.784,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 0.812,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 0.806,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 0.85,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-gso-fs05",
+      "name": "SPAR3D paper — GSO — F-score @0.5",
+      "category": "3d",
+      "unit": "fração",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 0.922,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 0.949,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 0.936,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 0.961,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 0.968,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 0.971,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 0.97,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 0.983,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-gso-psnr",
+      "name": "SPAR3D paper — GSO — PSNR",
+      "category": "3d",
+      "unit": "dB",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 15.3,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 17.1,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 17,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 17.5,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 18.5,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 18.1,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 18,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 18.6,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-gso-ssim",
+      "name": "SPAR3D paper — GSO — SSIM",
+      "category": "3d",
+      "unit": "fração",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 0.802,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 0.819,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 0.818,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 0.83,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 0.837,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 0.838,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 0.839,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 0.836,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-gso-lpips",
+      "name": "SPAR3D paper — GSO — LPIPS",
+      "category": "3d",
+      "unit": "distância",
+      "direction": "asc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 0.205,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 0.169,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 0.184,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 0.169,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 0.151,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 0.146,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 0.145,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 0.139,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-gso-time",
+      "name": "SPAR3D paper — GSO — Tempo de inferência",
+      "category": "3d",
+      "unit": "s",
+      "direction": "asc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 3.1,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 5.1,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 41,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 7.4,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 0.2,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 36.1,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 0.3,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 0.7,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-omni-cd",
+      "name": "SPAR3D paper — OmniObject3D — Chamfer Distance",
+      "category": "3d",
+      "unit": "distância",
+      "direction": "asc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 0.212,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 0.16,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 0.2,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 0.155,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 0.144,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 0.145,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 0.138,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 0.122,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-omni-fs01",
+      "name": "SPAR3D paper — OmniObject3D — F-score @0.1",
+      "category": "3d",
+      "unit": "fração",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 0.349,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 0.48,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 0.366,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 0.482,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 0.537,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 0.546,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 0.554,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 0.587,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-omni-fs02",
+      "name": "SPAR3D paper — OmniObject3D — F-score @0.2",
+      "category": "3d",
+      "unit": "fração",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 0.624,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 0.744,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 0.638,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 0.765,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 0.785,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 0.79,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 0.8,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 0.845,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-omni-fs05",
+      "name": "SPAR3D paper — OmniObject3D — F-score @0.5",
+      "category": "3d",
+      "unit": "fração",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 0.909,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 0.957,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 0.924,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 0.962,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 0.963,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 0.962,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 0.967,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 0.978,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-omni-psnr",
+      "name": "SPAR3D paper — OmniObject3D — PSNR",
+      "category": "3d",
+      "unit": "dB",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 14.8,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 16.7,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 16.1,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 17,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 18,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 17.2,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 17.4,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 17.9,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-omni-ssim",
+      "name": "SPAR3D paper — OmniObject3D — SSIM",
+      "category": "3d",
+      "unit": "fração",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 0.8006,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 0.819,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 0.81,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 0.828,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 0.835,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 0.832,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 0.836,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 0.832,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-omni-lpips",
+      "name": "SPAR3D paper — OmniObject3D — LPIPS",
+      "category": "3d",
+      "unit": "distância",
+      "direction": "asc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 0.205,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 0.161,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 0.188,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 0.162,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 0.147,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 0.15,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 0.145,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 0.14,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-omni-time",
+      "name": "SPAR3D paper — OmniObject3D — Tempo de inferência",
+      "category": "3d",
+      "unit": "s",
+      "direction": "asc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 3.1,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 5,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 42,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 7,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 0.2,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 34.7,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 0.3,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 0.7,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-hy21-shape-ulip-t",
+      "name": "Tencent 2.1 — geometria — ULIP-T",
+      "category": "3d",
+      "unit": "similaridade",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "hunyuan21",
+      "priceUnit": null,
+      "scope": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas.",
+      "rows": [
+        {
+          "modelId": "michelangelo",
+          "score": 0.0752,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "craftsman",
+          "score": 0.0745,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "triposg-1-5b",
+          "score": 0.0767,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "step1x-3d",
+          "score": 0.0735,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "trellis-image-large",
+          "score": 0.0769,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "direct3d-s2",
+          "score": 0.0706,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 0.0774,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        }
+      ]
+    },
+    {
+      "id": "3d-hy21-shape-ulip-i",
+      "name": "Tencent 2.1 — geometria — ULIP-I",
+      "category": "3d",
+      "unit": "similaridade",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "hunyuan21",
+      "priceUnit": null,
+      "scope": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas.",
+      "rows": [
+        {
+          "modelId": "michelangelo",
+          "score": 0.1152,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "craftsman",
+          "score": 0.1296,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "triposg-1-5b",
+          "score": 0.1225,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "step1x-3d",
+          "score": 0.1183,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "trellis-image-large",
+          "score": 0.1267,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "direct3d-s2",
+          "score": 0.1134,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 0.1395,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        }
+      ]
+    },
+    {
+      "id": "3d-hy21-shape-uni3d-t",
+      "name": "Tencent 2.1 — geometria — Uni3D-T",
+      "category": "3d",
+      "unit": "similaridade",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "hunyuan21",
+      "priceUnit": null,
+      "scope": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas.",
+      "rows": [
+        {
+          "modelId": "michelangelo",
+          "score": 0.2133,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "craftsman",
+          "score": 0.2375,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "triposg-1-5b",
+          "score": 0.2506,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "step1x-3d",
+          "score": 0.2554,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "trellis-image-large",
+          "score": 0.2496,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "direct3d-s2",
+          "score": 0.2346,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 0.2556,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        }
+      ]
+    },
+    {
+      "id": "3d-hy21-shape-uni3d-i",
+      "name": "Tencent 2.1 — geometria — Uni3D-I",
+      "category": "3d",
+      "unit": "similaridade",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "hunyuan21",
+      "priceUnit": null,
+      "scope": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas.",
+      "rows": [
+        {
+          "modelId": "michelangelo",
+          "score": 0.2611,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "craftsman",
+          "score": 0.2987,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "triposg-1-5b",
+          "score": 0.3129,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "step1x-3d",
+          "score": 0.3195,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "trellis-image-large",
+          "score": 0.3116,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "direct3d-s2",
+          "score": 0.293,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 0.3213,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        }
+      ]
+    },
+    {
+      "id": "3d-hy21-texture-clip-fid",
+      "name": "Tencent 2.1 — textura — CLIP-FiD",
+      "category": "3d",
+      "unit": "score",
+      "direction": "asc",
+      "date": "2026-12-11",
+      "source": "hunyuan21",
+      "priceUnit": null,
+      "scope": "Relatório fabricante, 2025; etapa Paint/textura, não geometria.",
+      "rows": [
+        {
+          "modelId": "syncmvd-ipa",
+          "score": 28.39,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        },
+        {
+          "modelId": "texgen",
+          "score": 28.24,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        },
+        {
+          "modelId": "hunyuan3d-2",
+          "score": 26.44,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 24.78,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        }
+      ]
+    },
+    {
+      "id": "3d-hy21-texture-cmmd",
+      "name": "Tencent 2.1 — textura — CMMD",
+      "category": "3d",
+      "unit": "score",
+      "direction": "asc",
+      "date": "2026-12-11",
+      "source": "hunyuan21",
+      "priceUnit": null,
+      "scope": "Relatório fabricante, 2025; etapa Paint/textura, não geometria.",
+      "rows": [
+        {
+          "modelId": "syncmvd-ipa",
+          "score": 2.397,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        },
+        {
+          "modelId": "texgen",
+          "score": 2.448,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        },
+        {
+          "modelId": "hunyuan3d-2",
+          "score": 2.318,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 2.191,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        }
+      ]
+    },
+    {
+      "id": "3d-hy21-texture-clip-i",
+      "name": "Tencent 2.1 — textura — CLIP-I",
+      "category": "3d",
+      "unit": "score",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "hunyuan21",
+      "priceUnit": null,
+      "scope": "Relatório fabricante, 2025; etapa Paint/textura, não geometria.",
+      "rows": [
+        {
+          "modelId": "syncmvd-ipa",
+          "score": 0.8823,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        },
+        {
+          "modelId": "texgen",
+          "score": 0.8818,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        },
+        {
+          "modelId": "hunyuan3d-2",
+          "score": 0.8893,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 0.9207,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        }
+      ]
+    },
+    {
+      "id": "3d-hy21-texture-lpips",
+      "name": "Tencent 2.1 — textura — LPIPS",
+      "category": "3d",
+      "unit": "score",
+      "direction": "asc",
+      "date": "2026-12-11",
+      "source": "hunyuan21",
+      "priceUnit": null,
+      "scope": "Relatório fabricante, 2025; etapa Paint/textura, não geometria.",
+      "rows": [
+        {
+          "modelId": "syncmvd-ipa",
+          "score": 0.1423,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        },
+        {
+          "modelId": "texgen",
+          "score": 0.1331,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        },
+        {
+          "modelId": "hunyuan3d-2",
+          "score": 0.1261,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 0.1211,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        }
+      ]
+    },
+    {
+      "id": "3d-trellis2-clip",
+      "name": "TRELLIS.2 paper — CLIP",
+      "category": "3d",
+      "unit": "similaridade",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "trellis2Paper",
+      "priceUnit": null,
+      "scope": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map.",
+      "rows": [
+        {
+          "modelId": "trellis-image-large",
+          "score": 0.876,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "step1x-3d",
+          "score": 0.875,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 0.869,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "trellis-2-4b",
+          "score": 0.894,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        }
+      ]
+    },
+    {
+      "id": "3d-trellis2-clip-n",
+      "name": "TRELLIS.2 paper — CLIP-N",
+      "category": "3d",
+      "unit": "similaridade",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "trellis2Paper",
+      "priceUnit": null,
+      "scope": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map.",
+      "rows": [
+        {
+          "modelId": "trellis-image-large",
+          "score": 0.748,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "hi3dgen",
+          "score": 0.753,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "direct3d-s2",
+          "score": 0.746,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "step1x-3d",
+          "score": 0.738,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 0.753,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "trellis-2-4b",
+          "score": 0.758,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        }
+      ]
+    },
+    {
+      "id": "3d-trellis2-ulip-2",
+      "name": "TRELLIS.2 paper — ULIP-2",
+      "category": "3d",
+      "unit": "similaridade",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "trellis2Paper",
+      "priceUnit": null,
+      "scope": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map.",
+      "rows": [
+        {
+          "modelId": "trellis-image-large",
+          "score": 0.47,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "hi3dgen",
+          "score": 0.395,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "direct3d-s2",
+          "score": 0.42,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "step1x-3d",
+          "score": 0.464,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 0.474,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "trellis-2-4b",
+          "score": 0.477,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        }
+      ]
+    },
+    {
+      "id": "3d-trellis2-uni3d",
+      "name": "TRELLIS.2 paper — Uni3D",
+      "category": "3d",
+      "unit": "similaridade",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "trellis2Paper",
+      "priceUnit": null,
+      "scope": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map.",
+      "rows": [
+        {
+          "modelId": "trellis-image-large",
+          "score": 0.414,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "hi3dgen",
+          "score": 0.373,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "direct3d-s2",
+          "score": 0.392,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "step1x-3d",
+          "score": 0.411,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 0.427,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "trellis-2-4b",
+          "score": 0.436,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        }
+      ]
+    },
+    {
+      "id": "3d-trellis2-pref",
+      "name": "TRELLIS.2 paper — Pref",
+      "category": "3d",
+      "unit": "%",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "trellis2Paper",
+      "priceUnit": null,
+      "scope": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map.",
+      "rows": [
+        {
+          "modelId": "trellis-image-large",
+          "score": 6.4,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "step1x-3d",
+          "score": 11.8,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 13.3,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "trellis-2-4b",
+          "score": 66.5,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        }
+      ]
+    },
+    {
+      "id": "3d-trellis2-pref-n",
+      "name": "TRELLIS.2 paper — Pref-N",
+      "category": "3d",
+      "unit": "%",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "trellis2Paper",
+      "priceUnit": null,
+      "scope": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map.",
+      "rows": [
+        {
+          "modelId": "trellis-image-large",
+          "score": 2.82,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "hi3dgen",
+          "score": 6.57,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "direct3d-s2",
+          "score": 12.2,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "step1x-3d",
+          "score": 0.469,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 7.51,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "trellis-2-4b",
+          "score": 69,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        }
+      ]
     }
   ],
   "plans": [
