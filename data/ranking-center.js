@@ -469,6 +469,7 @@
     return [...models.values()].filter(model => {
       const info = hardware.get(model.id);
       const inCurrent = currentIds.has(model.id);
+      if(model.canonicalId&&!ids?.has(model.id))return false; // keep alias deep-link, no duplicate default ranking
       if (ids?.size && !ids.has(model.id)) return false;
       if (filter.period && filter.period !== (inCurrent ? 'current' : 'historical')) return false;
       if (providerFilter && clean(provider(model)) !== providerFilter) return false;
