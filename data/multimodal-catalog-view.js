@@ -121,8 +121,8 @@
     });
   }
   const notebookBase='https://colab.research.google.com/github/wesleytakatsu/comparacao-modelos/blob/';
-  // Use the actual candidate branch until merge; the branch URL preserves reproducibility during review.
-  const notebookRef='update/multimodal-depth-colab-2026-12-11';
+  // Pin the commit containing both notebooks, even after the review branch is deleted.
+  const notebookRef='4f897f7ec3c5c956e795cad5a1fcd17e11fa78bf';
   const notebooks=[['Whisper','notebooks/colab-whisper-benchmark.ipynb'],['MusicGen','notebooks/colab-musicgen-benchmark.ipynb']];
   function modelDetail(m){
     const wm=policies.get(m.watermarkPolicy);
