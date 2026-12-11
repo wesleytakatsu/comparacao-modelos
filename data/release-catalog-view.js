@@ -16,7 +16,7 @@
       notes: model.summary, extraBenchmarks: []
     };
   });
-  const currentModels=[...original,...d.records];
+  const currentModels=[...original,...d.records].map(m=>{const meta=d.modelMetadata?.[m.id];return meta?{...m,...meta,sourceIds:[...new Set([...m.sourceIds,...meta.sourceIds])]}:m;});
   const byId=new Map(currentModels.map(m=>[m.id,m]));
   const offers=[...d.go.offers,...d.go.utility];
   const consoleOffers=d.console?.offers??[];
@@ -71,6 +71,7 @@
   const lifecycleTable=()=>table(['Plataforma','Modelo','Data','Evento','Substituto','Fonte'],lifecycle.map(([platform,model,date,event,successor,source])=>[platform,model,date,event,successor,link(src(source))]));
   const consoleTable=(list=consoleOffers)=>table(['Modelo','API ID','Endpoint','Entrada / cache / saída / gravação (USD/M)','Contexto longo (USD/M)','Condição','Fonte'],list.map(o=>[byId.has(o.modelId)||historical.some(m=>m.id===o.modelId)?link(modelLink(o.modelId,o.name)):o.name,o.apiId,o.endpoint,[o.price?.input,o.price?.cacheRead,o.price?.output,o.price?.cacheWrite].map(fmt).join(' / '),o.price?.longContext?'Acima de '+fmt(o.price.longContext.threshold)+' tokens: '+[o.price.longContext.input,o.price.longContext.cacheRead,o.price.longContext.output,o.price.longContext.cacheWrite].map(fmt).join(' / '):null,o.notes,link(src(o.price?.source))]));
   const billingTable=()=>table(['Plano','Meses','Total USD','USD/mês'],d.go.plans.flatMap(p=>(p.billingTerms??[]).map(t=>[p.name,t.months,usd(t.totalUsd),usd(t.monthlyUsd)])))+'<p>'+esc(d.go.billingNote)+' '+src(d.go.billingSource)+'</p>';
+  const subscriptionTable=()=>table(['Provedor','Plano','Superfície','Regra atual','Fonte'],(d.subscriptionUpdates??[]).map(([provider,plan,surface,rule,source])=>[provider,plan,surface,rule,link(src(source))]));
   const sourcesTable=()=>table(['Fonte','Tipo','Data da coleta'],Object.entries(d.sources).map(([id,s])=>[link(src(id)),s.kind,s.date]));
   function catalogCard(m) {
     const isCurrent = byId.has(m.id);
@@ -118,6 +119,7 @@
       disclosure('Famílias auditadas e variantes em observação',table(['Provedor','Família','Resultado'],d.familyAudit) +
         table(['Modelo','Situação','Fonte'],d.watch.map(([a,b,c])=>[a,b,link(src(c))]))) +
       disclosure('Ciclo de vida e descontinuações',lifecycleTable()) +
+      disclosure('Assinaturas e disponibilidade — regras atuais',subscriptionTable()) +
       disclosure('OpenCode Console / Zen — ofertas PAYG verificadas',consoleTable()+table(['Oferta gratuita temporária','Observação','Fonte'],(d.console?.free??[]).map(o=>[o.name,o.notes,link(src(o.source))]))) +
       disclosure('Tarifas e mudanças programadas',table(['Modelo','Condição','Fonte'],d.pricingNotes.map(([a,b,c])=>[a,b,link(src(c))]))) +
       disclosure('Metodologia e fontes','<ul>'+d.methodology.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul>'+sourcesTable());
@@ -264,7 +266,7 @@
     const effortRows = d.efforts.filter(e => m.efforts?.[e]).map(e => {
       const run = m.efforts[e];
       return [effortNames[e], run.intelligence, run.costUsd, run.minutes, run.terminal, run.frontier, run.automation,
-        link(src(run.source ?? 'prior:' + m.source)), run.codingStatus === 'provisional' ? 'Código provisório' : null];
+        link(src(run.source ?? 'prior:' + m.source)), run.observedAt??(d.sources[run.source]?.date??prior.date), run.codingStatus === 'provisional' ? 'Código provisório' : null];
     });
     const detailTables = prior.tables.map(t => ({ ...t, rows: t.rows.filter(row => row[0] === id) }))
       .filter(t => t.rows.length);
@@ -305,7 +307,7 @@
       '<div data-model-task-evidence></div>' +
       disclosure('Desempenho por esforço', effortRows.length
         ? '<p>Índice, custo e tempo do AA v5.0.2. As colunas de programação indicam suítes independentes.</p>' +
-          table(['Esforço','Índice AA','USD/tarefa AA','Min/tarefa AA','Terminal 4.1 %','Frontier 2.0 %','Automation %','Fonte','Observação'], effortRows)
+          table(['Esforço','Índice AA','USD/tarefa AA','Min/tarefa AA','Terminal 4.1 %','Frontier 2.0 %','Automation %','Fonte','Coleta','Observação'], effortRows)
         : '<p>Sem execução comparável registrada para este modelo.</p>') +
       disclosure('Especificações e capacidades', table(['Campo','Valor'], [
         ['ID no catálogo', m.id], ['Lançamento',m.released], ['Contexto aproximado (tokens)',m.contextTokens],
@@ -318,9 +320,9 @@
           ['Proveniência', link(src('prior:' + m.api.source, 'Documentação do provedor'))]
         ] : []),
         ['Pesos abertos',m.openWeights == null ? null : m.openWeights ? 'Sim' : 'Não'],
-        ['Disponibilidade dos pesos',m.weightAvailability], ['Licença',m.license], ['ID de API / repositório',m.apiId], ['Runtimes locais',m.localRuntimes?.join(', ')], ['Corte de conhecimento',m.knowledgeCutoff], ['Esforço padrão',m.defaultEffort], ['Retirada não antes de',m.earliestRetirement], ['Contexto unificado',m.contextUnified?'Sim':null], ['Long decode (dentro do contexto total)',m.longDecodeTokens], ['Modalidades de saída',formatModalities(m.outputModalities)],
+        ['Disponibilidade dos pesos',m.weightAvailability], ['Licença',m.license], ['ID de API / repositório',m.apiId], ['Runtimes locais',m.localRuntimes?.join(', ')], ['Corte de conhecimento',m.knowledgeCutoff], ['Níveis de esforço suportados pela API',m.supportedEfforts?.join(', ')], ['Entrada máxima (tokens)',m.maxInputTokens], ['API disponível desde',m.apiReleased], ['Esforço recomendado',m.recommendedEffort], ['Esforço padrão',m.defaultEffort], ['Retirada não antes de',m.earliestRetirement], ['Contexto unificado',m.contextUnified?'Sim':null], ['Long decode (dentro do contexto total)',m.longDecodeTokens], ['Modalidades de saída',formatModalities(m.outputModalities)],
         ['Ciclo de vida',m.lifecycle ? m.lifecycle.action+' em '+m.lifecycle.effectiveDate+' → '+m.lifecycle.replacement : null],
-        ['Arquitetura / parâmetros',m.parameters ? JSON.stringify(m.parameters) : m.architecture],
+        ['Arquitetura',m.architecture??m.architectureType], ['Parâmetros',m.parameters ? JSON.stringify(m.parameters) : null],
         ['Predecessor',m.predecessor ? link(modelLink(m.predecessor)) : null],
         ['Esforço recomendado no snapshot',m.recommended], ['Harness sugerido no snapshot',m.harness]
       ])) +
@@ -352,7 +354,7 @@
     const el=document.querySelector('[data-release-preview="'+route+'"]');if(!el||el.dataset.rendered==='true')return;
     let body='';
     if(route==='models'||route==='dashboard'){body='<p>'+currentModels.length+' registros atuais, incluindo previews e dados provisórios. <a href="#releases">Explorar catálogo pesquisável e dossiês ↗</a></p>'+catalogTable(route==='dashboard'?currentModels.filter(m=>score(m,'high')!=null).sort((a,b)=>score(b,'high')-score(a,'high')).slice(0,5):currentModels);}
-    else if(['platforms','plans'].includes(route)){body='<p>Planos Go / Plus / Teams e ofertas em '+esc(d.date)+'. <a href="#go-current">Catálogo atual e simulador de franquias ↗</a>. Tabelas antigas abaixo são históricas.</p>'+table(['Plano','USD/mês por membro','Mín. membros'],d.go.plans.map(p=>[p.name,p.monthlyUsd,p.minMembers]))+billingTable()+offersTable(d.go.offers,'go','monthly')+consoleTable()+lifecycleTable();}
+    else if(['platforms','plans'].includes(route)){body='<p>Planos Go / Plus / Teams e ofertas em '+esc(d.date)+'. <a href="#go-current">Catálogo atual e simulador de franquias ↗</a>. Tabelas antigas abaixo são históricas.</p>'+table(['Plano','USD/mês por membro','Mín. membros'],d.go.plans.map(p=>[p.name,p.monthlyUsd,p.minMembers]))+billingTable()+subscriptionTable()+offersTable(d.go.offers,'go','monthly')+consoleTable()+lifecycleTable();}
     else if(route==='history'){body=lifecycleTable()+table(['Lançamento','Modelo','Predecessor','Status'],d.records.filter(m=>m.released).sort((a,b)=>b.released.localeCompare(a.released)).map(m=>[m.released,link(modelLink(m.id,m.name)),m.predecessor?link(modelLink(m.predecessor)):null,statusLabels[m.status]]));}
     else if(route==='sources')body=sourcesTable();
     else if(route==='data-health'){body=table(['Verificação','Quantidade'],[['Registros atuais',currentModels.length],['Sem tarifa direta confirmada',currentModels.filter(m=>!m.pricing||m.pricing.status==='provisional').length],['Sem limite de saída',currentModels.filter(m=>!m.maxOutputTokens).length],['Sem parâmetros',currentModels.filter(m=>!m.parameters).length],['Sem licença',currentModels.filter(m=>!m.license).length],['Sem medição AA',currentModels.filter(m=>!Object.values(m.efforts||{}).some(e=>e?.intelligence!=null)).length],['Ofertas Go sem ID confirmado',d.go.offers.filter(o=>!o.apiId).length],['Registros provisórios',currentModels.filter(m=>m.status==='provisional').length],['Ofertas divergentes',d.go.offers.filter(o=>o.availability==='conflicting').length]])+'<p><a href="#releases">Fontes, watchlist e metodologia ↗</a></p>';}
