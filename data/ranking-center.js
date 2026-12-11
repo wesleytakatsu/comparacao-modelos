@@ -79,7 +79,7 @@
         (benchmark.id.startsWith('practical-') ? '2026-11-29.1' : 'snapshot ' + date),
       detailRoute: '#task-comparisons',
       ratios: ['anthropic-agentic', 'vials'].includes(benchmark.id),
-      rows: benchmark.rows.map(row => ({ ...row, evidenceDate: benchmark.source.date }))
+      rows: benchmark.rows.map(row => ({ ...row, evidenceDate: row.evidenceDate ?? benchmark.source.date }))
     });
   }
   const decisionScopes = {
@@ -114,7 +114,7 @@
     rows: catalog.currentModels.flatMap(model => Object.entries(model.efforts ?? {}).flatMap(([effort, run]) =>
       run && (run.benchmarkVersion ?? release.benchmarkVersion) === release.benchmarkVersion && finite(run.intelligence) ?
         [{ modelId: model.id, effort, score: run.intelligence, time: run.minutes, costUsd: run.costUsd,
-          sourceUrl: sourceFor(run.source ?? model.source)?.url ?? aaMethod, evidenceDate: sourceFor(run.source ?? model.source)?.date ?? release.previousDate ?? date }] : []))
+          sourceUrl: sourceFor(run.source ?? model.source)?.url ?? aaMethod, evidenceDate: run.observedAt ?? sourceFor(run.source ?? model.source)?.date ?? release.previousDate ?? date }] : []))
   });
   const aaHistory = shared.ARTIFICIAL_ANALYSIS_DATA;
   const historicRows = aaHistory.rankings.map(row => ({
@@ -380,7 +380,7 @@
   const access = new Map();
   for (const entry of shared.PLATFORM_AVAILABILITY_MATRIX) {
     for (const [platform, availability] of Object.entries(entry.platforms)) {
-      if (!platforms.has(platform) || !availability.available && !availability.supported) continue;
+      if (!platforms.has(platform) || ['go','zen'].includes(platform) || !availability.available && !availability.supported) continue;
       if (!access.has(entry.modelId)) access.set(entry.modelId, new Map());
       access.get(entry.modelId).set(platform, { ...availability, date: historyDate, source: '#platforms' });
     }
@@ -393,7 +393,7 @@
   for (const model of models.values()) {
     const tariff = apiTariffs(model.id)[0];
     if (currentIds.has(model.id) && tariff) addAccess(model.id, 'directApi', { date: tariff.observed, source: tariff.source.url, status: model.status });
-    if (model.openCodeZen?.available) addAccess(model.id, 'zen', { date: historyDate, source: 'https://opencode.ai/docs/console/models/' });
+    // Go and Zen are populated exclusively from the current commercial catalogs below.
     if (hardware.has(model.id)) addAccess(model.id, 'local', { date: hardware.get(model.id).verifiedAt, source: '#calculator' });
   }
   for (const item of release.go.offers) {
@@ -427,7 +427,7 @@
   }
   for (const item of domain.NORMALIZED_AVAILABILITY_DATA) {
     const key = ({ 'openai-api': 'directApi', 'opencode-zen': 'zen' })[item.platformId] ?? item.platformId;
-    if (platforms.has(key) && ['active', 'stable', 'preview'].includes(item.status)) {
+    if (platforms.has(key) && !['go','zen'].includes(key) && ['active', 'stable', 'preview'].includes(item.status)) {
       addAccess(item.modelId, key, { ...item, source: sourceFor(item.sourceId)?.url ?? '#platforms', date: item.verifiedAt });
     }
   }
