@@ -1,7 +1,7 @@
 'use strict';
-// Inventário versionado de 29/11/2026, fontes e lacunas explícitas.
+// Inventário versionado de 11/12/2026; base de 29/11 preservada no histórico Git.
 const RELEASE_CATALOG_2026 = {
-  "date": "2026-11-29",
+  "date": "2026-12-11",
   "benchmarkVersion": "5.0.2",
   "efforts": [
     "none",
@@ -132,6 +132,126 @@ const RELEASE_CATALOG_2026 = {
       "url": "https://forum.cursor.com/tag/composer/347",
       "kind": "community",
       "date": "2026-11-29"
+    },
+    "goDec": {
+      "url": "https://opencode.ai/console/go",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "goDocsDec": {
+      "url": "https://opencode.ai/docs/console/go/",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "consoleDec": {
+      "url": "https://opencode.ai/docs/console/models/",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "googleLifecycleDec": {
+      "url": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "metaEmber11": {
+      "url": "https://research.meta.ai/blog/muse-ember-1-1",
+      "kind": "official",
+      "date": "2026-12-08"
+    },
+    "qwen4Local": {
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "qwen4Repo": {
+      "url": "https://github.com/QwenLM/Qwen4",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "minimaxM4": {
+      "url": "https://www.minimax.io/blog/m4",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "minimaxWeights": {
+      "url": "https://huggingface.co/MiniMaxAI",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "ergoCard": {
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "ergoPricing": {
+      "url": "https://aws.amazon.com/products/ergo/pricing/",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "ergoLicense": {
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-license.html",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "metaOpen": {
+      "url": "https://research.meta.ai/blog/muse-spark-open",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "metaGlimmer": {
+      "url": "https://research.meta.ai/blog/introducing-muse-glimmer-open-agentic-model",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "metaCatalog": {
+      "url": "https://dev.meta.ai/",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "inklingSmall": {
+      "url": "https://thinkingmachines.ai/news/inkling-2-small/",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "aaInklingSmall": {
+      "url": "https://artificialanalysis.ai/models/inkling-2-small/",
+      "kind": "independent",
+      "date": "2026-12-11"
+    },
+    "aaInklingMini": {
+      "url": "https://artificialanalysis.ai/models/inkling-2-mini",
+      "kind": "independent",
+      "date": "2026-12-11"
+    },
+    "aaDec": {
+      "url": "https://artificialanalysis.ai/models/releases",
+      "kind": "independent",
+      "date": "2026-12-11"
+    },
+    "decTracker": {
+      "url": "https://gateway.deemos.com/timeline/2026",
+      "kind": "aggregator",
+      "date": "2026-12-11"
+    },
+    "decLeague": {
+      "url": "https://artificial-league.com/pt/models/",
+      "kind": "independent",
+      "date": "2026-12-11"
+    },
+    "decPrice": {
+      "url": "https://llmbenchmark.ai/model-updates/2026-12",
+      "kind": "independent",
+      "date": "2026-12-11"
+    },
+    "deepseekDec": {
+      "url": "https://deepseek.com/en/news/deepseek-v4-1-flash/",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "aaChangelog": {
+      "url": "https://artificialanalysis.ai/changelog",
+      "kind": "independent",
+      "date": "2026-12-11"
     }
   },
   "records": [
@@ -149,8 +269,13 @@ const RELEASE_CATALOG_2026 = {
         "contextTokens": 1050000,
         "maxInputTokens": 922000,
         "maxOutputTokens": 128000,
-        "input": ["text", "image"],
-        "output": ["text"]
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
       },
       "modalities": [
         "text",
@@ -483,7 +608,7 @@ const RELEASE_CATALOG_2026 = {
       "name": "Gemini 4 Argon",
       "family": "Gemini",
       "provider": "Google",
-      "released": "2026-09",
+      "released": "2026-10-13",
       "contextTokens": 1000000,
       "maxOutputTokens": null,
       "modalities": [
@@ -491,15 +616,16 @@ const RELEASE_CATALOG_2026 = {
         "image"
       ],
       "openWeights": false,
-      "status": "released",
+      "status": "deprecated",
       "sourceIds": [
         "aa",
         "aaGoogle",
         "google",
-        "go"
+        "go",
+        "googleLifecycleDec"
       ],
       "predecessor": null,
-      "notes": "AA AI Studio; lançamento do modelo em setembro e chegada ao Go em outubro são eventos distintos.",
+      "notes": "Google: ID roteado automaticamente para Carbon e removido do seletor AI Studio em 15/12/2026. Neon é opção de menor latência. Go: disponibilidade futura independente.",
       "pricing": {
         "input": 2,
         "cacheRead": 0.1,
@@ -538,7 +664,15 @@ const RELEASE_CATALOG_2026 = {
           "automation": null
         }
       },
-      "extraBenchmarks": []
+      "extraBenchmarks": [],
+      "lifecycle": {
+        "scope": "Google Gemini API / AI Studio",
+        "effectiveDate": "2026-12-15",
+        "action": "redirect",
+        "replacement": "gemini-4-carbon",
+        "alternative": "gemini-4-neon",
+        "source": "googleLifecycleDec"
+      }
     },
     {
       "id": "kimi-k3-1-pro",
@@ -859,10 +993,12 @@ const RELEASE_CATALOG_2026 = {
       "sourceIds": [
         "go",
         "typing",
-        "tracker"
+        "tracker",
+        "goDec",
+        "goDocsDec"
       ],
       "predecessor": "hy4",
-      "notes": "Oferta Free temporária confirmada; status de lançamento geral, pesos e benchmark não confirmados.",
+      "notes": "Oferta Go paga em 11/12; Console Free pode coexistir. Pesos e métricas pendentes.",
       "pricing": null,
       "efforts": {},
       "extraBenchmarks": []
@@ -911,10 +1047,11 @@ const RELEASE_CATALOG_2026 = {
         "aaRank",
         "go",
         "tracker",
-        "typing"
+        "typing",
+        "goDec"
       ],
       "predecessor": null,
-      "notes": "Preview; AA confirma imagem. Vídeo citado pelo agregador, requer validação na model card.",
+      "notes": "Preview; AA confirma imagem. Vídeo citado pelo agregador, requer validação na model card. Oferta Go agora denominada Step 5, promoção de limites por tempo limitado.",
       "pricing": null,
       "efforts": {
         "reported": {
@@ -968,7 +1105,7 @@ const RELEASE_CATALOG_2026 = {
     },
     {
       "id": "muse-ember",
-      "name": "Muse Ember",
+      "name": "Muse Ember 1.0",
       "family": "Muse",
       "provider": "Meta",
       "released": "2026-11",
@@ -983,10 +1120,11 @@ const RELEASE_CATALOG_2026 = {
       "sourceIds": [
         "aa",
         "aaRank",
-        "console"
+        "console",
+        "metaEmber11"
       ],
       "predecessor": null,
-      "notes": "Não confundir versão do modelo com SKU Contributor.",
+      "notes": "Não confundir versão do modelo com SKU Contributor. Versão 1.0 preservada; sucessor 1.1 em 08/12.",
       "pricing": null,
       "efforts": {
         "max": {
@@ -1001,7 +1139,8 @@ const RELEASE_CATALOG_2026 = {
           "automation": null
         }
       },
-      "extraBenchmarks": []
+      "extraBenchmarks": [],
+      "apiId": "muse-ember-1.0"
     },
     {
       "id": "muse-wonder",
@@ -1097,10 +1236,11 @@ const RELEASE_CATALOG_2026 = {
       "status": "released",
       "sourceIds": [
         "aa",
-        "aaRank"
+        "aaRank",
+        "metaOpen"
       ],
       "predecessor": "muse-spark-1-3",
-      "notes": "Pesos abertos não significam inferência gratuita.",
+      "notes": "Pesos abertos não significam inferência gratuita. Licença própria; 816B/42B reportados, verificar perfil de quantização e memória.",
       "pricing": null,
       "efforts": {
         "xhigh": {
@@ -1115,7 +1255,12 @@ const RELEASE_CATALOG_2026 = {
           "automation": null
         }
       },
-      "extraBenchmarks": []
+      "extraBenchmarks": [],
+      "parameters": {
+        "totalBillions": 816,
+        "activeBillions": 42
+      },
+      "license": "Muse Model License"
     },
     {
       "id": "muse-glimmer",
@@ -1132,10 +1277,11 @@ const RELEASE_CATALOG_2026 = {
       "openWeights": true,
       "status": "released",
       "sourceIds": [
-        "aa"
+        "aa",
+        "metaGlimmer"
       ],
       "predecessor": null,
-      "notes": "Modelo pequeno da família Muse.",
+      "notes": "Modelo pequeno da família Muse. Agentes locais; licença e VRAM por quantização pendentes.",
       "pricing": null,
       "efforts": {
         "reported": {
@@ -1473,10 +1619,13 @@ const RELEASE_CATALOG_2026 = {
       "openWeights": null,
       "status": "released",
       "sourceIds": [
-        "reuters"
+        "reuters",
+        "goDec",
+        "goDocsDec",
+        "decPrice"
       ],
       "predecessor": "glm-5-3",
-      "notes": "Lançamento confirmado por Reuters: 750B parâmetros totais; disponibilidade Go e benchmarks ainda não confirmados.",
+      "notes": "Lançamento Coding Plan em 23/11; API em dezembro reportada. Go confirmado 11/12; retenção 0 dias; download público não confirmado.",
       "pricing": null,
       "efforts": {},
       "extraBenchmarks": [],
@@ -1588,10 +1737,12 @@ const RELEASE_CATALOG_2026 = {
       "openWeights": null,
       "status": "released",
       "sourceIds": [
-        "deepseek"
+        "deepseek",
+        "consoleDec",
+        "deepseekDec"
       ],
       "predecessor": "deepseek-v4-flash-0731",
-      "notes": "Família/versão inicial GA; endpoint deepseek-flash; não duplicar métricas da revisão 1017.",
+      "notes": "Família/versão inicial GA; endpoint deepseek-flash; não duplicar métricas da revisão 1017. DeepSeek V4 Pro mantido; não marcar descontinuação global. Ultra Fast é variante comercial temporária no Console.",
       "pricing": null,
       "efforts": {},
       "extraBenchmarks": []
@@ -2012,6 +2163,673 @@ const RELEASE_CATALOG_2026 = {
       "pricing": null,
       "efforts": {},
       "extraBenchmarks": []
+    },
+    {
+      "id": "muse-ember-1-1",
+      "name": "Muse Ember 1.1",
+      "family": "Muse",
+      "provider": "Meta",
+      "released": "2026-12-08",
+      "contextTokens": 1000000,
+      "maxOutputTokens": 512000,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "openWeights": false,
+      "status": "released",
+      "sourceIds": [
+        "metaEmber11",
+        "goDocsDec"
+      ],
+      "predecessor": "muse-ember",
+      "notes": "API Meta e Muse Code. Gratuito até 15/12 inclusive segundo anúncio; tarifa de lista após promoção, sem adicional por contexto longo. 40,8 AA e custo por tarefa a preço de lista, publicados pela Meta em 08/12 (não teste próprio).",
+      "pricing": {
+        "input": 0,
+        "cacheRead": 0,
+        "output": 0,
+        "source": "metaEmber11",
+        "unit": "USD/1M tokens",
+        "effectiveFrom": "2026-12-08",
+        "validThrough": "2026-12-15",
+        "next": {
+          "effectiveFrom": "2026-12-16",
+          "input": 0.07,
+          "cacheRead": 0.002,
+          "output": 0.35
+        }
+      },
+      "efforts": {
+        "max": {
+          "effort": "max",
+          "intelligence": 40.8,
+          "costUsd": 0.077,
+          "minutes": null,
+          "benchmarkVersion": "5.0.2",
+          "source": "metaEmber11",
+          "terminal": 54,
+          "frontier": 29.7,
+          "automation": 42.2
+        }
+      },
+      "extraBenchmarks": [
+        {
+          "benchmark": "Agents' Last Exam",
+          "value": 66.4,
+          "unit": "percent",
+          "source": "metaEmber11",
+          "effort": "max"
+        },
+        {
+          "benchmark": "Personal Superintelligence Index",
+          "value": 50.6,
+          "unit": "points",
+          "source": "metaEmber11",
+          "effort": "max"
+        },
+        {
+          "benchmark": "Agent Arena Index",
+          "value": 1125,
+          "unit": "elo",
+          "source": "metaEmber11",
+          "effort": "max"
+        },
+        {
+          "benchmark": "Coding Agent Index-AA",
+          "value": 46,
+          "unit": "points",
+          "source": "metaEmber11",
+          "effort": "max"
+        },
+        {
+          "benchmark": "Arena 3D",
+          "value": 1690,
+          "unit": "elo",
+          "source": "metaEmber11",
+          "effort": "max"
+        },
+        {
+          "benchmark": "GDP.pdf-AA",
+          "value": 27.4,
+          "unit": "percent",
+          "source": "metaEmber11",
+          "effort": "max"
+        },
+        {
+          "benchmark": "OSWorld 2.1 — parcial",
+          "value": 75.7,
+          "unit": "percent",
+          "source": "metaEmber11",
+          "effort": "max"
+        },
+        {
+          "benchmark": "OSWorld 2.1 — binário",
+          "value": 39.1,
+          "unit": "percent",
+          "source": "metaEmber11",
+          "effort": "max"
+        },
+        {
+          "benchmark": "Vals Index",
+          "value": 61.7,
+          "unit": "points",
+          "source": "metaEmber11",
+          "effort": "max"
+        }
+      ],
+      "apiId": "muse-ember-1.1"
+    },
+    {
+      "id": "qwen4-35b-a3b",
+      "name": "Qwen4-35B-A3B",
+      "family": "Qwen",
+      "provider": "Alibaba",
+      "released": "2026-12-04",
+      "contextTokens": 1048576,
+      "maxOutputTokens": null,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "openWeights": true,
+      "status": "released",
+      "sourceIds": [
+        "qwen4Local",
+        "qwen4Repo",
+        "decTracker"
+      ],
+      "predecessor": null,
+      "notes": "MoE, Gated DeltaNet e atenção esparsa. 35B principais + 20B n-gram + 2B MTP; não estimar memória a partir dos 3B ativos. Transformers, vLLM, SGLang, TokenSpeed; thinking off/low/high/xhigh. Atualização MTP de 07/12 a verificar no histórico do repositório.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": [],
+      "license": "Apache-2.0",
+      "parameters": {
+        "totalBillions": 35,
+        "activeBillions": 3,
+        "ngramEmbeddingBillions": 20,
+        "mtpBillions": 2,
+        "experts": 256,
+        "routedExperts": 8,
+        "sharedExperts": 1
+      },
+      "modelCard": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "apiId": "Qwen/Qwen4-35B-A3B",
+      "localRuntimes": [
+        "Transformers",
+        "vLLM",
+        "SGLang",
+        "TokenSpeed",
+        "llama.cpp",
+        "Ollama",
+        "MLX-VLM"
+      ]
+    },
+    {
+      "id": "minimax-m4",
+      "name": "MiniMax M4",
+      "family": "MiniMax",
+      "provider": "MiniMax",
+      "released": "2026-12-03",
+      "contextTokens": 1000000,
+      "maxOutputTokens": 262144,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "openWeights": null,
+      "status": "released",
+      "sourceIds": [
+        "minimaxM4",
+        "minimaxWeights",
+        "decLeague",
+        "decPrice",
+        "goDec"
+      ],
+      "predecessor": "minimax-m3-1-flash",
+      "notes": "API/Go disponível; pesos anunciados, download público ainda não confirmado. Anúncio de 03/12, relatório oficial datado 04/12. Saída máxima e preço reportados por fonte secundária; validar na API.",
+      "pricing": {
+        "input": 0.8,
+        "cacheRead": null,
+        "output": 3.1,
+        "source": "decPrice",
+        "unit": "USD/1M tokens",
+        "effectiveFrom": "2026-12-03",
+        "status": "provisional"
+      },
+      "efforts": {},
+      "extraBenchmarks": [],
+      "parameters": {
+        "totalBillions": 2740,
+        "activeBillions": 66
+      },
+      "weightAvailability": "announced-unverified"
+    },
+    {
+      "id": "amazon-ergo-1-0",
+      "name": "Amazon Ergo 1.0",
+      "family": "Ergo",
+      "provider": "Amazon",
+      "released": "2026-12-01",
+      "contextTokens": 1000000,
+      "maxOutputTokens": 128000,
+      "modalities": [
+        "text"
+      ],
+      "openWeights": true,
+      "status": "released",
+      "sourceIds": [
+        "ergoCard",
+        "ergoPricing",
+        "ergoLicense",
+        "consoleDec"
+      ],
+      "predecessor": null,
+      "notes": "Bedrock Global Cross-region; preço distinto do Console. Modelo de engenharia e agentes. Licença própria com condição comercial para certos serviços MaaS; não Apache/MIT. Velocidade reportada 400+ t/s; Turbo limitada 2.200 t/s, não benchmark comparável.",
+      "pricing": {
+        "input": 1,
+        "cacheRead": 0.03,
+        "output": 3,
+        "source": "ergoPricing",
+        "unit": "USD/1M tokens",
+        "effectiveFrom": "2026-12-01",
+        "cacheWrite5m": 1.25,
+        "surface": "Bedrock Global Cross-region"
+      },
+      "efforts": {},
+      "extraBenchmarks": [],
+      "license": "Amazon Ergo Open-Weights License",
+      "parameters": {
+        "totalBillions": 1100,
+        "activeBillions": 55
+      },
+      "apiId": "global.amazon.ergo-1.0"
+    },
+    {
+      "id": "subq-savant-1-4",
+      "name": "SubQ Savant 1.4",
+      "family": "SubQ",
+      "provider": "SubQ",
+      "released": null,
+      "contextTokens": null,
+      "maxOutputTokens": null,
+      "modalities": null,
+      "openWeights": null,
+      "status": "preview",
+      "sourceIds": [
+        "goDocsDec",
+        "consoleDec"
+      ],
+      "predecessor": null,
+      "notes": "Oferta Free temporária; sem treinamento segundo OpenCode, retenção e revisão antiabuso possíveis. Arquitetura, data e métricas não confirmadas.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": []
+    },
+    {
+      "id": "muse-spark-1-1",
+      "name": "Muse Spark 1.1",
+      "family": "Muse",
+      "provider": "Meta",
+      "released": null,
+      "contextTokens": null,
+      "maxOutputTokens": null,
+      "modalities": null,
+      "openWeights": false,
+      "status": "provisional",
+      "sourceIds": [
+        "metaCatalog"
+      ],
+      "predecessor": null,
+      "notes": "Registro histórico candidato; data, especificações e disponibilidade antiga pendentes.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": []
+    },
+    {
+      "id": "inkling-2-small",
+      "name": "Inkling 2 Small",
+      "family": "Inkling",
+      "provider": "Thinking Machines",
+      "released": "2026-11-05",
+      "contextTokens": 1000000,
+      "maxOutputTokens": null,
+      "modalities": null,
+      "openWeights": true,
+      "status": "released",
+      "sourceIds": [
+        "inklingSmall",
+        "aaInklingSmall"
+      ],
+      "predecessor": null,
+      "notes": "Pesos publicados em novembro; licença e requisitos de hardware pendentes. Índice 31 e custo 1,18 reportados, confirmar esforço/versão antes de inserir na coorte AA.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": [
+        {
+          "benchmark": "AA Intelligence Index (versão/esforço a confirmar)",
+          "value": 31,
+          "unit": "points",
+          "source": "aaInklingSmall",
+          "effort": "reported"
+        },
+        {
+          "benchmark": "USD/tarefa AA (configuração a confirmar)",
+          "value": 1.18,
+          "unit": "USD",
+          "source": "aaInklingSmall",
+          "effort": "reported"
+        }
+      ]
+    },
+    {
+      "id": "inkling-2-mini",
+      "name": "Inkling 2 Mini",
+      "family": "Inkling",
+      "provider": "Thinking Machines",
+      "released": "2026-11-20",
+      "contextTokens": 1000000,
+      "maxOutputTokens": null,
+      "modalities": null,
+      "openWeights": true,
+      "status": "released",
+      "sourceIds": [
+        "aaInklingMini"
+      ],
+      "predecessor": null,
+      "notes": "Confirmar licença e model card. Métricas reportadas sem equivalência de configuração.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": [
+        {
+          "benchmark": "AA Intelligence Index (versão/esforço a confirmar)",
+          "value": 20,
+          "unit": "points",
+          "source": "aaInklingMini",
+          "effort": "reported"
+        },
+        {
+          "benchmark": "USD/tarefa AA (configuração a confirmar)",
+          "value": 0.59,
+          "unit": "USD",
+          "source": "aaInklingMini",
+          "effort": "reported"
+        }
+      ]
+    },
+    {
+      "id": "inkling",
+      "name": "Inkling",
+      "family": "Inkling",
+      "provider": "Thinking Machines",
+      "released": null,
+      "contextTokens": null,
+      "maxOutputTokens": null,
+      "modalities": null,
+      "openWeights": null,
+      "status": "provisional",
+      "sourceIds": [
+        "aaDec"
+      ],
+      "predecessor": null,
+      "notes": "Ficha técnica e benchmarks pendentes de validação individual.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": []
+    },
+    {
+      "id": "qwen3-8-omni-flash",
+      "name": "Qwen3.8 Omni Flash",
+      "family": "Qwen",
+      "provider": "Alibaba",
+      "released": null,
+      "contextTokens": null,
+      "maxOutputTokens": null,
+      "modalities": null,
+      "openWeights": null,
+      "status": "released",
+      "sourceIds": [
+        "consoleDec"
+      ],
+      "predecessor": null,
+      "notes": "Oferta Console confirmada; modalidades e model card ainda não verificados.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": [],
+      "apiId": "qwen3.8-omni-flash"
+    },
+    {
+      "id": "ling-3-2-flash",
+      "name": "Ling 3.2 Flash",
+      "family": "Ling",
+      "provider": "InclusionAI",
+      "released": null,
+      "contextTokens": null,
+      "maxOutputTokens": null,
+      "modalities": null,
+      "openWeights": null,
+      "status": "provisional",
+      "sourceIds": [
+        "aaDec",
+        "decTracker"
+      ],
+      "predecessor": null,
+      "notes": "Candidato da auditoria de dezembro, não confirmação de lançamento. Validar model card, pesos, licença, API e benchmarks antes de promover.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": []
+    },
+    {
+      "id": "ling-3-2-air",
+      "name": "Ling 3.2 Air",
+      "family": "Ling",
+      "provider": "InclusionAI",
+      "released": null,
+      "contextTokens": null,
+      "maxOutputTokens": null,
+      "modalities": null,
+      "openWeights": null,
+      "status": "provisional",
+      "sourceIds": [
+        "aaDec",
+        "decTracker"
+      ],
+      "predecessor": null,
+      "notes": "Candidato da auditoria de dezembro, não confirmação de lançamento. Validar model card, pesos, licença, API e benchmarks antes de promover.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": []
+    },
+    {
+      "id": "lfm3-1-7b",
+      "name": "LFM3-1.7B",
+      "family": "LFM",
+      "provider": "Liquid AI",
+      "released": null,
+      "contextTokens": null,
+      "maxOutputTokens": null,
+      "modalities": null,
+      "openWeights": null,
+      "status": "provisional",
+      "sourceIds": [
+        "aaDec",
+        "decTracker"
+      ],
+      "predecessor": null,
+      "notes": "Candidato da auditoria de dezembro, não confirmação de lançamento. Validar model card, pesos, licença, API e benchmarks antes de promover.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": []
+    },
+    {
+      "id": "lfm3-vl-2b",
+      "name": "LFM3-VL-2B",
+      "family": "LFM",
+      "provider": "Liquid AI",
+      "released": null,
+      "contextTokens": null,
+      "maxOutputTokens": null,
+      "modalities": null,
+      "openWeights": null,
+      "status": "provisional",
+      "sourceIds": [
+        "aaDec",
+        "decTracker"
+      ],
+      "predecessor": null,
+      "notes": "Candidato da auditoria de dezembro, não confirmação de lançamento. Validar model card, pesos, licença, API e benchmarks antes de promover.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": []
+    },
+    {
+      "id": "minicpm5-15b-a2-5b",
+      "name": "MiniCPM5-15B-A2.5B",
+      "family": "MiniCPM",
+      "provider": "OpenBMB",
+      "released": null,
+      "contextTokens": null,
+      "maxOutputTokens": null,
+      "modalities": null,
+      "openWeights": null,
+      "status": "provisional",
+      "sourceIds": [
+        "aaDec",
+        "decTracker"
+      ],
+      "predecessor": null,
+      "notes": "Candidato da auditoria de dezembro, não confirmação de lançamento. Validar model card, pesos, licença, API e benchmarks antes de promover.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": []
+    },
+    {
+      "id": "ripple-65b-preview",
+      "name": "Ripple 65B Preview",
+      "family": "Ripple",
+      "provider": "Ricursive AI",
+      "released": null,
+      "contextTokens": null,
+      "maxOutputTokens": null,
+      "modalities": null,
+      "openWeights": null,
+      "status": "provisional",
+      "sourceIds": [
+        "aaDec",
+        "decTracker"
+      ],
+      "predecessor": null,
+      "notes": "Candidato da auditoria de dezembro, não confirmação de lançamento. Validar model card, pesos, licença, API e benchmarks antes de promover.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": []
+    },
+    {
+      "id": "solar-pro-4-contributor",
+      "name": "Solar Pro 4 Contributor",
+      "family": "Solar",
+      "provider": "Upstage",
+      "released": null,
+      "contextTokens": null,
+      "maxOutputTokens": null,
+      "modalities": null,
+      "openWeights": null,
+      "status": "provisional",
+      "sourceIds": [
+        "aaDec",
+        "decTracker"
+      ],
+      "predecessor": null,
+      "notes": "Candidato da auditoria de dezembro, não confirmação de lançamento. Validar model card, pesos, licença, API e benchmarks antes de promover.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": []
+    },
+    {
+      "id": "solar-mini-4-5",
+      "name": "Solar Mini 4.5",
+      "family": "Solar",
+      "provider": "Upstage",
+      "released": null,
+      "contextTokens": null,
+      "maxOutputTokens": null,
+      "modalities": null,
+      "openWeights": null,
+      "status": "provisional",
+      "sourceIds": [
+        "aaDec",
+        "decTracker"
+      ],
+      "predecessor": null,
+      "notes": "Candidato da auditoria de dezembro, não confirmação de lançamento. Validar model card, pesos, licença, API e benchmarks antes de promover.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": []
+    },
+    {
+      "id": "ernie-5-5-flash-preview",
+      "name": "ERNIE 5.5 Flash Preview",
+      "family": "ERNIE",
+      "provider": "Baidu",
+      "released": null,
+      "contextTokens": null,
+      "maxOutputTokens": null,
+      "modalities": null,
+      "openWeights": null,
+      "status": "provisional",
+      "sourceIds": [
+        "aaDec",
+        "decTracker"
+      ],
+      "predecessor": null,
+      "notes": "Candidato da auditoria de dezembro, não confirmação de lançamento. Validar model card, pesos, licença, API e benchmarks antes de promover.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": []
+    },
+    {
+      "id": "ernie-light-dt-1-0",
+      "name": "ERNIE Light DT 1.0",
+      "family": "ERNIE",
+      "provider": "Baidu",
+      "released": null,
+      "contextTokens": null,
+      "maxOutputTokens": null,
+      "modalities": null,
+      "openWeights": null,
+      "status": "provisional",
+      "sourceIds": [
+        "aaDec",
+        "decTracker"
+      ],
+      "predecessor": null,
+      "notes": "Candidato da auditoria de dezembro, não confirmação de lançamento. Validar model card, pesos, licença, API e benchmarks antes de promover.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": []
+    },
+    {
+      "id": "mai-code-1-1-flash",
+      "name": "MAI-Code-1.1-Flash",
+      "family": "MAI",
+      "provider": "Microsoft",
+      "released": null,
+      "contextTokens": null,
+      "maxOutputTokens": null,
+      "modalities": null,
+      "openWeights": null,
+      "status": "provisional",
+      "sourceIds": [
+        "aaDec",
+        "decTracker"
+      ],
+      "predecessor": null,
+      "notes": "Candidato da auditoria de dezembro, não confirmação de lançamento. Validar model card, pesos, licença, API e benchmarks antes de promover.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": []
+    },
+    {
+      "id": "midm-k-3-0-pro",
+      "name": "Mi:dm K 3.0 Pro",
+      "family": "Mi:dm",
+      "provider": "KT",
+      "released": null,
+      "contextTokens": null,
+      "maxOutputTokens": null,
+      "modalities": null,
+      "openWeights": null,
+      "status": "provisional",
+      "sourceIds": [
+        "aaDec",
+        "decTracker"
+      ],
+      "predecessor": null,
+      "notes": "Candidato da auditoria de dezembro, não confirmação de lançamento. Validar model card, pesos, licença, API e benchmarks antes de promover.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": []
+    },
+    {
+      "id": "motif-3",
+      "name": "Motif 3",
+      "family": "Motif",
+      "provider": "Motif Technologies",
+      "released": null,
+      "contextTokens": null,
+      "maxOutputTokens": null,
+      "modalities": null,
+      "openWeights": null,
+      "status": "provisional",
+      "sourceIds": [
+        "aaDec",
+        "decTracker"
+      ],
+      "predecessor": null,
+      "notes": "Candidato da auditoria de dezembro, não confirmação de lançamento. Validar model card, pesos, licença, API e benchmarks antes de promover.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": []
     }
   ],
   "specials": [
@@ -2104,6 +2922,150 @@ const RELEASE_CATALOG_2026 = {
       "source": "google",
       "pricing": null,
       "notes": "Geração/edição de vídeo; preços por modalidade, consultar fonte."
+    },
+    {
+      "id": "gemini-4-live",
+      "name": "Gemini 4 Live",
+      "provider": "Google",
+      "type": "audio",
+      "source": "googleLifecycleDec",
+      "pricing": null,
+      "notes": "Lançado 02/12/2026; modelo de streaming em tempo real."
+    },
+    {
+      "id": "gemini-4-live-translate",
+      "name": "Gemini 4 Live Translate",
+      "provider": "Google",
+      "type": "audio",
+      "source": "googleLifecycleDec",
+      "pricing": null,
+      "notes": "Lançado 02/12/2026; tradução em tempo real."
+    },
+    {
+      "id": "muse-image",
+      "name": "Muse Image",
+      "provider": "Meta",
+      "type": "image",
+      "source": "metaCatalog",
+      "pricing": null,
+      "notes": "Geração de imagem; especificações pendentes."
+    },
+    {
+      "id": "muse-voice-transcribe",
+      "name": "Muse Voice Transcribe",
+      "provider": "Meta",
+      "type": "audio",
+      "source": "metaCatalog",
+      "pricing": null,
+      "notes": "Transcrição; especificações pendentes."
+    },
+    {
+      "id": "sam-3-1",
+      "name": "SAM 3.1",
+      "provider": "Meta",
+      "type": "vision",
+      "source": "metaCatalog",
+      "pricing": null,
+      "notes": "Candidato à seção visão computacional, validação individual pendente."
+    },
+    {
+      "id": "jev-1-13",
+      "name": "Jev 1.13",
+      "provider": "System One",
+      "type": "decision",
+      "source": "consoleDec",
+      "pricing": null,
+      "notes": "API jev-1.13; USD 0,042/M entrada; saída gratuita."
+    },
+    {
+      "id": "jev-1-13-free",
+      "name": "Jev 1.13 Free",
+      "provider": "System One",
+      "type": "decision",
+      "source": "consoleDec",
+      "pricing": null,
+      "notes": "Oferta gratuita temporária."
+    },
+    {
+      "id": "codestral-embed",
+      "name": "Codestral Embed",
+      "provider": "Mistral",
+      "type": "embedding",
+      "source": "consoleDec",
+      "pricing": null,
+      "notes": "US$ 0,15/M entrada."
+    },
+    {
+      "id": "voyage-code-4",
+      "name": "Voyage Code 4",
+      "provider": "Voyage AI",
+      "type": "embedding",
+      "source": "consoleDec",
+      "pricing": null,
+      "notes": "US$ 0,12/M entrada."
+    },
+    {
+      "id": "voyage-4",
+      "name": "Voyage 4",
+      "provider": "Voyage AI",
+      "type": "embedding",
+      "source": "consoleDec",
+      "pricing": null,
+      "notes": "US$ 0,06/M entrada."
+    },
+    {
+      "id": "cohere-embed-5-pro",
+      "name": "Cohere Embed 5 Pro",
+      "provider": "Cohere",
+      "type": "embedding",
+      "source": "consoleDec",
+      "pricing": null,
+      "notes": "US$ 0,12/M entrada."
+    },
+    {
+      "id": "cohere-embed-5-fast",
+      "name": "Cohere Embed 5 Fast",
+      "provider": "Cohere",
+      "type": "embedding",
+      "source": "consoleDec",
+      "pricing": null,
+      "notes": "US$ 0,08/M entrada."
+    },
+    {
+      "id": "gemini-embedding-001",
+      "name": "Gemini Embedding 001",
+      "provider": "Google",
+      "type": "embedding",
+      "source": "consoleDec",
+      "pricing": null,
+      "notes": "US$ 0,15/M entrada."
+    },
+    {
+      "id": "text-embedding-3-large",
+      "name": "Text Embedding 3 Large",
+      "provider": "OpenAI",
+      "type": "embedding",
+      "source": "consoleDec",
+      "pricing": null,
+      "notes": "US$ 0,13/M entrada."
+    },
+    {
+      "id": "mistral-embed",
+      "name": "Mistral Embed",
+      "provider": "Mistral",
+      "type": "embedding",
+      "source": "consoleDec",
+      "pricing": null,
+      "notes": "US$ 0,10/M entrada."
+    },
+    {
+      "id": "bge-m3",
+      "name": "BGE M3",
+      "provider": "BAAI",
+      "type": "embedding",
+      "source": "consoleDec",
+      "pricing": null,
+      "notes": "US$ 0,01/M entrada."
     }
   ],
   "go": {
@@ -2158,40 +3120,52 @@ const RELEASE_CATALOG_2026 = {
           "scope": "Go (fonte secundária; confirmar no Console)",
           "status": "provisional"
         },
-        "source": "go",
-        "notes": "",
+        "source": "goDec",
+        "notes": "Franquias Go/Plus observadas 11/12; Teams anterior não revalidado (N/D se alteração).",
         "availability": "listed",
-        "endpoint": "https://opencode.ai/inference/go"
+        "endpoint": "https://opencode.ai/inference/go",
+        "privacy": {
+          "retentionDays": 0,
+          "zdr": true,
+          "training": null,
+          "source": "goDocsDec"
+        }
       },
       {
-        "id": "go:kimi-k3-1-pro",
-        "modelId": "kimi-k3-1-pro",
-        "name": "Kimi K3.1 Pro",
-        "apiId": "kimi-k3.1-pro",
+        "id": "go:gemini-4-argon",
+        "modelId": "gemini-4-argon",
+        "name": "Gemini 4 Argon",
+        "apiId": null,
         "access": "subscription",
         "allowance": {
           "go": 15,
           "plus": 60,
-          "teams": 20
+          "teams": null
         },
         "requests5h": {
-          "go": 147,
-          "plus": 588
+          "go": 142,
+          "plus": 566
         },
         "price": {
           "input": 2,
-          "cacheRead": 0.2,
+          "cacheRead": 0.1,
           "output": 10,
           "source": "tracker",
           "unit": "USD/1M tokens",
-          "cacheWrite": 2,
+          "cacheWrite": null,
           "scope": "Go (fonte secundária; confirmar no Console)",
           "status": "provisional"
         },
-        "source": "go",
-        "notes": "",
+        "source": "goDec",
+        "notes": "Desconto 50% até 30/11/2026; $4/$0,20/$20 depois. Franquias Go/Plus observadas 11/12; Teams anterior não revalidado (N/D se alteração). Google redireciona ID direto para Carbon em 15/12; confirmar Go separadamente.",
         "availability": "listed",
-        "endpoint": "https://opencode.ai/inference/go"
+        "endpoint": null,
+        "privacy": {
+          "retentionDays": 55,
+          "zdr": false,
+          "training": null,
+          "source": "goDocsDec"
+        }
       },
       {
         "id": "go:qwen3-8-max",
@@ -2218,10 +3192,16 @@ const RELEASE_CATALOG_2026 = {
           "scope": "Go (fonte secundária; confirmar no Console)",
           "status": "provisional"
         },
-        "source": "go",
-        "notes": "",
+        "source": "goDec",
+        "notes": "Franquias Go/Plus observadas 11/12; Teams anterior não revalidado (N/D se alteração).",
         "availability": "listed",
-        "endpoint": "https://opencode.ai/inference/go"
+        "endpoint": "https://opencode.ai/inference/go",
+        "privacy": {
+          "retentionDays": 0,
+          "zdr": true,
+          "training": null,
+          "source": "goDocsDec"
+        }
       },
       {
         "id": "go:grok-4-7",
@@ -2248,40 +3228,51 @@ const RELEASE_CATALOG_2026 = {
           "scope": "Go (fonte secundária; confirmar no Console)",
           "status": "provisional"
         },
-        "source": "go",
-        "notes": "Long context >200k: 4/1/12 USD por 1M.",
+        "source": "goDec",
+        "notes": "Long context >200k: 4/1/12 USD por 1M. Franquias Go/Plus observadas 11/12; Teams anterior não revalidado (N/D se alteração).",
         "availability": "listed",
-        "endpoint": null
+        "endpoint": null,
+        "privacy": {
+          "retentionDays": 30,
+          "zdr": false,
+          "training": null,
+          "source": "goDocsDec"
+        }
       },
       {
-        "id": "go:step-5-preview",
-        "modelId": "step-5-preview",
-        "name": "Step 5 Preview",
+        "id": "go:glm-5-4",
+        "modelId": "glm-5-4",
+        "name": "GLM-5.4",
         "apiId": null,
         "access": "subscription",
         "allowance": {
           "go": 15,
           "plus": 60,
-          "teams": 20
+          "teams": null
         },
         "requests5h": {
-          "go": 426,
-          "plus": 1700
+          "go": 198,
+          "plus": 792
         },
         "price": {
-          "input": 1,
-          "cacheRead": 0.1,
-          "output": 2.7,
-          "source": "tracker",
+          "input": null,
+          "cacheRead": null,
+          "output": null,
+          "source": "goDec",
           "unit": "USD/1M tokens",
-          "cacheWrite": null,
-          "scope": "Go (fonte secundária; confirmar no Console)",
-          "status": "provisional"
+          "status": "unverified",
+          "scope": "Go — tarifa individual não confirmada"
         },
-        "source": "go",
-        "notes": "Preview",
+        "source": "goDec",
+        "notes": "Franquias Go/Plus observadas 11/12; Teams anterior não revalidado (N/D se alteração).",
         "availability": "listed",
-        "endpoint": null
+        "endpoint": null,
+        "privacy": {
+          "retentionDays": 0,
+          "zdr": true,
+          "training": null,
+          "source": "goDocsDec"
+        }
       },
       {
         "id": "go:qwen4-max",
@@ -2308,100 +3299,87 @@ const RELEASE_CATALOG_2026 = {
           "scope": "Go (fonte secundária; confirmar no Console)",
           "status": "provisional"
         },
-        "source": "go",
-        "notes": "Cache arredondado pelo tracker; verificar API.",
+        "source": "goDec",
+        "notes": "Cache arredondado pelo tracker; verificar API. Franquias Go/Plus observadas 11/12; Teams anterior não revalidado (N/D se alteração).",
         "availability": "listed",
-        "endpoint": null
+        "endpoint": null,
+        "privacy": {
+          "retentionDays": 0,
+          "zdr": true,
+          "training": null,
+          "source": "goDocsDec"
+        }
       },
       {
-        "id": "go:gemini-4-argon",
-        "modelId": "gemini-4-argon",
-        "name": "Gemini 4 Argon",
-        "apiId": null,
+        "id": "go:kimi-k3-1-pro",
+        "modelId": "kimi-k3-1-pro",
+        "name": "Kimi K3.1 Pro",
+        "apiId": "kimi-k3.1-pro",
         "access": "subscription",
         "allowance": {
-          "go": 30,
+          "go": 60,
           "plus": 120,
-          "teams": 35
+          "teams": null
         },
         "requests5h": {
-          "go": 566,
-          "plus": 2260
+          "go": 588,
+          "plus": 1180
         },
         "price": {
           "input": 2,
-          "cacheRead": 0.1,
+          "cacheRead": 0.2,
           "output": 10,
           "source": "tracker",
           "unit": "USD/1M tokens",
-          "cacheWrite": null,
+          "cacheWrite": 2,
           "scope": "Go (fonte secundária; confirmar no Console)",
           "status": "provisional"
         },
-        "source": "go",
-        "notes": "Desconto 50% até 30/11/2026; $4/$0,20/$20 depois.",
+        "source": "goDec",
+        "notes": "Franquias Go/Plus observadas 11/12; Teams anterior não revalidado (N/D se alteração).",
         "availability": "listed",
-        "endpoint": null
+        "endpoint": "https://opencode.ai/inference/go",
+        "privacy": {
+          "retentionDays": 0,
+          "zdr": true,
+          "training": null,
+          "source": "goDocsDec"
+        }
       },
       {
-        "id": "go:glm-5-2",
-        "modelId": "glm-5-2",
-        "name": "GLM-5.2",
-        "apiId": "glm-5.2",
+        "id": "go:minimax-m4",
+        "modelId": "minimax-m4",
+        "name": "MiniMax M4",
+        "apiId": null,
         "access": "subscription",
         "allowance": {
-          "go": 60,
-          "plus": 180,
-          "teams": 65
+          "go": 15,
+          "plus": 60,
+          "teams": null
         },
         "requests5h": {
-          "go": 792,
-          "plus": 2370
+          "go": 790,
+          "plus": 3160
         },
         "price": {
-          "input": 1.4,
-          "cacheRead": 0.26,
-          "output": 4.4,
-          "source": "tracker",
+          "input": null,
+          "cacheRead": null,
+          "output": null,
+          "source": "goDec",
           "unit": "USD/1M tokens",
-          "cacheWrite": null,
-          "scope": "Go (fonte secundária; confirmar no Console)",
-          "status": "provisional"
+          "status": "unverified",
+          "scope": "Go — tarifa individual não confirmada"
         },
-        "source": "go",
-        "notes": "Divergência: tabela Go lista, tracker e Console PAYG indicam remoção/depreciação. Confirmar API autenticada.",
-        "availability": "conflicting",
-        "endpoint": "https://opencode.ai/inference/go"
-      },
-      {
-        "id": "go:kimi-k2-7-code",
-        "modelId": "kimi-k2-7-code",
-        "name": "Kimi K2.7 Code",
-        "apiId": "kimi-k2.7-code",
-        "access": "subscription",
-        "allowance": {
-          "go": 60,
-          "plus": 180,
-          "teams": 65
-        },
-        "requests5h": {
-          "go": 994,
-          "plus": 2980
-        },
-        "price": {
-          "input": 0.95,
-          "cacheRead": 0.19,
-          "output": 4,
-          "source": "tracker",
-          "unit": "USD/1M tokens",
-          "cacheWrite": null,
-          "scope": "Go (fonte secundária; confirmar no Console)",
-          "status": "provisional"
-        },
-        "source": "go",
-        "notes": "",
+        "source": "goDec",
+        "notes": "Franquias Go/Plus observadas 11/12; Teams anterior não revalidado (N/D se alteração).",
         "availability": "listed",
-        "endpoint": "https://opencode.ai/inference/go"
+        "endpoint": null,
+        "privacy": {
+          "retentionDays": 0,
+          "zdr": true,
+          "training": null,
+          "source": "goDocsDec"
+        }
       },
       {
         "id": "go:deepseek-v4-pro-0813",
@@ -2428,40 +3406,53 @@ const RELEASE_CATALOG_2026 = {
           "scope": "Go (fonte secundária; confirmar no Console)",
           "status": "provisional"
         },
-        "source": "go",
-        "notes": "SKU sem revisão explícita; associação ao registro histórico é apenas referência. Confirmar backend.",
+        "source": "goDec",
+        "notes": "SKU sem revisão explícita; associação ao registro histórico é apenas referência. Confirmar backend. Franquias Go/Plus observadas 11/12; Teams anterior não revalidado (N/D se alteração). ZDR mensal até 31/12/2026.",
         "availability": "listed",
-        "endpoint": "https://opencode.ai/inference/go"
+        "endpoint": "https://opencode.ai/inference/go",
+        "privacy": {
+          "retentionDays": 0,
+          "zdr": true,
+          "training": null,
+          "source": "goDocsDec",
+          "validThrough": "2026-12-31"
+        }
       },
       {
-        "id": "go:hy4-preview",
-        "modelId": "hy4-preview",
-        "name": "Hy4 preview",
+        "id": "go:step-5-preview",
+        "modelId": "step-5-preview",
+        "name": "Step 5",
         "apiId": null,
         "access": "subscription",
         "allowance": {
-          "go": 30,
-          "plus": 120,
-          "teams": 35
+          "go": 60,
+          "plus": 180,
+          "teams": null
         },
         "requests5h": {
-          "go": 1350,
-          "plus": 5410
+          "go": 1700,
+          "plus": 5110
         },
         "price": {
-          "input": 0.83,
-          "cacheRead": 0.04,
-          "output": 2.5,
+          "input": 1,
+          "cacheRead": 0.1,
+          "output": 2.7,
           "source": "tracker",
           "unit": "USD/1M tokens",
           "cacheWrite": null,
           "scope": "Go (fonte secundária; confirmar no Console)",
           "status": "provisional"
         },
-        "source": "go",
-        "notes": "Preview separado",
+        "source": "goDec",
+        "notes": "Preview Franquias Go/Plus observadas 11/12; Teams anterior não revalidado (N/D se alteração). Promoção de limites temporária.",
         "availability": "listed",
-        "endpoint": null
+        "endpoint": null,
+        "privacy": {
+          "retentionDays": 0,
+          "zdr": true,
+          "training": null,
+          "source": "goDocsDec"
+        }
       },
       {
         "id": "go:gpt-5-6-luna",
@@ -2488,10 +3479,16 @@ const RELEASE_CATALOG_2026 = {
           "scope": "Go (fonte secundária; confirmar no Console)",
           "status": "provisional"
         },
-        "source": "go",
-        "notes": "",
+        "source": "goDec",
+        "notes": "Franquias Go/Plus observadas 11/12; Teams anterior não revalidado (N/D se alteração).",
         "availability": "listed",
-        "endpoint": null
+        "endpoint": null,
+        "privacy": {
+          "retentionDays": 30,
+          "zdr": false,
+          "training": null,
+          "source": "goDocsDec"
+        }
       },
       {
         "id": "go:glm-5-3",
@@ -2518,10 +3515,16 @@ const RELEASE_CATALOG_2026 = {
           "scope": "Go (fonte secundária; confirmar no Console)",
           "status": "provisional"
         },
-        "source": "go",
-        "notes": "Franquia atual substitui promoção antiga de $500; desconto Console PAYG não presumido em Go.",
+        "source": "goDec",
+        "notes": "Franquia atual substitui promoção antiga de $500; desconto Console PAYG não presumido em Go. Franquias Go/Plus observadas 11/12; Teams anterior não revalidado (N/D se alteração).",
         "availability": "listed",
-        "endpoint": "https://opencode.ai/inference/go"
+        "endpoint": "https://opencode.ai/inference/go",
+        "privacy": {
+          "retentionDays": 0,
+          "zdr": true,
+          "training": null,
+          "source": "goDocsDec"
+        }
       },
       {
         "id": "go:hy4",
@@ -2548,10 +3551,16 @@ const RELEASE_CATALOG_2026 = {
           "scope": "Go (fonte secundária; confirmar no Console)",
           "status": "provisional"
         },
-        "source": "go",
-        "notes": "",
+        "source": "goDec",
+        "notes": "Franquias Go/Plus observadas 11/12; Teams anterior não revalidado (N/D se alteração).",
         "availability": "listed",
-        "endpoint": null
+        "endpoint": null,
+        "privacy": {
+          "retentionDays": 0,
+          "zdr": true,
+          "training": null,
+          "source": "goDocsDec"
+        }
       },
       {
         "id": "go:minimax-m3",
@@ -2578,10 +3587,16 @@ const RELEASE_CATALOG_2026 = {
           "scope": "Go (fonte secundária; confirmar no Console)",
           "status": "provisional"
         },
-        "source": "go",
-        "notes": "",
+        "source": "goDec",
+        "notes": "Franquias Go/Plus observadas 11/12; Teams anterior não revalidado (N/D se alteração).",
         "availability": "listed",
-        "endpoint": "https://opencode.ai/inference/go"
+        "endpoint": "https://opencode.ai/inference/go",
+        "privacy": {
+          "retentionDays": 0,
+          "zdr": true,
+          "training": null,
+          "source": "goDocsDec"
+        }
       },
       {
         "id": "go:mimo-v2-6-pro",
@@ -2608,10 +3623,16 @@ const RELEASE_CATALOG_2026 = {
           "scope": "Go (fonte secundária; confirmar no Console)",
           "status": "provisional"
         },
-        "source": "go",
-        "notes": "",
+        "source": "goDec",
+        "notes": "Franquias Go/Plus observadas 11/12; Teams anterior não revalidado (N/D se alteração).",
         "availability": "listed",
-        "endpoint": null
+        "endpoint": null,
+        "privacy": {
+          "retentionDays": 0,
+          "zdr": true,
+          "training": null,
+          "source": "goDocsDec"
+        }
       },
       {
         "id": "go:claude-haiku-5-5",
@@ -2638,10 +3659,16 @@ const RELEASE_CATALOG_2026 = {
           "scope": "Go (fonte secundária; confirmar no Console)",
           "status": "provisional"
         },
-        "source": "go",
-        "notes": "Prompt >100k: $0,50/$0,05/$2,50; escrita cache $0,625.",
+        "source": "goDec",
+        "notes": "Prompt >100k: $0,50/$0,05/$2,50; escrita cache $0,625. Franquias Go/Plus observadas 11/12; Teams anterior não revalidado (N/D se alteração).",
         "availability": "listed",
-        "endpoint": null
+        "endpoint": null,
+        "privacy": {
+          "retentionDays": 30,
+          "zdr": false,
+          "training": null,
+          "source": "goDocsDec"
+        }
       },
       {
         "id": "go:minimax-m3-1-flash",
@@ -2668,10 +3695,16 @@ const RELEASE_CATALOG_2026 = {
           "scope": "Go (fonte secundária; confirmar no Console)",
           "status": "provisional"
         },
-        "source": "go",
-        "notes": "Cache arredondado no tracker.",
+        "source": "goDec",
+        "notes": "Cache arredondado no tracker. Franquias Go/Plus observadas 11/12; Teams anterior não revalidado (N/D se alteração).",
         "availability": "listed",
-        "endpoint": null
+        "endpoint": null,
+        "privacy": {
+          "retentionDays": 0,
+          "zdr": true,
+          "training": null,
+          "source": "goDocsDec"
+        }
       },
       {
         "id": "go:gpt-6-luna",
@@ -2698,40 +3731,16 @@ const RELEASE_CATALOG_2026 = {
           "scope": "Go (fonte secundária; confirmar no Console)",
           "status": "provisional"
         },
-        "source": "go",
-        "notes": "",
+        "source": "goDec",
+        "notes": "Franquias Go/Plus observadas 11/12; Teams anterior não revalidado (N/D se alteração).",
         "availability": "listed",
-        "endpoint": "https://opencode.ai/inference/go"
-      },
-      {
-        "id": "go:hy3-tencent",
-        "modelId": "hy3-tencent",
-        "name": "Hy3",
-        "apiId": null,
-        "access": "subscription",
-        "allowance": {
-          "go": 60,
-          "plus": 240,
-          "teams": 65
-        },
-        "requests5h": {
-          "go": 4300,
-          "plus": 17200
-        },
-        "price": {
-          "input": 0.14,
-          "cacheRead": 0.04,
-          "output": 0.58,
-          "source": "tracker",
-          "unit": "USD/1M tokens",
-          "cacheWrite": null,
-          "scope": "Go (fonte secundária; confirmar no Console)",
-          "status": "provisional"
-        },
-        "source": "go",
-        "notes": "",
-        "availability": "listed",
-        "endpoint": null
+        "endpoint": "https://opencode.ai/inference/go",
+        "privacy": {
+          "retentionDays": 30,
+          "zdr": false,
+          "training": null,
+          "source": "goDocsDec"
+        }
       },
       {
         "id": "go:qwen3-7-plus",
@@ -2758,10 +3767,16 @@ const RELEASE_CATALOG_2026 = {
           "scope": "Go (fonte secundária; confirmar no Console)",
           "status": "provisional"
         },
-        "source": "go",
-        "notes": "",
+        "source": "goDec",
+        "notes": "Franquias Go/Plus observadas 11/12; Teams anterior não revalidado (N/D se alteração).",
         "availability": "listed",
-        "endpoint": null
+        "endpoint": null,
+        "privacy": {
+          "retentionDays": 0,
+          "zdr": true,
+          "training": null,
+          "source": "goDocsDec"
+        }
       },
       {
         "id": "go:qwen3-8-flash",
@@ -2788,10 +3803,16 @@ const RELEASE_CATALOG_2026 = {
           "scope": "Go (fonte secundária; confirmar no Console)",
           "status": "provisional"
         },
-        "source": "go",
-        "notes": "Cache $0,016 na documentação Console; tracker arredonda $0,02.",
+        "source": "goDec",
+        "notes": "Cache $0,016 na documentação Console; tracker arredonda $0,02. Franquias Go/Plus observadas 11/12; Teams anterior não revalidado (N/D se alteração).",
         "availability": "listed",
-        "endpoint": null
+        "endpoint": null,
+        "privacy": {
+          "retentionDays": 0,
+          "zdr": true,
+          "training": null,
+          "source": "goDocsDec"
+        }
       },
       {
         "id": "go:glm-5-3-flash",
@@ -2818,10 +3839,16 @@ const RELEASE_CATALOG_2026 = {
           "scope": "Go (fonte secundária; confirmar no Console)",
           "status": "provisional"
         },
-        "source": "go",
-        "notes": "",
+        "source": "goDec",
+        "notes": "Franquias Go/Plus observadas 11/12; Teams anterior não revalidado (N/D se alteração).",
         "availability": "listed",
-        "endpoint": "https://opencode.ai/inference/go"
+        "endpoint": "https://opencode.ai/inference/go",
+        "privacy": {
+          "retentionDays": 0,
+          "zdr": true,
+          "training": null,
+          "source": "goDocsDec"
+        }
       },
       {
         "id": "go:longcat-2-5",
@@ -2848,10 +3875,16 @@ const RELEASE_CATALOG_2026 = {
           "scope": "Go (fonte secundária; confirmar no Console)",
           "status": "provisional"
         },
-        "source": "go",
-        "notes": "Regiões limitadas.",
+        "source": "goDec",
+        "notes": "Regiões limitadas. Franquias Go/Plus observadas 11/12; Teams anterior não revalidado (N/D se alteração). Hospedagem China; requer região Global.",
         "availability": "listed",
-        "endpoint": null
+        "endpoint": null,
+        "privacy": {
+          "retentionDays": 0,
+          "zdr": true,
+          "training": null,
+          "source": "goDocsDec"
+        }
       },
       {
         "id": "go:mimo-v2-6-flash",
@@ -2878,10 +3911,16 @@ const RELEASE_CATALOG_2026 = {
           "scope": "Go (fonte secundária; confirmar no Console)",
           "status": "provisional"
         },
-        "source": "go",
-        "notes": "",
+        "source": "goDec",
+        "notes": "Franquias Go/Plus observadas 11/12; Teams anterior não revalidado (N/D se alteração).",
         "availability": "listed",
-        "endpoint": null
+        "endpoint": null,
+        "privacy": {
+          "retentionDays": 0,
+          "zdr": true,
+          "training": null,
+          "source": "goDocsDec"
+        }
       },
       {
         "id": "go:deepseek-v4-1-flash-1017",
@@ -2908,10 +3947,17 @@ const RELEASE_CATALOG_2026 = {
           "scope": "Go (fonte secundária; confirmar no Console)",
           "status": "provisional"
         },
-        "source": "go",
-        "notes": "Go usa tarifa reportada de $0,15/$0,003/$0,60; Console PAYG tem desconto diferente.",
+        "source": "goDec",
+        "notes": "Go usa tarifa reportada de $0,15/$0,003/$0,60; Console PAYG tem desconto diferente. Franquias Go/Plus observadas 11/12; Teams anterior não revalidado (N/D se alteração). ZDR mensal até 31/12/2026.",
         "availability": "listed",
-        "endpoint": "https://opencode.ai/inference/go"
+        "endpoint": "https://opencode.ai/inference/go",
+        "privacy": {
+          "retentionDays": 0,
+          "zdr": true,
+          "training": null,
+          "source": "goDocsDec",
+          "validThrough": "2026-12-31"
+        }
       },
       {
         "id": "go:muse-spark-1-2",
@@ -2938,10 +3984,16 @@ const RELEASE_CATALOG_2026 = {
           "scope": "Go (fonte secundária; confirmar no Console)",
           "status": "provisional"
         },
-        "source": "go",
-        "notes": "Contributor; regiões limitadas.",
+        "source": "goDec",
+        "notes": "Contributor; regiões limitadas. Franquias Go/Plus observadas 11/12; Teams anterior não revalidado (N/D se alteração).",
         "availability": "listed",
-        "endpoint": null
+        "endpoint": null,
+        "privacy": {
+          "retentionDays": null,
+          "zdr": false,
+          "training": true,
+          "source": "goDocsDec"
+        }
       },
       {
         "id": "go:muse-spark-1-3",
@@ -2968,75 +4020,56 @@ const RELEASE_CATALOG_2026 = {
           "scope": "Go (fonte secundária; confirmar no Console)",
           "status": "provisional"
         },
-        "source": "go",
-        "notes": "Contributor; regiões limitadas.",
+        "source": "goDec",
+        "notes": "Contributor; regiões limitadas. Franquias Go/Plus observadas 11/12; Teams anterior não revalidado (N/D se alteração).",
         "availability": "listed",
-        "endpoint": null
-      },
-      {
-        "id": "go:beam-free",
-        "modelId": "beam-free",
-        "name": "Beam Free",
-        "apiId": null,
-        "access": "temporary-free",
-        "allowance": {
-          "go": null,
-          "plus": null,
-          "teams": null
-        },
-        "requests5h": {
-          "go": null,
-          "plus": null
-        },
-        "price": {
-          "input": 0,
-          "cacheRead": 0,
-          "output": 0,
-          "source": "tracker",
-          "unit": "USD/1M tokens",
-          "cacheWrite": null,
-          "scope": "Go (fonte secundária; confirmar no Console)",
-          "status": "provisional"
-        },
-        "source": "go",
-        "notes": "Temporário; regiões limitadas; identidade base não confirmada.",
-        "availability": "listed",
-        "endpoint": null
-      },
-      {
-        "id": "go:hungerg-free",
-        "modelId": "hungerg-free",
-        "name": "HungerG Free",
-        "apiId": null,
-        "access": "temporary-free",
-        "allowance": {
-          "go": null,
-          "plus": null,
-          "teams": null
-        },
-        "requests5h": {
-          "go": null,
-          "plus": null
-        },
-        "price": {
-          "input": 0,
-          "cacheRead": 0,
-          "output": 0,
-          "source": "tracker",
-          "unit": "USD/1M tokens",
-          "cacheWrite": null,
-          "scope": "Go (fonte secundária; confirmar no Console)",
-          "status": "provisional"
-        },
-        "source": "go",
-        "notes": "Temporário; identidade base não confirmada.",
-        "availability": "listed",
-        "endpoint": null
+        "endpoint": null,
+        "privacy": {
+          "retentionDays": null,
+          "zdr": false,
+          "training": true,
+          "source": "goDocsDec"
+        }
       },
       {
         "id": "go:hy4-flash",
         "modelId": "hy4-flash",
-        "name": "Hy4 Flash Free",
+        "name": "Hy4 Flash",
+        "apiId": null,
+        "access": "subscription",
+        "allowance": {
+          "go": 100,
+          "plus": 200,
+          "teams": null
+        },
+        "requests5h": {
+          "go": 60700,
+          "plus": 121000
+        },
+        "price": {
+          "input": null,
+          "cacheRead": null,
+          "output": null,
+          "source": "goDec",
+          "unit": "USD/1M tokens",
+          "status": "unverified",
+          "scope": "Go — tarifa individual não confirmada"
+        },
+        "source": "goDec",
+        "notes": "Temporário; oferta Free não é garantia de acesso permanente. Franquias Go/Plus observadas 11/12; Teams anterior não revalidado (N/D se alteração).",
+        "availability": "listed",
+        "endpoint": null,
+        "privacy": {
+          "retentionDays": 0,
+          "zdr": true,
+          "training": null,
+          "source": "goDocsDec"
+        }
+      },
+      {
+        "id": "go:beam-free",
+        "modelId": "beam-free",
+        "name": "Beam Contributor",
         "apiId": null,
         "access": "temporary-free",
         "allowance": {
@@ -3052,16 +4085,21 @@ const RELEASE_CATALOG_2026 = {
           "input": 0,
           "cacheRead": 0,
           "output": 0,
-          "source": "tracker",
+          "source": "goDocsDec",
           "unit": "USD/1M tokens",
-          "cacheWrite": null,
-          "scope": "Go (fonte secundária; confirmar no Console)",
-          "status": "provisional"
+          "scope": "Go temporário",
+          "status": "official"
         },
-        "source": "go",
-        "notes": "Temporário; oferta Free não é garantia de acesso permanente.",
+        "source": "goDocsDec",
+        "notes": "Gratuito temporário; consentimento de treinamento e limitações regionais.",
         "availability": "listed",
-        "endpoint": null
+        "endpoint": null,
+        "privacy": {
+          "retentionDays": 30,
+          "zdr": false,
+          "training": true,
+          "source": "goDocsDec"
+        }
       },
       {
         "id": "go:iceman-contributor-free",
@@ -3082,16 +4120,91 @@ const RELEASE_CATALOG_2026 = {
           "input": 0,
           "cacheRead": 0,
           "output": 0,
-          "source": "tracker",
+          "source": "goDocsDec",
           "unit": "USD/1M tokens",
-          "cacheWrite": null,
-          "scope": "Go (fonte secundária; confirmar no Console)",
-          "status": "provisional"
+          "scope": "Go temporário",
+          "status": "official"
         },
-        "source": "go",
-        "notes": "Temporário; fabricante não confirmado.",
+        "source": "goDocsDec",
+        "notes": "Treinamento permitido; sem ZDR.",
         "availability": "listed",
-        "endpoint": null
+        "endpoint": null,
+        "privacy": {
+          "retentionDays": null,
+          "zdr": false,
+          "training": true,
+          "source": "goDocsDec"
+        }
+      },
+      {
+        "id": "go:subq-savant-1-4-free",
+        "modelId": "subq-savant-1-4",
+        "name": "SubQ Savant 1.4 Free",
+        "apiId": null,
+        "access": "temporary-free",
+        "allowance": {
+          "go": null,
+          "plus": null,
+          "teams": null
+        },
+        "requests5h": {
+          "go": null,
+          "plus": null
+        },
+        "price": {
+          "input": 0,
+          "cacheRead": 0,
+          "output": 0,
+          "source": "goDocsDec",
+          "unit": "USD/1M tokens",
+          "scope": "Go temporário",
+          "status": "official"
+        },
+        "source": "goDocsDec",
+        "notes": "Retenção/revisão antiabuso possíveis; sem ZDR.",
+        "availability": "listed",
+        "endpoint": null,
+        "privacy": {
+          "retentionDays": null,
+          "zdr": false,
+          "training": false,
+          "source": "goDocsDec"
+        }
+      },
+      {
+        "id": "go:muse-ember-1-1-free",
+        "modelId": "muse-ember-1-1",
+        "name": "Muse Ember 1.1 Free",
+        "apiId": null,
+        "access": "temporary-free",
+        "allowance": {
+          "go": null,
+          "plus": null,
+          "teams": null
+        },
+        "requests5h": {
+          "go": null,
+          "plus": null
+        },
+        "price": {
+          "input": 0,
+          "cacheRead": 0,
+          "output": 0,
+          "source": "goDocsDec",
+          "unit": "USD/1M tokens",
+          "scope": "Go temporário",
+          "status": "official"
+        },
+        "source": "goDocsDec",
+        "notes": "Documentação lista; tabela comercial ainda omite. Não assume disponibilidade na conta.",
+        "availability": "conflicting",
+        "endpoint": null,
+        "privacy": {
+          "retentionDays": 30,
+          "zdr": false,
+          "training": false,
+          "source": "goDocsDec"
+        }
       }
     ],
     "utility": [
@@ -3231,9 +4344,11 @@ const RELEASE_CATALOG_2026 = {
     "sourceIds": [
       "go",
       "goDocs",
-      "tracker"
+      "tracker",
+      "goDec",
+      "goDocsDec"
     ],
-    "note": "Franquia única proporcional por assinante; Go Teams por membro. Requisições estimadas, não garantidas. A lista curada de 32 modelos é o snapshot da tabela Go; seis utilitários documentados são separados.",
+    "note": "Franquia única proporcional por assinante; Go Teams por membro. Requisições estimadas, não garantidas. A lista curada de 32 modelos é o snapshot da tabela Go; seis utilitários documentados são separados. Atualização 11/12: franquias e requisições Go/Plus da tabela comercial; Teams sem confirmação nova (valores anteriores preservados só quando Go não mudou, explicitamente históricos). Ofertas Free temporárias e divergências não entram na projeção. Preços de tokens Go secundários de novembro não revalidados.",
     "api": "https://opencode.ai/inference/go/v1/models",
     "usage": "https://opencode.ai/inference/go/v1/usage",
     "removedOrUnlisted": [
@@ -3288,6 +4403,26 @@ const RELEASE_CATALOG_2026 = {
       [
         "MiniMax M3.1 Flash Free / Step 5 Preview Free / Gemini 4 Argon Contributor",
         "Ofertas antigas não listadas; versões comerciais atuais são entidades distintas."
+      ],
+      [
+        "GLM-5.2",
+        "Não listado no catálogo comercial Go em 11/12/2026; preservar histórico."
+      ],
+      [
+        "Kimi K2.7 Code",
+        "Não listado no catálogo comercial Go em 11/12/2026; preservar histórico."
+      ],
+      [
+        "Hy4 preview",
+        "Não listado no catálogo comercial Go em 11/12/2026; preservar histórico."
+      ],
+      [
+        "Hy3",
+        "Não listado no catálogo comercial Go em 11/12/2026; preservar histórico."
+      ],
+      [
+        "HungerG Free",
+        "Não listado no catálogo comercial Go em 11/12/2026; preservar histórico."
       ]
     ],
     "clients": [
@@ -3330,6 +4465,10 @@ const RELEASE_CATALOG_2026 = {
       [
         "Kimi Code",
         "Pedido de suporte encerrado como não planejado"
+      ],
+      [
+        "Kilo Code CLI",
+        "Builds com PR #13752; extensão VS Code não contemplada."
       ]
     ]
   },
@@ -3353,6 +4492,26 @@ const RELEASE_CATALOG_2026 = {
       "OpenCode Console",
       "Preços PAYG, promoções e lista de depreciações são distintos do catálogo Go. Não aplicar desconto GLM 60% ou DeepSeek 60% automaticamente no Go.",
       "console"
+    ],
+    [
+      "Muse Ember 1.1",
+      "Meta: Free até 15/12; depois 0,07 / 0,002 / 0,35 USD/M (entrada/cache/saída), sem adicional de contexto longo.",
+      "metaEmber11"
+    ],
+    [
+      "Amazon Ergo",
+      "Bedrock Global: 1 / 0,03 / 3; cache write 1,25. Console: 1,10 / 0,033 / 3,30; cache write 1,375.",
+      "ergoPricing"
+    ],
+    [
+      "Gemini 4 Argon",
+      "Redirecionamento automático para Carbon em 15/12 no Gemini API; não pressupor migração simultânea em Go.",
+      "googleLifecycleDec"
+    ],
+    [
+      "DeepSeek V4.1 Flash",
+      "Ultra Fast temporário Console; não herdar tarifas para Go; ZDR Go válido até 31/12.",
+      "consoleDec"
     ]
   ],
   "watch": [
@@ -3380,6 +4539,21 @@ const RELEASE_CATALOG_2026 = {
       "GLM-5.3 FlashX / Legal",
       "Fontes de agregador; confirmação primária e benchmark pendentes.",
       "glmFlashX"
+    ],
+    [
+      "MiniMax M4",
+      "Pesos anunciados, publicação pública não confirmada.",
+      "minimaxWeights"
+    ],
+    [
+      "Candidatos de expansão",
+      "Registros provisórios (Ling, LFM, MiniCPM, Ripple, Solar, ERNIE, MAI, Mi:dm, Motif) precisam de verificação individual.",
+      "aaDec"
+    ],
+    [
+      "NVIDIA Nemotron 4",
+      "Anúncio de pesos não equivale a download disponível; investigar quando publicado.",
+      "aaDec"
     ]
   ],
   "familyAudit": [
@@ -3467,6 +4641,26 @@ const RELEASE_CATALOG_2026 = {
       "Mistral",
       "Mistral",
       "Large 4; Console, não Go."
+    ],
+    [
+      "Amazon",
+      "Ergo",
+      "1.0, pesos abertos com licença própria, Bedrock e Console."
+    ],
+    [
+      "Thinking Machines",
+      "Inkling",
+      "Inkling 2 Small/Mini e histórico candidato."
+    ],
+    [
+      "SubQ",
+      "Savant",
+      "Oferta temporária, identidade técnica pendente."
+    ],
+    [
+      "Alibaba",
+      "Qwen4 local",
+      "35B-A3B: pesos Apache 2.0, n-gram/MTP separados."
     ]
   ],
   "methodology": [
@@ -3475,8 +4669,556 @@ const RELEASE_CATALOG_2026 = {
     "Contexto arredondado da listagem AA não é limite exato da API; maxOutputTokens permanece null quando não verificado.",
     "Dados do catálogo Go (franquia, estimativas) têm fonte oficial; tarifas-base secundárias explicitamente provisórias. API IDs nulos não são adivinhados.",
     "Nenhuma pontuação qualitativa ou de visão/3D/design foi extrapolada para novos modelos; validação dessas suites ainda necessária.",
-    "A integração não altera histórico AA v4.1.1. Registros anteriores com IDs idênticos são reutilizados, não duplicados."
-  ]
+    "A integração não altera histórico AA v4.1.1. Registros anteriores com IDs idênticos são reutilizados, não duplicados.",
+    "Atualização 11/12/2026: preservar datas das fontes de novembro; dados não coletados novamente não ganham frescor artificial. Novos benchmarks da Meta são resultados publicados pelo fabricante, não execuções locais. Ofertas de Console e Go são separadas. Modelos especializados e candidatos não recebem pontuações inventadas."
+  ],
+  "previousDate": "2026-11-29",
+  "lifecycle": [
+    [
+      "Google Gemini API",
+      "Gemini 4 Argon",
+      "2026-12-15",
+      "redirecionamento",
+      "Gemini 4 Carbon; Neon se latência prioritária",
+      "googleLifecycleDec"
+    ],
+    [
+      "Google Gemini API",
+      "Gemini 3.7 Flash",
+      null,
+      "redirecionamento",
+      "Gemini 3.8 Flash",
+      "googleLifecycleDec"
+    ],
+    [
+      "Google Gemini API",
+      "Gemini 3.5 Flash",
+      null,
+      "redirecionamento",
+      "Gemini 3.6 Flash",
+      "googleLifecycleDec"
+    ],
+    [
+      "Google Gemini API",
+      "Gemini 3.1 Flash TTS Preview",
+      "2026-12-18",
+      "encerramento",
+      null,
+      "googleLifecycleDec"
+    ],
+    [
+      "Google Gemini API",
+      "Gemini 3.1 Flash-Lite",
+      "2027-05-07",
+      "encerramento",
+      null,
+      "googleLifecycleDec"
+    ],
+    [
+      "Google Gemini API",
+      "Lyria Realtime Exp",
+      "2026-12-15",
+      "encerramento sem redirecionamento",
+      null,
+      "googleLifecycleDec"
+    ],
+    [
+      "OpenCode Console",
+      "Claude Sonnet 4.5",
+      "2026-12-07",
+      "retirado",
+      null,
+      "consoleDec"
+    ],
+    [
+      "OpenCode Console",
+      "Kimi K2.7 Code",
+      "2026-12-01",
+      "retirado",
+      null,
+      "consoleDec"
+    ],
+    [
+      "OpenCode Console",
+      "LongCat 2.0",
+      "2026-11-22",
+      "retirado",
+      null,
+      "consoleDec"
+    ],
+    [
+      "OpenCode Console",
+      "GLM-5.2",
+      "2026-11-19",
+      "retirado",
+      null,
+      "consoleDec"
+    ],
+    [
+      "OpenCode Console",
+      "GLM-5.1",
+      "2026-11-19",
+      "retirado",
+      null,
+      "consoleDec"
+    ],
+    [
+      "OpenCode Console",
+      "Gemini 3.1 Pro",
+      "2026-11-17",
+      "retirado",
+      null,
+      "consoleDec"
+    ],
+    [
+      "OpenCode Console",
+      "Gemini 3 Flash",
+      "2026-11-17",
+      "retirado",
+      null,
+      "consoleDec"
+    ],
+    [
+      "OpenCode Console",
+      "DeepSeek V4 Flash",
+      "2026-10-26",
+      "retirado",
+      null,
+      "consoleDec"
+    ]
+  ],
+  "console": {
+    "date": "2026-12-11",
+    "source": "consoleDec",
+    "offers": [
+      {
+        "modelId": "amazon-ergo-1-0",
+        "name": "Amazon Ergo 1.0",
+        "apiId": "amazon-ergo-1.0",
+        "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
+        "price": {
+          "input": 1.1,
+          "cacheRead": 0.033,
+          "output": 3.3,
+          "source": "consoleDec",
+          "unit": "USD/1M tokens",
+          "cacheWrite": 1.375
+        },
+        "notes": "",
+        "status": "listed"
+      },
+      {
+        "modelId": "deepseek-v4-1-flash-1017",
+        "name": "DeepSeek V4.1 Flash Ultra Fast",
+        "apiId": "deepseek-v4.1-flash-ultra-fast",
+        "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
+        "price": {
+          "input": 1.2,
+          "cacheRead": 0.024,
+          "output": 4.8,
+          "source": "consoleDec",
+          "unit": "USD/1M tokens",
+          "cacheWrite": null
+        },
+        "notes": "temporária",
+        "status": "listed"
+      },
+      {
+        "modelId": "deepseek-v4-1-flash-1017",
+        "name": "DeepSeek V4.1 Flash",
+        "apiId": "deepseek-v4.1-flash",
+        "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
+        "price": {
+          "input": 0.12,
+          "cacheRead": 0.0024,
+          "output": 0.48,
+          "source": "consoleDec",
+          "unit": "USD/1M tokens",
+          "cacheWrite": null
+        },
+        "notes": "60% off; base 0,30 / 0,006 / 1,20",
+        "status": "listed"
+      },
+      {
+        "modelId": "kimi-k3-1-pro",
+        "name": "Kimi K3.1 Pro",
+        "apiId": "kimi-k3.1-pro",
+        "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
+        "price": {
+          "input": 2,
+          "cacheRead": 0.2,
+          "output": 10,
+          "source": "consoleDec",
+          "unit": "USD/1M tokens",
+          "cacheWrite": 2
+        },
+        "notes": "",
+        "status": "listed"
+      },
+      {
+        "modelId": "mistral-large-4",
+        "name": "Mistral Large 4",
+        "apiId": "mistral-large-4",
+        "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
+        "price": {
+          "input": 0.68,
+          "cacheRead": 0.07,
+          "output": 2.09,
+          "source": "consoleDec",
+          "unit": "USD/1M tokens",
+          "cacheWrite": null
+        },
+        "notes": "50% off",
+        "status": "listed"
+      },
+      {
+        "modelId": "gemini-4-neon",
+        "name": "Gemini 4 Neon",
+        "apiId": "gemini-4-neon",
+        "endpoint": "https://opencode.ai/inference/google/v1beta/models/gemini-4-neon",
+        "price": {
+          "input": 3,
+          "cacheRead": 0.15,
+          "output": 15,
+          "source": "consoleDec",
+          "unit": "USD/1M tokens",
+          "cacheWrite": null
+        },
+        "notes": "",
+        "status": "listed"
+      },
+      {
+        "modelId": "gemini-4-carbon",
+        "name": "Gemini 4 Carbon",
+        "apiId": "gemini-4-carbon",
+        "endpoint": "https://opencode.ai/inference/google/v1beta/models/gemini-4-carbon",
+        "price": {
+          "input": 4,
+          "cacheRead": 0.2,
+          "output": 20,
+          "source": "consoleDec",
+          "unit": "USD/1M tokens",
+          "cacheWrite": null
+        },
+        "notes": "",
+        "status": "listed"
+      },
+      {
+        "modelId": "gemini-4-argon",
+        "name": "Gemini 4 Argon",
+        "apiId": "gemini-4-argon",
+        "endpoint": "https://opencode.ai/inference/google/v1beta/models/gemini-4-argon",
+        "price": {
+          "input": 4,
+          "cacheRead": 0.2,
+          "output": 20,
+          "source": "consoleDec",
+          "unit": "USD/1M tokens",
+          "cacheWrite": null
+        },
+        "notes": "",
+        "status": "listed"
+      },
+      {
+        "modelId": "gemini-4-hydrogen",
+        "name": "Gemini 4 Hydrogen",
+        "apiId": "gemini-4-hydrogen",
+        "endpoint": "https://opencode.ai/inference/google/v1beta/models/gemini-4-hydrogen",
+        "price": {
+          "input": 1.5,
+          "cacheRead": 0.075,
+          "output": 7.5,
+          "source": "consoleDec",
+          "unit": "USD/1M tokens",
+          "cacheWrite": null
+        },
+        "notes": "",
+        "status": "listed"
+      },
+      {
+        "modelId": "grok-4-7",
+        "name": "Grok 4.7",
+        "apiId": "grok-4.7",
+        "endpoint": "https://opencode.ai/inference/openai/v1/responses",
+        "price": {
+          "input": 2,
+          "cacheRead": 0.5,
+          "output": 6,
+          "source": "consoleDec",
+          "unit": "USD/1M tokens",
+          "cacheWrite": null
+        },
+        "notes": "até 200K; acima 4 / 1 / 12",
+        "status": "listed"
+      },
+      {
+        "modelId": "claude-haiku-5-5",
+        "name": "Claude Haiku 5.5",
+        "apiId": "claude-haiku-5-5",
+        "endpoint": "https://opencode.ai/inference/anthropic/v1/messages",
+        "price": {
+          "input": 0.1,
+          "cacheRead": 0.01,
+          "output": 0.5,
+          "source": "consoleDec",
+          "unit": "USD/1M tokens",
+          "cacheWrite": 0.125
+        },
+        "notes": "até 100K; acima 0,50 / 0,05 / 2,50 / 0,625",
+        "status": "listed"
+      },
+      {
+        "modelId": "muse-ember",
+        "name": "Muse Ember 1.0",
+        "apiId": "muse-ember-1.0",
+        "endpoint": "https://opencode.ai/inference/openai/v1/responses",
+        "price": {
+          "input": 0.1,
+          "cacheRead": 0.004,
+          "output": 0.5,
+          "source": "consoleDec",
+          "unit": "USD/1M tokens",
+          "cacheWrite": null
+        },
+        "notes": "até 200K; acima 0,30 / 0,012 / 1,50",
+        "status": "listed"
+      },
+      {
+        "modelId": "muse-wonder",
+        "name": "Muse Wonder 1.0",
+        "apiId": "muse-wonder-1.0",
+        "endpoint": "https://opencode.ai/inference/openai/v1/responses",
+        "price": {
+          "input": 4,
+          "cacheRead": 0.2,
+          "output": 20,
+          "source": "consoleDec",
+          "unit": "USD/1M tokens",
+          "cacheWrite": null
+        },
+        "notes": "",
+        "status": "listed"
+      },
+      {
+        "modelId": "qwen3-8-omni-flash",
+        "name": "Qwen3.8 Omni Flash",
+        "apiId": "qwen3.8-omni-flash",
+        "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
+        "price": {
+          "input": 0.113,
+          "cacheRead": 0.014,
+          "output": 0.382,
+          "source": "consoleDec",
+          "unit": "USD/1M tokens",
+          "cacheWrite": 0.113
+        },
+        "notes": "",
+        "status": "listed"
+      },
+      {
+        "modelId": "claude-fable-5-2",
+        "name": "Claude Fable 5.2",
+        "apiId": "claude-fable-5-2",
+        "endpoint": "https://opencode.ai/inference/anthropic/v1/messages",
+        "price": {
+          "input": 8,
+          "cacheRead": 0.2,
+          "output": 40,
+          "source": "consoleDec",
+          "unit": "USD/1M tokens",
+          "cacheWrite": 10
+        },
+        "notes": "",
+        "status": "listed"
+      },
+      {
+        "modelId": "claude-opus-5-5",
+        "name": "Claude Opus 5.5",
+        "apiId": "claude-opus-5-5",
+        "endpoint": "https://opencode.ai/inference/anthropic/v1/messages",
+        "price": {
+          "input": 4,
+          "cacheRead": 0.2,
+          "output": 20,
+          "source": "consoleDec",
+          "unit": "USD/1M tokens",
+          "cacheWrite": 5
+        },
+        "notes": "",
+        "status": "listed"
+      },
+      {
+        "modelId": "claude-sonnet-5-5",
+        "name": "Claude Sonnet 5.5",
+        "apiId": "claude-sonnet-5-5",
+        "endpoint": "https://opencode.ai/inference/anthropic/v1/messages",
+        "price": {
+          "input": 2,
+          "cacheRead": 0.1,
+          "output": 10,
+          "source": "consoleDec",
+          "unit": "USD/1M tokens",
+          "cacheWrite": 2.5
+        },
+        "notes": "",
+        "status": "listed"
+      },
+      {
+        "modelId": "qwen3-8-max",
+        "name": "Qwen3.8 Max",
+        "apiId": "qwen3.8-max",
+        "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
+        "price": {
+          "input": 2,
+          "cacheRead": 0.25,
+          "output": 6,
+          "source": "consoleDec",
+          "unit": "USD/1M tokens",
+          "cacheWrite": 2.5
+        },
+        "notes": "",
+        "status": "listed"
+      },
+      {
+        "modelId": "qwen3-8-flash",
+        "name": "Qwen3.8 Flash",
+        "apiId": "qwen3.8-flash",
+        "endpoint": "https://opencode.ai/inference/anthropic/v1/messages",
+        "price": {
+          "input": 0.15,
+          "cacheRead": 0.016,
+          "output": 0.47,
+          "source": "consoleDec",
+          "unit": "USD/1M tokens",
+          "cacheWrite": 0.2
+        },
+        "notes": "",
+        "status": "listed"
+      },
+      {
+        "modelId": "deepseek-v4-pro-0813",
+        "name": "DeepSeek V4 Pro",
+        "apiId": "deepseek-v4-pro",
+        "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
+        "price": {
+          "input": 1.74,
+          "cacheRead": 0.145,
+          "output": 3.48,
+          "source": "consoleDec",
+          "unit": "USD/1M tokens",
+          "cacheWrite": null
+        },
+        "notes": "",
+        "status": "listed"
+      },
+      {
+        "modelId": "glm-5-3",
+        "name": "GLM-5.3",
+        "apiId": "glm-5.3",
+        "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
+        "price": {
+          "input": 0.56,
+          "cacheRead": 0.104,
+          "output": 1.76,
+          "source": "consoleDec",
+          "unit": "USD/1M tokens",
+          "cacheWrite": null
+        },
+        "notes": "60% off",
+        "status": "listed"
+      },
+      {
+        "modelId": "gemini-3-8-flash",
+        "name": "Gemini 3.8 Flash",
+        "apiId": "gemini-3.8-flash",
+        "endpoint": "https://opencode.ai/inference/google/v1beta/models/gemini-3.8-flash",
+        "price": {
+          "input": 0.75,
+          "cacheRead": 0.075,
+          "output": 3.75,
+          "source": "consoleDec",
+          "unit": "USD/1M tokens",
+          "cacheWrite": null
+        },
+        "notes": "50% até 31/12/2026",
+        "status": "listed"
+      },
+      {
+        "modelId": "gemini-3-7-flash",
+        "name": "Gemini 3.7 Flash",
+        "apiId": "gemini-3.7-flash",
+        "endpoint": "https://opencode.ai/inference/google/v1beta/models/gemini-3.7-flash",
+        "price": {
+          "input": 0.75,
+          "cacheRead": 0.075,
+          "output": 3.75,
+          "source": "consoleDec",
+          "unit": "USD/1M tokens",
+          "cacheWrite": null
+        },
+        "notes": "50% até 31/12/2026",
+        "status": "listed"
+      },
+      {
+        "modelId": "gemini-3-6-flash",
+        "name": "Gemini 3.6 Flash",
+        "apiId": "gemini-3.6-flash",
+        "endpoint": "https://opencode.ai/inference/google/v1beta/models/gemini-3.6-flash",
+        "price": {
+          "input": 0.75,
+          "cacheRead": 0.075,
+          "output": 3.75,
+          "source": "consoleDec",
+          "unit": "USD/1M tokens",
+          "cacheWrite": null
+        },
+        "notes": "50% até 31/12/2026",
+        "status": "listed"
+      }
+    ],
+    "free": [
+      {
+        "name": "Seaglass Alpha Free",
+        "notes": "Oferta temporária; conferir disponibilidade, ID e privacidade na documentação.",
+        "source": "consoleDec"
+      },
+      {
+        "name": "Tidepool Alpha Free",
+        "notes": "Oferta temporária; conferir disponibilidade, ID e privacidade na documentação.",
+        "source": "consoleDec"
+      },
+      {
+        "name": "Iceman Free",
+        "notes": "Oferta temporária; conferir disponibilidade, ID e privacidade na documentação.",
+        "source": "consoleDec"
+      },
+      {
+        "name": "SubQ Savant 1.4 Free",
+        "notes": "Oferta temporária; conferir disponibilidade, ID e privacidade na documentação.",
+        "source": "consoleDec"
+      },
+      {
+        "name": "Flint 1.1 Free",
+        "notes": "Oferta temporária; conferir disponibilidade, ID e privacidade na documentação.",
+        "source": "consoleDec"
+      },
+      {
+        "name": "Nemotron 3.5 Lightning Free",
+        "notes": "Oferta temporária; conferir disponibilidade, ID e privacidade na documentação.",
+        "source": "consoleDec"
+      },
+      {
+        "name": "Nemotron 3.5 Super VL Free",
+        "notes": "Oferta temporária; conferir disponibilidade, ID e privacidade na documentação.",
+        "source": "consoleDec"
+      },
+      {
+        "name": "Hy4 Flash Free",
+        "notes": "Oferta temporária; conferir disponibilidade, ID e privacidade na documentação.",
+        "source": "consoleDec"
+      }
+    ]
+  }
 };
 if(typeof module!=='undefined'&&module.exports) module.exports=RELEASE_CATALOG_2026;
 if(typeof window!=='undefined') window.RELEASE_CATALOG_2026=RELEASE_CATALOG_2026;
