@@ -121,6 +121,12 @@
               <a href="#releases" class="nav-link" data-route="releases"><svg class="nav-icon" aria-hidden="true"><use href="#i-cpu"></use></svg><span class="nav-label">Explorar modelos</span></a>
             </li>
             <li>
+              <a href="#multimodal" class="nav-link" data-route="multimodal"><svg class="nav-icon" aria-hidden="true"><use href="#i-chart"></use></svg><span class="nav-label">Multimodal: áudio, imagem, vídeo, 3D e música</span></a>
+            </li>
+            <li>
+              <a href="#colab" class="nav-link" data-route="colab"><svg class="nav-icon" aria-hidden="true"><use href="#i-cpu"></use></svg><span class="nav-label">Google Colab e GPUs</span></a>
+            </li>
+            <li>
               <a href="#task-comparisons" class="nav-link" data-route="task-comparisons"><svg class="nav-icon" aria-hidden="true"><use href="#i-target"></use></svg><span class="nav-label">Comparar por tarefa</span></a>
             </li>
             <li>
@@ -286,6 +292,23 @@
       <!-- ========================================== -->
       <!-- VIEW 1: INÍCIO / DECISION SYSTEM (SEÇÃO 6) -->
       <!-- ========================================== -->
+      <section class="spa-view" id="view-multimodal">
+        <div class="workbench-heading"><h2>Modelos multimodais e generativos</h2><p>Qualidade, idiomas, resoluções, licenças, marcas d'água, preços e planos.</p></div>
+        <nav class="workbench-actions" aria-label="Categorias multimodais">
+          <a class="workbench-button" href="#multimodal?category=speech">Fala</a>
+          <a class="workbench-button" href="#multimodal?category=transcription">Transcrição</a>
+          <a class="workbench-button" href="#multimodal?category=image">Imagens</a>
+          <a class="workbench-button" href="#multimodal?category=video">Vídeo</a>
+          <a class="workbench-button" href="#multimodal?category=3d">3D</a>
+          <a class="workbench-button" href="#multimodal?category=music">Música</a>
+          <a class="workbench-button" href="#colab">Colab e GPUs</a>
+        </nav>
+        <div id="multimodalContainer"></div>
+      </section>
+      <section class="spa-view" id="view-colab">
+        <div class="workbench-heading"><h2>Execução no Google Colab</h2><p>Triagem por GPU, qualidade, memória, quantização, runtime, evidência e custo em unidades de computação.</p></div>
+        <div id="colabContainer"></div>
+      </section>
       <section class="spa-view" id="view-releases">
         <div class="workbench-heading">
           <h2>Explorar modelos</h2>
@@ -293,7 +316,7 @@
         </div>
         <div id="releaseCatalogContainer"></div>
       </section>
-      <section class="spa-view" id="view-go-current"><div class="view-header"><div class="view-title"><h2>OpenCode Go — novembro de 2026</h2><p>Planos, ofertas e consumo compartilhado.</p></div></div><div id="goCurrentContainer"></div></section>
+      <section class="spa-view" id="view-go-current"><div class="view-header"><div class="view-title"><h2>OpenCode Go — dezembro de 2026</h2><p>Planos, ofertas e consumo compartilhado.</p></div></div><div id="goCurrentContainer"></div></section>
       <section class="spa-view" id="view-release-detail"><div id="releaseDetailContainer"></div></section>
       <section class="spa-view" id="view-task-comparisons">
         <div class="workbench-heading">
@@ -2810,6 +2833,8 @@
   <script src="data/november-2026.js"></script>
   <script src="data/release-catalog-2026.js"></script>
   <script src="data/release-catalog-view.js"></script>
+  <script src="data/multimodal-catalog-2026.js"></script>
+  <script src="data/multimodal-catalog-view.js"></script>
   <script src="data/november-2026-view.js"></script>
   <script src="data/task-benchmark-snapshot-2026.js"></script>
   <script src="data/practical-benchmark-results-2026.js"></script>
