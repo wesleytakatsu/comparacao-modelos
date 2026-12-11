@@ -312,6 +312,66 @@ const RELEASE_CATALOG_2026 = {
       "url": "https://developers.openai.com/api/docs/models",
       "kind": "official",
       "date": "2026-12-11"
+    },
+    "zaiGLM54": {
+      "url": "https://docs.z.ai/guides/llm/glm-5.4",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "zaiPricesDec": {
+      "url": "https://docs.z.ai/guides/overview/pricing",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "minimaxGatewayDec": {
+      "url": "https://vercel-docs.vercel.sh/ai-gateway/models/minimax/minimax-m4",
+      "kind": "provider",
+      "date": "2026-12-11"
+    },
+    "openaiSolDec": {
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "openaiTerraDec": {
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "openaiLunaDec": {
+      "url": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "openaiAstraDec": {
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "chatModelsDec": {
+      "url": "https://help.openai.com/pt-br/articles/20001354-gpt-6-and-other-models-in-chatgpt",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "chatProDec": {
+      "url": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "workCodexDec": {
+      "url": "https://help.openai.com/pt-br/articles/20001275-chatgpt-work-and-codex",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "claudeFablePlansDec": {
+      "url": "https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "openaiLifecycleDec": {
+      "url": "https://developers.openai.com/api/docs/deprecations",
+      "kind": "official",
+      "date": "2026-12-11"
     }
   },
   "records": [
@@ -348,7 +408,8 @@ const RELEASE_CATALOG_2026 = {
         "aaOpenAI",
         "openai",
         "apiAstra62",
-        "openaiSpecsDec"
+        "openaiSpecsDec",
+        "openaiAstraDec"
       ],
       "predecessor": "gpt-6-astra",
       "notes": "Flagship; API Standard. Benchmark em execução padrão, não Fast/Ultrafast.",
@@ -420,7 +481,18 @@ const RELEASE_CATALOG_2026 = {
       },
       "extraBenchmarks": [],
       "apiId": "gpt-6.2-astra",
-      "knowledgeCutoff": "2026-05-18"
+      "knowledgeCutoff": "2026-05-18",
+      "supportedEfforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "maxInputTokens": 922000
     },
     {
       "id": "claude-fable-5-2",
@@ -1096,9 +1168,9 @@ const RELEASE_CATALOG_2026 = {
           "minutes": null,
           "benchmarkVersion": "5.0.2",
           "source": "aaHy4Flash",
-          "terminal": null,
-          "frontier": null,
-          "automation": null,
+          "terminal": 17.2,
+          "frontier": 20,
+          "automation": 61,
           "observedAt": "2026-12-11"
         }
       },
@@ -1107,6 +1179,70 @@ const RELEASE_CATALOG_2026 = {
           "benchmark": "Tokens de saída por tarefa AA",
           "value": 41500,
           "unit": "tokens",
+          "source": "aaHy4Flash",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-Briefcase v1.1",
+          "value": 1326,
+          "unit": "elo",
+          "source": "aaHy4Flash",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-Omniscience v1.1 Accuracy",
+          "value": 35.2,
+          "unit": "percent",
+          "source": "aaHy4Flash",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-Omniscience v1.1 Non-Hallucination Rate",
+          "value": 7.61,
+          "unit": "percent",
+          "source": "aaHy4Flash",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "CritPt v2 (Hard Subset)",
+          "value": 31,
+          "unit": "percent",
+          "source": "aaHy4Flash",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "GDP.pdf",
+          "value": 17.8,
+          "unit": "percent",
+          "source": "aaHy4Flash",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 17.9,
+          "unit": "percent",
+          "source": "aaHy4Flash",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 4.3,
+          "unit": "percent",
+          "source": "aaHy4Flash",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.0",
+          "value": 17.2,
+          "unit": "percent",
           "source": "aaHy4Flash",
           "effort": "reported",
           "observedAt": "2026-12-11"
@@ -1724,11 +1860,12 @@ const RELEASE_CATALOG_2026 = {
       "provider": "Z.ai",
       "released": "2026-11-23",
       "contextTokens": 1000000,
-      "maxOutputTokens": null,
+      "maxOutputTokens": 128000,
       "modalities": [
         "text",
         "image",
-        "video"
+        "video",
+        "document"
       ],
       "openWeights": null,
       "status": "released",
@@ -1737,19 +1874,20 @@ const RELEASE_CATALOG_2026 = {
         "goDec",
         "goDocsDec",
         "decPrice",
-        "aaGLM54"
+        "aaGLM54",
+        "zaiGLM54",
+        "zaiPricesDec"
       ],
       "predecessor": "glm-5-3",
-      "notes": "Coding Plan anunciado em novembro; disponibilização API e avaliação independente em dezembro. AA classifica como proprietário; publicação de pesos não confirmada.",
+      "notes": "Coding Plan desde 23/11; API desde 02/12; preço confirmado na documentação. Arquitetura oficial 750B, 28 camadas repetidas duas vezes. Pesos não confirmados; AA classifica como proprietário. GLM Coding Plan: 1,5x franquia semanal em relação ao GLM-5.3 nos planos semanais.",
       "pricing": {
         "input": 1.4,
-        "cacheRead": null,
+        "cacheRead": 0.26,
         "output": 4.4,
-        "source": "aaGLM54",
+        "source": "zaiPricesDec",
         "unit": "USD/1M tokens",
-        "status": "provisional",
-        "surface": "Preço observado no AA; confirmar provedor de API",
-        "effectiveFrom": "2026-12-11"
+        "effectiveFrom": "2026-12-02",
+        "surface": "API Z.ai; armazenamento de cache grátis por tempo limitado, validade não informada"
       },
       "efforts": {
         "max": {
@@ -1799,16 +1937,40 @@ const RELEASE_CATALOG_2026 = {
           "observedAt": "2026-12-11"
         },
         {
-          "benchmark": "CritPt v2 (Hard Subset)",
-          "value": 52,
+          "benchmark": "FrontierPhysics",
+          "value": 2.2,
           "unit": "percent",
           "source": "aaGLM54",
           "effort": "max",
           "observedAt": "2026-12-11"
         },
         {
-          "benchmark": "FrontierPhysics",
-          "value": 2.2,
+          "benchmark": "AA-Briefcase v1.1",
+          "value": 1652,
+          "unit": "elo",
+          "source": "aaGLM54",
+          "effort": "max",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-Omniscience v1.1 Accuracy",
+          "value": 26.03,
+          "unit": "percent",
+          "source": "aaGLM54",
+          "effort": "max",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-Omniscience v1.1 Non-Hallucination Rate",
+          "value": 88.06,
+          "unit": "percent",
+          "source": "aaGLM54",
+          "effort": "max",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "CritPt v2 (Hard Subset)",
+          "value": 52,
           "unit": "percent",
           "source": "aaGLM54",
           "effort": "max",
@@ -1853,12 +2015,84 @@ const RELEASE_CATALOG_2026 = {
           "source": "aaGLM54",
           "effort": "max",
           "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Conviction Score",
+          "value": 80,
+          "unit": "percentile",
+          "source": "aaGLM54",
+          "effort": "max",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Expressiveness Score",
+          "value": 92,
+          "unit": "percentile",
+          "source": "aaGLM54",
+          "effort": "max",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Imagination Score",
+          "value": 77,
+          "unit": "percentile",
+          "source": "aaGLM54",
+          "effort": "max",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Informativeness Score",
+          "value": 59,
+          "unit": "percentile",
+          "source": "aaGLM54",
+          "effort": "max",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Organization Score",
+          "value": 45,
+          "unit": "percentile",
+          "source": "aaGLM54",
+          "effort": "max",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Slop Score",
+          "value": 43,
+          "unit": "percentile",
+          "source": "aaGLM54",
+          "effort": "max",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Transparency Score",
+          "value": 61,
+          "unit": "percentile",
+          "source": "aaGLM54",
+          "effort": "max",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Warmth Score",
+          "value": 87,
+          "unit": "percentile",
+          "source": "aaGLM54",
+          "effort": "max",
+          "observedAt": "2026-12-11"
         }
       ],
       "parameters": {
         "totalBillions": 750,
         "activeBillions": null
-      }
+      },
+      "apiId": "glm-5.4",
+      "architecture": "Loop Transformer, 28 camadas compartilhadas executadas duas vezes, KV global compartilhado + janela deslizante, índices de atenção esparsa reutilizados",
+      "architectureType": "Loop Transformer",
+      "apiReleased": "2026-12-02",
+      "outputModalities": [
+        "text"
+      ],
+      "recommendedEffort": "max"
     },
     {
       "id": "glm-5-3-flashx",
@@ -1874,15 +2108,25 @@ const RELEASE_CATALOG_2026 = {
         "video"
       ],
       "openWeights": null,
-      "status": "provisional",
+      "status": "released",
       "sourceIds": [
-        "glmFlashX"
+        "glmFlashX",
+        "zaiPricesDec"
       ],
       "predecessor": "glm-5-3-flash",
-      "notes": "Registro de agregador; confirmar release, preço e licença na fonte primária.",
-      "pricing": null,
+      "notes": "Tarifa e existência na API confirmadas na página oficial; especificações adicionais e pesos ainda pendentes.",
+      "pricing": {
+        "input": 0.37,
+        "cacheRead": 0.075,
+        "output": 1.25,
+        "source": "zaiPricesDec",
+        "unit": "USD/1M tokens",
+        "effectiveFrom": "2026-12-11",
+        "surface": "API Z.ai; cache storage grátis por tempo limitado"
+      },
       "efforts": {},
-      "extraBenchmarks": []
+      "extraBenchmarks": [],
+      "apiId": "glm-5.3-flashx"
     },
     {
       "id": "glm-5-3-flashx-legal",
@@ -1898,15 +2142,25 @@ const RELEASE_CATALOG_2026 = {
         "video"
       ],
       "openWeights": false,
-      "status": "provisional",
+      "status": "released",
       "sourceIds": [
-        "glmFlashX"
+        "glmFlashX",
+        "zaiPricesDec"
       ],
       "predecessor": "glm-5-3-flashx",
-      "notes": "Variante especializada de catálogo externo; confirmar model card.",
-      "pricing": null,
+      "notes": "Tarifa e existência na API confirmadas na página oficial; especificações adicionais e pesos ainda pendentes.",
+      "pricing": {
+        "input": 0.37,
+        "cacheRead": 0.075,
+        "output": 1.25,
+        "source": "zaiPricesDec",
+        "unit": "USD/1M tokens",
+        "effectiveFrom": "2026-12-11",
+        "surface": "API Z.ai; cache storage grátis por tempo limitado"
+      },
       "efforts": {},
-      "extraBenchmarks": []
+      "extraBenchmarks": [],
+      "apiId": "glm-5.3-flashx-legal"
     },
     {
       "id": "kimi-k3-1-pro-prime",
@@ -2550,9 +2804,9 @@ const RELEASE_CATALOG_2026 = {
           "minutes": null,
           "benchmarkVersion": "5.0.2",
           "source": "aaQwen35",
-          "terminal": null,
-          "frontier": null,
-          "automation": null,
+          "terminal": 21.2,
+          "frontier": 16.1,
+          "automation": 57.9,
           "observedAt": "2026-12-11"
         }
       },
@@ -2569,6 +2823,142 @@ const RELEASE_CATALOG_2026 = {
           "benchmark": "Tokens de saída por tarefa AA",
           "value": 205000,
           "unit": "tokens",
+          "source": "aaQwen35",
+          "effort": "xhigh",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-Briefcase v1.1",
+          "value": 1485,
+          "unit": "elo",
+          "source": "aaQwen35",
+          "effort": "xhigh",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-Omniscience v1.1 Accuracy",
+          "value": 18.93,
+          "unit": "percent",
+          "source": "aaQwen35",
+          "effort": "xhigh",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-Omniscience v1.1 Non-Hallucination Rate",
+          "value": 79.56,
+          "unit": "percent",
+          "source": "aaQwen35",
+          "effort": "xhigh",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "CritPt v2 (Hard Subset)",
+          "value": 13.5,
+          "unit": "percent",
+          "source": "aaQwen35",
+          "effort": "xhigh",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "GDP.pdf",
+          "value": 15.6,
+          "unit": "percent",
+          "source": "aaQwen35",
+          "effort": "xhigh",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 11.1,
+          "unit": "percent",
+          "source": "aaQwen35",
+          "effort": "xhigh",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "MLCR-AA",
+          "value": 5.6,
+          "unit": "percent",
+          "source": "aaQwen35",
+          "effort": "xhigh",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "MMMU-Pro",
+          "value": 76,
+          "unit": "percent",
+          "source": "aaQwen35",
+          "effort": "xhigh",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 5.2,
+          "unit": "percent",
+          "source": "aaQwen35",
+          "effort": "xhigh",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Conviction Score",
+          "value": 94,
+          "unit": "percentile",
+          "source": "aaQwen35",
+          "effort": "xhigh",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Expressiveness Score",
+          "value": 95,
+          "unit": "percentile",
+          "source": "aaQwen35",
+          "effort": "xhigh",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Imagination Score",
+          "value": 95,
+          "unit": "percentile",
+          "source": "aaQwen35",
+          "effort": "xhigh",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Informativeness Score",
+          "value": 76,
+          "unit": "percentile",
+          "source": "aaQwen35",
+          "effort": "xhigh",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Organization Score",
+          "value": 8,
+          "unit": "percentile",
+          "source": "aaQwen35",
+          "effort": "xhigh",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Slop Score",
+          "value": 36,
+          "unit": "percentile",
+          "source": "aaQwen35",
+          "effort": "xhigh",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Transparency Score",
+          "value": 94,
+          "unit": "percentile",
+          "source": "aaQwen35",
+          "effort": "xhigh",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Warmth Score",
+          "value": 81,
+          "unit": "percentile",
           "source": "aaQwen35",
           "effort": "xhigh",
           "observedAt": "2026-12-11"
@@ -2616,18 +3006,20 @@ const RELEASE_CATALOG_2026 = {
         "decLeague",
         "decPrice",
         "goDec",
-        "aaM4"
+        "aaM4",
+        "minimaxGatewayDec"
       ],
       "predecessor": "minimax-m3-1-flash",
       "notes": "API proprietária segundo AA; pesos anunciados mas download público não confirmado. Preços observados na avaliação AA, ainda não confirmados em tabela oficial do fabricante.",
       "pricing": {
         "input": 0.8,
-        "cacheRead": null,
+        "cacheRead": 0.05,
         "output": 3.1,
-        "source": "decPrice",
+        "source": "minimaxGatewayDec",
         "unit": "USD/1M tokens",
         "effectiveFrom": "2026-12-03",
-        "status": "provisional"
+        "status": "provisional",
+        "surface": "Preço no gateway Vercel; tarifa direta MiniMax ainda não revalidada"
       },
       "efforts": {
         "max": {
@@ -2637,8 +3029,8 @@ const RELEASE_CATALOG_2026 = {
           "minutes": 29.3,
           "benchmarkVersion": "5.0.2",
           "source": "aaM4",
-          "terminal": null,
-          "frontier": null,
+          "terminal": 56.1,
+          "frontier": 32.9,
           "automation": 70.6,
           "observedAt": "2026-12-11"
         }
@@ -2677,9 +3069,137 @@ const RELEASE_CATALOG_2026 = {
           "observedAt": "2026-12-11"
         },
         {
+          "benchmark": "AA-Briefcase v1.1",
+          "value": 1628,
+          "unit": "elo",
+          "source": "aaM4",
+          "effort": "max",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-Omniscience v1.1 Accuracy",
+          "value": 40.97,
+          "unit": "percent",
+          "source": "aaM4",
+          "effort": "max",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-Omniscience v1.1 Non-Hallucination Rate",
+          "value": 58.39,
+          "unit": "percent",
+          "source": "aaM4",
+          "effort": "max",
+          "observedAt": "2026-12-11"
+        },
+        {
           "benchmark": "CritPt v2 (Hard Subset)",
           "value": 49,
           "unit": "percent",
+          "source": "aaM4",
+          "effort": "max",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "GDP.pdf",
+          "value": 27.4,
+          "unit": "percent",
+          "source": "aaM4",
+          "effort": "max",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 43.7,
+          "unit": "percent",
+          "source": "aaM4",
+          "effort": "max",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "MLCR-AA",
+          "value": 33.9,
+          "unit": "percent",
+          "source": "aaM4",
+          "effort": "max",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "MMMU-Pro",
+          "value": 81,
+          "unit": "percent",
+          "source": "aaM4",
+          "effort": "max",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 43.3,
+          "unit": "percent",
+          "source": "aaM4",
+          "effort": "max",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Conviction Score",
+          "value": 59,
+          "unit": "percentile",
+          "source": "aaM4",
+          "effort": "max",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Expressiveness Score",
+          "value": 36,
+          "unit": "percentile",
+          "source": "aaM4",
+          "effort": "max",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Imagination Score",
+          "value": 22,
+          "unit": "percentile",
+          "source": "aaM4",
+          "effort": "max",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Informativeness Score",
+          "value": 64,
+          "unit": "percentile",
+          "source": "aaM4",
+          "effort": "max",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Organization Score",
+          "value": 93,
+          "unit": "percentile",
+          "source": "aaM4",
+          "effort": "max",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Slop Score",
+          "value": 34,
+          "unit": "percentile",
+          "source": "aaM4",
+          "effort": "max",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Transparency Score",
+          "value": 83,
+          "unit": "percentile",
+          "source": "aaM4",
+          "effort": "max",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Warmth Score",
+          "value": 18,
+          "unit": "percentile",
           "source": "aaM4",
           "effort": "max",
           "observedAt": "2026-12-11"
@@ -2689,7 +3209,8 @@ const RELEASE_CATALOG_2026 = {
         "totalBillions": 2740,
         "activeBillions": 66
       },
-      "weightAvailability": "announced-unverified"
+      "weightAvailability": "announced-unverified",
+      "apiId": "MiniMax-M4"
     },
     {
       "id": "amazon-ergo-1-0",
@@ -2731,9 +3252,9 @@ const RELEASE_CATALOG_2026 = {
           "minutes": null,
           "benchmarkVersion": "5.0.2",
           "source": "aaErgo",
-          "terminal": null,
-          "frontier": null,
-          "automation": null,
+          "terminal": 49,
+          "frontier": 28.8,
+          "automation": 69,
           "observedAt": "2026-12-11"
         }
       },
@@ -2742,6 +3263,150 @@ const RELEASE_CATALOG_2026 = {
           "benchmark": "Tokens de saída por tarefa AA",
           "value": 141000,
           "unit": "tokens",
+          "source": "aaErgo",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-Briefcase v1.1",
+          "value": 1630,
+          "unit": "elo",
+          "source": "aaErgo",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-Omniscience v1.1 Accuracy",
+          "value": 34,
+          "unit": "percent",
+          "source": "aaErgo",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-Omniscience v1.1 Non-Hallucination Rate",
+          "value": 77.37,
+          "unit": "percent",
+          "source": "aaErgo",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "CritPt v2 (Hard Subset)",
+          "value": 38,
+          "unit": "percent",
+          "source": "aaErgo",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "GDP.pdf",
+          "value": 16.2,
+          "unit": "percent",
+          "source": "aaErgo",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 20.5,
+          "unit": "percent",
+          "source": "aaErgo",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "MLCR-AA",
+          "value": 30.6,
+          "unit": "percent",
+          "source": "aaErgo",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 19.5,
+          "unit": "percent",
+          "source": "aaErgo",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Conviction Score",
+          "value": 44,
+          "unit": "percentile",
+          "source": "aaErgo",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Expressiveness Score",
+          "value": 59,
+          "unit": "percentile",
+          "source": "aaErgo",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Imagination Score",
+          "value": 48,
+          "unit": "percentile",
+          "source": "aaErgo",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Informativeness Score",
+          "value": 37,
+          "unit": "percentile",
+          "source": "aaErgo",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Organization Score",
+          "value": 80,
+          "unit": "percentile",
+          "source": "aaErgo",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Slop Score",
+          "value": 28,
+          "unit": "percentile",
+          "source": "aaErgo",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Transparency Score",
+          "value": 74,
+          "unit": "percentile",
+          "source": "aaErgo",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Warmth Score",
+          "value": 34,
+          "unit": "percentile",
+          "source": "aaErgo",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-3D",
+          "value": 1006,
+          "unit": "elo",
+          "source": "aaErgo",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "FrontierPhysics",
+          "value": 1.4,
+          "unit": "percent",
           "source": "aaErgo",
           "effort": "reported",
           "observedAt": "2026-12-11"
@@ -2960,13 +3625,142 @@ const RELEASE_CATALOG_2026 = {
           "minutes": null,
           "benchmarkVersion": "5.0.2",
           "source": "aaLing32",
-          "terminal": null,
-          "frontier": null,
-          "automation": null,
+          "terminal": 35.4,
+          "frontier": 17.4,
+          "automation": 64.4,
           "observedAt": "2026-12-11"
         }
       },
-      "extraBenchmarks": []
+      "extraBenchmarks": [
+        {
+          "benchmark": "AA-Briefcase v1.1",
+          "value": 1534,
+          "unit": "elo",
+          "source": "aaLing32",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-Omniscience v1.1 Accuracy",
+          "value": 31.8,
+          "unit": "percent",
+          "source": "aaLing32",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-Omniscience v1.1 Non-Hallucination Rate",
+          "value": 65.35,
+          "unit": "percent",
+          "source": "aaLing32",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "CritPt v2 (Hard Subset)",
+          "value": 31.5,
+          "unit": "percent",
+          "source": "aaLing32",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "GDP.pdf",
+          "value": 24.8,
+          "unit": "percent",
+          "source": "aaLing32",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 18.5,
+          "unit": "percent",
+          "source": "aaLing32",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "MLCR-AA",
+          "value": 11.7,
+          "unit": "percent",
+          "source": "aaLing32",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 19,
+          "unit": "percent",
+          "source": "aaLing32",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Conviction Score",
+          "value": 71,
+          "unit": "percentile",
+          "source": "aaLing32",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Expressiveness Score",
+          "value": 81,
+          "unit": "percentile",
+          "source": "aaLing32",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Imagination Score",
+          "value": 74,
+          "unit": "percentile",
+          "source": "aaLing32",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Informativeness Score",
+          "value": 28,
+          "unit": "percentile",
+          "source": "aaLing32",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Organization Score",
+          "value": 15,
+          "unit": "percentile",
+          "source": "aaLing32",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Slop Score",
+          "value": 36,
+          "unit": "percentile",
+          "source": "aaLing32",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Transparency Score",
+          "value": 86,
+          "unit": "percentile",
+          "source": "aaLing32",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Warmth Score",
+          "value": 73,
+          "unit": "percentile",
+          "source": "aaLing32",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        }
+      ]
     },
     {
       "id": "ling-3-2-air",
@@ -3371,9 +4165,9 @@ const RELEASE_CATALOG_2026 = {
           "minutes": null,
           "benchmarkVersion": "5.0.2",
           "source": "aaStep5",
-          "terminal": null,
-          "frontier": null,
-          "automation": null,
+          "terminal": 44.4,
+          "frontier": 25.1,
+          "automation": 65.5,
           "observedAt": "2026-12-11"
         }
       },
@@ -3382,6 +4176,166 @@ const RELEASE_CATALOG_2026 = {
           "benchmark": "Tokens de saída por tarefa AA",
           "value": 53200,
           "unit": "tokens",
+          "source": "aaStep5",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-Briefcase v1.1",
+          "value": 1478,
+          "unit": "elo",
+          "source": "aaStep5",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-Omniscience v1.1 Accuracy",
+          "value": 50.13,
+          "unit": "percent",
+          "source": "aaStep5",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-Omniscience v1.1 Non-Hallucination Rate",
+          "value": 63.9,
+          "unit": "percent",
+          "source": "aaStep5",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "CritPt v2 (Hard Subset)",
+          "value": 47,
+          "unit": "percent",
+          "source": "aaStep5",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "GDP.pdf",
+          "value": 17.8,
+          "unit": "percent",
+          "source": "aaStep5",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 43.5,
+          "unit": "percent",
+          "source": "aaStep5",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "MLCR-AA",
+          "value": 32.8,
+          "unit": "percent",
+          "source": "aaStep5",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "MMMU-Pro",
+          "value": 76,
+          "unit": "percent",
+          "source": "aaStep5",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 22.9,
+          "unit": "percent",
+          "source": "aaStep5",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Conviction Score",
+          "value": 69,
+          "unit": "percentile",
+          "source": "aaStep5",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Expressiveness Score",
+          "value": 37,
+          "unit": "percentile",
+          "source": "aaStep5",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Imagination Score",
+          "value": 42,
+          "unit": "percentile",
+          "source": "aaStep5",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Informativeness Score",
+          "value": 95,
+          "unit": "percentile",
+          "source": "aaStep5",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Organization Score",
+          "value": 97,
+          "unit": "percentile",
+          "source": "aaStep5",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Slop Score",
+          "value": 42,
+          "unit": "percentile",
+          "source": "aaStep5",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Transparency Score",
+          "value": 52,
+          "unit": "percentile",
+          "source": "aaStep5",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Warmth Score",
+          "value": 32,
+          "unit": "percentile",
+          "source": "aaStep5",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-3D",
+          "value": 1008,
+          "unit": "elo",
+          "source": "aaStep5",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "Code2Video-AA",
+          "value": 1017,
+          "unit": "elo",
+          "source": "aaStep5",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA-CalendarBench",
+          "value": 0,
+          "unit": "percent",
           "source": "aaStep5",
           "effort": "reported",
           "observedAt": "2026-12-11"
@@ -6283,7 +7237,8 @@ const RELEASE_CATALOG_2026 = {
     "Nenhuma pontuação qualitativa ou de visão/3D/design foi extrapolada para novos modelos; validação dessas suites ainda necessária.",
     "A integração não altera histórico AA v4.1.1. Registros anteriores com IDs idênticos são reutilizados, não duplicados.",
     "Atualização 11/12/2026: preservar datas das fontes de novembro; dados não coletados novamente não ganham frescor artificial. Novos benchmarks da Meta são resultados publicados pelo fabricante, não execuções locais. Ofertas de Console e Go são separadas. Modelos especializados e candidatos não recebem pontuações inventadas.",
-    "Revisão complementar 11/12: registros AA com data de consulta por execução, resultados agregados sem esforço explícito como reported. Custo arredondado $0,00 tratado como desconhecido; preço observado de API não equivale à tarifa oficial. Console PAYG não implica disponibilidade Go."
+    "Revisão complementar 11/12: registros AA com data de consulta por execução, resultados agregados sem esforço explícito como reported. Custo arredondado $0,00 tratado como desconhecido; preço observado de API não equivale à tarifa oficial. Console PAYG não implica disponibilidade Go.",
+    "As ofertas de assinatura atuais são notas de escopo por plano, não inferência de acesso individual. GLM-5.4 preço direto confirmado; MiniMax M4 preço de gateway continua provisório. Preços legados Z.ai revalidados separadamente. Não inferir que remoção na API direta significa retirada de Console."
   ],
   "previousDate": "2026-11-29",
   "lifecycle": [
@@ -6398,6 +7353,86 @@ const RELEASE_CATALOG_2026 = {
       "retirado",
       null,
       "consoleDec"
+    ],
+    [
+      "OpenAI API",
+      "GPT-5",
+      "2026-12-11",
+      "encerramento anunciado",
+      "GPT-6.2 Sol",
+      "openaiLifecycleDec"
+    ],
+    [
+      "OpenAI API",
+      "GPT-5 Mini",
+      "2026-12-11",
+      "encerramento anunciado",
+      "GPT-6.1 Terra",
+      "openaiLifecycleDec"
+    ],
+    [
+      "OpenAI API",
+      "GPT-5 Nano",
+      "2026-12-11",
+      "encerramento anunciado",
+      "GPT-6 Luna",
+      "openaiLifecycleDec"
+    ],
+    [
+      "OpenAI API",
+      "GPT-5 Pro",
+      "2026-12-11",
+      "encerramento anunciado",
+      "GPT-6.2 Sol (reasoning.mode: pro)",
+      "openaiLifecycleDec"
+    ],
+    [
+      "OpenAI API",
+      "o3",
+      "2026-12-11",
+      "encerramento anunciado",
+      "GPT-6.2 Sol",
+      "openaiLifecycleDec"
+    ],
+    [
+      "OpenAI API",
+      "o3-pro",
+      "2026-12-11",
+      "encerramento anunciado",
+      "GPT-6.2 Sol (reasoning.mode: pro)",
+      "openaiLifecycleDec"
+    ],
+    [
+      "OpenAI API",
+      "tts-1",
+      "2027-01-06",
+      "encerramento anunciado",
+      "GPT Realtime 2.1 Mini",
+      "openaiLifecycleDec"
+    ],
+    [
+      "OpenAI API",
+      "tts-1-hd",
+      "2027-01-06",
+      "encerramento anunciado",
+      "GPT Realtime 2.1 Mini",
+      "openaiLifecycleDec"
+    ],
+    [
+      "OpenAI API",
+      "gpt-4o-mini-tts",
+      "2027-01-06",
+      "encerramento anunciado",
+      "GPT Realtime 2.1 Mini",
+      "openaiLifecycleDec"
+    ],
+    [
+      "OpenAI API",
+      "GPT-4o (2024-08-06 / 2024-11-20)",
+      "2027-01-14",
+      "encerramento anunciado",
+      "GPT-6 Luna",
+      "openaiLifecycleDec"
     ]
   ],
   "console": {
@@ -7796,7 +8831,233 @@ const RELEASE_CATALOG_2026 = {
       }
     ]
   },
-  "revision": "2026-12-11.2"
+  "revision": "2026-12-11.2",
+  "modelMetadata": {
+    "gpt-6-2-sol": {
+      "knowledgeCutoff": "2026-06-01",
+      "apiId": "gpt-6.2-sol",
+      "openWeights": false,
+      "outputModalities": [
+        "text"
+      ],
+      "supportedEfforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "sourceIds": [
+        "openaiSolDec"
+      ]
+    },
+    "gpt-6-1-terra": {
+      "knowledgeCutoff": "2026-06-01",
+      "apiId": "gpt-6.1-terra",
+      "openWeights": false,
+      "defaultEffort": "medium",
+      "supportedEfforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "sourceIds": [
+        "openaiTerraDec"
+      ]
+    },
+    "gpt-6-luna": {
+      "knowledgeCutoff": "2026-05-18",
+      "apiId": "gpt-6-luna",
+      "openWeights": false,
+      "outputModalities": [
+        "text"
+      ],
+      "sourceIds": [
+        "openaiLunaDec"
+      ]
+    },
+    "claude-opus-5-5": {
+      "knowledgeCutoff": "2026-06",
+      "defaultEffort": "medium",
+      "earliestRetirement": "2027-09-22",
+      "apiId": "claude-opus-5-5",
+      "openWeights": false,
+      "outputModalities": [
+        "text"
+      ],
+      "sourceIds": [
+        "claudeSpecsDec"
+      ]
+    },
+    "claude-sonnet-5-5": {
+      "knowledgeCutoff": "2026-06",
+      "defaultEffort": "high",
+      "earliestRetirement": "2027-09-28",
+      "apiId": "claude-sonnet-5-5",
+      "openWeights": false,
+      "outputModalities": [
+        "text"
+      ],
+      "sourceIds": [
+        "claudeSpecsDec"
+      ]
+    },
+    "claude-haiku-5-5": {
+      "knowledgeCutoff": "2026-06",
+      "defaultEffort": "medium",
+      "earliestRetirement": "2027-10-07",
+      "apiId": "claude-haiku-5-5",
+      "openWeights": false,
+      "outputModalities": [
+        "text"
+      ],
+      "sourceIds": [
+        "claudeSpecsDec"
+      ]
+    },
+    "gemini-4-hydrogen": {
+      "apiId": "gemini-4-hydrogen",
+      "openWeights": false,
+      "outputModalities": [
+        "text"
+      ],
+      "contextUnified": true,
+      "longDecodeTokens": 1048576,
+      "sourceIds": [
+        "googleLifecycleDec"
+      ]
+    }
+  },
+  "legacyTariffUpdates": {
+    "glm-5-3": {
+      "input": 1.4,
+      "cacheRead": 0.26,
+      "output": 4.4,
+      "source": "zaiPricesDec",
+      "unit": "USD/1M tokens",
+      "effectiveFrom": "2026-12-11",
+      "surface": "Z.ai API; cache storage gratuito por tempo limitado"
+    },
+    "glm-5-3-flash": {
+      "input": 0.15,
+      "cacheRead": 0.03,
+      "output": 0.5,
+      "source": "zaiPricesDec",
+      "unit": "USD/1M tokens",
+      "effectiveFrom": "2026-12-11",
+      "surface": "Z.ai API; cache storage gratuito por tempo limitado"
+    },
+    "glm-5-2": {
+      "input": 1.4,
+      "cacheRead": 0.26,
+      "output": 4.4,
+      "source": "zaiPricesDec",
+      "unit": "USD/1M tokens",
+      "effectiveFrom": "2026-12-11",
+      "surface": "Z.ai API; cache storage gratuito por tempo limitado"
+    },
+    "glm-5-1": {
+      "input": 1.4,
+      "cacheRead": 0.26,
+      "output": 4.4,
+      "source": "zaiPricesDec",
+      "unit": "USD/1M tokens",
+      "effectiveFrom": "2026-12-11",
+      "surface": "Z.ai API; cache storage gratuito por tempo limitado"
+    }
+  },
+  "subscriptionUpdates": [
+    [
+      "OpenAI",
+      "ChatGPT Free e Go",
+      "Chat",
+      "GPT-5.6 Luna (Instant e Pensar); acesso GPT-6.2 não presumido. Rollout e disponibilidade por conta.",
+      "chatModelsDec"
+    ],
+    [
+      "OpenAI",
+      "ChatGPT Plus",
+      "Chat",
+      "GPT-6.2 em rollout nos modos Instant/Medium/High; sem Extra High e Pro.",
+      "chatModelsDec"
+    ],
+    [
+      "OpenAI",
+      "Pro, Business, Enterprise",
+      "Chat",
+      "GPT-6.2 em rollout até Extra High; opção Pro continua GPT-6 Pro, baseado em GPT-6 Astra. Controle por workspace.",
+      "chatModelsDec"
+    ],
+    [
+      "OpenAI",
+      "Pro 100 — US$ 100/mês",
+      "Work / Codex",
+      "Sem Ultrafast; franquia Work/Codex dobrada em relação à anterior. Cotas Chat separadas.",
+      "chatProDec"
+    ],
+    [
+      "OpenAI",
+      "Pro 200 — US$ 200/mês",
+      "Codex",
+      "Novas adesões reabertas; Ultrafast só GPT-6.2 Sol no Codex; franquias unificadas para assinantes.",
+      "chatProDec"
+    ],
+    [
+      "OpenAI",
+      "Pro 500 — US$ 500/mês",
+      "Work / Codex",
+      "Maior franquia dos três; Astra GPT-6 e GPT-6.1 Sol Ultrafast: 8x consumo incluso, 6x créditos. Fast 2,5x franquia. Não confundir com preços API.",
+      "chatProDec"
+    ],
+    [
+      "OpenAI",
+      "Plus / Pro / Business / Enterprise / Edu elegíveis",
+      "Work / Codex",
+      "GPT-6.2 Astra e Sol conforme plano/permissões; CLI mínimo 0.166.0. Confirmar seleção na conta.",
+      "workCodexDec"
+    ],
+    [
+      "Anthropic",
+      "Free",
+      "Claude",
+      "Fable indisponível.",
+      "claudeFablePlansDec"
+    ],
+    [
+      "Anthropic",
+      "Pro / Team Standard / Enterprise Standard",
+      "Claude / Code / Cowork",
+      "Fable com créditos PAYG; não incluso na franquia semanal. Enterprise depende de créditos habilitados.",
+      "claudeFablePlansDec"
+    ],
+    [
+      "Anthropic",
+      "Max / Ultra / Team Premium / Enterprise Premium",
+      "Claude / Code / Cowork",
+      "Fable até 50% da franquia semanal compartilhada; depois créditos. Não é cota adicional.",
+      "claudeFablePlansDec"
+    ],
+    [
+      "Anthropic",
+      "Enterprise por uso",
+      "Claude",
+      "Fable cobrado pela tarifa de API.",
+      "claudeFablePlansDec"
+    ],
+    [
+      "Z.ai",
+      "GLM Coding Plan",
+      "Agentes de código",
+      "GLM-5.4 disponível em todos os planos; 1,5x franquia semanal relativa ao GLM-5.3 nos planos com cota semanal.",
+      "zaiGLM54"
+    ]
+  ]
 };
 if(typeof module!=='undefined'&&module.exports) module.exports=RELEASE_CATALOG_2026;
 if(typeof window!=='undefined') window.RELEASE_CATALOG_2026=RELEASE_CATALOG_2026;
