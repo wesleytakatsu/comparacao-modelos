@@ -256,6 +256,66 @@ const MULTIMODAL_CATALOG_2026 = {
       "url": "https://ai.google.dev/gemini-api/docs/models/lyria-3.5-clip-preview",
       "kind": "official",
       "date": "2026-12-11"
+    },
+    "nano3": {
+      "url": "https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "gptImageGuide": {
+      "url": "https://developers.openai.com/api/docs/guides/image-generation",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "aaSTT": {
+      "url": "https://artificialanalysis.ai/speech-to-text/non-streaming/",
+      "kind": "independent",
+      "date": "2026-12-11"
+    },
+    "aaSTTNvidia": {
+      "url": "https://artificialanalysis.ai/speech-to-text/models/nvidia",
+      "kind": "independent",
+      "date": "2026-12-11"
+    },
+    "meshyPlans": {
+      "url": "https://www.meshy.ai/pt-BR/topics/ai-3d-buyers-guide/worth-ai-3d-subscription",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "meshyPricing": {
+      "url": "https://www.meshy.ai/pricing",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "sunoV6": {
+      "url": "https://help.suno.com/en/articles/13924801",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "sunoPricing": {
+      "url": "https://suno.com/pricing",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "zImage": {
+      "url": "https://github.com/Tongyi-MAI/Z-Image",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "qwenImage": {
+      "url": "https://github.com/vllm-project/recipes/blob/main/Qwen/Qwen-Image.md",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "qwenImageCard": {
+      "url": "https://huggingface.co/Qwen/Qwen-Image",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "openaiRealtime": {
+      "url": "https://developers.openai.com/api/docs/models/gpt-realtime-2.1",
+      "kind": "official",
+      "date": "2026-12-11"
     }
   },
   "models": [
@@ -269,12 +329,28 @@ const MULTIMODAL_CATALOG_2026 = {
       "license": null,
       "languages": [],
       "languageCount": null,
-      "resolutions": [],
-      "formats": [],
+      "resolutions": [
+        "1024×1024",
+        "1536×1024",
+        "1024×1536",
+        "2K",
+        "4K (até 3840 px na aresta)",
+        "custom"
+      ],
+      "formats": [
+        "PNG",
+        "JPEG",
+        "WebP",
+        "SVG",
+        "GIF"
+      ],
       "capabilities": [
         "text-to-image",
         "image-to-image",
-        "edição"
+        "edição",
+        "edição guiada por markup",
+        "SVG",
+        "GIF"
       ],
       "prices": [
         {
@@ -283,17 +359,62 @@ const MULTIMODAL_CATALOG_2026 = {
           "source": "aaImage",
           "variant": "max",
           "surface": "Referência AA"
+        },
+        {
+          "amount": 5,
+          "unit": "USD/1M tokens texto entrada",
+          "source": "openaiImage",
+          "variant": "Standard",
+          "surface": "API"
+        },
+        {
+          "amount": 1.25,
+          "unit": "USD/1M tokens texto cache",
+          "source": "openaiImage",
+          "variant": "Standard",
+          "surface": "API"
+        },
+        {
+          "amount": 8,
+          "unit": "USD/1M tokens imagem entrada",
+          "source": "openaiImage",
+          "variant": "Standard",
+          "surface": "API"
+        },
+        {
+          "amount": 2,
+          "unit": "USD/1M tokens imagem cache",
+          "source": "openaiImage",
+          "variant": "Standard",
+          "surface": "API"
+        },
+        {
+          "amount": 30,
+          "unit": "USD/1M tokens imagem saída",
+          "source": "openaiImage",
+          "variant": "Standard",
+          "surface": "API"
         }
       ],
       "profiles": [],
       "sourceIds": [
         "aaImage",
         "openaiImage",
-        "openaiProvenance"
+        "openaiProvenance",
+        "gptImageGuide"
       ],
       "released": "2026-11",
-      "notes": "Resolução e custo por imagem dependem de tamanho, esforço e modalidade de token; tabela AA não é tarifa oficial.",
-      "watermarkPolicy": "openai-image"
+      "notes": "Dimensões múltiplas de 16, proporção de 1:3 a 3:1, aresta máxima 3840 px; quality controla renderização, complexity low/medium/high controla planejamento.",
+      "watermarkPolicy": "openai-image",
+      "apiId": "gpt-image-2.6-sunburst",
+      "qualityModes": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "auto"
+      ]
     },
     {
       "id": "gpt-image-2-6-flare",
@@ -305,12 +426,118 @@ const MULTIMODAL_CATALOG_2026 = {
       "license": null,
       "languages": [],
       "languageCount": null,
-      "resolutions": [],
-      "formats": [],
+      "resolutions": [
+        "1024×1024",
+        "1536×1024",
+        "1024×1536",
+        "2K",
+        "4K (até 3840 px na aresta)",
+        "custom"
+      ],
+      "formats": [
+        "PNG",
+        "JPEG",
+        "WebP",
+        "SVG",
+        "GIF"
+      ],
       "capabilities": [
         "text-to-image",
         "image-to-image",
-        "edição"
+        "edição",
+        "edição guiada por markup",
+        "SVG",
+        "GIF"
+      ],
+      "prices": [
+        {
+          "amount": 210.72,
+          "unit": "USD/1000 imagens",
+          "source": "aaImage",
+          "variant": "max",
+          "surface": "Referência AA"
+        },
+        {
+          "amount": 5,
+          "unit": "USD/1M tokens texto entrada",
+          "source": "openaiFlare",
+          "variant": "Standard",
+          "surface": "API"
+        },
+        {
+          "amount": 1.25,
+          "unit": "USD/1M tokens texto cache",
+          "source": "openaiFlare",
+          "variant": "Standard",
+          "surface": "API"
+        },
+        {
+          "amount": 8,
+          "unit": "USD/1M tokens imagem entrada",
+          "source": "openaiFlare",
+          "variant": "Standard",
+          "surface": "API"
+        },
+        {
+          "amount": 2,
+          "unit": "USD/1M tokens imagem cache",
+          "source": "openaiFlare",
+          "variant": "Standard",
+          "surface": "API"
+        },
+        {
+          "amount": 30,
+          "unit": "USD/1M tokens imagem saída",
+          "source": "openaiFlare",
+          "variant": "Standard",
+          "surface": "API"
+        }
+      ],
+      "profiles": [],
+      "sourceIds": [
+        "aaImage",
+        "openaiFlare",
+        "openaiProvenance",
+        "gptImageGuide"
+      ],
+      "released": "2026-11",
+      "notes": "Dimensões múltiplas de 16, proporção de 1:3 a 3:1, aresta máxima 3840 px; quality controla renderização, complexity low/medium/high controla planejamento.",
+      "watermarkPolicy": "openai-image",
+      "apiId": "gpt-image-2.6-flare",
+      "qualityModes": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "auto"
+      ]
+    },
+    {
+      "id": "gpt-image-2-5-sunburst",
+      "name": "GPT Image 2.5 Sunburst",
+      "provider": "OpenAI",
+      "category": "image",
+      "status": "released",
+      "openWeights": false,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [
+        "1024×1024",
+        "1536×1024",
+        "1024×1536",
+        "2K",
+        "4K (até 3840 px na aresta)",
+        "custom"
+      ],
+      "formats": [
+        "PNG",
+        "JPEG",
+        "WebP"
+      ],
+      "capabilities": [
+        "text-to-image"
       ],
       "prices": [
         {
@@ -324,42 +551,21 @@ const MULTIMODAL_CATALOG_2026 = {
       "profiles": [],
       "sourceIds": [
         "aaImage",
-        "openaiFlare",
+        "gptImageGuide",
         "openaiProvenance"
       ],
-      "released": "2026-11",
-      "notes": "Resolução e custo por imagem dependem de tamanho, esforço e modalidade de token; tabela AA não é tarifa oficial.",
+      "released": "2026-09",
+      "apiId": "gpt-image-2.5-sunburst",
+      "qualityModes": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "auto"
+      ],
+      "notes": "Dimensões múltiplas de 16, proporção de 1:3 a 3:1, aresta máxima 3840 px; quality controla renderização.",
       "watermarkPolicy": "openai-image"
-    },
-    {
-      "id": "gpt-image-2-5-sunburst",
-      "name": "GPT Image 2.5 Sunburst",
-      "provider": "OpenAI",
-      "category": "image",
-      "status": "released",
-      "openWeights": null,
-      "license": null,
-      "languages": [],
-      "languageCount": null,
-      "resolutions": [],
-      "formats": [],
-      "capabilities": [
-        "text-to-image"
-      ],
-      "prices": [
-        {
-          "amount": 210.72,
-          "unit": "USD/1000 imagens",
-          "source": "aaImage",
-          "variant": "max",
-          "surface": "Referência AA"
-        }
-      ],
-      "profiles": [],
-      "sourceIds": [
-        "aaImage"
-      ],
-      "released": "2026-09"
     },
     {
       "id": "gpt-image-2-5-flare",
@@ -367,12 +573,23 @@ const MULTIMODAL_CATALOG_2026 = {
       "provider": "OpenAI",
       "category": "image",
       "status": "released",
-      "openWeights": null,
+      "openWeights": false,
       "license": null,
       "languages": [],
       "languageCount": null,
-      "resolutions": [],
-      "formats": [],
+      "resolutions": [
+        "1024×1024",
+        "1536×1024",
+        "1024×1536",
+        "2K",
+        "4K (até 3840 px na aresta)",
+        "custom"
+      ],
+      "formats": [
+        "PNG",
+        "JPEG",
+        "WebP"
+      ],
       "capabilities": [
         "text-to-image"
       ],
@@ -387,9 +604,22 @@ const MULTIMODAL_CATALOG_2026 = {
       ],
       "profiles": [],
       "sourceIds": [
-        "aaImage"
+        "aaImage",
+        "gptImageGuide",
+        "openaiProvenance"
       ],
-      "released": "2026-09"
+      "released": "2026-09",
+      "apiId": "gpt-image-2.5-flare",
+      "qualityModes": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "auto"
+      ],
+      "notes": "Dimensões múltiplas de 16, proporção de 1:3 a 3:1, aresta máxima 3840 px; quality controla renderização.",
+      "watermarkPolicy": "openai-image"
     },
     {
       "id": "nano-banana-3",
@@ -401,12 +631,25 @@ const MULTIMODAL_CATALOG_2026 = {
       "license": null,
       "languages": [],
       "languageCount": null,
-      "resolutions": [],
-      "formats": [],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K",
+        "8K",
+        "custom 512–2048"
+      ],
+      "formats": [
+        "RGBA",
+        "SVG"
+      ],
       "capabilities": [
         "text-to-image",
         "image-to-image",
-        "edição"
+        "edição",
+        "upscale",
+        "máscara",
+        "decomposição em camadas",
+        "SVG editável"
       ],
       "prices": [
         {
@@ -421,10 +664,13 @@ const MULTIMODAL_CATALOG_2026 = {
       "sourceIds": [
         "aaImage",
         "googlePrice",
-        "googleWatermark"
+        "googleWatermark",
+        "nano3"
       ],
       "released": "2026-12",
-      "watermarkPolicy": "google-visual"
+      "watermarkPolicy": "google-visual",
+      "apiId": "gemini-nano-banana-3",
+      "notes": "1K padrão; 8K ~67 MP; dimensões customizadas ~512×512 a 2048×2048, proporções 1:8–8:1; contexto 131072 e saída 65536; apenas endpoint global no lançamento."
     },
     {
       "id": "mai-image-2-7",
@@ -1133,7 +1379,8 @@ const MULTIMODAL_CATALOG_2026 = {
       "sourceIds": [
         "aaImage"
       ],
-      "released": "2026-11"
+      "released": "2026-11",
+      "notes": " Requisitos de execução não verificados; não presumir compatibilidade Colab."
     },
     {
       "id": "qwen-image-3-pro",
@@ -1489,7 +1736,7 @@ const MULTIMODAL_CATALOG_2026 = {
         "flux2"
       ],
       "parametersBillions": 4,
-      "notes": "Base, mais passos que distilled"
+      "notes": "Base, mais passos que distilled Requisitos de execução não verificados; não presumir compatibilidade Colab."
     },
     {
       "id": "flux-2-klein-base-9b",
@@ -1513,7 +1760,7 @@ const MULTIMODAL_CATALOG_2026 = {
         "flux2"
       ],
       "parametersBillions": 9,
-      "notes": "Base, mais passos"
+      "notes": "Base, mais passos Requisitos de execução não verificados; não presumir compatibilidade Colab."
     },
     {
       "id": "agnes-video-3-preview",
@@ -1655,7 +1902,7 @@ const MULTIMODAL_CATALOG_2026 = {
         "aaVideo"
       ],
       "released": "2026-09",
-      "notes": null
+      "notes": " Requisitos de execução não verificados; não presumir compatibilidade Colab."
     },
     {
       "id": "seedance-2-5",
@@ -1719,7 +1966,7 @@ const MULTIMODAL_CATALOG_2026 = {
         "aaVideo"
       ],
       "released": "2026-11",
-      "notes": null
+      "notes": " Requisitos de execução não verificados; não presumir compatibilidade Colab."
     },
     {
       "id": "flux-3-max-video",
@@ -3784,7 +4031,7 @@ const MULTIMODAL_CATALOG_2026 = {
       "provider": "Suno",
       "category": "music",
       "status": "released",
-      "openWeights": null,
+      "openWeights": false,
       "license": null,
       "languages": [],
       "languageCount": null,
@@ -3799,8 +4046,12 @@ const MULTIMODAL_CATALOG_2026 = {
       "profiles": [],
       "sourceIds": [
         "aaMusicV",
-        "aaMusicI"
-      ]
+        "aaMusicI",
+        "sunoV6",
+        "sunoPricing"
+      ],
+      "duration": "até 8 min",
+      "notes": "Pro/Premier; criação comercial sob termos do plano."
     },
     {
       "id": "suno-v6-mini",
@@ -3808,7 +4059,7 @@ const MULTIMODAL_CATALOG_2026 = {
       "provider": "Suno",
       "category": "music",
       "status": "released",
-      "openWeights": null,
+      "openWeights": false,
       "license": null,
       "languages": [],
       "languageCount": null,
@@ -3823,8 +4074,12 @@ const MULTIMODAL_CATALOG_2026 = {
       "profiles": [],
       "sourceIds": [
         "aaMusicV",
-        "aaMusicI"
-      ]
+        "aaMusicI",
+        "sunoV6",
+        "sunoPricing"
+      ],
+      "duration": "até 8 min",
+      "notes": "Todos os planos; Free não concede direitos comerciais."
     },
     {
       "id": "mureka-v9-5",
@@ -4657,7 +4912,7 @@ const MULTIMODAL_CATALOG_2026 = {
       "sourceIds": [
         "trellis2"
       ],
-      "notes": "4B, testado H100 pelo fabricante; VRAM mínima não confirmada nesta coleta."
+      "notes": "4B, testado H100 pelo fabricante; VRAM mínima não confirmada nesta coleta. Requisitos de execução não verificados; não presumir compatibilidade Colab."
     },
     {
       "id": "hunyuan3d-2",
@@ -5049,7 +5304,7 @@ const MULTIMODAL_CATALOG_2026 = {
       "provider": "NVIDIA",
       "category": "transcription",
       "status": "released",
-      "openWeights": null,
+      "openWeights": true,
       "license": null,
       "languages": [],
       "languageCount": null,
@@ -5059,12 +5314,21 @@ const MULTIMODAL_CATALOG_2026 = {
         "speech-to-text",
         "diarização"
       ],
-      "prices": [],
+      "prices": [
+        {
+          "amount": 2,
+          "unit": "USD/1000 min áudio",
+          "source": "aaSTTNvidia",
+          "variant": "DeepInfra",
+          "surface": "Referência AA"
+        }
+      ],
       "profiles": [],
       "sourceIds": [
-        "aaTTS"
+        "aaSTT",
+        "aaSTTNvidia"
       ],
-      "notes": "Candidato identificado na auditoria anterior; WDER precisa de fonte específica revalidada antes de publicar."
+      "notes": "Resultados WDER do snapshot de 10/12; inglês, 2–8 falantes. Não confundir com WER. Endpoint DeepInfra: AA WER 3.42%; fator de velocidade 107.2× (áudio/tempo de processamento, amostra 10 min, não Colab). Requisitos de execução não verificados; não presumir compatibilidade Colab."
     },
     {
       "id": "voxtral-small-transcribe-3",
@@ -5082,12 +5346,21 @@ const MULTIMODAL_CATALOG_2026 = {
         "speech-to-text",
         "diarização"
       ],
-      "prices": [],
+      "prices": [
+        {
+          "amount": 4,
+          "unit": "USD/1000 min áudio",
+          "source": "aaSTTNvidia",
+          "variant": "Endpoint do provedor",
+          "surface": "Referência AA"
+        }
+      ],
       "profiles": [],
       "sourceIds": [
-        "aaTTS"
+        "aaSTT",
+        "aaSTTNvidia"
       ],
-      "notes": "Candidato identificado na auditoria anterior; WDER precisa de fonte específica revalidada antes de publicar."
+      "notes": "Resultados WDER do snapshot de 10/12; inglês, 2–8 falantes. Não confundir com WER. Endpoint do provedor: AA WER 2.09%; fator de velocidade 67.2× (áudio/tempo de processamento, amostra 10 min, não Colab)."
     },
     {
       "id": "assemblyai-stt-3-7",
@@ -5108,9 +5381,9 @@ const MULTIMODAL_CATALOG_2026 = {
       "prices": [],
       "profiles": [],
       "sourceIds": [
-        "aaTTS"
+        "aaSTT"
       ],
-      "notes": "Candidato identificado na auditoria anterior; WDER precisa de fonte específica revalidada antes de publicar."
+      "notes": "Resultados WDER do snapshot de 10/12; inglês, 2–8 falantes. Não confundir com WER."
     },
     {
       "id": "muse-voice-transcribe",
@@ -5131,9 +5404,448 @@ const MULTIMODAL_CATALOG_2026 = {
       "prices": [],
       "profiles": [],
       "sourceIds": [
-        "aaTTS"
+        "aaSTT"
       ],
-      "notes": "Candidato identificado na auditoria anterior; WDER precisa de fonte específica revalidada antes de publicar."
+      "notes": "Resultados WDER do snapshot de 10/12; inglês, 2–8 falantes. Não confundir com WER."
+    },
+    {
+      "id": "z-image-turbo",
+      "name": "Z-Image Turbo",
+      "provider": "Alibaba Tongyi",
+      "category": "image",
+      "status": "released",
+      "openWeights": true,
+      "license": "Apache-2.0",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "text-to-image"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 16,
+          "source": "zImage",
+          "quality": "8 NFEs; texto em chinês/inglês",
+          "evidence": "vendor",
+          "precision": null,
+          "speed": "Fornecedor: sub-segundo em H800 (8 NFEs); não transferível a T4/L4.",
+          "runtime": "Diffusers / Z-Image",
+          "notes": "16 GB declarado; para GPUs menores há offload, ver documentação."
+        }
+      ],
+      "sourceIds": [
+        "zImage"
+      ],
+      "parametersBillions": 6,
+      "notes": "8 NFEs; texto em chinês/inglês"
+    },
+    {
+      "id": "z-image-base",
+      "name": "Z-Image Base",
+      "provider": "Alibaba Tongyi",
+      "category": "image",
+      "status": "released",
+      "openWeights": true,
+      "license": "Apache-2.0",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "text-to-image"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "zImage"
+      ],
+      "parametersBillions": 6,
+      "notes": "Geração não destilada Requisitos de execução não verificados; não presumir compatibilidade Colab."
+    },
+    {
+      "id": "qwen-image-open",
+      "name": "Qwen-Image (checkpoint aberto) ",
+      "provider": "Alibaba",
+      "category": "image",
+      "status": "released",
+      "openWeights": true,
+      "license": "Apache-2.0",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "text-to-image"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "qwenImageCard",
+        "qwenImage"
+      ],
+      "parametersBillions": 20,
+      "notes": "Geração, texto, edição por checkpoint específico Requisitos de execução não verificados; não presumir compatibilidade Colab."
+    },
+    {
+      "id": "fun-realtime-asr-preview",
+      "name": "Fun-Realtime-ASR Preview",
+      "provider": "Alibaba",
+      "category": "transcription",
+      "status": "preview",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "speech-to-text"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "aaSTT"
+      ]
+    },
+    {
+      "id": "mai-transcribe-2-5",
+      "name": "MAI-Transcribe 2.5",
+      "provider": "Microsoft",
+      "category": "transcription",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "speech-to-text"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "aaSTT"
+      ]
+    },
+    {
+      "id": "scribe-v3",
+      "name": "Scribe v3",
+      "provider": "ElevenLabs",
+      "category": "transcription",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "speech-to-text"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "aaSTT"
+      ]
+    },
+    {
+      "id": "xing-audio-4-asr",
+      "name": "Xing Audio 4.0 ASR Preview",
+      "provider": "Xing Audio",
+      "category": "transcription",
+      "status": "preview",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "speech-to-text"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "aaSTT"
+      ]
+    },
+    {
+      "id": "mai-transcribe-2",
+      "name": "MAI-Transcribe 2",
+      "provider": "Microsoft",
+      "category": "transcription",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "speech-to-text"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "aaSTT"
+      ]
+    },
+    {
+      "id": "sov-transcribe-1",
+      "name": "SOV-Transcribe-1",
+      "provider": "Salesforce",
+      "category": "transcription",
+      "status": "released",
+      "openWeights": true,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "speech-to-text"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "aaSTT"
+      ],
+      "notes": " Requisitos de execução não verificados; não presumir compatibilidade Colab."
+    },
+    {
+      "id": "voxtral-small",
+      "name": "Voxtral Small",
+      "provider": "Mistral",
+      "category": "transcription",
+      "status": "released",
+      "openWeights": true,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "speech-to-text"
+      ],
+      "prices": [
+        {
+          "amount": 4,
+          "unit": "USD/1000 min áudio",
+          "source": "aaSTTNvidia",
+          "variant": "Endpoint do provedor",
+          "surface": "Referência AA"
+        }
+      ],
+      "profiles": [],
+      "sourceIds": [
+        "aaSTT",
+        "aaSTTNvidia"
+      ],
+      "notes": " Endpoint do provedor: AA WER 2.77%; fator de velocidade 61.6× (áudio/tempo de processamento, amostra 10 min, não Colab). Requisitos de execução não verificados; não presumir compatibilidade Colab."
+    },
+    {
+      "id": "grok-voice-transcribe-2",
+      "name": "Grok Voice Transcribe 2.0",
+      "provider": "xAI",
+      "category": "transcription",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "speech-to-text"
+      ],
+      "prices": [
+        {
+          "amount": 1.67,
+          "unit": "USD/1000 min áudio",
+          "source": "aaSTTNvidia",
+          "variant": "Endpoint do provedor",
+          "surface": "Referência AA"
+        }
+      ],
+      "profiles": [],
+      "sourceIds": [
+        "aaSTT",
+        "aaSTTNvidia"
+      ],
+      "notes": " Endpoint do provedor: AA WER 2.29%; fator de velocidade 176.1× (áudio/tempo de processamento, amostra 10 min, não Colab)."
+    },
+    {
+      "id": "voxtral-mini-transcribe-3",
+      "name": "Voxtral Mini Transcribe 3",
+      "provider": "Mistral",
+      "category": "transcription",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "speech-to-text"
+      ],
+      "prices": [
+        {
+          "amount": 3.5,
+          "unit": "USD/1000 min áudio",
+          "source": "aaSTTNvidia",
+          "variant": "Endpoint do provedor",
+          "surface": "Referência AA"
+        }
+      ],
+      "profiles": [],
+      "sourceIds": [
+        "aaSTT",
+        "aaSTTNvidia"
+      ],
+      "notes": " Endpoint do provedor: AA WER 2.22%; fator de velocidade 73.9× (áudio/tempo de processamento, amostra 10 min, não Colab)."
+    },
+    {
+      "id": "suno-v6-wild",
+      "name": "Suno v6-wild",
+      "provider": "Suno",
+      "category": "music",
+      "status": "released",
+      "openWeights": false,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "text-to-music",
+        "vocais",
+        "instrumental"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "sunoV6",
+        "sunoPricing"
+      ],
+      "duration": "até 8 min",
+      "notes": "Variante experimental, Pro/Premier; não herda Elo do v6."
+    },
+    {
+      "id": "gpt-realtime-2-1",
+      "name": "GPT Realtime 2.1",
+      "provider": "OpenAI",
+      "category": "speech",
+      "status": "released",
+      "openWeights": false,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "speech-to-speech",
+        "streaming",
+        "diálogo"
+      ],
+      "prices": [
+        {
+          "amount": 32,
+          "unit": "USD/1M tokens áudio entrada",
+          "source": "openaiPrice",
+          "variant": "Standard",
+          "surface": "API"
+        },
+        {
+          "amount": 64,
+          "unit": "USD/1M tokens áudio saída",
+          "source": "openaiPrice",
+          "variant": "Standard",
+          "surface": "API"
+        },
+        {
+          "amount": 4,
+          "unit": "USD/1M tokens texto entrada",
+          "source": "openaiPrice",
+          "variant": "Standard",
+          "surface": "API"
+        },
+        {
+          "amount": 24,
+          "unit": "USD/1M tokens texto saída",
+          "source": "openaiPrice",
+          "variant": "Standard",
+          "surface": "API"
+        }
+      ],
+      "profiles": [],
+      "sourceIds": [
+        "openaiPrice",
+        "openaiRealtime",
+        "openaiProvenance"
+      ],
+      "apiId": "gpt-realtime-2.1",
+      "notes": "Interação de voz em tempo real, não TTS isolado; idiomas e latência por modalidade pendentes."
+    },
+    {
+      "id": "gpt-realtime-2-1-mini",
+      "name": "GPT Realtime 2.1 Mini",
+      "provider": "OpenAI",
+      "category": "speech",
+      "status": "released",
+      "openWeights": false,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "speech-to-speech",
+        "streaming",
+        "diálogo"
+      ],
+      "prices": [
+        {
+          "amount": 10,
+          "unit": "USD/1M tokens áudio entrada",
+          "source": "openaiPrice",
+          "variant": "Standard",
+          "surface": "API"
+        },
+        {
+          "amount": 20,
+          "unit": "USD/1M tokens áudio saída",
+          "source": "openaiPrice",
+          "variant": "Standard",
+          "surface": "API"
+        },
+        {
+          "amount": 0.6,
+          "unit": "USD/1M tokens texto entrada",
+          "source": "openaiPrice",
+          "variant": "Standard",
+          "surface": "API"
+        },
+        {
+          "amount": 2.4,
+          "unit": "USD/1M tokens texto saída",
+          "source": "openaiPrice",
+          "variant": "Standard",
+          "surface": "API"
+        }
+      ],
+      "profiles": [],
+      "sourceIds": [
+        "openaiPrice",
+        "openaiRealtime",
+        "openaiProvenance"
+      ],
+      "apiId": "gpt-realtime-2.1-mini",
+      "notes": "Interação de voz em tempo real, não TTS isolado; idiomas e latência por modalidade pendentes."
     }
   ],
   "cohorts": [
@@ -5902,6 +6614,112 @@ const MULTIMODAL_CATALOG_2026 = {
           "config": null
         }
       ]
+    },
+    {
+      "id": "aa-asr-wer",
+      "name": "AA-WER — transcrição, menor é melhor",
+      "category": "transcription",
+      "source": "aaSTT",
+      "date": "2026-12-11",
+      "unit": "%",
+      "direction": "asc",
+      "rows": [
+        {
+          "modelId": "fun-realtime-asr-preview",
+          "score": 1.73,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Endpoint observado; não execução local"
+        },
+        {
+          "modelId": "mai-transcribe-2-5",
+          "score": 1.95,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Endpoint observado; não execução local"
+        },
+        {
+          "modelId": "scribe-v3",
+          "score": 1.95,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Endpoint observado; não execução local"
+        },
+        {
+          "modelId": "xing-audio-4-asr",
+          "score": 2,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Endpoint observado; não execução local"
+        },
+        {
+          "modelId": "mai-transcribe-2",
+          "score": 2.04,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Endpoint observado; não execução local"
+        },
+        {
+          "modelId": "sov-transcribe-1",
+          "score": 2.28,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Endpoint observado; não execução local"
+        },
+        {
+          "modelId": "voxtral-small",
+          "score": 2.77,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Endpoint observado; não execução local"
+        },
+        {
+          "modelId": "nemotron-3-5-transcribe",
+          "score": 2.81,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Endpoint observado; não execução local"
+        }
+      ]
+    },
+    {
+      "id": "aa-diarization-wder",
+      "name": "AA Diarization Index v1.1 — WDER, menor é melhor",
+      "category": "transcription",
+      "source": "aaSTT",
+      "date": "2026-12-11",
+      "unit": "%",
+      "direction": "asc",
+      "rows": [
+        {
+          "modelId": "nemotron-3-5-transcribe",
+          "score": 3.6,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Conversas em inglês; snapshot 10/12"
+        },
+        {
+          "modelId": "voxtral-small-transcribe-3",
+          "score": 7.6,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Conversas em inglês; snapshot 10/12"
+        },
+        {
+          "modelId": "assemblyai-stt-3-7",
+          "score": 8,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Conversas em inglês; snapshot 10/12"
+        },
+        {
+          "modelId": "muse-voice-transcribe",
+          "score": 8.6,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Conversas em inglês; snapshot 10/12"
+        }
+      ]
     }
   ],
   "plans": [
@@ -5912,14 +6730,6 @@ const MULTIMODAL_CATALOG_2026 = {
       "credits": 100,
       "period": "monthly",
       "notes": "CC BY 4.0, uso comercial com atribuição",
-      "source": "meshyWeb"
-    },
-    {
-      "provider": "Meshy",
-      "name": "Pro / Premium / Ultra / Studio / Enterprise",
-      "monthlyUsd": null,
-      "credits": null,
-      "notes": "Licença privada e uso comercial; preço consultar página de assinatura",
       "source": "meshyWeb"
     },
     {
@@ -5995,6 +6805,86 @@ const MULTIMODAL_CATALOG_2026 = {
       "period": "monthly",
       "notes": "Sem marca visível, upscale 4K; créditos web.",
       "source": "runway"
+    },
+    {
+      "provider": "Meshy",
+      "name": "Pro",
+      "monthlyUsd": 20,
+      "credits": 1000,
+      "concurrency": 10,
+      "period": "monthly",
+      "notes": "Preço publicado no guia do fabricante verificado 20/10; franquia na página atual. Créditos de assinatura sem rollover; Studio pool e assentos adicionais; promoções variáveis.",
+      "source": "meshyPlans"
+    },
+    {
+      "provider": "Meshy",
+      "name": "Premium",
+      "monthlyUsd": 40,
+      "credits": 3000,
+      "concurrency": 30,
+      "period": "monthly",
+      "notes": "Preço publicado no guia do fabricante verificado 20/10; franquia na página atual. Créditos de assinatura sem rollover; Studio pool e assentos adicionais; promoções variáveis.",
+      "source": "meshyPlans"
+    },
+    {
+      "provider": "Meshy",
+      "name": "Studio",
+      "monthlyUsd": 70,
+      "credits": 5500,
+      "concurrency": 60,
+      "period": "monthly",
+      "notes": "Preço publicado no guia do fabricante verificado 20/10; franquia na página atual. Créditos de assinatura sem rollover; Studio pool e assentos adicionais; promoções variáveis.",
+      "source": "meshyPlans"
+    },
+    {
+      "provider": "Meshy",
+      "name": "Ultra",
+      "monthlyUsd": 100,
+      "credits": 8000,
+      "concurrency": 100,
+      "period": "monthly",
+      "notes": "Preço publicado no guia do fabricante verificado 20/10; franquia na página atual. Créditos de assinatura sem rollover; Studio pool e assentos adicionais; promoções variáveis.",
+      "source": "meshyPlans"
+    },
+    {
+      "provider": "Meshy",
+      "name": "Enterprise",
+      "monthlyUsd": null,
+      "credits": null,
+      "concurrency": null,
+      "period": "monthly",
+      "notes": "Preço publicado no guia do fabricante verificado 20/10; franquia na página atual. Créditos de assinatura sem rollover; Studio pool e assentos adicionais; promoções variáveis.",
+      "source": "meshyPlans"
+    },
+    {
+      "provider": "Suno",
+      "name": "Free",
+      "monthlyUsd": 0,
+      "annualMonthlyUsd": null,
+      "credits": 50,
+      "period": "daily",
+      "notes": "Uso não comercial; sem downloads mensais",
+      "source": "sunoPricing"
+    },
+    {
+      "provider": "Suno",
+      "name": "Pro",
+      "monthlyUsd": 10,
+      "annualMonthlyUsd": 8,
+      "credits": 2500,
+      "period": "monthly",
+      "notes": "20 downloads/mês; uso comercial; até 10 músicas simultâneas",
+      "source": "sunoPricing"
+    },
+    {
+      "provider": "Suno",
+      "name": "Premier",
+      "monthlyUsd": 30,
+      "annualMonthlyUsd": 24,
+      "credits": 10000,
+      "period": "monthly",
+      "notes": "60 downloads/mês; uso comercial; Suno Studio e stems",
+      "source": "sunoPricing"
     }
   ],
   "watermarks": [
