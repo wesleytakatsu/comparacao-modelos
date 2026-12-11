@@ -12,7 +12,7 @@
   const historical = inNode ? require('../data.js') : { AI_MODELS_DATA, CURSORBENCH_32_DATA, DATA_SOURCES };
   const comparison = inNode ? require('./domain.js').DomainComparison : root.DomainComparison;
   const models = new Map([
-    ...Object.entries(historical.AI_MODELS_DATA),
+    ...Object.entries(historical.AI_MODELS_DATA).map(([id,m])=>[id,{...m,...(release.legacyModelMetadata?.[id]??{})}]),
     ...catalog.currentModels.map(model => [model.id, model])
   ]);
   const tableById = new Map(november.tables.map(table => [table.id, table]));
