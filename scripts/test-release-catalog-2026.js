@@ -91,7 +91,7 @@ assert.equal(v.weightEstimate('qwen4-35b-a3b').rows[0].totalGB,28.5);
 assert.equal(v.weightEstimate('qwen4-35b-a3b').rows[0].mainGB,17.5);
 assert.equal(v.weightEstimate('minimax-m4'),null);
 assert.ok(v.detailHtml('qwen4-35b-a3b').includes('não é VRAM mínima'));
-assert.equal(d.revision,'2026-12-11.3');
+assert.equal(d.revision,'2026-12-11.4');
 assert.equal(v.getModel('gemma-4-e4b').parameters.totalBillions,8);
 assert.equal(v.getModel('gemma-4-e4b').parameters.activeBillions,null);
 assert.equal(v.getModel('gemma-4-e4b').license,'Apache-2.0');
