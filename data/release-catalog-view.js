@@ -253,9 +253,16 @@
       find('[data-mix-result]').textContent=result.valid?'Uso projetado: '+fmt(result.percent)+'% · Restante: '+fmt(result.remaining*100)+'%'+(result.overLimit?' · Excede a franquia.':' · Dentro da franquia.') :result.reason;};
     el.querySelectorAll('input,select').forEach(x=>x.addEventListener('input',update));update();
   }
+  function weightEstimate(id){
+    const m=byId.get(id),p=m?.parameters;
+    if(m?.openWeights!==true||!Number.isFinite(p?.totalBillions)||p.totalBillions<=0)return null;
+    const main=p.totalBillions, extra=(p.ngramEmbeddingBillions??0)+(p.mtpBillions??0);
+    return {main,extra,rows:[4,8,16].map(bits=>({bits,mainGB:main*bits/8,totalGB:(main+extra)*bits/8}))};
+  }
   function detailHtml(id){
     const m = byId.get(id);
     if (!m) return '<p>Modelo não encontrado.</p>';
+    const weights=weightEstimate(id);
     const p = m.pricing;
     const activePrice = p?.next?.effectiveFrom<=d.date ? {...p,...p.next} : p;
     const matchingOffers = d.go.offers.filter(offer => offer.modelId === id);
@@ -326,6 +333,7 @@
         ['Predecessor',m.predecessor ? link(modelLink(m.predecessor)) : null],
         ['Esforço recomendado no snapshot',m.recommended], ['Harness sugerido no snapshot',m.harness]
       ])) +
+      (weights ? disclosure('Estimativa de armazenamento dos pesos', '<p>Estimativa teórica em GB decimais; não é VRAM mínima. Usa parâmetros totais, não apenas ativos. Exclui KV cache, metadados de quantização, buffers e overhead. Componentes adicionais podem usar precisão diferente ou ser opcionais.</p>'+table(['Bits por peso','Pesos principais (GB)','Incluindo componentes adicionais declarados (GB)'],weights.rows.map(r=>[r.bits,r.mainGB,r.totalGB]))) : '') +
       disclosure('Tarifas de API e variantes', priceBody +
         (variants.length ? table(['Variante','Entrada (USD/M)','Cache lido (USD/M)','Saída (USD/M)','Fonte'],
           variants.map(v => [v.label,usd(v.input),usd(v.cacheRead),usd(v.output),link(src('prior:' + v.source))])) : '') +
@@ -356,11 +364,12 @@
     if(route==='models'||route==='dashboard'){body='<p>'+currentModels.length+' registros atuais, incluindo previews e dados provisórios. <a href="#releases">Explorar catálogo pesquisável e dossiês ↗</a></p>'+catalogTable(route==='dashboard'?currentModels.filter(m=>score(m,'high')!=null).sort((a,b)=>score(b,'high')-score(a,'high')).slice(0,5):currentModels);}
     else if(['platforms','plans'].includes(route)){body='<p>Planos Go / Plus / Teams e ofertas em '+esc(d.date)+'. <a href="#go-current">Catálogo atual e simulador de franquias ↗</a>. Tabelas antigas abaixo são históricas.</p>'+table(['Plano','USD/mês por membro','Mín. membros'],d.go.plans.map(p=>[p.name,p.monthlyUsd,p.minMembers]))+billingTable()+subscriptionTable()+offersTable(d.go.offers,'go','monthly')+consoleTable()+lifecycleTable();}
     else if(route==='history'){body=lifecycleTable()+table(['Lançamento','Modelo','Predecessor','Status'],d.records.filter(m=>m.released).sort((a,b)=>b.released.localeCompare(a.released)).map(m=>[m.released,link(modelLink(m.id,m.name)),m.predecessor?link(modelLink(m.predecessor)):null,statusLabels[m.status]]));}
+    else if(route==='use-cases')body='<p>Recomendações calibradas de setembro abaixo são históricas. Para evidência e disponibilidade atualizadas, consulte <a href="#rankings">rankings atuais</a> e <a href="#task-comparisons">comparação por tarefa</a>.</p>';
     else if(route==='sources')body=sourcesTable();
     else if(route==='data-health'){body=table(['Verificação','Quantidade'],[['Registros atuais',currentModels.length],['Sem tarifa direta confirmada',currentModels.filter(m=>!m.pricing||m.pricing.status==='provisional').length],['Sem limite de saída',currentModels.filter(m=>!m.maxOutputTokens).length],['Sem parâmetros',currentModels.filter(m=>!m.parameters).length],['Sem licença',currentModels.filter(m=>!m.license).length],['Sem medição AA',currentModels.filter(m=>!Object.values(m.efforts||{}).some(e=>e?.intelligence!=null)).length],['Ofertas Go sem ID confirmado',d.go.offers.filter(o=>!o.apiId).length],['Registros provisórios',currentModels.filter(m=>m.status==='provisional').length],['Ofertas divergentes',d.go.offers.filter(o=>o.availability==='conflicting').length]])+'<p><a href="#releases">Fontes, watchlist e metodologia ↗</a></p>';}
     else body='<p><a href="#releases">Catálogo atualizado de lançamentos ↗</a> · <a href="#november-2026">Comparativo AA v5.0.2 ↗</a> · <a href="#go-current">Ofertas Go atuais ↗</a>. Avaliações antigas continuam versionadas.</p>';
     el.innerHTML=section('Atualização de '+d.date,body);el.dataset.rendered='true';
   }
-  const api={currentModels,hasModel:id=>byId.has(id),getModel:id=>byId.get(id),filterModels,filterOffers,allowanceUsage,detailHtml,renderCatalog,renderGo,renderDetail,renderPreview};
+  const api={currentModels,hasModel:id=>byId.has(id),getModel:id=>byId.get(id),filterModels,filterOffers,allowanceUsage,weightEstimate,detailHtml,renderCatalog,renderGo,renderDetail,renderPreview};
   if(node)module.exports=api;else root.ReleaseCatalogView=api;
 })(typeof window!=='undefined'?window:globalThis);
