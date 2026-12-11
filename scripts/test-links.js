@@ -32,7 +32,7 @@ const validKnownPrefixes = [
   'harnesses', 'troubleshoot', 'troubleshooter', 'history', 'community',
   'sources', 'methodology', 'metodologia', 'privacy', 'antigravity-pools',
   'antigravity', 'aa-intelligence', 'artificial-analysis', 'radar', 'pareto', 'november-2026', 'releases', 'go-current',
-  'task-comparisons', 'rankings'
+  'task-comparisons', 'rankings', 'multimodal', 'colab'
 ];
 
 const hrefMatches = html.match(/href="#([^"]+)"/g) || [];
