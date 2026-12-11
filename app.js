@@ -516,6 +516,12 @@
       case 'releases':
         if (typeof ReleaseCatalogView !== 'undefined') ReleaseCatalogView.renderCatalog();
         break;
+      case 'multimodal':
+        if (typeof MultimodalCatalogView !== 'undefined') MultimodalCatalogView.renderMedia(new URLSearchParams(queryPart));
+        break;
+      case 'colab':
+        if (typeof MultimodalCatalogView !== 'undefined') MultimodalCatalogView.renderColab();
+        break;
       case 'go-current':
         if (typeof ReleaseCatalogView !== 'undefined') ReleaseCatalogView.renderGo();
         break;
