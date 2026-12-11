@@ -120,6 +120,10 @@
       return profiles.map(p=>({model:m,profile:p,gpu,result:compatibility(m,gpu,p)})).filter(x=>!f.evidence||x.profile?.evidence===f.evidence).filter(x=>!f.fit||x.profile&&x.model.openWeights===true&&x.profile.vramGb<=gpu.vramGb&&!(x.profile.gpuCount>1)&&x.profile.evidence!=='lower-bound');
     });
   }
+  const notebookBase='https://colab.research.google.com/github/wesleytakatsu/comparacao-modelos/blob/';
+  // Use the actual candidate branch until merge; the branch URL preserves reproducibility during review.
+  const notebookRef='update/multimodal-depth-colab-2026-12-11';
+  const notebooks=[['Whisper','notebooks/colab-whisper-benchmark.ipynb'],['MusicGen','notebooks/colab-musicgen-benchmark.ipynb']];
   function modelDetail(m){
     const wm=policies.get(m.watermarkPolicy);
     return details(m.name+' — '+m.provider,
@@ -128,6 +132,7 @@
       (m.prices.length?table(['Superfície','Variante','Preço','Unidade','Fonte'],m.prices.map(p=>[p.surface,p.variant,p.amount,p.unit,html(source(p.source))])):'<p>Preço não confirmado.</p>')+
       (m.profiles.length?table(['VRAM GB','Configuração / qualidade','Precisão','Velocidade (contexto da fonte)','Evidência','Runtime','Fonte'],m.profiles.map(p=>[p.vramGb,p.quality,p.precision,p.speed,p.evidence,p.runtime,html(source(p.source))])):'')+
       (m.technicalFacts?.length?table(['Dado técnico','Valor','Unidade','Escopo / configuração','Fonte'],m.technicalFacts.map(f=>[f.key,Array.isArray(f.value)?f.value.join(', '):f.value,f.unit,f.scope,html(source(f.source))])):'')+
+      ((m.id.startsWith('whisper-')||['musicgen-small','musicgen-stereo-small'].includes(m.id))?'<p>'+link(notebookBase+notebookRef+'/'+notebooks[m.id.startsWith('whisper-')?0:1][1],'Notebook Colab — não executado nesta revisão')+'</p>':'')+
       '<p><a href="#multimodal?category='+encodeURIComponent(m.category)+'&amp;model='+encodeURIComponent(m.id)+'">Link direto para este modelo</a> · '+sources(m.sourceIds)+'</p>');
   }
   function renderMedia(params=new URLSearchParams()){
@@ -163,7 +168,7 @@
       if(modelId)el.querySelector('[data-media-list] details')?.setAttribute('open','');
       el.querySelector('[data-page]').textContent=(page+1)+' / '+pages;
       el.querySelector('[data-prev]').disabled=page===0;el.querySelector('[data-next]').disabled=page===pages-1;
-      const c=d.cohorts.find(c=>c.id===el.querySelector('[data-cohort]').value);const rankFilter={...f,category:c.category};const results=rank(c.id,rankFilter);
+      const c=d.cohorts.find(c=>c.id===el.querySelector('[data-cohort]').value);const rankFilter={...f,category:c.category};const results=f.category&&f.category!==c.category?[]:rank(c.id,rankFilter);
       el.querySelector('[data-media-rank]').innerHTML='<p>'+esc(c.name)+' · '+esc(c.unit)+' · '+esc(c.date)+' · '+source(c.source)+'. A classificação usa somente a suíte escolhida. Intervalos sobrepostos não provam diferença significativa.</p>'+table(['Modelo','Configuração','Pontuação','IC95% ±',c.priceUnit?'Referência ('+c.priceUnit+')':'Preço N/D'],results.map(r=>[map.get(r.modelId).name,r.config,r.score,r.ci,r.priceUsd]))+(results.length?'':'<p>Sem resultados compatíveis com os filtros.</p>');
     }
     function calc(){const [id,i]=el.querySelector('[data-price]').value.split('|');const p=map.get(id)?.prices[Number(i)];const raw=el.querySelector('[data-qty]').value;const n=raw===''?NaN:Number(raw);const val=cost(p,n);const unit=p?.unit??'';el.querySelector('[data-cost]').textContent=val==null?'Quantidade ou tarifa indisponível.':fmt(val)+' '+(unit.startsWith('USD')?'USD':'créditos')+' · '+fmt(n)+' unidade(s) de '+unit+' (sem impostos ou custos adicionais).';}
@@ -187,6 +192,7 @@
       '<div class="nov-controls"><label>GPU <select data-colab="gpu">'+choice(d.gpus.map(g=>[g.id,g.name]),'t4')+'</select></label><label>Categoria <select data-colab="category">'+choice([['','Todas'],['llm','LLM'],...Object.entries(d.categories)],'')+'</select></label><label>Buscar <input type="search" data-colab="query"></label><label>Evidência <select data-colab="evidence">'+choice([['','Todas'],['vendor','Receita publicada'],['estimate','Estimativa de planejamento'],['historical','Estimativa histórica'],['lower-bound','Apenas piso de pesos']],'')+'</select></label><label><input type="checkbox" data-open checked> Somente pesos abertos</label><label><input type="checkbox" data-fit> Só perfis dentro da memória nominal (não piso teórico)</label></div><div data-colab-list></div>'+
       section('Custo Colab — unidades de computação','<p>Use a taxa CU/h exibida na sua sessão e o custo efetivo de cada unidade. O preço da GPU não é fixo nem garantido; não confundir CU com tokens.</p><div class="nov-controls"><label>CU/h <input data-cu type="number" min="0" step="any" placeholder="Taxa observada"></label><label>Minutos <input data-min type="number" min="0" step="any" value="60"></label><label>USD/CU <input data-usd type="number" min="0" step="any" placeholder="Seu pacote"></label></div><p data-colab-cost></p>')+
       section('Comparador Colab × API — custo de mesma unidade','<p>Use a mesma saída e qualidade nos dois lados: imagem, segundo de vídeo, minuto de fala, música, objeto ou milhão de tokens. Informe taxas observadas; BRL é opcional e depende do câmbio informado por você.</p><div class="nov-controls">'+[['outputs','Saídas','10'],['batch','Saídas/lote','1'],['minutesPerBatch','Min/lote',''],['loadMinutes','Min carregamento','0'],['unitsPerHour','CU/h',''],['usdPerCU','USD/CU',''],['apiUsdPerOutput','API USD/saída',''],['attempts','Tentativas/saída','1'],['extraUsd','Outros USD locais','0'],['brlPerUsd','BRL/USD','']].map(([k,label,value])=>'<label>'+esc(label)+' <input type="number" min="0" step="any" data-compare="'+k+'" value="'+value+'"></label>').join('')+'<label>Data do câmbio <input type="date" data-fx-date></label></div><div data-compare-result></div>')+
+      section('Notebooks reproduzíveis — aguardam execução real',notebooks.map(([name,path])=>'<p>'+link(notebookBase+notebookRef+'/'+path,name+' — abrir no Colab')+'</p>').join('')+'<p>Os notebooks geram métricas próprias em JSON; nenhuma medição Colab está incorporada ainda.</p>')+
       details('Como medir no notebook','<p>Registre GPU, VRAM livre, RAM, versão do CUDA, dtype/quantização, resolução/duração, seed, passos, batch e versão dos pesos. Cronometre carregamento, warm-up e geração separadamente; para LLM, TTFT e tok/s; para áudio, fator de tempo real; para vídeo, frames/s e segundos por clipe; para 3D, segundos por malha.</p><pre>!nvidia-smi\nimport torch, time\nprint(torch.cuda.get_device_name(0) if torch.cuda.is_available() else "CPU")\nprint(torch.cuda.mem_get_info() if torch.cuda.is_available() else None)</pre>');
     const fields=[...el.querySelectorAll('[data-colab]')];
     function refresh(){const f={...Object.fromEntries(fields.map(x=>[x.dataset.colab,x.value])),open:el.querySelector('[data-open]').checked,fit:el.querySelector('[data-fit]').checked};const rows=colabRows(f);
