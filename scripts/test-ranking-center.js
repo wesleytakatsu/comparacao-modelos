@@ -108,6 +108,14 @@ assert.equal(comparisons.options.find(item => item.row.effort === 'high').qualit
 assert.equal(center.apiTariffs('muse-ember-1-1','2026-12-11').find(item=>item.id==='standard').rates.input,0);
 assert.equal(center.apiTariffs('muse-ember-1-1','2026-12-16').find(item=>item.id==='standard').rates.input,.07);
 assert.equal(center.apiTariffs('minimax-m4').length,0);
+assert.equal(center.apiTariffs('glm-5-4').length,0);
+assert.ok(aa.rows.some(row=>row.modelId==='minimax-m4'&&row.score===47&&row.evidenceDate==='2026-12-11'));
+assert.ok(aa.rows.some(row=>row.modelId==='step-5'&&row.score===40));
+assert.ok(!center.access.get('hy3-tencent')?.has('go'));
+assert.ok(!center.access.get('deepseek-v4-flash-0731')?.has('zen'));
+assert.ok(center.access.get('gpt-6-2-sol')?.has('zen'));
+assert.ok(center.access.get('step-5')?.has('go'));
+assert.ok(!center.access.get('step-5-preview')?.has('go'));
 const solRates = center.apiTariffs('gpt-6-2-sol');
 const standard = solRates.find(item => item.id === 'standard');
 const scenario = { input:5000,cacheRead:20000,cacheWrite:0,output:1000,reasoning:500,reasoningIncluded:true,tools:0,peakInput:25000 };
