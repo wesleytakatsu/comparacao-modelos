@@ -11,6 +11,10 @@ Grafo temporal analítico e plataforma interativa de tomada de decisão para eng
 
 ---
 
+## Atualização de modelos — 11/12/2026
+
+[Abrir catálogo de lançamentos](https://wesleytakatsu.github.io/comparacao-modelos/#releases) · [OpenCode Go](https://wesleytakatsu.github.io/comparacao-modelos/#go-current) · [Centro de rankings](https://wesleytakatsu.github.io/comparacao-modelos/#rankings). Novos registros de Muse Ember 1.1, Qwen4-35B-A3B, MiniMax M4, Amazon Ergo e Inkling; atualização de ofertas Go/Console e ciclo de vida do Gemini 4 Argon. Consulte a [auditoria de dezembro](docs/audits/2026-12-11-release-catalog.md) para fontes e lacunas. Os dados históricos permanecem separados.
+
 ## Comparativo complementar — Novembro/2026
 
 Acesse [Novembro 2026](https://wesleytakatsu.github.io/comparacao-modelos/#november-2026) para comparar nove modelos (incluindo Opus 5.5) com foco em Medium/High, AA v5.0.2, tarifas e projeções, visão, 3D, design, autonomia, guardrails e specs. Dados históricos não são misturados com a nova metrologia. Consulte a [auditoria e limites da integração](docs/audits/2026-11-29-comparativo-modelos.md). Teste isolado: `npm run test:november`.
