@@ -19,6 +19,10 @@ Grafo temporal analítico e plataforma interativa de tomada de decisão para eng
 
 Inventário ampliado para 108 registros (117 incluindo o snapshot complementar), 63 registros com índice AA e 76 ofertas pagas do Console. Atualização de franquias Go Teams, benchmarks, tarifas oficiais GLM, especificações, planos ChatGPT/Claude, descontinuações e estimativa teórica de armazenamento de pesos. Consulte [a auditoria de revisão](docs/audits/2026-12-11-revisao-ampliada.md). Os snapshots históricos não representam garantia de disponibilidade atual.
 
+### Evidências primárias e novos benchmarks — revisão .3
+
+112 registros de lançamentos (121 no catálogo complementar), 268 resultados especializados e cinco tabelas de avaliação independentes. Model cards de Gemma 4, MiMo MOPD, LongCat 2.5, Nemotron Bolt, Nanbeige e MiniCPM; preços Kimi/Qwen/MiMo/DeepSeek por superfície; Decision Index v2.1, CalendarBench e Office. Veja [a auditoria de evidências primárias](docs/audits/2026-12-11-evidencias-primarias.md). A API AA descontinuou `performance` em 10/12; novas integrações devem usar `performance_v3`.
+
 ## Comparativo complementar — Novembro/2026
 
 Acesse [Novembro 2026](https://wesleytakatsu.github.io/comparacao-modelos/#november-2026) para comparar nove modelos (incluindo Opus 5.5) com foco em Medium/High, AA v5.0.2, tarifas e projeções, visão, 3D, design, autonomia, guardrails e specs. Dados históricos não são misturados com a nova metrologia. Consulte a [auditoria e limites da integração](docs/audits/2026-11-29-comparativo-modelos.md). Teste isolado: `npm run test:november`.
