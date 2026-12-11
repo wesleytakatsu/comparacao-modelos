@@ -23,7 +23,7 @@
   const lifecycle=d.lifecycle??[];
   const statusLabels={released:'Lançado',preview:'Preview',provisional:'Provisório',specialized:'Especializado',temporary:'Temporário',deprecated:'Descontinuação anunciada'};
   const historicalStatus = { active: 'Ativo', stable: 'Estável', legacy: 'Legado', superseded: 'Substituído' };
-  const modalityLabels = { text: 'Texto', image: 'Imagem', audio: 'Áudio', video: 'Vídeo', pdf: 'PDF' };
+  const modalityLabels = { text: 'Texto', image: 'Imagem', audio: 'Áudio', video: 'Vídeo', pdf: 'PDF', document:'Documento' };
   const esc=v=>String(v??'N/D').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmt=v=>v==null?'N/D':typeof v==='number'?v.toLocaleString('pt-BR',{maximumFractionDigits:5}):String(v);
   const usd=v=>v==null?'N/D':'US$ '+fmt(v);
@@ -69,16 +69,18 @@
   function catalogRows(models){return models.map(m=>[link(modelLink(m.id,m.name)),m.provider,statusLabels[m.status]??m.status,m.released,m.contextTokens,m.modalities?.join(', '),score(m,'medium'),score(m,'high'),score(m,'reported'),offerFor(m.id)?(offerFor(m.id).availability==='conflicting'?'Divergente':'Listado'):'—']);}
   function catalogTable(models){return table(['Modelo','Provedor','Status','Lançamento','Contexto aprox.','Entrada','AA M','AA H','AA sem equivalência','Go'],catalogRows(models));}
   const lifecycleTable=()=>table(['Plataforma','Modelo','Data','Evento','Substituto','Fonte'],lifecycle.map(([platform,model,date,event,successor,source])=>[platform,model,date,event,successor,link(src(source))]));
-  const consoleTable=(list=consoleOffers)=>table(['Modelo','API ID','Endpoint','Entrada / cache / saída / gravação (USD/M)','Condição','Fonte'],list.map(o=>[byId.has(o.modelId)?link(modelLink(o.modelId,o.name)):o.name,o.apiId,o.endpoint,[o.price?.input,o.price?.cacheRead,o.price?.output,o.price?.cacheWrite].map(fmt).join(' / '),o.notes,link(src(o.price?.source))]));
+  const consoleTable=(list=consoleOffers)=>table(['Modelo','API ID','Endpoint','Entrada / cache / saída / gravação (USD/M)','Contexto longo (USD/M)','Condição','Fonte'],list.map(o=>[byId.has(o.modelId)||historical.some(m=>m.id===o.modelId)?link(modelLink(o.modelId,o.name)):o.name,o.apiId,o.endpoint,[o.price?.input,o.price?.cacheRead,o.price?.output,o.price?.cacheWrite].map(fmt).join(' / '),o.price?.longContext?'Acima de '+fmt(o.price.longContext.threshold)+' tokens: '+[o.price.longContext.input,o.price.longContext.cacheRead,o.price.longContext.output,o.price.longContext.cacheWrite].map(fmt).join(' / '):null,o.notes,link(src(o.price?.source))]));
+  const billingTable=()=>table(['Plano','Meses','Total USD','USD/mês'],d.go.plans.flatMap(p=>(p.billingTerms??[]).map(t=>[p.name,t.months,usd(t.totalUsd),usd(t.monthlyUsd)])))+'<p>'+esc(d.go.billingNote)+' '+src(d.go.billingSource)+'</p>';
   const sourcesTable=()=>table(['Fonte','Tipo','Data da coleta'],Object.entries(d.sources).map(([id,s])=>[link(src(id)),s.kind,s.date]));
   function catalogCard(m) {
     const isCurrent = byId.has(m.id);
-    const price = isCurrent ? m.pricing?.input : m.pricing?.standard?.input;
+    const price = isCurrent ? (m.pricing?.status==='provisional'?null:m.pricing?.next?.effectiveFrom<=d.date?m.pricing.next.input:m.pricing?.input) : m.pricing?.standard?.input;
     const scores = ['medium', 'high'].map(effort => score(m, effort));
+    const otherEffort = ['reported','max','xhigh','low','none'].find(e=>Number.isFinite(score(m,e)));
     const measurements = scores.some(Number.isFinite)
       ? [['AA Medium', scores[0]], ['AA High', scores[1]]]
-      : Number.isFinite(score(m, 'reported'))
-        ? [['AA sem equivalência', score(m, 'reported')], ['Contexto', m.contextTokens]]
+      : otherEffort
+        ? [['AA '+(otherEffort==='reported'?'sem equivalência':otherEffort), score(m, otherEffort)], ['Contexto', m.contextTokens]]
         : [['Contexto', m.contextTokens ?? m.contextWindow], ['Entrada', formatModalities(modelInputs(m))]];
     const meta = [providerName(m), modelStatus(m), isCurrent ? null : 'Histórico'].filter(Boolean).join(' · ');
     return '<article class="workbench-card"><div><h3>' + modelLink(m.id, m.name) +
@@ -232,7 +234,7 @@
     const el=document.getElementById('goCurrentContainer');if(!el)return;
     const paid=offers.filter(o=>o.access!=='temporary-free'&&o.availability!=='conflicting');
     el.innerHTML='<p>OpenCode Go · snapshot '+esc(d.date)+' · '+d.go.offers.length+' ofertas do catálogo e '+d.go.utility.length+' utilitários. Disponibilidade por conta, região e capacidade pode variar. '+src('goDec')+' · '+src('goDocsDec')+'</p>'+
-      section('Planos atuais',table(['Plano','Mensal por membro','Mínimo de membros'],d.go.plans.map(p=>[p.name,usd(p.monthlyUsd),p.minMembers]))+'<p>Go Teams: franquia por membro. Preços promocionais e ofertas Free não constituem garantia futura.</p>')+
+      section('Planos atuais',table(['Plano','Mensal por membro','Mínimo de membros'],d.go.plans.map(p=>[p.name,usd(p.monthlyUsd),p.minMembers]))+billingTable()+'<p>Go Teams: franquia por membro. Preços promocionais e ofertas Free não constituem garantia futura.</p>')+
       section('Ofertas e limites','<div class="nov-controls"><label>Plano <select data-plan>'+d.go.plans.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('')+'</select></label><label>Período <select data-window><option value="fiveHours">5 horas</option><option value="weekly">Semana</option><option value="monthly" selected>Mês</option></select></label><label>Buscar <input data-query type="search"></label><label>Tipo <select data-kind><option value="">Todos</option><option value="subscription">Assinatura</option><option value="contributor">Contributor</option><option value="temporary-free">Free temporário</option><option value="embedding">Embedding</option><option value="decision">Decision</option></select></label></div><p>Limite de cinco horas = 20% da franquia mensal; semanal = 50%. Todas as janelas se aplicam em conjunto. * Tarifas de tokens de fonte secundária (provisórias), não preços de API direta.</p><div data-offers></div>')+
       section('Simulador de uso proporcional','<p>Informe o valor em USD efetivamente consumido por cada modelo na janela escolhida, não o valor da mensalidade. A soma das frações é comparada a 100%; os limites não são independentes.</p><div class="nov-controls">'+[0,1,2].map((n)=>'<label>Modelo '+(n+1)+' <select data-mix-model>'+paid.map(o=>'<option value="'+esc(o.id)+'">'+esc(o.name)+'</option>').join('')+'</select></label><label>Consumo USD '+(n+1)+' <input data-mix-spend type="number" min="0" step="0.01" value="0"></label>').join('')+'</div><p data-mix-result aria-live="polite"></p>')+
       section('OpenCode Console / Zen (PAYG, não incluído em Go)',consoleTable())+
@@ -253,6 +255,7 @@
     const m = byId.get(id);
     if (!m) return '<p>Modelo não encontrado.</p>';
     const p = m.pricing;
+    const activePrice = p?.next?.effectiveFrom<=d.date ? {...p,...p.next} : p;
     const matchingOffers = d.go.offers.filter(offer => offer.modelId === id);
     const effortNames = {
       none: 'Sem raciocínio', low: 'Low', medium: 'Medium', high: 'High',
@@ -274,8 +277,8 @@
       ['USD/tarefa High', m.efforts?.high?.costUsd == null ? null : usd(m.efforts.high.costUsd)]
     ];
     const summary = measuredSummary.some(([, value]) => value != null) ? measuredSummary : [
-      ['AA sem equivalência', score(m, 'reported')], ['Contexto', m.contextTokens],
-      ['Entrada / 1M tokens', p?.input == null ? null : usd(p.input)],
+      ['AA '+(['reported','max','xhigh','low','none'].find(e=>Number.isFinite(score(m,e)))??'sem equivalência'), ['reported','max','xhigh','low','none'].map(e=>score(m,e)).find(Number.isFinite)], ['Contexto', m.contextTokens],
+      ['Entrada / 1M tokens', activePrice?.input == null || p?.status==='provisional' ? null : usd(activePrice.input)],
       ['Modalidades de entrada', formatModalities(modelInputs(m))]
     ];
     const priceLabels = {
@@ -286,7 +289,7 @@
     const priceBody = p ? table(['Tarifa da API', 'USD por milhão de tokens'],
       Object.entries(priceLabels).map(([key, label]) => [label, p[key] == null ? null : usd(p[key])])
         .filter(([label, value], i) => i < 3 || value != null)) +
-      (p.surface ? '<p>Acesso: ' + esc(p.surface) + '.</p>' : '') +
+      (p.status==='provisional'?'<p>Tarifa provisória, fora da projeção econômica.</p>':'')+(p.next?.effectiveFrom<=d.date?'<p>Tarifa inicial histórica; a tarifa seguinte já está vigente na data do catálogo.</p>':'')+(p.surface ? '<p>Acesso: ' + esc(p.surface) + '.</p>' : '') +
       (p.validThrough ? '<p>Tarifa válida até ' + esc(p.validThrough) + '.</p>' : '') +
       '<p>' + src(p.source ?? 'prior:' + m.source) + '</p>' :
       '<p>Tarifa de API direta indisponível nesta coleta.</p>';
@@ -315,7 +318,7 @@
           ['Proveniência', link(src('prior:' + m.api.source, 'Documentação do provedor'))]
         ] : []),
         ['Pesos abertos',m.openWeights == null ? null : m.openWeights ? 'Sim' : 'Não'],
-        ['Disponibilidade dos pesos',m.weightAvailability], ['Licença',m.license], ['ID de API / repositório',m.apiId], ['Runtimes locais',m.localRuntimes?.join(', ')],
+        ['Disponibilidade dos pesos',m.weightAvailability], ['Licença',m.license], ['ID de API / repositório',m.apiId], ['Runtimes locais',m.localRuntimes?.join(', ')], ['Corte de conhecimento',m.knowledgeCutoff], ['Esforço padrão',m.defaultEffort], ['Retirada não antes de',m.earliestRetirement], ['Contexto unificado',m.contextUnified?'Sim':null], ['Long decode (dentro do contexto total)',m.longDecodeTokens], ['Modalidades de saída',formatModalities(m.outputModalities)],
         ['Ciclo de vida',m.lifecycle ? m.lifecycle.action+' em '+m.lifecycle.effectiveDate+' → '+m.lifecycle.replacement : null],
         ['Arquitetura / parâmetros',m.parameters ? JSON.stringify(m.parameters) : m.architecture],
         ['Predecessor',m.predecessor ? link(modelLink(m.predecessor)) : null],
@@ -349,10 +352,10 @@
     const el=document.querySelector('[data-release-preview="'+route+'"]');if(!el||el.dataset.rendered==='true')return;
     let body='';
     if(route==='models'||route==='dashboard'){body='<p>'+currentModels.length+' registros atuais, incluindo previews e dados provisórios. <a href="#releases">Explorar catálogo pesquisável e dossiês ↗</a></p>'+catalogTable(route==='dashboard'?currentModels.filter(m=>score(m,'high')!=null).sort((a,b)=>score(b,'high')-score(a,'high')).slice(0,5):currentModels);}
-    else if(['platforms','plans'].includes(route)){body='<p>Planos Go / Plus / Teams e ofertas em '+esc(d.date)+'. <a href="#go-current">Catálogo atual e simulador de franquias ↗</a>. Tabelas antigas abaixo são históricas.</p>'+table(['Plano','USD/mês por membro','Mín. membros'],d.go.plans.map(p=>[p.name,p.monthlyUsd,p.minMembers]))+offersTable(d.go.offers,'go','monthly')+consoleTable()+lifecycleTable();}
+    else if(['platforms','plans'].includes(route)){body='<p>Planos Go / Plus / Teams e ofertas em '+esc(d.date)+'. <a href="#go-current">Catálogo atual e simulador de franquias ↗</a>. Tabelas antigas abaixo são históricas.</p>'+table(['Plano','USD/mês por membro','Mín. membros'],d.go.plans.map(p=>[p.name,p.monthlyUsd,p.minMembers]))+billingTable()+offersTable(d.go.offers,'go','monthly')+consoleTable()+lifecycleTable();}
     else if(route==='history'){body=lifecycleTable()+table(['Lançamento','Modelo','Predecessor','Status'],d.records.filter(m=>m.released).sort((a,b)=>b.released.localeCompare(a.released)).map(m=>[m.released,link(modelLink(m.id,m.name)),m.predecessor?link(modelLink(m.predecessor)):null,statusLabels[m.status]]));}
     else if(route==='sources')body=sourcesTable();
-    else if(route==='data-health'){body=table(['Verificação','Quantidade'],[['Registros atuais',currentModels.length],['Sem tarifa direta',currentModels.filter(m=>!m.pricing).length],['Sem medição AA',currentModels.filter(m=>!Object.values(m.efforts||{}).some(e=>e?.intelligence!=null)).length],['Ofertas Go sem ID confirmado',d.go.offers.filter(o=>!o.apiId).length],['Registros provisórios',currentModels.filter(m=>m.status==='provisional').length],['Ofertas divergentes',d.go.offers.filter(o=>o.availability==='conflicting').length]])+'<p><a href="#releases">Fontes, watchlist e metodologia ↗</a></p>';}
+    else if(route==='data-health'){body=table(['Verificação','Quantidade'],[['Registros atuais',currentModels.length],['Sem tarifa direta confirmada',currentModels.filter(m=>!m.pricing||m.pricing.status==='provisional').length],['Sem limite de saída',currentModels.filter(m=>!m.maxOutputTokens).length],['Sem parâmetros',currentModels.filter(m=>!m.parameters).length],['Sem licença',currentModels.filter(m=>!m.license).length],['Sem medição AA',currentModels.filter(m=>!Object.values(m.efforts||{}).some(e=>e?.intelligence!=null)).length],['Ofertas Go sem ID confirmado',d.go.offers.filter(o=>!o.apiId).length],['Registros provisórios',currentModels.filter(m=>m.status==='provisional').length],['Ofertas divergentes',d.go.offers.filter(o=>o.availability==='conflicting').length]])+'<p><a href="#releases">Fontes, watchlist e metodologia ↗</a></p>';}
     else body='<p><a href="#releases">Catálogo atualizado de lançamentos ↗</a> · <a href="#november-2026">Comparativo AA v5.0.2 ↗</a> · <a href="#go-current">Ofertas Go atuais ↗</a>. Avaliações antigas continuam versionadas.</p>';
     el.innerHTML=section('Atualização de '+d.date,body);el.dataset.rendered='true';
   }
