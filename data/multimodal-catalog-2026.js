@@ -316,6 +316,11 @@ const MULTIMODAL_CATALOG_2026 = {
       "url": "https://developers.openai.com/api/docs/models/gpt-realtime-2.1",
       "kind": "official",
       "date": "2026-12-11"
+    },
+    "qwenAudioLang": {
+      "url": "https://www.alibabacloud.com/help/en/model-studio/tts-model/",
+      "kind": "official",
+      "date": "2026-12-11"
     }
   },
   "models": [
@@ -2522,8 +2527,25 @@ const MULTIMODAL_CATALOG_2026 = {
       "status": "released",
       "openWeights": null,
       "license": null,
-      "languages": [],
-      "languageCount": null,
+      "languages": [
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "ru",
+        "fr",
+        "de",
+        "pt",
+        "th",
+        "id",
+        "vi",
+        "es",
+        "it",
+        "ms",
+        "fil",
+        "ar"
+      ],
+      "languageCount": 16,
       "resolutions": [],
       "formats": [],
       "capabilities": [
@@ -2540,9 +2562,12 @@ const MULTIMODAL_CATALOG_2026 = {
       ],
       "profiles": [],
       "sourceIds": [
-        "aaTTS"
+        "aaTTS",
+        "qwenAudioLang"
       ],
-      "released": "2026-09"
+      "released": "2026-09",
+      "languagesPartial": true,
+      "notes": "Idiomas documentados para voz clonada; vozes individuais têm conjuntos próprios. Dialetos chineses disponíveis; confirme voice_id."
     },
     {
       "id": "eleven-v4-turbo",
@@ -5023,14 +5048,16 @@ const MULTIMODAL_CATALOG_2026 = {
       "languages": [],
       "languageCount": null,
       "resolutions": [
-        "2K",
-        "4K",
-        "8K textura (modelo compatível)"
+        "2K textura",
+        "4K textura",
+        "8K textura"
       ],
       "formats": [],
       "capabilities": [
         "image-to-3d",
-        "mesh"
+        "mesh",
+        "text-to-3d",
+        "textura"
       ],
       "prices": [
         {
@@ -5038,6 +5065,48 @@ const MULTIMODAL_CATALOG_2026 = {
           "unit": "créditos web/modelo",
           "source": "meshyWeb",
           "variant": "Geometria",
+          "surface": "Web"
+        },
+        {
+          "amount": 20,
+          "unit": "créditos API/requisição",
+          "source": "meshyApi",
+          "variant": "Só malha",
+          "surface": "API"
+        },
+        {
+          "amount": 30,
+          "unit": "créditos API/requisição",
+          "source": "meshyApi",
+          "variant": "Malha + textura 2K",
+          "surface": "API"
+        },
+        {
+          "amount": 30,
+          "unit": "créditos API/requisição",
+          "source": "meshyApi",
+          "variant": "Malha + textura 4K",
+          "surface": "API"
+        },
+        {
+          "amount": 35,
+          "unit": "créditos API/requisição",
+          "source": "meshyApi",
+          "variant": "Malha + textura 8K",
+          "surface": "API"
+        },
+        {
+          "amount": 5,
+          "unit": "créditos API/requisição",
+          "source": "meshyApi",
+          "variant": "Adicional Ultra geometria",
+          "surface": "API"
+        },
+        {
+          "amount": 10,
+          "unit": "créditos API/requisição",
+          "source": "meshyApi",
+          "variant": "Adicional low-poly",
           "surface": "API"
         }
       ],
@@ -5046,7 +5115,7 @@ const MULTIMODAL_CATALOG_2026 = {
         "meshyWeb",
         "meshyApi"
       ],
-      "notes": "Web e API têm saldos distintos. Textura adicional 10 créditos; 8K 15 quando suportado. Ultra 2K/4K: 25 créditos no web para 7.5/7.1."
+      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados."
     },
     {
       "id": "meshy-7-1",
@@ -5059,14 +5128,16 @@ const MULTIMODAL_CATALOG_2026 = {
       "languages": [],
       "languageCount": null,
       "resolutions": [
-        "2K",
-        "4K",
-        "8K textura (modelo compatível)"
+        "2K textura",
+        "4K textura",
+        "8K textura"
       ],
       "formats": [],
       "capabilities": [
         "image-to-3d",
-        "mesh"
+        "mesh",
+        "text-to-3d",
+        "textura"
       ],
       "prices": [
         {
@@ -5074,6 +5145,41 @@ const MULTIMODAL_CATALOG_2026 = {
           "unit": "créditos web/modelo",
           "source": "meshyWeb",
           "variant": "Geometria",
+          "surface": "Web"
+        },
+        {
+          "amount": 20,
+          "unit": "créditos API/requisição",
+          "source": "meshyApi",
+          "variant": "Só malha",
+          "surface": "API"
+        },
+        {
+          "amount": 30,
+          "unit": "créditos API/requisição",
+          "source": "meshyApi",
+          "variant": "Malha + textura 2K",
+          "surface": "API"
+        },
+        {
+          "amount": 30,
+          "unit": "créditos API/requisição",
+          "source": "meshyApi",
+          "variant": "Malha + textura 4K",
+          "surface": "API"
+        },
+        {
+          "amount": 35,
+          "unit": "créditos API/requisição",
+          "source": "meshyApi",
+          "variant": "Malha + textura 8K",
+          "surface": "API"
+        },
+        {
+          "amount": 5,
+          "unit": "créditos API/requisição",
+          "source": "meshyApi",
+          "variant": "Adicional Ultra geometria",
           "surface": "API"
         }
       ],
@@ -5082,7 +5188,7 @@ const MULTIMODAL_CATALOG_2026 = {
         "meshyWeb",
         "meshyApi"
       ],
-      "notes": "Web e API têm saldos distintos. Textura adicional 10 créditos; 8K 15 quando suportado. Ultra 2K/4K: 25 créditos no web para 7.5/7.1."
+      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados."
     },
     {
       "id": "meshy-6",
@@ -5094,11 +5200,17 @@ const MULTIMODAL_CATALOG_2026 = {
       "license": null,
       "languages": [],
       "languageCount": null,
-      "resolutions": [],
+      "resolutions": [
+        "2K textura",
+        "4K textura",
+        "8K textura"
+      ],
       "formats": [],
       "capabilities": [
         "image-to-3d",
-        "mesh"
+        "mesh",
+        "text-to-3d",
+        "textura"
       ],
       "prices": [
         {
@@ -5106,6 +5218,34 @@ const MULTIMODAL_CATALOG_2026 = {
           "unit": "créditos web/modelo",
           "source": "meshyWeb",
           "variant": "Geometria",
+          "surface": "Web"
+        },
+        {
+          "amount": 20,
+          "unit": "créditos API/requisição",
+          "source": "meshyApi",
+          "variant": "Só malha",
+          "surface": "API"
+        },
+        {
+          "amount": 30,
+          "unit": "créditos API/requisição",
+          "source": "meshyApi",
+          "variant": "Malha + textura 2K",
+          "surface": "API"
+        },
+        {
+          "amount": 30,
+          "unit": "créditos API/requisição",
+          "source": "meshyApi",
+          "variant": "Malha + textura 4K",
+          "surface": "API"
+        },
+        {
+          "amount": 35,
+          "unit": "créditos API/requisição",
+          "source": "meshyApi",
+          "variant": "Malha + textura 8K",
           "surface": "API"
         }
       ],
@@ -5114,7 +5254,7 @@ const MULTIMODAL_CATALOG_2026 = {
         "meshyWeb",
         "meshyApi"
       ],
-      "notes": "Web e API têm saldos distintos. Textura adicional 10 créditos; 8K 15 quando suportado. Ultra 2K/4K: 25 créditos no web para 7.5/7.1."
+      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados."
     },
     {
       "id": "meshy-6-lite",
@@ -5126,11 +5266,17 @@ const MULTIMODAL_CATALOG_2026 = {
       "license": null,
       "languages": [],
       "languageCount": null,
-      "resolutions": [],
+      "resolutions": [
+        "2K textura",
+        "4K textura",
+        "8K textura"
+      ],
       "formats": [],
       "capabilities": [
         "image-to-3d",
-        "mesh"
+        "mesh",
+        "text-to-3d",
+        "textura"
       ],
       "prices": [
         {
@@ -5138,6 +5284,34 @@ const MULTIMODAL_CATALOG_2026 = {
           "unit": "créditos web/modelo",
           "source": "meshyWeb",
           "variant": "Geometria",
+          "surface": "Web"
+        },
+        {
+          "amount": 5,
+          "unit": "créditos API/requisição",
+          "source": "meshyApi",
+          "variant": "Só malha",
+          "surface": "API"
+        },
+        {
+          "amount": 15,
+          "unit": "créditos API/requisição",
+          "source": "meshyApi",
+          "variant": "Malha + textura 2K",
+          "surface": "API"
+        },
+        {
+          "amount": 15,
+          "unit": "créditos API/requisição",
+          "source": "meshyApi",
+          "variant": "Malha + textura 4K",
+          "surface": "API"
+        },
+        {
+          "amount": 20,
+          "unit": "créditos API/requisição",
+          "source": "meshyApi",
+          "variant": "Malha + textura 8K",
           "surface": "API"
         }
       ],
@@ -5146,7 +5320,7 @@ const MULTIMODAL_CATALOG_2026 = {
         "meshyWeb",
         "meshyApi"
       ],
-      "notes": "Web e API têm saldos distintos. Textura adicional 10 créditos; 8K 15 quando suportado. Ultra 2K/4K: 25 créditos no web para 7.5/7.1."
+      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados."
     },
     {
       "id": "meshy-t2",
@@ -5158,11 +5332,18 @@ const MULTIMODAL_CATALOG_2026 = {
       "license": null,
       "languages": [],
       "languageCount": null,
-      "resolutions": [],
+      "resolutions": [
+        "2K textura",
+        "4K textura",
+        "8K textura"
+      ],
       "formats": [],
       "capabilities": [
         "smart topology",
-        "mesh"
+        "mesh",
+        "text-to-3d",
+        "image-to-3d",
+        "textura"
       ],
       "prices": [
         {
@@ -5170,6 +5351,34 @@ const MULTIMODAL_CATALOG_2026 = {
           "unit": "créditos web/modelo",
           "source": "meshyWeb",
           "variant": "Smart topology",
+          "surface": "Web"
+        },
+        {
+          "amount": 5,
+          "unit": "créditos API/requisição",
+          "source": "meshyApi",
+          "variant": "Só malha",
+          "surface": "API"
+        },
+        {
+          "amount": 15,
+          "unit": "créditos API/requisição",
+          "source": "meshyApi",
+          "variant": "Malha + textura 2K",
+          "surface": "API"
+        },
+        {
+          "amount": 15,
+          "unit": "créditos API/requisição",
+          "source": "meshyApi",
+          "variant": "Malha + textura 4K",
+          "surface": "API"
+        },
+        {
+          "amount": 20,
+          "unit": "créditos API/requisição",
+          "source": "meshyApi",
+          "variant": "Malha + textura 8K",
           "surface": "API"
         }
       ],
@@ -5178,7 +5387,7 @@ const MULTIMODAL_CATALOG_2026 = {
         "meshyWeb",
         "meshyApi"
       ],
-      "notes": "Web e API têm saldos distintos. Textura adicional 10 créditos; 8K 15 quando suportado. Ultra 2K/4K: 25 créditos no web para 7.5/7.1."
+      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados."
     },
     {
       "id": "meshy-t2-5",
@@ -5190,11 +5399,18 @@ const MULTIMODAL_CATALOG_2026 = {
       "license": null,
       "languages": [],
       "languageCount": null,
-      "resolutions": [],
+      "resolutions": [
+        "2K textura",
+        "4K textura",
+        "8K textura"
+      ],
       "formats": [],
       "capabilities": [
         "smart topology",
-        "mesh"
+        "mesh",
+        "text-to-3d",
+        "image-to-3d",
+        "textura"
       ],
       "prices": [
         {
@@ -5202,6 +5418,34 @@ const MULTIMODAL_CATALOG_2026 = {
           "unit": "créditos web/modelo",
           "source": "meshyWeb",
           "variant": "Smart topology",
+          "surface": "Web"
+        },
+        {
+          "amount": 5,
+          "unit": "créditos API/requisição",
+          "source": "meshyApi",
+          "variant": "Só malha",
+          "surface": "API"
+        },
+        {
+          "amount": 15,
+          "unit": "créditos API/requisição",
+          "source": "meshyApi",
+          "variant": "Malha + textura 2K",
+          "surface": "API"
+        },
+        {
+          "amount": 15,
+          "unit": "créditos API/requisição",
+          "source": "meshyApi",
+          "variant": "Malha + textura 4K",
+          "surface": "API"
+        },
+        {
+          "amount": 20,
+          "unit": "créditos API/requisição",
+          "source": "meshyApi",
+          "variant": "Malha + textura 8K",
           "surface": "API"
         }
       ],
@@ -5210,7 +5454,7 @@ const MULTIMODAL_CATALOG_2026 = {
         "meshyWeb",
         "meshyApi"
       ],
-      "notes": "Web e API têm saldos distintos. Textura adicional 10 créditos; 8K 15 quando suportado. Ultra 2K/4K: 25 créditos no web para 7.5/7.1."
+      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados."
     },
     {
       "id": "tripo-h3-1",
@@ -5846,6 +6090,158 @@ const MULTIMODAL_CATALOG_2026 = {
       ],
       "apiId": "gpt-realtime-2.1-mini",
       "notes": "Interação de voz em tempo real, não TTS isolado; idiomas e latência por modalidade pendentes."
+    },
+    {
+      "id": "qwen-audio-3-1-tts-flash",
+      "name": "Qwen Audio 3.1 TTS Flash",
+      "provider": "Alibaba",
+      "category": "speech",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "ru",
+        "fr",
+        "de",
+        "pt",
+        "th",
+        "id",
+        "vi",
+        "es",
+        "it",
+        "ms",
+        "fil",
+        "ar",
+        "bg",
+        "nl",
+        "hu",
+        "ro",
+        "da",
+        "hr",
+        "el",
+        "cs",
+        "no",
+        "sv",
+        "hi",
+        "sk",
+        "fi",
+        "ur",
+        "sr",
+        "es-MX",
+        "lt",
+        "lv",
+        "tr",
+        "fa",
+        "he",
+        "mn",
+        "sl",
+        "az",
+        "pl",
+        "ca",
+        "km",
+        "pt-BR",
+        "lo",
+        "ka",
+        "af",
+        "ne",
+        "be",
+        "ml",
+        "lb",
+        "sq",
+        "ta",
+        "si",
+        "te",
+        "et",
+        "ceb",
+        "bs",
+        "my",
+        "hy",
+        "la",
+        "is",
+        "mt",
+        "sw",
+        "kk",
+        "crs",
+        "uk"
+      ],
+      "languageCount": 67,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "text-to-speech",
+        "clonagem de voz"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "qwenAudioLang"
+      ],
+      "released": "2026-09",
+      "languagesPartial": true,
+      "notes": "Lista de idiomas/dialetos para clonagem; voz selecionada pode ter restrições."
+    },
+    {
+      "id": "meshy-t3-preview",
+      "name": "Meshy T3 Preview",
+      "provider": "Meshy",
+      "category": "3d",
+      "status": "preview",
+      "openWeights": false,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [
+        "2K textura",
+        "4K textura",
+        "8K textura"
+      ],
+      "formats": [],
+      "capabilities": [
+        "smart topology",
+        "mesh",
+        "text-to-3d",
+        "image-to-3d",
+        "textura"
+      ],
+      "prices": [
+        {
+          "amount": 10,
+          "unit": "créditos API/requisição",
+          "source": "meshyApi",
+          "variant": "Só malha",
+          "surface": "API"
+        },
+        {
+          "amount": 20,
+          "unit": "créditos API/requisição",
+          "source": "meshyApi",
+          "variant": "Malha + textura 2K",
+          "surface": "API"
+        },
+        {
+          "amount": 20,
+          "unit": "créditos API/requisição",
+          "source": "meshyApi",
+          "variant": "Malha + textura 4K",
+          "surface": "API"
+        },
+        {
+          "amount": 25,
+          "unit": "créditos API/requisição",
+          "source": "meshyApi",
+          "variant": "Malha + textura 8K",
+          "surface": "API"
+        }
+      ],
+      "profiles": [],
+      "sourceIds": [
+        "meshyApi"
+      ],
+      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados."
     }
   ],
   "cohorts": [
@@ -6103,7 +6499,8 @@ const MULTIMODAL_CATALOG_2026 = {
           "priceUsd": 19.97,
           "config": null
         }
-      ]
+      ],
+      "priceUnit": "USD/1000 imagens"
     },
     {
       "id": "aa-video-t2v-2-1",
@@ -6184,7 +6581,8 @@ const MULTIMODAL_CATALOG_2026 = {
           "priceUsd": 2.4,
           "config": null
         }
-      ]
+      ],
+      "priceUnit": "USD/min vídeo"
     },
     {
       "id": "aa-video-i2v-2-1",
@@ -6216,7 +6614,8 @@ const MULTIMODAL_CATALOG_2026 = {
           "priceUsd": null,
           "config": null
         }
-      ]
+      ],
+      "priceUnit": "USD/min vídeo"
     },
     {
       "id": "aa-tts-provider",
@@ -6381,7 +6780,8 @@ const MULTIMODAL_CATALOG_2026 = {
           "priceUsd": 100,
           "config": null
         }
-      ]
+      ],
+      "priceUnit": "USD/1M caracteres"
     },
     {
       "id": "aa-music-vocal-1-1",
@@ -6469,7 +6869,8 @@ const MULTIMODAL_CATALOG_2026 = {
           "priceUsd": null,
           "config": null
         }
-      ]
+      ],
+      "priceUnit": null
     },
     {
       "id": "aa-music-instrumental-1-1",
@@ -6613,7 +7014,8 @@ const MULTIMODAL_CATALOG_2026 = {
           "priceUsd": null,
           "config": null
         }
-      ]
+      ],
+      "priceUnit": null
     },
     {
       "id": "aa-asr-wer",
@@ -6680,7 +7082,8 @@ const MULTIMODAL_CATALOG_2026 = {
           "priceUsd": null,
           "config": "Endpoint observado; não execução local"
         }
-      ]
+      ],
+      "priceUnit": null
     },
     {
       "id": "aa-diarization-wder",
@@ -6719,7 +7122,8 @@ const MULTIMODAL_CATALOG_2026 = {
           "priceUsd": null,
           "config": "Conversas em inglês; snapshot 10/12"
         }
-      ]
+      ],
+      "priceUnit": null
     }
   ],
   "plans": [
