@@ -219,11 +219,13 @@
 
   function apiTariffs(modelId, asOf = date) {
     const model = models.get(modelId);
-    const published = model?.pricing;
+    const overlay = release.legacyTariffUpdates?.[modelId];
+    const refreshed = overlay && asOf >= overlay.effectiveFrom;
+    const published = refreshed ? overlay : model?.pricing;
     if (!published || !/^\d{4}-\d{2}-\d{2}$/.test(asOf)) return [];
     const day = new Date(asOf + 'T00:00:00Z');
     if (!finite(day.getTime()) || day.toISOString().slice(0, 10) !== asOf) return [];
-    const historical = !currentIds.has(modelId);
+    const historical = !currentIds.has(modelId) && !refreshed;
     const standard = published.standard ?? published;
     const observed = historical ? historyDate : sourceFor(standard.source ?? model.api?.source ?? model.source)?.date ?? release.previousDate ?? date;
     if (standard.status === 'provisional') return [];
@@ -403,8 +405,17 @@
   for (const item of release.console?.offers ?? []) {
     if (item.status === 'listed') addAccess(item.modelId, 'zen', { source: release.sources.consoleDec.url, date: release.console.date, status: 'listed', notes: item.notes, offer: item });
   }
-  const plans = shared.SUBSCRIPTION_PLANS_DATA.filter(plan => plan.current !== false)
-    .filter(plan => plan.modelAccess?.some(item => item.available === true && models.has(item.modelId)));
+  const currentGoPlans = release.go.plans.map(p=>({
+    id: p.id==='go'?'opencode-go-standard':'opencode-go-'+p.id,
+    planName:'OpenCode '+p.name, provider:'opencode', verifiedAt:date,
+    pricing:{monthlyPriceUsd:p.monthlyUsd,minSeats:p.minMembers},
+    modelAccess:release.go.offers.filter(o=>o.availability==='listed'&&o.access!=='temporary-free'&&finite(o.allowance?.[p.id])).map(o=>({
+      modelId:o.modelId,modelName:o.name,surface:'opencode-ide',available:true,included:true,billingMode:'included',
+      efforts:[],notes:o.notes,offer:o
+    }))
+  }));
+  const plans = [...shared.SUBSCRIPTION_PLANS_DATA.filter(plan => plan.current !== false&&!plan.id.startsWith('opencode-go-'))
+    .filter(plan => plan.modelAccess?.some(item => item.available === true && models.has(item.modelId))),...currentGoPlans];
   function platformForSurface(plan, surface) {
     if (surface === 'opencode-ide' && plan.id.startsWith('opencode-go-')) return 'go';
     return ({
@@ -415,7 +426,7 @@
     })[surface];
   }
   const planOffer = (plan, item) => ({
-    source: '#plan/' + plan.id, date: plan.verifiedAt, status: item.billingMode,
+    source: plan.id.startsWith('opencode-go-')?'#go-current':'#plan/' + plan.id, date: plan.verifiedAt, status: item.billingMode,
     notes: item.notes, surface: item.surface
   });
   const planAccess = (plan, modelId, platform, effort) => plan.modelAccess.find(item =>
@@ -465,7 +476,7 @@
         return match ? Number(match[1].replace(',', '.')) * (match[2].toUpperCase() === 'T' ? 1000 : 1) : null;
       };
       if (finite(filter.minParams) || finite(filter.maxParams)) {
-        const total = model.parameters?.totalB ?? parseBillions(model.paramsTotal);
+        const total = model.parameters?.totalB ?? model.parameters?.totalBillions ?? parseBillions(model.paramsTotal);
         if (!finite(total) || finite(filter.minParams) && total < filter.minParams || finite(filter.maxParams) && total > filter.maxParams) return false;
       }
       if (finite(filter.ram)) {
