@@ -79,7 +79,7 @@
         (benchmark.id.startsWith('practical-') ? '2026-11-29.1' : 'snapshot ' + date),
       detailRoute: '#task-comparisons',
       ratios: ['anthropic-agentic', 'vials'].includes(benchmark.id),
-      rows: benchmark.rows.map(row => ({ ...row, evidenceDate: benchmark.source.date }))
+      rows: benchmark.rows.map(row => ({ ...row, evidenceDate: row.evidenceDate ?? benchmark.source.date }))
     });
   }
   const decisionScopes = {
@@ -114,7 +114,7 @@
     rows: catalog.currentModels.flatMap(model => Object.entries(model.efforts ?? {}).flatMap(([effort, run]) =>
       run && (run.benchmarkVersion ?? release.benchmarkVersion) === release.benchmarkVersion && finite(run.intelligence) ?
         [{ modelId: model.id, effort, score: run.intelligence, time: run.minutes, costUsd: run.costUsd,
-          sourceUrl: sourceFor(run.source ?? model.source)?.url ?? aaMethod, evidenceDate: sourceFor(run.source ?? model.source)?.date ?? release.previousDate ?? date }] : []))
+          sourceUrl: sourceFor(run.source ?? model.source)?.url ?? aaMethod, evidenceDate: run.observedAt ?? sourceFor(run.source ?? model.source)?.date ?? release.previousDate ?? date }] : []))
   });
   const aaHistory = shared.ARTIFICIAL_ANALYSIS_DATA;
   const historicRows = aaHistory.rankings.map(row => ({
@@ -219,11 +219,13 @@
 
   function apiTariffs(modelId, asOf = date) {
     const model = models.get(modelId);
-    const published = model?.pricing;
+    const overlay = release.legacyTariffUpdates?.[modelId];
+    const refreshed = overlay && asOf >= overlay.effectiveFrom;
+    const published = refreshed ? overlay : model?.pricing;
     if (!published || !/^\d{4}-\d{2}-\d{2}$/.test(asOf)) return [];
     const day = new Date(asOf + 'T00:00:00Z');
     if (!finite(day.getTime()) || day.toISOString().slice(0, 10) !== asOf) return [];
-    const historical = !currentIds.has(modelId);
+    const historical = !currentIds.has(modelId) && !refreshed;
     const standard = published.standard ?? published;
     const observed = historical ? historyDate : sourceFor(standard.source ?? model.api?.source ?? model.source)?.date ?? release.previousDate ?? date;
     if (standard.status === 'provisional') return [];
@@ -380,7 +382,7 @@
   const access = new Map();
   for (const entry of shared.PLATFORM_AVAILABILITY_MATRIX) {
     for (const [platform, availability] of Object.entries(entry.platforms)) {
-      if (!platforms.has(platform) || !availability.available && !availability.supported) continue;
+      if (!platforms.has(platform) || ['go','zen'].includes(platform) || !availability.available && !availability.supported) continue;
       if (!access.has(entry.modelId)) access.set(entry.modelId, new Map());
       access.get(entry.modelId).set(platform, { ...availability, date: historyDate, source: '#platforms' });
     }
@@ -393,7 +395,7 @@
   for (const model of models.values()) {
     const tariff = apiTariffs(model.id)[0];
     if (currentIds.has(model.id) && tariff) addAccess(model.id, 'directApi', { date: tariff.observed, source: tariff.source.url, status: model.status });
-    if (model.openCodeZen?.available) addAccess(model.id, 'zen', { date: historyDate, source: 'https://opencode.ai/docs/console/models/' });
+    // Go and Zen are populated exclusively from the current commercial catalogs below.
     if (hardware.has(model.id)) addAccess(model.id, 'local', { date: hardware.get(model.id).verifiedAt, source: '#calculator' });
   }
   for (const item of release.go.offers) {
@@ -403,8 +405,17 @@
   for (const item of release.console?.offers ?? []) {
     if (item.status === 'listed') addAccess(item.modelId, 'zen', { source: release.sources.consoleDec.url, date: release.console.date, status: 'listed', notes: item.notes, offer: item });
   }
-  const plans = shared.SUBSCRIPTION_PLANS_DATA.filter(plan => plan.current !== false)
-    .filter(plan => plan.modelAccess?.some(item => item.available === true && models.has(item.modelId)));
+  const currentGoPlans = release.go.plans.map(p=>({
+    id: p.id==='go'?'opencode-go-standard':'opencode-go-'+p.id,
+    planName:'OpenCode '+p.name, provider:'opencode', verifiedAt:date,
+    pricing:{monthlyPriceUsd:p.monthlyUsd,minSeats:p.minMembers},
+    modelAccess:release.go.offers.filter(o=>o.availability==='listed'&&o.access!=='temporary-free'&&finite(o.allowance?.[p.id])).map(o=>({
+      modelId:o.modelId,modelName:o.name,surface:'opencode-ide',available:true,included:true,billingMode:'included',
+      efforts:[],notes:o.notes,offer:o
+    }))
+  }));
+  const plans = [...shared.SUBSCRIPTION_PLANS_DATA.filter(plan => plan.current !== false&&!plan.id.startsWith('opencode-go-'))
+    .filter(plan => plan.modelAccess?.some(item => item.available === true && models.has(item.modelId))),...currentGoPlans];
   function platformForSurface(plan, surface) {
     if (surface === 'opencode-ide' && plan.id.startsWith('opencode-go-')) return 'go';
     return ({
@@ -415,7 +426,7 @@
     })[surface];
   }
   const planOffer = (plan, item) => ({
-    source: '#plan/' + plan.id, date: plan.verifiedAt, status: item.billingMode,
+    source: plan.id.startsWith('opencode-go-')?'#go-current':'#plan/' + plan.id, date: plan.verifiedAt, status: item.billingMode,
     notes: item.notes, surface: item.surface
   });
   const planAccess = (plan, modelId, platform, effort) => plan.modelAccess.find(item =>
@@ -427,7 +438,7 @@
   }
   for (const item of domain.NORMALIZED_AVAILABILITY_DATA) {
     const key = ({ 'openai-api': 'directApi', 'opencode-zen': 'zen' })[item.platformId] ?? item.platformId;
-    if (platforms.has(key) && ['active', 'stable', 'preview'].includes(item.status)) {
+    if (platforms.has(key) && !['go','zen'].includes(key) && ['active', 'stable', 'preview'].includes(item.status)) {
       addAccess(item.modelId, key, { ...item, source: sourceFor(item.sourceId)?.url ?? '#platforms', date: item.verifiedAt });
     }
   }
@@ -465,7 +476,7 @@
         return match ? Number(match[1].replace(',', '.')) * (match[2].toUpperCase() === 'T' ? 1000 : 1) : null;
       };
       if (finite(filter.minParams) || finite(filter.maxParams)) {
-        const total = model.parameters?.totalB ?? parseBillions(model.paramsTotal);
+        const total = model.parameters?.totalB ?? model.parameters?.totalBillions ?? parseBillions(model.paramsTotal);
         if (!finite(total) || finite(filter.minParams) && total < filter.minParams || finite(filter.maxParams) && total > filter.maxParams) return false;
       }
       if (finite(filter.ram)) {
