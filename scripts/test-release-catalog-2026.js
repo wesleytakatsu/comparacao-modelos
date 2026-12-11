@@ -87,4 +87,8 @@ assert.equal(d.console.offers.length,76);
 for(const o of d.console.offers){assert.ok(d.sources[o.price.source]);assert.ok(o.endpoint.startsWith('https://opencode.ai/inference/'));if(o.price.longContext)assert.ok(o.price.longContext.threshold>0);}
 assert.equal(d.console.offers.find(o=>o.apiId==='gpt-6.2-sol').price.longContext.output,15);
 assert.ok(v.detailHtml('gemini-4-carbon').includes('Long decode'));
+assert.equal(v.weightEstimate('qwen4-35b-a3b').rows[0].totalGB,28.5);
+assert.equal(v.weightEstimate('qwen4-35b-a3b').rows[0].mainGB,17.5);
+assert.equal(v.weightEstimate('minimax-m4'),null);
+assert.ok(v.detailHtml('qwen4-35b-a3b').includes('não é VRAM mínima'));
 console.log('Catálogo de dezembro: referências, comparador, dossiês, ciclo de vida e franquias OK.');
