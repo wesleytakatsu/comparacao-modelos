@@ -520,7 +520,7 @@
         if (typeof MultimodalCatalogView !== 'undefined') MultimodalCatalogView.renderMedia(new URLSearchParams(queryPart));
         break;
       case 'colab':
-        if (typeof MultimodalCatalogView !== 'undefined') MultimodalCatalogView.renderColab();
+        if (typeof MultimodalCatalogView !== 'undefined') MultimodalCatalogView.renderColab(new URLSearchParams(queryPart));
         break;
       case 'go-current':
         if (typeof ReleaseCatalogView !== 'undefined') ReleaseCatalogView.renderGo();
