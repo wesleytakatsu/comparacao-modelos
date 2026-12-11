@@ -72,3 +72,43 @@ assert.equal(comp.localBrl,5);
 assert.equal(comp.breakEvenApprox,4);
 assert.equal(v.compareExecution({outputs:10,batch:0,minutesPerBatch:6,loadMinutes:30,unitsPerHour:2,usdPerCU:.5,apiUsdPerOutput:.2}),null);
 console.log('Dossiês estruturados, idiomas, triagem, custos e auditoria: OK');
+
+const fs=require('node:fs'), path=require('node:path');
+const tutorials=d.colabTutorials.entries;
+assert.ok(tutorials.length>=70);
+assert.equal(new Set(tutorials.map(t=>t.id)).size,tutorials.length);
+const gpuIds=new Set(d.gpus.map(g=>g.id));
+for(const t of tutorials){
+  const m=d.models.find(m=>m.id===t.modelId);
+  assert.equal(m?.openWeights,true,t.id);
+  assert.ok(d.colabTutorials.tasks[t.task]&&t.checkpoint&&t.setup&&t.run&&t.notes,t.id);
+  assert.ok(t.sourceIds.length&&t.sourceIds.every(s=>d.sources[s]),t.id);
+  assert.ok(t.configs.length,t.id);
+  for(const c of t.configs){
+    assert.ok(c.gpus.length&&c.gpus.every(g=>gpuIds.has(g)),t.id);
+    assert.ok(c.precision&&c.quality&&c.notes,t.id);
+    assert.ok(['vendor','estimate'].includes(c.evidence));
+  }
+  if(t.notebook){
+    assert.equal(t.status,'notebook-unverified');
+    assert.match(t.notebook,/^[a-z0-9-]+\.ipynb$/);
+    const nb=JSON.parse(fs.readFileSync(path.join(__dirname,'../notebooks',t.notebook),'utf8'));
+    assert.equal(nb.nbformat,4);
+    assert.ok(nb.cells.some(c=>c.cell_type==='code'));
+    assert.ok(nb.cells.filter(c=>c.cell_type==='code').every(c=>c.execution_count===null&&c.outputs.length===0));
+    assert.match(v.notebookUrl(t),/^https:\/\/colab\.research\.google\.com\/github\//);
+  } else assert.equal(t.status,'official-guide-unverified');
+}
+assert.ok(v.filterTutorials({task:'musicEdit',gpu:'t4',notebook:true}).some(t=>t.modelId==='ace-step-1-5-turbo'));
+assert.ok(v.filterTutorials({task:'musicEdit',gpu:'t4',notebook:true}).some(t=>t.modelId==='htdemucs'));
+assert.ok(v.filterTutorials({task:'tts',gpu:'t4',notebook:true}).some(t=>t.modelId==='kokoro-82m'));
+assert.ok(v.filterTutorials({task:'mesh',gpu:'t4',notebook:true}).some(t=>t.modelId==='triposr'));
+assert.equal(v.filterTutorials({gpu:'t4',modelId:'trellis-2-4b'}).length,0);
+assert.equal(v.filterTutorials({gpu:'t4',modelId:'flux-1-schnell'}).length,0);
+assert.equal(v.filterTutorials({gpu:'a100-40',modelId:'wan-2-2-t2v-a14b'}).length,0);
+assert.ok(v.filterTutorials({task:'video',gpu:'t4',notebook:true}).some(t=>t.modelId==='wan-2-1-t2v-1-3b'));
+assert.ok(v.filterTutorials({modelId:'gpt-image-2-6-sunburst'}).length===0);
+assert.ok(v.tutorialDetail(tutorials.find(t=>t.modelId==='kokoro-82m'),'t4').includes('Abrir notebook Colab'));
+assert.ok(v.modelDetail(d.models.find(m=>m.id==='kokoro-82m')).includes('#colab?model=kokoro-82m'));
+assert.ok(fs.readFileSync(path.join(__dirname,'../app.js'),'utf8').includes('renderColab(new URLSearchParams(queryPart))'));
+console.log('Tutoriais Colab: '+tutorials.length+' receitas, '+new Set(tutorials.map(t=>t.modelId)).size+' modelos, '+new Set(tutorials.filter(t=>t.notebook).map(t=>t.notebook)).size+' notebooks, filtros e referências OK');
