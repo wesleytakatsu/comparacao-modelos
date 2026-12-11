@@ -107,14 +107,14 @@
 
   const aaSource = { name: 'Artificial Analysis', url: aaMethod, date };
   register({
-    key: 'aa-current', id: 'aa-current', label: 'Intelligence Index · novembro', version: release.benchmarkVersion,
+    key: 'aa-current', id: 'aa-current', label: 'Intelligence Index · atual (nov/dez)', version: release.benchmarkVersion,
     unit: ' pontos', costLabel: 'Média USD/tarefa do índice', comparableCost: true,
     timeLabel: 'Minutos/tarefa do índice', source: aaSource,
     note: 'Qualidade, custo e tempo do índice do AA, na mesma configuração.',
     rows: catalog.currentModels.flatMap(model => Object.entries(model.efforts ?? {}).flatMap(([effort, run]) =>
       run && (run.benchmarkVersion ?? release.benchmarkVersion) === release.benchmarkVersion && finite(run.intelligence) ?
         [{ modelId: model.id, effort, score: run.intelligence, time: run.minutes, costUsd: run.costUsd,
-          sourceUrl: sourceFor(run.source ?? model.source)?.url ?? aaMethod, evidenceDate: date }] : []))
+          sourceUrl: sourceFor(run.source ?? model.source)?.url ?? aaMethod, evidenceDate: sourceFor(run.source ?? model.source)?.date ?? release.previousDate ?? date }] : []))
   });
   const aaHistory = shared.ARTIFICIAL_ANALYSIS_DATA;
   const historicRows = aaHistory.rankings.map(row => ({
@@ -225,7 +225,8 @@
     if (!finite(day.getTime()) || day.toISOString().slice(0, 10) !== asOf) return [];
     const historical = !currentIds.has(modelId);
     const standard = published.standard ?? published;
-    const observed = historical ? historyDate : date;
+    const observed = historical ? historyDate : sourceFor(standard.source ?? model.api?.source ?? model.source)?.date ?? release.previousDate ?? date;
+    if (standard.status === 'provisional') return [];
     const releaseDay = (model.api?.released ?? model.released ?? model.releaseDate)?.match(/^\d{4}-\d{2}(?:-\d{2})?$/)?.[0];
     const validFrom = standard.effectiveFrom ?? observed;
     if (asOf < validFrom || releaseDay && asOf.slice(0, releaseDay.length) < releaseDay) return [];
@@ -358,6 +359,7 @@
     ['hardware-vram', 'VRAM mínima documentada', ' GB', model => hardware.get(model.id)?.minVramGb],
     ['hardware-active', 'Parâmetros ativos documentados', ' B', model => {
       if (finite(model.parameters?.activeB)) return model.parameters.activeB;
+      if (finite(model.parameters?.activeBillions)) return model.parameters.activeBillions;
       const match = String(model.paramsActive ?? '').match(/^\s*([0-9]+(?:[.,][0-9]+)?)\s*B\s*$/i);
       return match ? Number(match[1].replace(',', '.')) : null;
     }]
@@ -397,6 +399,9 @@
   for (const item of release.go.offers) {
     if (item.availability !== 'listed') continue;
     addAccess(item.modelId, 'go', { source: goUrl, date, status: item.access, notes: item.notes, offer: item });
+  }
+  for (const item of release.console?.offers ?? []) {
+    if (item.status === 'listed') addAccess(item.modelId, 'zen', { source: release.sources.consoleDec.url, date: release.console.date, status: 'listed', notes: item.notes, offer: item });
   }
   const plans = shared.SUBSCRIPTION_PLANS_DATA.filter(plan => plan.current !== false)
     .filter(plan => plan.modelAccess?.some(item => item.available === true && models.has(item.modelId)));
