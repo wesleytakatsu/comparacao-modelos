@@ -67,7 +67,7 @@ const codexPlus = center.rank(platformCategory,cursor,{ platform:'codex',plan:'o
 assert.ok(!codexPlus.rows.some(row => row.modelId === 'gpt-5-6-terra'));
 assert.equal(center.rank(center.categories.get('go-inteligencia'),aa,
   { models:new Set(['gpt-6-2-sol']), platform:'go' }).rows.length,0);
-assert.equal(center.rank(general,aa,{ since:'2026-12-01' }).rows.length,0);
+assert.ok(center.rank(general,aa,{ since:'2026-12-01' }).rows.some(row => row.modelId === 'muse-ember-1-1'));
 assert.ok(center.rank(general,aa,{ context:500000, families:new Set(['gpt']) }).rows.every(row => row.model.contextTokens >= 500000));
 assert.ok(center.rank(general,aa,{ metric:'pareto' }).rows.some(row => row.frontier && row.rank == null));
 const deep = center.allCohorts.get('deep-swe');
@@ -105,6 +105,9 @@ assert.equal(comparisons.options.find(item => item.row.modelId === 'b').interval
 assert.equal(comparisons.options.find(item => item.row.modelId === 'c').improves,false);
 assert.equal(comparisons.options.find(item => item.row.effort === 'high').quality,-1);
 
+assert.equal(center.apiTariffs('muse-ember-1-1','2026-12-11').find(item=>item.id==='standard').rates.input,0);
+assert.equal(center.apiTariffs('muse-ember-1-1','2026-12-16').find(item=>item.id==='standard').rates.input,.07);
+assert.equal(center.apiTariffs('minimax-m4').length,0);
 const solRates = center.apiTariffs('gpt-6-2-sol');
 const standard = solRates.find(item => item.id === 'standard');
 const scenario = { input:5000,cacheRead:20000,cacheWrite:0,output:1000,reasoning:500,reasoningIncluded:true,tools:0,peakInput:25000 };
