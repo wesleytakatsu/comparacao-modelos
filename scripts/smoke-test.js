@@ -44,7 +44,9 @@ const requiredRouteContainers = [
   { route: '#task-comparisons', viewId: 'view-task-comparisons' },
   { route: '#rankings', viewId: 'view-rankings' },
   { route: '#releases', viewId: 'view-releases' },
-  { route: '#go-current', viewId: 'view-go-current' }
+  { route: '#go-current', viewId: 'view-go-current' },
+  { route: '#multimodal', viewId: 'view-multimodal' },
+  { route: '#colab', viewId: 'view-colab' }
 ];
 
 console.log(`1. Validando presença física dos ${requiredRouteContainers.length} containers de view no index.html:`);
@@ -64,6 +66,8 @@ const requiredScripts = [
   'data/november-2026-view.js',
   'data/release-catalog-2026.js',
   'data/release-catalog-view.js',
+  'data/multimodal-catalog-2026.js',
+  'data/multimodal-catalog-view.js',
   'data/task-benchmark-snapshot-2026.js',
   'data/practical-benchmark-results-2026.js',
   'data/practical-benchmark-campaign-2026.js',

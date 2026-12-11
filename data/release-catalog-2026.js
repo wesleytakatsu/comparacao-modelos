@@ -509,6 +509,21 @@ const RELEASE_CATALOG_2026 = {
       "url": "https://artificialanalysis.ai/articles",
       "kind": "independent",
       "date": "2026-12-11"
+    },
+    "kimiCardDec": {
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "inklingMiniCardDec": {
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "inklingSmallCardDec": {
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
+      "kind": "official",
+      "date": "2026-12-11"
     }
   },
   "records": [
@@ -991,10 +1006,11 @@ const RELEASE_CATALOG_2026 = {
         "go",
         "console",
         "plotly",
-        "kimiPricingDec"
+        "kimiPricingDec",
+        "kimiCardDec"
       ],
       "predecessor": "kimi-k3",
-      "notes": "Uma configuração publicada no AA. Pesos abertos disponibilizados em novembro; não confundir com licença permissiva sem verificar. Highspeed é SKU de execução, não checkpoint independente comprovado.",
+      "notes": "Uma configuração publicada no AA. Pesos abertos disponibilizados em novembro; não confundir com licença permissiva sem verificar. Highspeed é SKU de execução, não checkpoint independente comprovado. Model card: 2,8T/104B ativos; contexto 1.048.576. Resultados abaixo reportados pelo fabricante, não equivalentes à execução AA.",
       "pricing": {
         "input": 2,
         "cacheRead": 0.2,
@@ -1026,6 +1042,150 @@ const RELEASE_CATALOG_2026 = {
           "unit": "percent",
           "effort": "reported",
           "source": "tb40"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.0 (fabricante)",
+          "value": 65.7,
+          "unit": "percent",
+          "source": "kimiCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "Terminal-Bench Science (fabricante)",
+          "value": 38.1,
+          "unit": "percent",
+          "source": "kimiCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "SWE-bench Marathon (fabricante)",
+          "value": 51.7,
+          "unit": "percent",
+          "source": "kimiCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "BenchCAD sem ferramentas",
+          "value": 72.8,
+          "unit": "percent",
+          "source": "kimiCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "BenchCAD com ferramentas",
+          "value": 92.7,
+          "unit": "percent",
+          "source": "kimiCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "ProgramBench",
+          "value": 31.5,
+          "unit": "percent",
+          "source": "kimiCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "DeepSWE",
+          "value": 75.5,
+          "unit": "percent",
+          "source": "kimiCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "PostTrain",
+          "value": 36.5,
+          "unit": "percent",
+          "source": "kimiCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "Kimi Code 2 interno",
+          "value": 77.1,
+          "unit": "percent",
+          "source": "kimiCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "Kimi Code 3 Long",
+          "value": 61.2,
+          "unit": "percent",
+          "source": "kimiCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "HLE Full com ferramentas",
+          "value": 70,
+          "unit": "percent",
+          "source": "kimiCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "BrowseComp",
+          "value": 92.1,
+          "unit": "percent",
+          "source": "kimiCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "BioMystery",
+          "value": 80.6,
+          "unit": "percent",
+          "source": "kimiCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "CharXiv RQ Python",
+          "value": 93.4,
+          "unit": "percent",
+          "source": "kimiCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "MMMU Pro Python",
+          "value": 90,
+          "unit": "percent",
+          "source": "kimiCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "GDP.pdf Python",
+          "value": 85.7,
+          "unit": "percent",
+          "source": "kimiCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "ChartoGraphy",
+          "value": 90.2,
+          "unit": "percent",
+          "source": "kimiCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "BabyVision",
+          "value": 95.4,
+          "unit": "percent",
+          "source": "kimiCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
         }
       ],
       "apiId": "kimi-k3.1-pro",
@@ -1041,7 +1201,17 @@ const RELEASE_CATALOG_2026 = {
           "cacheWrite1h": 8,
           "source": "kimiPricingDec"
         }
-      ]
+      ],
+      "parameters": {
+        "totalBillions": 2800,
+        "activeBillions": 104,
+        "layers": 93,
+        "routedExperts": 896,
+        "activatedExperts": 16,
+        "sharedExperts": 2,
+        "visionEncoderBillions": 0.401
+      },
+      "quantization": "MXFP4 weights / MXFP8 activations"
     },
     {
       "id": "qwen4-max",
@@ -1400,7 +1570,7 @@ const RELEASE_CATALOG_2026 = {
         "aaHy4Flash"
       ],
       "predecessor": "hy4",
-      "notes": "AA classifica como pesos abertos; confirmar licença e artefato de download. Oferta Go paga, Console Free independente.",
+      "notes": "AA classifica como pesos abertos; confirmar licença e artefato de download. Oferta Go paga, Console Free independente. Terminal-Bench 4.0 17,2% mantido somente em extraBenchmarks; não é medição 4.1.",
       "pricing": null,
       "efforts": {
         "reported": {
@@ -1410,7 +1580,7 @@ const RELEASE_CATALOG_2026 = {
           "minutes": null,
           "benchmarkVersion": "5.0.2",
           "source": "aaHy4Flash",
-          "terminal": 17.2,
+          "terminal": null,
           "frontier": 20,
           "automation": 61,
           "observedAt": "2026-12-11"
@@ -4801,10 +4971,11 @@ const RELEASE_CATALOG_2026 = {
       "sourceIds": [
         "inklingSmall",
         "aaInklingSmall",
-        "aaReleasesDec"
+        "aaReleasesDec",
+        "inklingSmallCardDec"
       ],
       "predecessor": null,
-      "notes": "Presença e especificações aproximadas no AA em 11/12/2026. Pesos conforme classificação AA; licença e card primário ainda requerem verificação. Custo arredondado a $0,00 não é evidência de gratuidade.",
+      "notes": "Presença e especificações aproximadas no AA em 11/12/2026. Pesos conforme classificação AA; licença e card primário ainda requerem verificação. Custo arredondado a $0,00 não é evidência de gratuidade. Model card primário: 594B/17B ativos; licença Apache 2.0.",
       "pricing": null,
       "efforts": {
         "reported": {
@@ -4820,7 +4991,12 @@ const RELEASE_CATALOG_2026 = {
           "observedAt": "2026-12-11"
         }
       },
-      "extraBenchmarks": []
+      "extraBenchmarks": [],
+      "parameters": {
+        "totalBillions": 594,
+        "activeBillions": 17
+      },
+      "license": "Apache-2.0"
     },
     {
       "id": "inkling-2-mini",
@@ -4838,10 +5014,11 @@ const RELEASE_CATALOG_2026 = {
       "status": "released",
       "sourceIds": [
         "aaInklingMini",
-        "aaReleasesDec"
+        "aaReleasesDec",
+        "inklingMiniCardDec"
       ],
       "predecessor": null,
-      "notes": "Presença e especificações aproximadas no AA em 11/12/2026. Pesos conforme classificação AA; licença e card primário ainda requerem verificação. Custo arredondado a $0,00 não é evidência de gratuidade.",
+      "notes": "Model card primário: 26,4B totais, 3,4B ativos (5,4B efetivos considerando recorrência); texto/imagem para texto. Scores extras do fabricante, não equivalentes ao AA independente.",
       "pricing": null,
       "efforts": {
         "reported": {
@@ -4857,7 +5034,178 @@ const RELEASE_CATALOG_2026 = {
           "observedAt": "2026-12-11"
         }
       },
-      "extraBenchmarks": []
+      "extraBenchmarks": [
+        {
+          "benchmark": "FrontierCode 2.0 (fabricante)",
+          "value": 15.1,
+          "unit": "percent",
+          "source": "inklingMiniCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "DeepSWE",
+          "value": 48.2,
+          "unit": "percent",
+          "source": "inklingMiniCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.0 (fabricante)",
+          "value": 5.6,
+          "unit": "percent",
+          "source": "inklingMiniCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "Terminal-Bench 2.1 (fabricante)",
+          "value": 71.6,
+          "unit": "percent",
+          "source": "inklingMiniCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "SWE-bench Pro v2 hard",
+          "value": 77.9,
+          "unit": "percent",
+          "source": "inklingMiniCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "SWE-bench Multilingual",
+          "value": 73.7,
+          "unit": "percent",
+          "source": "inklingMiniCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "SWE-bench Verified",
+          "value": 79.2,
+          "unit": "percent",
+          "source": "inklingMiniCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "VibeCode",
+          "value": 77.9,
+          "unit": "percent",
+          "source": "inklingMiniCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "PMPP AUC",
+          "value": 455.82,
+          "unit": "auc",
+          "source": "inklingMiniCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "BrowseComp",
+          "value": 79,
+          "unit": "percent",
+          "source": "inklingMiniCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "DeepSearch",
+          "value": 85.3,
+          "unit": "percent",
+          "source": "inklingMiniCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "MCP Atlas",
+          "value": 82.7,
+          "unit": "percent",
+          "source": "inklingMiniCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA Briefcase (fabricante)",
+          "value": 1263,
+          "unit": "elo",
+          "source": "inklingMiniCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "GDPval (fabricante)",
+          "value": 1319,
+          "unit": "elo",
+          "source": "inklingMiniCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "Job",
+          "value": 49.6,
+          "unit": "percent",
+          "source": "inklingMiniCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "Automation",
+          "value": 41.8,
+          "unit": "percent",
+          "source": "inklingMiniCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "EnterpriseOps",
+          "value": 42,
+          "unit": "percent",
+          "source": "inklingMiniCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "Vals Finance",
+          "value": 50.1,
+          "unit": "percent",
+          "source": "inklingMiniCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "AA Analyst",
+          "value": 46.3,
+          "unit": "percent",
+          "source": "inklingMiniCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "Diligence",
+          "value": 48.6,
+          "unit": "percent",
+          "source": "inklingMiniCardDec",
+          "effort": "reported",
+          "observedAt": "2026-12-11"
+        }
+      ],
+      "parameters": {
+        "totalBillions": 26.4,
+        "activeBillions": 3.4,
+        "layers": 24,
+        "layerApplications": 48,
+        "routedExperts": 128,
+        "activatedExperts": 8
+      },
+      "license": "Apache-2.0",
+      "quantization": "NVFP4 / MXFP8"
     },
     {
       "id": "inkling",
@@ -10814,7 +11162,7 @@ const RELEASE_CATALOG_2026 = {
       }
     ]
   },
-  "revision": "2026-12-11.3",
+  "revision": "2026-12-11.4",
   "modelMetadata": {
     "gpt-6-2-sol": {
       "knowledgeCutoff": "2026-06-01",

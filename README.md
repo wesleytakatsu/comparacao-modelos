@@ -23,6 +23,10 @@ Inventário ampliado para 108 registros (117 incluindo o snapshot complementar),
 
 112 registros de lançamentos (121 no catálogo complementar), 268 resultados especializados e cinco tabelas de avaliação independentes. Model cards de Gemma 4, MiMo MOPD, LongCat 2.5, Nemotron Bolt, Nanbeige e MiniCPM; preços Kimi/Qwen/MiMo/DeepSeek por superfície; Decision Index v2.1, CalendarBench e Office. Veja [a auditoria de evidências primárias](docs/audits/2026-12-11-evidencias-primarias.md). A API AA descontinuou `performance` em 10/12; novas integrações devem usar `performance_v3`.
 
+### Catálogo multimodal e Colab — revisão .4
+
+[Abrir catálogo multimodal](https://wesleytakatsu.github.io/comparacao-modelos/#multimodal) · [Google Colab e GPUs](https://wesleytakatsu.github.io/comparacao-modelos/#colab). Categorias independentes de imagem, vídeo, fala, transcrição, música e 3D; filtros de idioma, resolução, pesos, licença e marca visível; tabelas de Elo por suíte, planos, custos por unidade e triagem GPU com perfil de evidência. Inclui modelos históricos e atuais de linguagem na matriz Colab, sem confundir peso teórico com VRAM real. Consulte [a auditoria multimodal](docs/audits/2026-12-11-multimodal-colab.md).
+
 ## Comparativo complementar — Novembro/2026
 
 Acesse [Novembro 2026](https://wesleytakatsu.github.io/comparacao-modelos/#november-2026) para comparar nove modelos (incluindo Opus 5.5) com foco em Medium/High, AA v5.0.2, tarifas e projeções, visão, 3D, design, autonomia, guardrails e specs. Dados históricos não são misturados com a nova metrologia. Consulte a [auditoria e limites da integração](docs/audits/2026-11-29-comparativo-modelos.md). Teste isolado: `npm run test:november`.
