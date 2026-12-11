@@ -2,7 +2,7 @@
 // Catálogo de modalidades e hardware; medições não equivalem ao índice LLM.
 const MULTIMODAL_CATALOG_2026 = {
   "date": "2026-12-11",
-  "revision": "2026-12-11.5",
+  "revision": "2026-12-11.7",
   "categories": {
     "image": "Imagens",
     "video": "Vídeo",
@@ -490,6 +490,141 @@ const MULTIMODAL_CATALOG_2026 = {
     },
     "hunyuanPaint": {
       "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1/blob/main/hy3dpaint/README.md",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "wan21": {
+      "url": "https://github.com/Wan-Video/Wan2.1",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "wanDiffusers": {
+      "url": "https://huggingface.co/docs/diffusers/api/pipelines/wan",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "demucs": {
+      "url": "https://github.com/facebookresearch/demucs",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "aceInference": {
+      "url": "https://github.com/ACE-Music/ACE-Step-1.5/blob/main/docs/en/INFERENCE.md",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "aceInstall": {
+      "url": "https://github.com/ACE-Music/ACE-Step-1.5/blob/main/docs/en/INSTALL.md",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "fluxDiffusers": {
+      "url": "https://huggingface.co/docs/diffusers/api/pipelines/flux",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "zDiffusers": {
+      "url": "https://huggingface.co/docs/diffusers/api/pipelines/z_image",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "stableAudioDiffusers": {
+      "url": "https://huggingface.co/docs/diffusers/api/pipelines/stable_audio",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "rapidata3dLive": {
+      "url": "https://www.benchmark.ai/image-to-3d",
+      "kind": "independent",
+      "date": "2026-12-11"
+    },
+    "rapidata3dSnapshot": {
+      "url": "https://huggingface.co/datasets/Rapidata/image-to-3d-single-object-human-feedback-benchmark/blob/main/README.md",
+      "kind": "independent",
+      "date": "2026-12-11"
+    },
+    "spar3dPaper": {
+      "url": "https://arxiv.org/html/2501.04689v1",
+      "kind": "vendor",
+      "date": "2026-12-11"
+    },
+    "trellis2Paper": {
+      "url": "https://arxiv.org/html/2512.14692v1",
+      "kind": "vendor",
+      "date": "2026-12-11"
+    },
+    "plant3dStudy": {
+      "url": "https://link.springer.com/article/10.1186/s13007-025-01482-6",
+      "kind": "independent",
+      "date": "2026-12-11"
+    },
+    "pixal3d": {
+      "url": "https://github.com/TencentARC/Pixal3D",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "pixal3dCard": {
+      "url": "https://huggingface.co/TencentARC/Pixal3D",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "step1x3d": {
+      "url": "https://github.com/stepfun-ai/Step1X-3D",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "direct3ds2": {
+      "url": "https://github.com/DreamTechAI/Direct3D-S2",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "direct3dv3": {
+      "url": "https://github.com/DreamTechAI/Direct3D-V3",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "sam3d": {
+      "url": "https://github.com/facebookresearch/sam-3d-objects",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "sam3dSetup": {
+      "url": "https://github.com/facebookresearch/sam-3d-objects/blob/main/doc/setup.md",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "sam3dCard": {
+      "url": "https://huggingface.co/facebook/sam-3d-objects",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "hi3dgen": {
+      "url": "https://github.com/bytedance/Hi3DGen",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "crmCard": {
+      "url": "https://huggingface.co/Zhengyi/CRM",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "crmRepo": {
+      "url": "https://github.com/thu-ml/CRM",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "shapE": {
+      "url": "https://github.com/openai/shap-e",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "lgm": {
+      "url": "https://github.com/3DTopia/LGM",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "ln3diff": {
+      "url": "https://github.com/NIRVANALAN/LN3Diff",
       "kind": "official",
       "date": "2026-12-11"
     }
@@ -5783,7 +5918,8 @@ const MULTIMODAL_CATALOG_2026 = {
         }
       ],
       "sourceIds": [
-        "triposr"
+        "triposr",
+        "spar3dPaper"
       ],
       "notes": "Reconstrução de uma imagem para mesh",
       "technicalFacts": [
@@ -5827,7 +5963,8 @@ const MULTIMODAL_CATALOG_2026 = {
         }
       ],
       "sourceIds": [
-        "sf3d"
+        "sf3d",
+        "spar3dPaper"
       ],
       "notes": "Uma imagem, malha texturizada"
     },
@@ -5861,7 +5998,10 @@ const MULTIMODAL_CATALOG_2026 = {
         }
       ],
       "sourceIds": [
-        "trellis"
+        "trellis",
+        "rapidata3dSnapshot",
+        "hunyuan21",
+        "trellis2Paper"
       ],
       "notes": "Imagem → mesh / Gaussian / radiance field"
     },
@@ -5918,7 +6058,8 @@ const MULTIMODAL_CATALOG_2026 = {
         "mesh",
         "PBR",
         "textura",
-        "remesh"
+        "remesh",
+        "shape-conditioned texture"
       ],
       "prices": [],
       "profiles": [
@@ -5940,7 +6081,10 @@ const MULTIMODAL_CATALOG_2026 = {
       ],
       "sourceIds": [
         "trellis2",
-        "trellis2Readme"
+        "trellis2Readme",
+        "trellis2Paper",
+        "rapidata3dLive",
+        "rapidata3dSnapshot"
       ],
       "notes": "VRAM mínima declarada: 24 GB; fabricante verificou A100/H100 em Linux. L4 não validada; T4 abaixo do requisito. O-Voxel não garante malha fechada para impressão.",
       "parametersBillions": 4,
@@ -6045,6 +6189,22 @@ const MULTIMODAL_CATALOG_2026 = {
           "source": "trellis2Readme",
           "scope": "O-Voxel",
           "evidence": "vendor"
+        },
+        {
+          "key": "representation",
+          "value": "O-Voxel / SC-VAE",
+          "unit": null,
+          "source": "trellis2Paper",
+          "scope": "Representação nativa de geometria e materiais",
+          "evidence": "vendor"
+        },
+        {
+          "key": "limitation",
+          "value": "Pequenos buracos, aliasing em estruturas abaixo de um voxel, sem segmentação explícita de partes",
+          "unit": null,
+          "source": "trellis2Paper",
+          "scope": "Appendix F; não garante malha fechada",
+          "evidence": "vendor"
         }
       ]
     },
@@ -6088,7 +6248,8 @@ const MULTIMODAL_CATALOG_2026 = {
         }
       ],
       "sourceIds": [
-        "hunyuan2"
+        "hunyuan2",
+        "hunyuan21"
       ],
       "notes": "Geometria + textura"
     },
@@ -6145,7 +6306,9 @@ const MULTIMODAL_CATALOG_2026 = {
       ],
       "sourceIds": [
         "hunyuan21",
-        "hunyuanPaint"
+        "hunyuanPaint",
+        "rapidata3dSnapshot",
+        "trellis2Paper"
       ],
       "notes": "Geometria + textura PBR",
       "technicalFacts": [
@@ -6164,8 +6327,42 @@ const MULTIMODAL_CATALOG_2026 = {
           "source": "hunyuanPaint",
           "scope": "Resolução da vista, não resolução final da textura",
           "evidence": "vendor"
+        },
+        {
+          "key": "geometryParameters",
+          "value": 3.3,
+          "unit": "B",
+          "source": "hunyuan21",
+          "scope": "Shape",
+          "evidence": "vendor"
+        },
+        {
+          "key": "textureParameters",
+          "value": 2,
+          "unit": "B",
+          "source": "hunyuan21",
+          "scope": "Paint",
+          "evidence": "vendor"
+        },
+        {
+          "key": "pytorchVersion",
+          "value": "2.5.1+cu124",
+          "unit": null,
+          "source": "hunyuan21",
+          "scope": "Ambiente testado pelo fabricante",
+          "evidence": "vendor"
+        },
+        {
+          "key": "pythonVersion",
+          "value": "3.10",
+          "unit": null,
+          "source": "hunyuan21",
+          "scope": "Ambiente testado",
+          "evidence": "vendor"
         }
-      ]
+      ],
+      "parametersBillions": 5.3,
+      "released": "2025-06-14"
     },
     {
       "id": "meshy-7-5",
@@ -6366,7 +6563,9 @@ const MULTIMODAL_CATALOG_2026 = {
         "meshyWeb",
         "meshyApi",
         "meshModels",
-        "meshPriceCurrent"
+        "meshPriceCurrent",
+        "rapidata3dLive",
+        "rapidata3dSnapshot"
       ],
       "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados.",
       "technicalFacts": [
@@ -6833,7 +7032,9 @@ const MULTIMODAL_CATALOG_2026 = {
       ],
       "profiles": [],
       "sourceIds": [
-        "tripoApi"
+        "tripoApi",
+        "rapidata3dLive",
+        "rapidata3dSnapshot"
       ],
       "notes": "1 crédito API = US$0,01; H3.5 tem preços preview, não herdar H3.1."
     },
@@ -8324,7 +8525,7 @@ const MULTIMODAL_CATALOG_2026 = {
           "quality": "Padrão, imagem → malha",
           "evidence": "vendor",
           "precision": null,
-          "speed": null,
+          "speed": "0,7 s no paper SPAR3D, não medição Colab",
           "runtime": "SPAR3D",
           "notes": "Requisito publicado; não é teste no Colab."
         },
@@ -8341,7 +8542,8 @@ const MULTIMODAL_CATALOG_2026 = {
       ],
       "sourceIds": [
         "spar3d",
-        "spar3dCard"
+        "spar3dCard",
+        "spar3dPaper"
       ],
       "notes": "Documentação contém valores conflitantes (6 GB na seção de exemplo e 10,5 GB na seção de memória); usa-se a seção explícita de VRAM, com modo reduzido de ~7 GB.",
       "technicalFacts": [
@@ -8351,6 +8553,14 @@ const MULTIMODAL_CATALOG_2026 = {
           "unit": "USD/ano",
           "source": "spar3dCard",
           "scope": "Acima ou igual: licença enterprise para uso comercial",
+          "evidence": "vendor"
+        },
+        {
+          "key": "reconstructionSeconds",
+          "value": 0.7,
+          "unit": "s",
+          "source": "spar3dPaper",
+          "scope": "Inferência no paper; GPU e escopo não transferíveis ao Colab",
           "evidence": "vendor"
         }
       ]
@@ -8386,7 +8596,8 @@ const MULTIMODAL_CATALOG_2026 = {
       ],
       "sourceIds": [
         "tripoSG",
-        "tripoSGCard"
+        "tripoSGCard",
+        "hunyuan21"
       ],
       "parametersBillions": 1.5,
       "released": "2025-03",
@@ -8430,7 +8641,8 @@ const MULTIMODAL_CATALOG_2026 = {
       "prices": [],
       "profiles": [],
       "sourceIds": [
-        "instantMesh"
+        "instantMesh",
+        "spar3dPaper"
       ],
       "notes": "Código Apache-2.0; licença dos pesos e dependências não confirmada separadamente.",
       "technicalFacts": [
@@ -9178,6 +9390,928 @@ const MULTIMODAL_CATALOG_2026 = {
           "evidence": "vendor"
         }
       ]
+    },
+    {
+      "id": "wan-2-1-t2v-1-3b",
+      "name": "Wan 2.1 T2V 1.3B",
+      "provider": "Alibaba",
+      "category": "video",
+      "status": "released",
+      "openWeights": true,
+      "license": "Apache-2.0",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [
+        "480p"
+      ],
+      "formats": [
+        "MP4"
+      ],
+      "capabilities": [
+        "text-to-video"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 8.19,
+          "evidence": "vendor",
+          "source": "wan21",
+          "precision": null,
+          "quality": "Implementação original, offload; 480p",
+          "runtime": "Wan2.1",
+          "speed": null,
+          "notes": "Não equivale ao pico do Diffusers nem a teste Colab."
+        }
+      ],
+      "sourceIds": [
+        "wan21"
+      ],
+      "parametersBillions": 1.3
+    },
+    {
+      "id": "htdemucs",
+      "name": "HTDemucs",
+      "provider": "Meta",
+      "category": "sound",
+      "status": "released",
+      "openWeights": true,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [
+        "WAV"
+      ],
+      "capabilities": [
+        "stem separation",
+        "isolamento vocal",
+        "remix"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "demucs"
+      ],
+      "notes": "Código MIT; licença dos pesos precisa de verificação separada. Modelo 6s experimental; qualidade de piano pode ser limitada."
+    },
+    {
+      "id": "htdemucs-ft",
+      "name": "HTDemucs fine-tuned",
+      "provider": "Meta",
+      "category": "sound",
+      "status": "released",
+      "openWeights": true,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [
+        "WAV"
+      ],
+      "capabilities": [
+        "stem separation",
+        "isolamento vocal",
+        "remix"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "demucs"
+      ],
+      "notes": "Código MIT; licença dos pesos precisa de verificação separada. Modelo 6s experimental; qualidade de piano pode ser limitada."
+    },
+    {
+      "id": "htdemucs-6s",
+      "name": "HTDemucs 6 stems",
+      "provider": "Meta",
+      "category": "sound",
+      "status": "released",
+      "openWeights": true,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [
+        "WAV"
+      ],
+      "capabilities": [
+        "stem separation",
+        "isolamento vocal",
+        "remix"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "demucs"
+      ],
+      "notes": "Código MIT; licença dos pesos precisa de verificação separada. Modelo 6s experimental; qualidade de piano pode ser limitada."
+    },
+    {
+      "id": "pixal3d",
+      "name": "Pixal3D (TRELLIS.2 backbone)",
+      "provider": "Tencent ARC / Tsinghua",
+      "category": "3d",
+      "status": "released",
+      "openWeights": true,
+      "license": "MIT; dependências com termos próprios",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [
+        "1024³ geometria",
+        "1536³ geometria"
+      ],
+      "formats": [
+        "GLB"
+      ],
+      "capabilities": [
+        "image-to-3d",
+        "mesh",
+        "PBR",
+        "textura"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "pixal3d",
+        "pixal3dCard",
+        "rapidata3dLive",
+        "rapidata3dSnapshot"
+      ],
+      "released": "2026-05",
+      "notes": "Main é variante melhorada TRELLIS.2. Paper branch usa Direct3D-S2: não atribuir notas do paper automaticamente à main. VRAM mínima não confirmada.",
+      "technicalFacts": [
+        {
+          "key": "checkpoint",
+          "value": "TencentARC/Pixal3D",
+          "unit": null,
+          "source": "pixal3d",
+          "scope": "Pesos atuais",
+          "evidence": "vendor"
+        },
+        {
+          "key": "defaultGeometryResolution",
+          "value": 1536,
+          "unit": "voxels/eixo",
+          "source": "pixal3d",
+          "scope": "Modo padrão",
+          "evidence": "vendor"
+        },
+        {
+          "key": "lowVramGeometryResolution",
+          "value": 1024,
+          "unit": "voxels/eixo",
+          "source": "pixal3d",
+          "scope": "Modo --low_vram",
+          "evidence": "vendor"
+        },
+        {
+          "key": "attentionBackend",
+          "value": "SDPA",
+          "unit": null,
+          "source": "pixal3d",
+          "scope": "Alternativa documentada a FlashAttention",
+          "evidence": "vendor"
+        },
+        {
+          "key": "nattenVersion",
+          "value": "0.21.0",
+          "unit": null,
+          "source": "pixal3d",
+          "scope": "Compilação por arquitetura CUDA",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "pixal3d-multiview",
+      "name": "Pixal3D Multi-view",
+      "provider": "Tencent ARC / Tsinghua",
+      "category": "3d",
+      "status": "released",
+      "openWeights": true,
+      "license": "MIT; dependências com termos próprios",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [
+        "1024³ geometria",
+        "1536³ geometria"
+      ],
+      "formats": [
+        "GLB"
+      ],
+      "capabilities": [
+        "multi-image-to-3d",
+        "mesh",
+        "PBR",
+        "textura"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "pixal3d"
+      ],
+      "released": "2026-09",
+      "notes": "Checkpoint multiview separado; imagens e câmeras calibradas em transforms.json. Não herda Elo single-view.",
+      "technicalFacts": [
+        {
+          "key": "checkpointConfig",
+          "value": "pipeline_mv.json",
+          "unit": null,
+          "source": "pixal3d",
+          "scope": "ckpts/*_mv",
+          "evidence": "vendor"
+        },
+        {
+          "key": "cameraConvention",
+          "value": "Blender/NeRF Z-up",
+          "unit": null,
+          "source": "pixal3d",
+          "scope": "Matrizes camera-to-world",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "step1x-3d",
+      "name": "Step1X-3D Geometry + Texture",
+      "provider": "StepFun",
+      "category": "3d",
+      "status": "released",
+      "openWeights": true,
+      "license": "Apache-2.0",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [
+        "GLB"
+      ],
+      "capabilities": [
+        "image-to-3d",
+        "mesh",
+        "textura"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 27,
+          "source": "step1x3d",
+          "quality": "Geometria 1,3B + textura 3,5B; 50 passos",
+          "notes": "GPU exata não indicada na tabela; não Colab.",
+          "speed": "152 s / 50 passos, fornecedor",
+          "precision": null,
+          "runtime": "Repositório oficial",
+          "evidence": "vendor"
+        }
+      ],
+      "sourceIds": [
+        "step1x3d",
+        "hunyuan21",
+        "trellis2Paper"
+      ],
+      "released": "2025-05-13",
+      "parametersBillions": 4.8,
+      "notes": "Forma TSDF e textura multiview baseada em SDXL. 4,8 B soma dos dois módulos, não total de todas as dependências. TSDF não garante que toda saída final seja watertight.",
+      "technicalFacts": [
+        {
+          "key": "geometryParameters",
+          "value": 1.3,
+          "unit": "B",
+          "source": "step1x3d",
+          "scope": "Geometria",
+          "evidence": "vendor"
+        },
+        {
+          "key": "textureParameters",
+          "value": 3.5,
+          "unit": "B",
+          "source": "step1x3d",
+          "scope": "Textura",
+          "evidence": "vendor"
+        },
+        {
+          "key": "inferenceSeconds",
+          "value": 152,
+          "unit": "s",
+          "source": "step1x3d",
+          "scope": "50 passos; GPU não especificada na tabela",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "step1x-3d-label",
+      "name": "Step1X-3D Geometry Label + Texture",
+      "provider": "StepFun",
+      "category": "3d",
+      "status": "released",
+      "openWeights": true,
+      "license": "Apache-2.0",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [
+        "GLB"
+      ],
+      "capabilities": [
+        "image-to-3d",
+        "mesh",
+        "textura"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 29,
+          "source": "step1x3d",
+          "quality": "Geometria label 1,3B + textura 3,5B; 50 passos",
+          "notes": "GPU exata não indicada.",
+          "speed": "152 s / 50 passos, fornecedor",
+          "precision": null,
+          "runtime": "Repositório oficial",
+          "evidence": "vendor"
+        }
+      ],
+      "sourceIds": [
+        "step1x3d"
+      ],
+      "released": "2025-05-13",
+      "parametersBillions": 4.8,
+      "notes": "Variante label-conditioned separada da normal."
+    },
+    {
+      "id": "direct3d-s2",
+      "name": "Direct3D-S2 v1.1",
+      "provider": "DreamTech",
+      "category": "3d",
+      "status": "released",
+      "openWeights": true,
+      "license": "MIT (projeto; verificar termos de pesos/dependências)",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [
+        "512³ geometria",
+        "1024³ geometria"
+      ],
+      "formats": [
+        "OBJ"
+      ],
+      "capabilities": [
+        "image-to-3d",
+        "mesh"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 10,
+          "source": "direct3ds2",
+          "quality": "512³",
+          "notes": "Mínimo publicado; qualidade reduzida.",
+          "speed": null,
+          "precision": null,
+          "runtime": "Repositório oficial",
+          "evidence": "vendor"
+        },
+        {
+          "vramGb": 24,
+          "source": "direct3ds2",
+          "quality": "1024³",
+          "notes": "Aproximado; preferir GPU com folga.",
+          "speed": null,
+          "precision": null,
+          "runtime": "Repositório oficial",
+          "evidence": "vendor"
+        }
+      ],
+      "sourceIds": [
+        "direct3ds2",
+        "hunyuan21",
+        "trellis2Paper"
+      ],
+      "notes": "512 é estágio intermediário, qualidade menor segundo autor. Não inferir viabilidade T4 por VRAM somente.",
+      "technicalFacts": [
+        {
+          "key": "checkpoint",
+          "value": "wushuang98/Direct3D-S2 / direct3d-s2-v-1-1",
+          "unit": null,
+          "source": "direct3ds2",
+          "scope": "Receita atual; variantes exatas dos papers nem sempre indicadas.",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "direct3d-v3",
+      "name": "Direct3D-V3",
+      "provider": "DreamTech",
+      "category": "3d",
+      "status": "released",
+      "openWeights": true,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [
+        "512³ geometria",
+        "1024³ geometria"
+      ],
+      "formats": [
+        "GLB"
+      ],
+      "capabilities": [
+        "image-to-3d",
+        "mesh",
+        "mesh refinement"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "direct3dv3"
+      ],
+      "notes": "Código MIT; pesos externos têm termos próprios. Qwen Image 2.1 Turbo padrão sob licença de pesquisa, --no-enhance desabilita etapa. Texturizador latent-free ainda anunciado no README; não afirmar textura integrada.",
+      "technicalFacts": [
+        {
+          "key": "targetFacesDefault",
+          "value": 2000000,
+          "unit": "faces",
+          "source": "direct3dv3",
+          "scope": "Alvo padrão de simplificação, não contagem garantida",
+          "evidence": "vendor"
+        },
+        {
+          "key": "codeLicense",
+          "value": "MIT",
+          "unit": null,
+          "source": "direct3dv3",
+          "scope": "Código",
+          "evidence": "vendor"
+        },
+        {
+          "key": "coarseMeshInput",
+          "value": true,
+          "unit": null,
+          "source": "direct3dv3",
+          "scope": "--coarse-mesh",
+          "evidence": "vendor"
+        },
+        {
+          "key": "enhancerOptional",
+          "value": true,
+          "unit": null,
+          "source": "direct3dv3",
+          "scope": "--no-enhance",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "sam-3d-objects",
+      "name": "SAM 3D Objects",
+      "provider": "Meta",
+      "category": "3d",
+      "status": "released",
+      "openWeights": true,
+      "license": "SAM License",
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [
+        "PLY (Gaussian Splatting)"
+      ],
+      "capabilities": [
+        "image-to-3d",
+        "mesh",
+        "Gaussian Splatting",
+        "reconstrução de objeto segmentado"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 32,
+          "source": "sam3dSetup",
+          "quality": "Setup oficial",
+          "notes": "Mínimo documentado; não teste Colab",
+          "speed": null,
+          "precision": null,
+          "runtime": "Repositório oficial",
+          "evidence": "vendor"
+        }
+      ],
+      "sourceIds": [
+        "sam3d",
+        "sam3dSetup",
+        "sam3dCard",
+        "rapidata3dSnapshot"
+      ],
+      "notes": "Pesos com termos SAM; setup oficial >=32 GB, não assumir T4/L4.",
+      "released": "2025-11-19"
+    },
+    {
+      "id": "hi3dgen",
+      "name": "Hi3DGen (2025)",
+      "provider": "ByteDance / CUHK",
+      "category": "3d",
+      "status": "released",
+      "openWeights": true,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d",
+        "mesh",
+        "normal map conditioning"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "hi3dgen",
+        "trellis2Paper"
+      ],
+      "notes": "Geometria por normal bridging, não confundir com Hi3D v3.0 comercial. Código MIT; termos dos pesos ainda N/D.",
+      "technicalFacts": [
+        {
+          "key": "codeLicense",
+          "value": "MIT",
+          "unit": null,
+          "source": "hi3dgen",
+          "scope": "Código",
+          "evidence": "vendor"
+        },
+        {
+          "key": "pytorchVersion",
+          "value": "2.4.0",
+          "unit": null,
+          "source": "hi3dgen",
+          "scope": "Setup recomendado",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "crm",
+      "name": "CRM",
+      "provider": "THU",
+      "category": "3d",
+      "status": "released",
+      "openWeights": true,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d",
+        "mesh",
+        "textura"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "crmCard",
+        "spar3dPaper"
+      ],
+      "notes": "Registro para identificação de baseline acadêmico; requisitos e licença de pesos não auditados nesta rodada."
+    },
+    {
+      "id": "shap-e",
+      "name": "Shap-E",
+      "provider": "OpenAI",
+      "category": "3d",
+      "status": "released",
+      "openWeights": true,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "text-to-3d",
+        "image-to-3d",
+        "mesh"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "shapE",
+        "spar3dPaper"
+      ],
+      "notes": "Registro para identificação de baseline acadêmico; requisitos e licença de pesos não auditados nesta rodada."
+    },
+    {
+      "id": "lgm",
+      "name": "LGM",
+      "provider": "3DTopia",
+      "category": "3d",
+      "status": "released",
+      "openWeights": true,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d",
+        "Gaussian Splatting"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "lgm",
+        "spar3dPaper"
+      ],
+      "notes": "Registro para identificação de baseline acadêmico; requisitos e licença de pesos não auditados nesta rodada."
+    },
+    {
+      "id": "ln3diff",
+      "name": "LN3Diff",
+      "provider": "Research",
+      "category": "3d",
+      "status": "released",
+      "openWeights": true,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "ln3diff",
+        "spar3dPaper"
+      ],
+      "notes": "Registro para identificação de baseline acadêmico; requisitos e licença de pesos não auditados nesta rodada."
+    },
+    {
+      "id": "hi3d-v3",
+      "name": "Hi3D v3.0",
+      "provider": "Hitem3D",
+      "category": "3d",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "rapidata3dLive",
+        "rapidata3dSnapshot"
+      ],
+      "notes": "Entrada avaliada na Rapidata; endpoint, pesos, preços e licença não confirmados nesta coleta. Não inferir execução local."
+    },
+    {
+      "id": "meshy-7",
+      "name": "Meshy 7",
+      "provider": "Meshy",
+      "category": "3d",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "rapidata3dLive",
+        "rapidata3dSnapshot"
+      ],
+      "notes": "Entrada avaliada na Rapidata; endpoint, pesos, preços e licença não confirmados nesta coleta. Não inferir execução local."
+    },
+    {
+      "id": "hunyuan3d-3-6",
+      "name": "Hunyuan3D 3.6",
+      "provider": "Tencent",
+      "category": "3d",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "rapidata3dLive"
+      ],
+      "notes": "Entrada avaliada na Rapidata; endpoint, pesos, preços e licença não confirmados nesta coleta. Não inferir execução local."
+    },
+    {
+      "id": "hunyuan3d-3-1-pro",
+      "name": "Hunyuan3D 3.1 Pro",
+      "provider": "Tencent",
+      "category": "3d",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "rapidata3dLive",
+        "rapidata3dSnapshot"
+      ],
+      "notes": "Entrada avaliada na Rapidata; endpoint, pesos, preços e licença não confirmados nesta coleta. Não inferir execução local."
+    },
+    {
+      "id": "seed3d-2",
+      "name": "Seed3D 2.0",
+      "provider": "ByteDance",
+      "category": "3d",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "rapidata3dLive",
+        "rapidata3dSnapshot"
+      ],
+      "notes": "Entrada avaliada na Rapidata; endpoint, pesos, preços e licença não confirmados nesta coleta. Não inferir execução local."
+    },
+    {
+      "id": "rodin-2-5-high",
+      "name": "Rodin Gen-2.5 High",
+      "provider": "Deemos",
+      "category": "3d",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "rapidata3dLive",
+        "rapidata3dSnapshot"
+      ],
+      "notes": "Entrada avaliada na Rapidata; endpoint, pesos, preços e licença não confirmados nesta coleta. Não inferir execução local."
+    },
+    {
+      "id": "rodin-2-5-low",
+      "name": "Rodin Gen-2.5 Low",
+      "provider": "Deemos",
+      "category": "3d",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "rapidata3dLive",
+        "rapidata3dSnapshot"
+      ],
+      "notes": "Entrada avaliada na Rapidata; endpoint, pesos, preços e licença não confirmados nesta coleta. Não inferir execução local."
+    },
+    {
+      "id": "idol-max",
+      "name": "Idol Max",
+      "provider": "fal.ai",
+      "category": "3d",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "rapidata3dLive"
+      ],
+      "notes": "Entrada avaliada na Rapidata; endpoint, pesos, preços e licença não confirmados nesta coleta. Não inferir execução local."
+    },
+    {
+      "id": "michelangelo",
+      "name": "Michelangelo",
+      "provider": "Research",
+      "category": "3d",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "hunyuan21"
+      ],
+      "notes": "Baseline do relatório Tencent; checkpoint/licença/hardware não verificados."
+    },
+    {
+      "id": "craftsman",
+      "name": "Craftsman",
+      "provider": "Research",
+      "category": "3d",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "hunyuan21"
+      ],
+      "notes": "Baseline do relatório Tencent; checkpoint/licença/hardware não verificados."
+    },
+    {
+      "id": "syncmvd-ipa",
+      "name": "SyncMVD-IPA",
+      "provider": "Research",
+      "category": "3d",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "textura"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "hunyuan21"
+      ],
+      "notes": "Baseline do relatório Tencent; checkpoint/licença/hardware não verificados."
+    },
+    {
+      "id": "texgen",
+      "name": "TexGen",
+      "provider": "Research",
+      "category": "3d",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "textura"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "hunyuan21"
+      ],
+      "notes": "Baseline do relatório Tencent; checkpoint/licença/hardware não verificados."
     }
   ],
   "cohorts": [
@@ -10060,6 +11194,2233 @@ const MULTIMODAL_CATALOG_2026 = {
         }
       ],
       "priceUnit": null
+    },
+    {
+      "id": "3d-rapidata-live-overall",
+      "name": "Rapidata — preferência geral (consulta 11/12/2026)",
+      "category": "3d",
+      "unit": "Elo",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "rapidata3dLive",
+      "priceUnit": null,
+      "scope": "357 imagens; 104.584 comparações; 522.918 respostas; 12 linhas visíveis; IC95% Wald.",
+      "rows": [
+        {
+          "modelId": "hi3d-v3",
+          "score": 1347,
+          "ci": 14,
+          "priceUsd": null,
+          "config": "357 imagens; 104.584 comparações; 522.918 respostas; 12 linhas visíveis; IC95% Wald."
+        },
+        {
+          "modelId": "meshy-7-1",
+          "score": 1325,
+          "ci": 14,
+          "priceUsd": null,
+          "config": "357 imagens; 104.584 comparações; 522.918 respostas; 12 linhas visíveis; IC95% Wald."
+        },
+        {
+          "modelId": "meshy-7",
+          "score": 1280,
+          "ci": 14,
+          "priceUsd": null,
+          "config": "357 imagens; 104.584 comparações; 522.918 respostas; 12 linhas visíveis; IC95% Wald."
+        },
+        {
+          "modelId": "tripo-h3-1",
+          "score": 1237,
+          "ci": 13,
+          "priceUsd": null,
+          "config": "357 imagens; 104.584 comparações; 522.918 respostas; 12 linhas visíveis; IC95% Wald."
+        },
+        {
+          "modelId": "hunyuan3d-3-6",
+          "score": 1234,
+          "ci": 14,
+          "priceUsd": null,
+          "config": "357 imagens; 104.584 comparações; 522.918 respostas; 12 linhas visíveis; IC95% Wald."
+        },
+        {
+          "modelId": "hunyuan3d-3-1-pro",
+          "score": 1127,
+          "ci": 13,
+          "priceUsd": null,
+          "config": "357 imagens; 104.584 comparações; 522.918 respostas; 12 linhas visíveis; IC95% Wald."
+        },
+        {
+          "modelId": "seed3d-2",
+          "score": 1064,
+          "ci": 13,
+          "priceUsd": null,
+          "config": "357 imagens; 104.584 comparações; 522.918 respostas; 12 linhas visíveis; IC95% Wald."
+        },
+        {
+          "modelId": "trellis-2-4b",
+          "score": 992,
+          "ci": 13,
+          "priceUsd": null,
+          "config": "357 imagens; 104.584 comparações; 522.918 respostas; 12 linhas visíveis; IC95% Wald."
+        },
+        {
+          "modelId": "rodin-2-5-high",
+          "score": 944,
+          "ci": 13,
+          "priceUsd": null,
+          "config": "357 imagens; 104.584 comparações; 522.918 respostas; 12 linhas visíveis; IC95% Wald."
+        },
+        {
+          "modelId": "pixal3d",
+          "score": 816,
+          "ci": 16,
+          "priceUsd": null,
+          "config": "357 imagens; 104.584 comparações; 522.918 respostas; 12 linhas visíveis; IC95% Wald."
+        },
+        {
+          "modelId": "idol-max",
+          "score": 776,
+          "ci": 14,
+          "priceUsd": null,
+          "config": "357 imagens; 104.584 comparações; 522.918 respostas; 12 linhas visíveis; IC95% Wald."
+        },
+        {
+          "modelId": "rodin-2-5-low",
+          "score": 775,
+          "ci": 13,
+          "priceUsd": null,
+          "config": "357 imagens; 104.584 comparações; 522.918 respostas; 12 linhas visíveis; IC95% Wald."
+        }
+      ]
+    },
+    {
+      "id": "3d-rapidata-snapshot-overall",
+      "name": "Rapidata dataset — Geral",
+      "category": "3d",
+      "unit": "Elo",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "rapidata3dSnapshot",
+      "priceUnit": null,
+      "scope": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live.",
+      "rows": [
+        {
+          "modelId": "hi3d-v3",
+          "score": 1372,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "meshy-7-1",
+          "score": 1387,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "meshy-7",
+          "score": 1294,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "tripo-h3-1",
+          "score": 1243,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "hunyuan3d-3-1-pro",
+          "score": 1131,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "seed3d-2",
+          "score": 1076,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "trellis-2-4b",
+          "score": 986,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "rodin-2-5-high",
+          "score": 945,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "rodin-2-5-low",
+          "score": 755,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "pixal3d",
+          "score": 811,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 734,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "sam-3d-objects",
+          "score": 632,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "trellis-image-large",
+          "score": 633,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live. Identificação pela família; variante do baseline não explicitada na tabela."
+        }
+      ]
+    },
+    {
+      "id": "3d-rapidata-snapshot-geometry",
+      "name": "Rapidata dataset — Geometria",
+      "category": "3d",
+      "unit": "Elo",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "rapidata3dSnapshot",
+      "priceUnit": null,
+      "scope": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live.",
+      "rows": [
+        {
+          "modelId": "hi3d-v3",
+          "score": 1326,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "meshy-7-1",
+          "score": 1366,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "meshy-7",
+          "score": 1270,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "tripo-h3-1",
+          "score": 1226,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "hunyuan3d-3-1-pro",
+          "score": 1108,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "seed3d-2",
+          "score": 1017,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "trellis-2-4b",
+          "score": 1056,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "rodin-2-5-high",
+          "score": 1116,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "rodin-2-5-low",
+          "score": 828,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "pixal3d",
+          "score": 787,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 727,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "sam-3d-objects",
+          "score": 666,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "trellis-image-large",
+          "score": 650,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live. Identificação pela família; variante do baseline não explicitada na tabela."
+        }
+      ]
+    },
+    {
+      "id": "3d-rapidata-snapshot-appearance",
+      "name": "Rapidata dataset — Aparência",
+      "category": "3d",
+      "unit": "Elo",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "rapidata3dSnapshot",
+      "priceUnit": null,
+      "scope": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live.",
+      "rows": [
+        {
+          "modelId": "hi3d-v3",
+          "score": 1430,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "meshy-7-1",
+          "score": 1418,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "meshy-7",
+          "score": 1326,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "tripo-h3-1",
+          "score": 1269,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "hunyuan3d-3-1-pro",
+          "score": 1160,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "seed3d-2",
+          "score": 1140,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "trellis-2-4b",
+          "score": 917,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "rodin-2-5-high",
+          "score": 770,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "rodin-2-5-low",
+          "score": 676,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "pixal3d",
+          "score": 833,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 737,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "sam-3d-objects",
+          "score": 590,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live."
+        },
+        {
+          "modelId": "trellis-image-large",
+          "score": 609,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Snapshot dataset 78.265 comparações, 403.888 votos; checkpoint TRELLIS não explicitado (registro família imagem); distinto do live. Identificação pela família; variante do baseline não explicitada na tabela."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-gso-cd",
+      "name": "SPAR3D paper — GSO — Chamfer Distance",
+      "category": "3d",
+      "unit": "distância",
+      "direction": "asc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 0.204,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 0.174,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 0.196,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 0.161,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 0.145,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 0.135,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 0.137,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 0.12,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-gso-fs01",
+      "name": "SPAR3D paper — GSO — F-score @0.1",
+      "category": "3d",
+      "unit": "fração",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 0.359,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 0.422,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 0.356,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 0.437,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 0.501,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 0.545,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 0.54,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 0.584,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-gso-fs02",
+      "name": "SPAR3D paper — GSO — F-score @0.2",
+      "category": "3d",
+      "unit": "fração",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 0.638,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 0.703,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 0.635,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 0.735,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 0.784,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 0.812,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 0.806,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 0.85,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-gso-fs05",
+      "name": "SPAR3D paper — GSO — F-score @0.5",
+      "category": "3d",
+      "unit": "fração",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 0.922,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 0.949,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 0.936,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 0.961,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 0.968,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 0.971,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 0.97,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 0.983,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-gso-psnr",
+      "name": "SPAR3D paper — GSO — PSNR",
+      "category": "3d",
+      "unit": "dB",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 15.3,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 17.1,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 17,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 17.5,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 18.5,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 18.1,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 18,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 18.6,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-gso-ssim",
+      "name": "SPAR3D paper — GSO — SSIM",
+      "category": "3d",
+      "unit": "fração",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 0.802,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 0.819,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 0.818,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 0.83,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 0.837,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 0.838,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 0.839,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 0.836,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-gso-lpips",
+      "name": "SPAR3D paper — GSO — LPIPS",
+      "category": "3d",
+      "unit": "distância",
+      "direction": "asc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 0.205,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 0.169,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 0.184,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 0.169,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 0.151,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 0.146,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 0.145,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 0.139,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-gso-time",
+      "name": "SPAR3D paper — GSO — Tempo de inferência",
+      "category": "3d",
+      "unit": "s",
+      "direction": "asc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 3.1,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 5.1,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 41,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 7.4,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 0.2,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 36.1,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 0.3,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 0.7,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 1; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-omni-cd",
+      "name": "SPAR3D paper — OmniObject3D — Chamfer Distance",
+      "category": "3d",
+      "unit": "distância",
+      "direction": "asc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 0.212,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 0.16,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 0.2,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 0.155,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 0.144,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 0.145,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 0.138,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 0.122,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-omni-fs01",
+      "name": "SPAR3D paper — OmniObject3D — F-score @0.1",
+      "category": "3d",
+      "unit": "fração",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 0.349,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 0.48,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 0.366,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 0.482,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 0.537,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 0.546,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 0.554,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 0.587,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-omni-fs02",
+      "name": "SPAR3D paper — OmniObject3D — F-score @0.2",
+      "category": "3d",
+      "unit": "fração",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 0.624,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 0.744,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 0.638,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 0.765,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 0.785,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 0.79,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 0.8,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 0.845,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-omni-fs05",
+      "name": "SPAR3D paper — OmniObject3D — F-score @0.5",
+      "category": "3d",
+      "unit": "fração",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 0.909,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 0.957,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 0.924,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 0.962,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 0.963,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 0.962,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 0.967,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 0.978,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-omni-psnr",
+      "name": "SPAR3D paper — OmniObject3D — PSNR",
+      "category": "3d",
+      "unit": "dB",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 14.8,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 16.7,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 16.1,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 17,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 18,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 17.2,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 17.4,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 17.9,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-omni-ssim",
+      "name": "SPAR3D paper — OmniObject3D — SSIM",
+      "category": "3d",
+      "unit": "fração",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 0.8006,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 0.819,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 0.81,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 0.828,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 0.835,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 0.832,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 0.836,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 0.832,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-omni-lpips",
+      "name": "SPAR3D paper — OmniObject3D — LPIPS",
+      "category": "3d",
+      "unit": "distância",
+      "direction": "asc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 0.205,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 0.161,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 0.188,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 0.162,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 0.147,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 0.15,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 0.145,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 0.14,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-spar-omni-time",
+      "name": "SPAR3D paper — OmniObject3D — Tempo de inferência",
+      "category": "3d",
+      "unit": "s",
+      "direction": "asc",
+      "date": "2026-12-11",
+      "source": "spar3dPaper",
+      "priceUnit": null,
+      "scope": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab.",
+      "rows": [
+        {
+          "modelId": "shap-e",
+          "score": 3.1,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "ln3diff",
+          "score": 5,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "lgm",
+          "score": 42,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "crm",
+          "score": 7,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "triposr",
+          "score": 0.2,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "instantmesh",
+          "score": 34.7,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "stable-fast-3d",
+          "score": 0.3,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        },
+        {
+          "modelId": "spar3d",
+          "score": 0.7,
+          "ci": null,
+          "priceUsd": null,
+          "config": "2025; tabela 2; ~250 objetos; alinhamento normalizado e ICP; autor SPAR3D. Tempo não medido no Colab."
+        }
+      ]
+    },
+    {
+      "id": "3d-hy21-shape-ulip-t",
+      "name": "Tencent 2.1 — geometria — ULIP-T",
+      "category": "3d",
+      "unit": "similaridade",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "hunyuan21",
+      "priceUnit": null,
+      "scope": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas.",
+      "rows": [
+        {
+          "modelId": "michelangelo",
+          "score": 0.0752,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "craftsman",
+          "score": 0.0745,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "triposg-1-5b",
+          "score": 0.0767,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "step1x-3d",
+          "score": 0.0735,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "trellis-image-large",
+          "score": 0.0769,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "direct3d-s2",
+          "score": 0.0706,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 0.0774,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        }
+      ]
+    },
+    {
+      "id": "3d-hy21-shape-ulip-i",
+      "name": "Tencent 2.1 — geometria — ULIP-I",
+      "category": "3d",
+      "unit": "similaridade",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "hunyuan21",
+      "priceUnit": null,
+      "scope": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas.",
+      "rows": [
+        {
+          "modelId": "michelangelo",
+          "score": 0.1152,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "craftsman",
+          "score": 0.1296,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "triposg-1-5b",
+          "score": 0.1225,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "step1x-3d",
+          "score": 0.1183,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "trellis-image-large",
+          "score": 0.1267,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "direct3d-s2",
+          "score": 0.1134,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 0.1395,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        }
+      ]
+    },
+    {
+      "id": "3d-hy21-shape-uni3d-t",
+      "name": "Tencent 2.1 — geometria — Uni3D-T",
+      "category": "3d",
+      "unit": "similaridade",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "hunyuan21",
+      "priceUnit": null,
+      "scope": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas.",
+      "rows": [
+        {
+          "modelId": "michelangelo",
+          "score": 0.2133,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "craftsman",
+          "score": 0.2375,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "triposg-1-5b",
+          "score": 0.2506,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "step1x-3d",
+          "score": 0.2554,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "trellis-image-large",
+          "score": 0.2496,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "direct3d-s2",
+          "score": 0.2346,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 0.2556,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        }
+      ]
+    },
+    {
+      "id": "3d-hy21-shape-uni3d-i",
+      "name": "Tencent 2.1 — geometria — Uni3D-I",
+      "category": "3d",
+      "unit": "similaridade",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "hunyuan21",
+      "priceUnit": null,
+      "scope": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas.",
+      "rows": [
+        {
+          "modelId": "michelangelo",
+          "score": 0.2611,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "craftsman",
+          "score": 0.2987,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        },
+        {
+          "modelId": "triposg-1-5b",
+          "score": 0.3129,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "step1x-3d",
+          "score": 0.3195,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "trellis-image-large",
+          "score": 0.3116,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "direct3d-s2",
+          "score": 0.293,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 0.3213,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa shape, não qualidade final; versões de baselines nem sempre especificadas."
+        }
+      ]
+    },
+    {
+      "id": "3d-hy21-texture-clip-fid",
+      "name": "Tencent 2.1 — textura — CLIP-FiD",
+      "category": "3d",
+      "unit": "score",
+      "direction": "asc",
+      "date": "2026-12-11",
+      "source": "hunyuan21",
+      "priceUnit": null,
+      "scope": "Relatório fabricante, 2025; etapa Paint/textura, não geometria.",
+      "rows": [
+        {
+          "modelId": "syncmvd-ipa",
+          "score": 28.39,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        },
+        {
+          "modelId": "texgen",
+          "score": 28.24,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        },
+        {
+          "modelId": "hunyuan3d-2",
+          "score": 26.44,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 24.78,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        }
+      ]
+    },
+    {
+      "id": "3d-hy21-texture-cmmd",
+      "name": "Tencent 2.1 — textura — CMMD",
+      "category": "3d",
+      "unit": "score",
+      "direction": "asc",
+      "date": "2026-12-11",
+      "source": "hunyuan21",
+      "priceUnit": null,
+      "scope": "Relatório fabricante, 2025; etapa Paint/textura, não geometria.",
+      "rows": [
+        {
+          "modelId": "syncmvd-ipa",
+          "score": 2.397,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        },
+        {
+          "modelId": "texgen",
+          "score": 2.448,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        },
+        {
+          "modelId": "hunyuan3d-2",
+          "score": 2.318,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 2.191,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        }
+      ]
+    },
+    {
+      "id": "3d-hy21-texture-clip-i",
+      "name": "Tencent 2.1 — textura — CLIP-I",
+      "category": "3d",
+      "unit": "score",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "hunyuan21",
+      "priceUnit": null,
+      "scope": "Relatório fabricante, 2025; etapa Paint/textura, não geometria.",
+      "rows": [
+        {
+          "modelId": "syncmvd-ipa",
+          "score": 0.8823,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        },
+        {
+          "modelId": "texgen",
+          "score": 0.8818,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        },
+        {
+          "modelId": "hunyuan3d-2",
+          "score": 0.8893,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 0.9207,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        }
+      ]
+    },
+    {
+      "id": "3d-hy21-texture-lpips",
+      "name": "Tencent 2.1 — textura — LPIPS",
+      "category": "3d",
+      "unit": "score",
+      "direction": "asc",
+      "date": "2026-12-11",
+      "source": "hunyuan21",
+      "priceUnit": null,
+      "scope": "Relatório fabricante, 2025; etapa Paint/textura, não geometria.",
+      "rows": [
+        {
+          "modelId": "syncmvd-ipa",
+          "score": 0.1423,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        },
+        {
+          "modelId": "texgen",
+          "score": 0.1331,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        },
+        {
+          "modelId": "hunyuan3d-2",
+          "score": 0.1261,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 0.1211,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Relatório fabricante, 2025; etapa Paint/textura, não geometria."
+        }
+      ]
+    },
+    {
+      "id": "3d-trellis2-clip",
+      "name": "TRELLIS.2 paper — CLIP",
+      "category": "3d",
+      "unit": "similaridade",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "trellis2Paper",
+      "priceUnit": null,
+      "scope": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map.",
+      "rows": [
+        {
+          "modelId": "trellis-image-large",
+          "score": 0.876,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "step1x-3d",
+          "score": 0.875,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 0.869,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "trellis-2-4b",
+          "score": 0.894,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        }
+      ]
+    },
+    {
+      "id": "3d-trellis2-clip-n",
+      "name": "TRELLIS.2 paper — CLIP-N",
+      "category": "3d",
+      "unit": "similaridade",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "trellis2Paper",
+      "priceUnit": null,
+      "scope": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map.",
+      "rows": [
+        {
+          "modelId": "trellis-image-large",
+          "score": 0.748,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "hi3dgen",
+          "score": 0.753,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "direct3d-s2",
+          "score": 0.746,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "step1x-3d",
+          "score": 0.738,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 0.753,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "trellis-2-4b",
+          "score": 0.758,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        }
+      ]
+    },
+    {
+      "id": "3d-trellis2-ulip-2",
+      "name": "TRELLIS.2 paper — ULIP-2",
+      "category": "3d",
+      "unit": "similaridade",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "trellis2Paper",
+      "priceUnit": null,
+      "scope": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map.",
+      "rows": [
+        {
+          "modelId": "trellis-image-large",
+          "score": 0.47,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "hi3dgen",
+          "score": 0.395,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "direct3d-s2",
+          "score": 0.42,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "step1x-3d",
+          "score": 0.464,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 0.474,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "trellis-2-4b",
+          "score": 0.477,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        }
+      ]
+    },
+    {
+      "id": "3d-trellis2-uni3d",
+      "name": "TRELLIS.2 paper — Uni3D",
+      "category": "3d",
+      "unit": "similaridade",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "trellis2Paper",
+      "priceUnit": null,
+      "scope": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map.",
+      "rows": [
+        {
+          "modelId": "trellis-image-large",
+          "score": 0.414,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "hi3dgen",
+          "score": 0.373,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "direct3d-s2",
+          "score": 0.392,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "step1x-3d",
+          "score": 0.411,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 0.427,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "trellis-2-4b",
+          "score": 0.436,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        }
+      ]
+    },
+    {
+      "id": "3d-trellis2-pref",
+      "name": "TRELLIS.2 paper — Pref",
+      "category": "3d",
+      "unit": "%",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "trellis2Paper",
+      "priceUnit": null,
+      "scope": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map.",
+      "rows": [
+        {
+          "modelId": "trellis-image-large",
+          "score": 6.4,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "step1x-3d",
+          "score": 11.8,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 13.3,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "trellis-2-4b",
+          "score": 66.5,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        }
+      ]
+    },
+    {
+      "id": "3d-trellis2-pref-n",
+      "name": "TRELLIS.2 paper — Pref-N",
+      "category": "3d",
+      "unit": "%",
+      "direction": "desc",
+      "date": "2026-12-11",
+      "source": "trellis2Paper",
+      "priceUnit": null,
+      "scope": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map.",
+      "rows": [
+        {
+          "modelId": "trellis-image-large",
+          "score": 2.82,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "hi3dgen",
+          "score": 6.57,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "direct3d-s2",
+          "score": 12.2,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "step1x-3d",
+          "score": 0.469,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map. Identificação pela família; variante do baseline não explicitada na tabela."
+        },
+        {
+          "modelId": "hunyuan3d-2-1",
+          "score": 7.51,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        },
+        {
+          "modelId": "trellis-2-4b",
+          "score": 69,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
+        }
+      ]
     }
   ],
   "plans": [
@@ -10476,6 +13837,2441 @@ const MULTIMODAL_CATALOG_2026 = {
         "facts": 0
       }
     }
+  },
+  "colabTutorials": {
+    "revision": "2026-12-11.6",
+    "notebookRef": "e940909f64cea07dc7f3d67d51ebbc6d44822db0",
+    "tasks": {
+      "image": "Gerar imagens",
+      "imageEdit": "Editar imagens",
+      "video": "Gerar vídeos",
+      "videoEdit": "Editar vídeos",
+      "tts": "Gerar voz",
+      "clone": "Clonar voz autorizada",
+      "music": "Gerar música",
+      "musicEdit": "Editar música / stems",
+      "sound": "Gerar efeitos sonoros",
+      "mesh": "Gerar modelos 3D",
+      "transcribe": "Transcrever áudio"
+    },
+    "entries": [
+      {
+        "id": "sdxl-turbo-image",
+        "modelId": "sdxl-turbo",
+        "task": "image",
+        "notebook": "colab-image-diffusers.ipynb",
+        "sourceIds": [
+          "sdxlTurbo"
+        ],
+        "checkpoint": "stabilityai/sdxl-turbo",
+        "setup": "pip install diffusers==0.36.0 transformers==4.57.1 accelerate==1.11.0 sentencepiece safetensors",
+        "run": "mode=\"sdxl-turbo\"; edit=False; execute a célula de geração.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "FP16",
+            "quality": "512×512; 4 passos; batch 1",
+            "notes": "Offload CPU; aumente resolução só após testar a configuração inicial.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Edição img2img transforma a imagem inteira; não é inpainting seletivo.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "sdxl-turbo-imageEdit",
+        "modelId": "sdxl-turbo",
+        "task": "imageEdit",
+        "notebook": "colab-image-diffusers.ipynb",
+        "sourceIds": [
+          "sdxlTurbo"
+        ],
+        "checkpoint": "stabilityai/sdxl-turbo",
+        "setup": "pip install diffusers==0.36.0 transformers==4.57.1 accelerate==1.11.0 sentencepiece safetensors",
+        "run": "mode=\"sdxl-turbo\"; edit=True; execute a célula de geração.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "FP16",
+            "quality": "512×512; 4 passos; batch 1",
+            "notes": "Offload CPU; aumente resolução só após testar a configuração inicial.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Edição img2img transforma a imagem inteira; não é inpainting seletivo.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "sdxl-base-1-image",
+        "modelId": "sdxl-base-1",
+        "task": "image",
+        "notebook": "colab-image-diffusers.ipynb",
+        "sourceIds": [
+          "sdxl"
+        ],
+        "checkpoint": "stabilityai/stable-diffusion-xl-base-1.0",
+        "setup": "pip install diffusers==0.36.0 transformers==4.57.1 accelerate==1.11.0 sentencepiece safetensors",
+        "run": "mode=\"sdxl-base\"; edit=False; execute a célula de geração.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "FP16",
+            "quality": "768×768; 25 passos; batch 1",
+            "notes": "Offload CPU; aumente resolução só após testar a configuração inicial.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Edição img2img transforma a imagem inteira; não é inpainting seletivo.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "sdxl-base-1-imageEdit",
+        "modelId": "sdxl-base-1",
+        "task": "imageEdit",
+        "notebook": "colab-image-diffusers.ipynb",
+        "sourceIds": [
+          "sdxl"
+        ],
+        "checkpoint": "stabilityai/stable-diffusion-xl-base-1.0",
+        "setup": "pip install diffusers==0.36.0 transformers==4.57.1 accelerate==1.11.0 sentencepiece safetensors",
+        "run": "mode=\"sdxl-base\"; edit=True; execute a célula de geração.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "FP16",
+            "quality": "768×768; 25 passos; batch 1",
+            "notes": "Offload CPU; aumente resolução só após testar a configuração inicial.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Edição img2img transforma a imagem inteira; não é inpainting seletivo.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "flux-1-schnell-image",
+        "modelId": "flux-1-schnell",
+        "task": "image",
+        "notebook": "colab-image-diffusers.ipynb",
+        "sourceIds": [
+          "fluxDiffusers"
+        ],
+        "checkpoint": "black-forest-labs/FLUX.1-schnell",
+        "setup": "pip install diffusers==0.36.0 transformers==4.57.1 accelerate==1.11.0 sentencepiece safetensors",
+        "run": "mode=\"flux-schnell\"; edit=False",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16",
+            "quality": "768×768; 4 passos; batch 1",
+            "notes": "CPU offload; L4 pode exigir mais RAM ou offload sequencial. T4 não faz parte desta receita.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Verificar licença dos pesos e espaço livre.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "flux-1-dev-image",
+        "modelId": "flux-1-dev",
+        "task": "image",
+        "notebook": "colab-image-diffusers.ipynb",
+        "sourceIds": [
+          "fluxDiffusers"
+        ],
+        "checkpoint": "black-forest-labs/FLUX.1-dev",
+        "setup": "pip install diffusers==0.36.0 transformers==4.57.1 accelerate==1.11.0 sentencepiece safetensors",
+        "run": "mode=\"flux-dev\"; edit=False",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16",
+            "quality": "768×768; 25 passos; batch 1",
+            "notes": "CPU offload; L4 pode exigir mais RAM ou offload sequencial. T4 não faz parte desta receita.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Verificar licença dos pesos e espaço livre.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "z-image-turbo-image",
+        "modelId": "z-image-turbo",
+        "task": "image",
+        "notebook": "colab-image-diffusers.ipynb",
+        "sourceIds": [
+          "zDiffusers"
+        ],
+        "checkpoint": "Tongyi-MAI/Z-Image-Turbo",
+        "setup": "pip install diffusers==0.36.0 transformers==4.57.1 accelerate==1.11.0 sentencepiece safetensors",
+        "run": "mode=\"z-image-turbo\"; edit=False",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16",
+            "quality": "768×768; 9 passos; batch 1",
+            "notes": "CPU offload; L4 pode exigir mais RAM ou offload sequencial. T4 não faz parte desta receita.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Verificar licença dos pesos e espaço livre.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "flux-2-klein-4b-image",
+        "modelId": "flux-2-klein-4b",
+        "task": "image",
+        "notebook": null,
+        "sourceIds": [
+          "flux2"
+        ],
+        "checkpoint": "black-forest-labs/FLUX.2-klein-4B",
+        "setup": "Siga a instalação do repositório FLUX.2; use release Diffusers compatível com Flux2KleinPipeline.",
+        "run": "Carregue black-forest-labs/FLUX.2-klein-4B; use exemplo oficial de inferência/edição; comece com 512×512 e 4 passos.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16",
+            "quality": "512×512; 4 passos; batch 1",
+            "notes": "Offload; não extrapolar requisitos das versões distilled para base.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Receita de orientação, sem notebook dedicado; a versão base não é a versão distilled.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "flux-2-klein-9b-image",
+        "modelId": "flux-2-klein-9b",
+        "task": "image",
+        "notebook": null,
+        "sourceIds": [
+          "flux2"
+        ],
+        "checkpoint": "black-forest-labs/FLUX.2-klein-9B",
+        "setup": "Siga a instalação do repositório FLUX.2; use release Diffusers compatível com Flux2KleinPipeline.",
+        "run": "Carregue black-forest-labs/FLUX.2-klein-9B; use exemplo oficial de inferência/edição; comece com 512×512 e 4 passos.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16",
+            "quality": "512×512; 4 passos; batch 1",
+            "notes": "Offload; não extrapolar requisitos das versões distilled para base.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Receita de orientação, sem notebook dedicado; a versão base não é a versão distilled.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "flux-2-klein-base-4b-image",
+        "modelId": "flux-2-klein-base-4b",
+        "task": "image",
+        "notebook": null,
+        "sourceIds": [
+          "flux2"
+        ],
+        "checkpoint": "black-forest-labs/FLUX.2-klein-base-4B",
+        "setup": "Siga a instalação do repositório FLUX.2; use release Diffusers compatível com Flux2KleinPipeline.",
+        "run": "Carregue black-forest-labs/FLUX.2-klein-base-4B; use exemplo oficial de inferência/edição; comece com 512×512 e 50 passos.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16",
+            "quality": "512×512; 50 passos; batch 1",
+            "notes": "Offload; não extrapolar requisitos das versões distilled para base.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Receita de orientação, sem notebook dedicado; a versão base não é a versão distilled.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "flux-2-klein-base-9b-image",
+        "modelId": "flux-2-klein-base-9b",
+        "task": "image",
+        "notebook": null,
+        "sourceIds": [
+          "flux2"
+        ],
+        "checkpoint": "black-forest-labs/FLUX.2-klein-base-9B",
+        "setup": "Siga a instalação do repositório FLUX.2; use release Diffusers compatível com Flux2KleinPipeline.",
+        "run": "Carregue black-forest-labs/FLUX.2-klein-base-9B; use exemplo oficial de inferência/edição; comece com 512×512 e 50 passos.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16",
+            "quality": "512×512; 50 passos; batch 1",
+            "notes": "Offload; não extrapolar requisitos das versões distilled para base.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Receita de orientação, sem notebook dedicado; a versão base não é a versão distilled.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "sd-3-5-medium-image",
+        "modelId": "sd-3-5-medium",
+        "task": "image",
+        "notebook": null,
+        "sourceIds": [
+          "sd35Medium"
+        ],
+        "checkpoint": "stabilityai/stable-diffusion-3.5-medium",
+        "setup": "Instale Diffusers e aceite os termos do checkpoint.",
+        "run": "Use StableDiffusion3Pipeline com offload, prompt e seed.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16",
+            "quality": "768×768; 28 passos; batch 1",
+            "notes": "Estimativa inicial, memória não medida.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Código do fabricante; licença Community.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "z-image-base-image",
+        "modelId": "z-image-base",
+        "task": "image",
+        "notebook": null,
+        "sourceIds": [
+          "zImage"
+        ],
+        "checkpoint": "Tongyi-MAI/Z-Image",
+        "setup": "Instale Diffusers compatível com a versão base.",
+        "run": "Use pipeline e parâmetros do model card da versão Base, não os 9 passos Turbo.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16",
+            "quality": "512–768 px; batch 1",
+            "notes": "Offload e verificação de requisitos; não validado.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "A versão base não foi incluída no notebook Turbo.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "qwen-image-open-image",
+        "modelId": "qwen-image-open",
+        "task": "image",
+        "notebook": null,
+        "sourceIds": [
+          "qwenImageCard",
+          "qwenImage"
+        ],
+        "checkpoint": "Qwen/Qwen-Image",
+        "setup": "Instale Diffusers compatível e confira RAM/disco dos encoders.",
+        "run": "Use QwenImagePipeline, offload e exemplo oficial.",
+        "configs": [
+          {
+            "gpus": [
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16",
+            "quality": "512–768 px; batch 1",
+            "notes": "L4/T4 exigem quantização/offload verificados separadamente.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Não confundir pesos abertos com API comercial.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "wan-2-1-t2v-1-3b-video",
+        "modelId": "wan-2-1-t2v-1-3b",
+        "task": "video",
+        "notebook": "colab-wan-video.ipynb",
+        "sourceIds": [
+          "wan21",
+          "wanDiffusers"
+        ],
+        "checkpoint": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+        "setup": "pip install diffusers==0.36.0 transformers==4.57.1 accelerate==1.11.0 sentencepiece safetensors",
+        "run": "mode='wan21'; 480×320, 33 frames, 16 FPS, 25 passos.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "v100"
+            ],
+            "precision": "FP16 experimental",
+            "quality": "480×320; 33 frames; 16 FPS",
+            "notes": "Offload CPU e VAE tiling; dtype e RAM precisam de validação.",
+            "evidence": "estimate"
+          },
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16",
+            "quality": "480×320; 33 frames; 16 FPS",
+            "notes": "Depois teste 480p, 81 frames; não é benchmark.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "8,19 GB refere-se ao runtime original, não ao notebook.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "wan-2-2-ti2v-5b-video",
+        "modelId": "wan-2-2-ti2v-5b",
+        "task": "video",
+        "notebook": "colab-wan-video.ipynb",
+        "sourceIds": [
+          "wan22",
+          "wanDiffusers"
+        ],
+        "checkpoint": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+        "setup": "pip install diffusers==0.36.0 transformers==4.57.1 accelerate==1.11.0 sentencepiece safetensors",
+        "run": "mode='wan22'; 704×480, 49 frames, 24 FPS, 30 passos.",
+        "configs": [
+          {
+            "gpus": [
+              "l4"
+            ],
+            "precision": "BF16",
+            "quality": "704×480; 49 frames",
+            "notes": "24 GB nominal no limite do requisito publicado; offload, RAM alta.",
+            "evidence": "estimate"
+          },
+          {
+            "gpus": [
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16",
+            "quality": "704×480; 49 frames",
+            "notes": "Aumente depois para 720p; notebook ainda não mede.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Esta receita gera por texto; image-to-video está documentado pelo fabricante, não implementado aqui.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "wan-2-2-t2v-a14b-video",
+        "modelId": "wan-2-2-t2v-a14b",
+        "task": "video",
+        "notebook": null,
+        "sourceIds": [
+          "wan22"
+        ],
+        "checkpoint": "Wan-AI/Wan2.2-T2V-A14B",
+        "setup": "Instale o repositório Wan2.2 e baixe o checkpoint específico.",
+        "run": "Execute generate.py com --task e --ckpt_dir da variante oficial; use offload conforme README.",
+        "configs": [
+          {
+            "gpus": [
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16",
+            "quality": "480p ou 720p; batch 1",
+            "notes": "80 GB na receita single-GPU oficial; RAM e arquitetura continuam relevantes.",
+            "evidence": "vendor"
+          }
+        ],
+        "notes": "Não presumir viabilidade T4.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "wan-2-2-i2v-a14b-video",
+        "modelId": "wan-2-2-i2v-a14b",
+        "task": "video",
+        "notebook": null,
+        "sourceIds": [
+          "wan22"
+        ],
+        "checkpoint": "Wan-AI/Wan2.2-I2V-A14B",
+        "setup": "Instale o repositório Wan2.2 e baixe o checkpoint específico.",
+        "run": "Execute generate.py com --task e --ckpt_dir da variante oficial; use offload conforme README.",
+        "configs": [
+          {
+            "gpus": [
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16",
+            "quality": "480p ou 720p; batch 1",
+            "notes": "80 GB na receita single-GPU oficial; RAM e arquitetura continuam relevantes.",
+            "evidence": "vendor"
+          }
+        ],
+        "notes": "Não presumir viabilidade T4.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "cogvideox-2b-video",
+        "modelId": "cogvideox-2b",
+        "task": "video",
+        "notebook": null,
+        "sourceIds": [
+          "cogDiffusers"
+        ],
+        "checkpoint": "THUDM/CogVideoX-2b",
+        "setup": "Instale Diffusers e dependências; siga exemplo do checkpoint.",
+        "run": "Use CogVideoXPipeline, enable_model_cpu_offload, VAE tiling/slicing; 49 frames a 8 FPS.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "FP16",
+            "quality": "720×480; 49 frames (referência)",
+            "notes": "Reduza frames ou use receita quantizada se OOM; T4 é tentativa, VAE decode pode exceder memória.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "VRAM depende do pipeline e da decodificação VAE; não extrapolar.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "cogvideox-5b-video",
+        "modelId": "cogvideox-5b",
+        "task": "video",
+        "notebook": null,
+        "sourceIds": [
+          "cogDiffusers"
+        ],
+        "checkpoint": "THUDM/CogVideoX-5b",
+        "setup": "Instale Diffusers e dependências; siga exemplo do checkpoint.",
+        "run": "Use CogVideoXPipeline, enable_model_cpu_offload, VAE tiling/slicing; 49 frames a 8 FPS.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16",
+            "quality": "720×480; 49 frames (referência)",
+            "notes": "Reduza frames ou use receita quantizada se OOM; T4 é tentativa, VAE decode pode exceder memória.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "VRAM depende do pipeline e da decodificação VAE; não extrapolar.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "hunyuanvideo-1-5-video",
+        "modelId": "hunyuanvideo-1-5",
+        "task": "video",
+        "notebook": null,
+        "sourceIds": [
+          "hyVideo15"
+        ],
+        "checkpoint": "tencent/HunyuanVideo-1.5",
+        "setup": "Siga a instalação específica do repositório oficial.",
+        "run": "Execute o exemplo de inferência correspondente à variante; comece com um clipe curto e batch 1.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16 quando suportado",
+            "quality": "Clipes curtos; resolução do exemplo oficial",
+            "notes": "Depende de offload, kernels e pesos; orientação, não teste.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Não usar configuração de outra versão ou considerar 4K nativo por upscale.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "hunyuanvideo-1-video",
+        "modelId": "hunyuanvideo-1",
+        "task": "video",
+        "notebook": null,
+        "sourceIds": [
+          "hyVideo"
+        ],
+        "checkpoint": "tencent/HunyuanVideo",
+        "setup": "Siga a instalação específica do repositório oficial.",
+        "run": "Execute o exemplo de inferência correspondente à variante; comece com um clipe curto e batch 1.",
+        "configs": [
+          {
+            "gpus": [
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16 quando suportado",
+            "quality": "Clipes curtos; resolução do exemplo oficial",
+            "notes": "Depende de offload, kernels e pesos; orientação, não teste.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Não usar configuração de outra versão ou considerar 4K nativo por upscale.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "ltx-2-5-fast-video",
+        "modelId": "ltx-2-5-fast",
+        "task": "video",
+        "notebook": null,
+        "sourceIds": [
+          "ltx25"
+        ],
+        "checkpoint": "Consultar versão oficial LTX 2.5 Fast",
+        "setup": "Siga a instalação específica do repositório oficial.",
+        "run": "Execute o exemplo de inferência correspondente à variante; comece com um clipe curto e batch 1.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16 quando suportado",
+            "quality": "Clipes curtos; resolução do exemplo oficial",
+            "notes": "Depende de offload, kernels e pesos; orientação, não teste.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Não usar configuração de outra versão ou considerar 4K nativo por upscale.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "ltx-video-0-9-8-2b-distilled-video",
+        "modelId": "ltx-video-0-9-8-2b-distilled",
+        "task": "video",
+        "notebook": null,
+        "sourceIds": [
+          "ltxLegacy"
+        ],
+        "checkpoint": "LTX-Video 0.9.8 2B Distilled",
+        "setup": "Siga a instalação específica do repositório oficial.",
+        "run": "Execute o exemplo de inferência correspondente à variante; comece com um clipe curto e batch 1.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16 quando suportado",
+            "quality": "Clipes curtos; resolução do exemplo oficial",
+            "notes": "Depende de offload, kernels e pesos; orientação, não teste.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Não usar configuração de outra versão ou considerar 4K nativo por upscale.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "ltx-video-0-9-8-13b-distilled-video",
+        "modelId": "ltx-video-0-9-8-13b-distilled",
+        "task": "video",
+        "notebook": null,
+        "sourceIds": [
+          "ltxLegacy"
+        ],
+        "checkpoint": "LTX-Video 0.9.8 13B Distilled",
+        "setup": "Siga a instalação específica do repositório oficial.",
+        "run": "Execute o exemplo de inferência correspondente à variante; comece com um clipe curto e batch 1.",
+        "configs": [
+          {
+            "gpus": [
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16 quando suportado",
+            "quality": "Clipes curtos; resolução do exemplo oficial",
+            "notes": "Depende de offload, kernels e pesos; orientação, não teste.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Não usar configuração de outra versão ou considerar 4K nativo por upscale.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "mochi-1-preview-video",
+        "modelId": "mochi-1-preview",
+        "task": "video",
+        "notebook": null,
+        "sourceIds": [
+          "mochi"
+        ],
+        "checkpoint": "genmo/mochi-1-preview",
+        "setup": "Siga a instalação específica do repositório oficial.",
+        "run": "Execute o exemplo de inferência correspondente à variante; comece com um clipe curto e batch 1.",
+        "configs": [
+          {
+            "gpus": [
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16 quando suportado",
+            "quality": "Clipes curtos; resolução do exemplo oficial",
+            "notes": "Depende de offload, kernels e pesos; orientação, não teste.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Não usar configuração de outra versão ou considerar 4K nativo por upscale.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "kokoro-82m-tts",
+        "modelId": "kokoro-82m",
+        "task": "tts",
+        "notebook": "colab-kokoro-voice.ipynb",
+        "sourceIds": [
+          "kokoro",
+          "kokoroVoices"
+        ],
+        "checkpoint": "hexgrad/Kokoro-82M",
+        "setup": "pip install kokoro==0.9.4 soundfile; apt-get install espeak-ng",
+        "run": "lang_code='p'; voice='pf_dora'; speed=1.0",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "Padrão do pipeline",
+            "quality": "24 kHz; voz pronta; texto curto",
+            "notes": "Também possível em CPU; GPU não obrigatória para o modelo.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Vozes pt-BR prontas; não clona voz.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "qwen3-tts-0-6b-base-clone",
+        "modelId": "qwen3-tts-0-6b-base",
+        "task": "clone",
+        "notebook": "colab-qwen3-tts.ipynb",
+        "sourceIds": [
+          "qwenTTS"
+        ],
+        "checkpoint": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+        "setup": "pip install qwen-tts==0.1.1 soundfile; apt-get install sox",
+        "run": "mode=\"clone\"; size=\"0.6B\"; language=\"Portuguese\"; envie áudio autorizado e transcrição exata.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "v100"
+            ],
+            "precision": "FP16 / SDPA",
+            "quality": "Batch 1; frase curta",
+            "notes": "Experimental, não usar FlashAttention-2 na T4.",
+            "evidence": "estimate"
+          },
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16 / SDPA",
+            "quality": "Batch 1; frase curta",
+            "notes": "Use referência autorizada apenas no modo Base.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Português genérico; não equivale a sotaque brasileiro garantido.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "qwen3-tts-0-6b-customvoice-tts",
+        "modelId": "qwen3-tts-0-6b-customvoice",
+        "task": "tts",
+        "notebook": "colab-qwen3-tts.ipynb",
+        "sourceIds": [
+          "qwenTTS"
+        ],
+        "checkpoint": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+        "setup": "pip install qwen-tts==0.1.1 soundfile; apt-get install sox",
+        "run": "mode=\"custom\"; size=\"0.6B\"; language=\"Portuguese\"; configure texto e voz/instrução.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "v100"
+            ],
+            "precision": "FP16 / SDPA",
+            "quality": "Batch 1; frase curta",
+            "notes": "Experimental, não usar FlashAttention-2 na T4.",
+            "evidence": "estimate"
+          },
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16 / SDPA",
+            "quality": "Batch 1; frase curta",
+            "notes": "Use referência autorizada apenas no modo Base.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Português genérico; não equivale a sotaque brasileiro garantido.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "qwen3-tts-1-7b-base-clone",
+        "modelId": "qwen3-tts-1-7b-base",
+        "task": "clone",
+        "notebook": "colab-qwen3-tts.ipynb",
+        "sourceIds": [
+          "qwenTTS"
+        ],
+        "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "setup": "pip install qwen-tts==0.1.1 soundfile; apt-get install sox",
+        "run": "mode=\"clone\"; size=\"1.7B\"; language=\"Portuguese\"; envie áudio autorizado e transcrição exata.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "v100"
+            ],
+            "precision": "FP16 / SDPA",
+            "quality": "Batch 1; frase curta",
+            "notes": "Experimental, não usar FlashAttention-2 na T4.",
+            "evidence": "estimate"
+          },
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16 / SDPA",
+            "quality": "Batch 1; frase curta",
+            "notes": "Use referência autorizada apenas no modo Base.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Português genérico; não equivale a sotaque brasileiro garantido.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "qwen3-tts-1-7b-customvoice-tts",
+        "modelId": "qwen3-tts-1-7b-customvoice",
+        "task": "tts",
+        "notebook": "colab-qwen3-tts.ipynb",
+        "sourceIds": [
+          "qwenTTS"
+        ],
+        "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+        "setup": "pip install qwen-tts==0.1.1 soundfile; apt-get install sox",
+        "run": "mode=\"custom\"; size=\"1.7B\"; language=\"Portuguese\"; configure texto e voz/instrução.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "v100"
+            ],
+            "precision": "FP16 / SDPA",
+            "quality": "Batch 1; frase curta",
+            "notes": "Experimental, não usar FlashAttention-2 na T4.",
+            "evidence": "estimate"
+          },
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16 / SDPA",
+            "quality": "Batch 1; frase curta",
+            "notes": "Use referência autorizada apenas no modo Base.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Português genérico; não equivale a sotaque brasileiro garantido.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "qwen3-tts-1-7b-voicedesign-tts",
+        "modelId": "qwen3-tts-1-7b-voicedesign",
+        "task": "tts",
+        "notebook": "colab-qwen3-tts.ipynb",
+        "sourceIds": [
+          "qwenTTS"
+        ],
+        "checkpoint": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "setup": "pip install qwen-tts==0.1.1 soundfile; apt-get install sox",
+        "run": "mode=\"design\"; size=\"1.7B\"; language=\"Portuguese\"; configure texto e voz/instrução.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "v100"
+            ],
+            "precision": "FP16 / SDPA",
+            "quality": "Batch 1; frase curta",
+            "notes": "Experimental, não usar FlashAttention-2 na T4.",
+            "evidence": "estimate"
+          },
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "BF16 / SDPA",
+            "quality": "Batch 1; frase curta",
+            "notes": "Use referência autorizada apenas no modo Base.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Português genérico; não equivale a sotaque brasileiro garantido.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "chatterbox-multilingual-v3-tts",
+        "modelId": "chatterbox-multilingual-v3",
+        "task": "tts",
+        "notebook": null,
+        "sourceIds": [
+          "chatterboxReadme"
+        ],
+        "checkpoint": "Checkpoint oficial Chatterbox",
+        "setup": "Instale conforme README, verificando versão de torch/torchaudio.",
+        "run": "Use exemplo Python do checkpoint; amostra de voz autorizada se necessário.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "Padrão do runtime",
+            "quality": "Batch 1; frase curta",
+            "notes": "Perfil existente estimado; dependências podem exigir runtime específico.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Chatterbox Turbo é inglês; F5-TTS tem licença de pesos não comercial e idioma depende do checkpoint.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "chatterbox-turbo-tts",
+        "modelId": "chatterbox-turbo",
+        "task": "tts",
+        "notebook": null,
+        "sourceIds": [
+          "chatterboxReadme"
+        ],
+        "checkpoint": "Checkpoint oficial Chatterbox",
+        "setup": "Instale conforme README, verificando versão de torch/torchaudio.",
+        "run": "Use exemplo Python do checkpoint; amostra de voz autorizada se necessário.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "Padrão do runtime",
+            "quality": "Batch 1; frase curta",
+            "notes": "Perfil existente estimado; dependências podem exigir runtime específico.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Chatterbox Turbo é inglês; F5-TTS tem licença de pesos não comercial e idioma depende do checkpoint.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "f5-tts-base-clone",
+        "modelId": "f5-tts-base",
+        "task": "clone",
+        "notebook": null,
+        "sourceIds": [
+          "f5TTS"
+        ],
+        "checkpoint": "SWivid/F5-TTS",
+        "setup": "Instale conforme README, verificando versão de torch/torchaudio.",
+        "run": "Use exemplo Python do checkpoint; amostra de voz autorizada se necessário.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "Padrão do runtime",
+            "quality": "Batch 1; frase curta",
+            "notes": "Perfil existente estimado; dependências podem exigir runtime específico.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Chatterbox Turbo é inglês; F5-TTS tem licença de pesos não comercial e idioma depende do checkpoint.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "whisper-tiny-transcribe",
+        "modelId": "whisper-tiny",
+        "task": "transcribe",
+        "notebook": "colab-whisper-benchmark.ipynb",
+        "sourceIds": [
+          "whisper",
+          "whisperTokenizer"
+        ],
+        "checkpoint": "whisper-tiny",
+        "setup": "pip install openai-whisper==20250625; FFmpeg disponível",
+        "run": "model_name=\"tiny\"; language=\"pt\"; envie áudio.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "FP16",
+            "quality": "Batch 1; VRAM de referência 1 GB",
+            "notes": "Fornecedor documenta VRAM da implementação; velocidade Colab ainda N/D.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Turbo não traduz para inglês; o notebook é de transcrição.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "whisper-base-transcribe",
+        "modelId": "whisper-base",
+        "task": "transcribe",
+        "notebook": "colab-whisper-benchmark.ipynb",
+        "sourceIds": [
+          "whisper",
+          "whisperTokenizer"
+        ],
+        "checkpoint": "whisper-base",
+        "setup": "pip install openai-whisper==20250625; FFmpeg disponível",
+        "run": "model_name=\"base\"; language=\"pt\"; envie áudio.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "FP16",
+            "quality": "Batch 1; VRAM de referência 1 GB",
+            "notes": "Fornecedor documenta VRAM da implementação; velocidade Colab ainda N/D.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Turbo não traduz para inglês; o notebook é de transcrição.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "whisper-small-transcribe",
+        "modelId": "whisper-small",
+        "task": "transcribe",
+        "notebook": "colab-whisper-benchmark.ipynb",
+        "sourceIds": [
+          "whisper",
+          "whisperTokenizer"
+        ],
+        "checkpoint": "whisper-small",
+        "setup": "pip install openai-whisper==20250625; FFmpeg disponível",
+        "run": "model_name=\"small\"; language=\"pt\"; envie áudio.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "FP16",
+            "quality": "Batch 1; VRAM de referência 2 GB",
+            "notes": "Fornecedor documenta VRAM da implementação; velocidade Colab ainda N/D.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Turbo não traduz para inglês; o notebook é de transcrição.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "whisper-medium-transcribe",
+        "modelId": "whisper-medium",
+        "task": "transcribe",
+        "notebook": "colab-whisper-benchmark.ipynb",
+        "sourceIds": [
+          "whisper",
+          "whisperTokenizer"
+        ],
+        "checkpoint": "whisper-medium",
+        "setup": "pip install openai-whisper==20250625; FFmpeg disponível",
+        "run": "model_name=\"medium\"; language=\"pt\"; envie áudio.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "FP16",
+            "quality": "Batch 1; VRAM de referência 5 GB",
+            "notes": "Fornecedor documenta VRAM da implementação; velocidade Colab ainda N/D.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Turbo não traduz para inglês; o notebook é de transcrição.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "whisper-large-v3-transcribe",
+        "modelId": "whisper-large-v3",
+        "task": "transcribe",
+        "notebook": "colab-whisper-benchmark.ipynb",
+        "sourceIds": [
+          "whisper",
+          "whisperTokenizer"
+        ],
+        "checkpoint": "whisper-large-v3",
+        "setup": "pip install openai-whisper==20250625; FFmpeg disponível",
+        "run": "model_name=\"large-v3\"; language=\"pt\"; envie áudio.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "FP16",
+            "quality": "Batch 1; VRAM de referência 10 GB",
+            "notes": "Fornecedor documenta VRAM da implementação; velocidade Colab ainda N/D.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Turbo não traduz para inglês; o notebook é de transcrição.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "whisper-turbo-transcribe",
+        "modelId": "whisper-turbo",
+        "task": "transcribe",
+        "notebook": "colab-whisper-benchmark.ipynb",
+        "sourceIds": [
+          "whisper",
+          "whisperTokenizer"
+        ],
+        "checkpoint": "whisper-turbo",
+        "setup": "pip install openai-whisper==20250625; FFmpeg disponível",
+        "run": "model_name=\"turbo\"; language=\"pt\"; envie áudio.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "FP16",
+            "quality": "Batch 1; VRAM de referência 6 GB",
+            "notes": "Fornecedor documenta VRAM da implementação; velocidade Colab ainda N/D.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Turbo não traduz para inglês; o notebook é de transcrição.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "ace-step-1-5-turbo-music",
+        "modelId": "ace-step-1-5-turbo",
+        "task": "music",
+        "notebook": "colab-ace-step-music.ipynb",
+        "sourceIds": [
+          "aceInstall",
+          "aceInference"
+        ],
+        "checkpoint": "acestep-v15-turbo",
+        "setup": "git clone https://github.com/ACE-Music/ACE-Step-1.5; uv sync; uv run acestep-download",
+        "run": "mode='text2music'; 30 s; 8 passos; batch 1; thinking=False.",
+        "configs": [
+          {
+            "gpus": [
+              "t4"
+            ],
+            "precision": "dtype automático do runtime",
+            "quality": "30 s; batch 1; 8 passos; sem LM",
+            "notes": "Offload CPU; Turing exige teste de dtype e dependências.",
+            "evidence": "estimate"
+          },
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "dtype automático do runtime",
+            "quality": "30 s; batch 1; 8 passos; sem LM",
+            "notes": "Para maior duração/LM, seguir tabela oficial de VRAM.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Cover muda estilo; repaint regenera trecho. Não promete preservar perfeitamente conteúdo externo.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "ace-step-1-5-turbo-musicEdit",
+        "modelId": "ace-step-1-5-turbo",
+        "task": "musicEdit",
+        "notebook": "colab-ace-step-music.ipynb",
+        "sourceIds": [
+          "aceInstall",
+          "aceInference"
+        ],
+        "checkpoint": "acestep-v15-turbo",
+        "setup": "git clone https://github.com/ACE-Music/ACE-Step-1.5; uv sync; uv run acestep-download",
+        "run": "mode='cover' ou 'repaint'; envie áudio autorizado; intervalo inicial 5–10 s.",
+        "configs": [
+          {
+            "gpus": [
+              "t4"
+            ],
+            "precision": "dtype automático do runtime",
+            "quality": "30 s; batch 1; 8 passos; sem LM",
+            "notes": "Offload CPU; Turing exige teste de dtype e dependências.",
+            "evidence": "estimate"
+          },
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "dtype automático do runtime",
+            "quality": "30 s; batch 1; 8 passos; sem LM",
+            "notes": "Para maior duração/LM, seguir tabela oficial de VRAM.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Cover muda estilo; repaint regenera trecho. Não promete preservar perfeitamente conteúdo externo.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "ace-step-1-5-xl-turbo-music",
+        "modelId": "ace-step-1-5-xl-turbo",
+        "task": "music",
+        "notebook": null,
+        "sourceIds": [
+          "aceInstall",
+          "aceInference"
+        ],
+        "checkpoint": "acestep-v15-xl-turbo",
+        "setup": "Instale ACE-Step 1.5 em uv; baixe checkpoint da variante.",
+        "run": "Inicialize AceStepHandler com config_path do checkpoint; configure batch 1; consulte a matriz de tarefas e passos.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "dtype do runtime",
+            "quality": "30 s; batch 1; turbo 8 passos / base 64",
+            "notes": "20 GB recomendado no catálogo; offload; não presumir XL em T4.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Versões XL não fazem parte do notebook Turbo.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "ace-step-1-5-xl-base-music",
+        "modelId": "ace-step-1-5-xl-base",
+        "task": "music",
+        "notebook": null,
+        "sourceIds": [
+          "aceInstall",
+          "aceInference"
+        ],
+        "checkpoint": "acestep-v15-xl-base",
+        "setup": "Instale ACE-Step 1.5 em uv; baixe checkpoint da variante.",
+        "run": "Inicialize AceStepHandler com config_path do checkpoint; configure batch 1; consulte a matriz de tarefas e passos.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "dtype do runtime",
+            "quality": "30 s; batch 1; turbo 8 passos / base 64",
+            "notes": "20 GB recomendado no catálogo; offload; não presumir XL em T4.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Versões XL não fazem parte do notebook Turbo.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "ace-step-1-5-xl-sft-music",
+        "modelId": "ace-step-1-5-xl-sft",
+        "task": "music",
+        "notebook": null,
+        "sourceIds": [
+          "aceInstall",
+          "aceInference"
+        ],
+        "checkpoint": "acestep-v15-xl-sft",
+        "setup": "Instale ACE-Step 1.5 em uv; baixe checkpoint da variante.",
+        "run": "Inicialize AceStepHandler com config_path do checkpoint; configure batch 1; consulte a matriz de tarefas e passos.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "dtype do runtime",
+            "quality": "30 s; batch 1; turbo 8 passos / base 64",
+            "notes": "20 GB recomendado no catálogo; offload; não presumir XL em T4.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Versões XL não fazem parte do notebook Turbo.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "musicgen-small-music",
+        "modelId": "musicgen-small",
+        "task": "music",
+        "notebook": "colab-musicgen-benchmark.ipynb",
+        "sourceIds": [
+          "musicgenDocs",
+          "musicgenCard"
+        ],
+        "checkpoint": "facebook/musicgen-small",
+        "setup": "pip install transformers==4.46.2 sentencepiece==0.2.0",
+        "run": "model_id=\"facebook/musicgen-small\"; duration=8",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "FP16",
+            "quality": "8 s; 32 kHz; batch 1",
+            "notes": "Geração instrumental; aumentar duração até ~29 s por chamada.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Pesos CC BY-NC 4.0; não comercial.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "musicgen-stereo-small-music",
+        "modelId": "musicgen-stereo-small",
+        "task": "music",
+        "notebook": "colab-musicgen-benchmark.ipynb",
+        "sourceIds": [
+          "musicgenDocs",
+          "musicgenCard"
+        ],
+        "checkpoint": "facebook/musicgen-stereo-small",
+        "setup": "pip install transformers==4.46.2 sentencepiece==0.2.0",
+        "run": "model_id=\"facebook/musicgen-stereo-small\"; duration=8",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "FP16",
+            "quality": "8 s; 32 kHz; batch 1",
+            "notes": "Geração instrumental; aumentar duração até ~29 s por chamada.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Pesos CC BY-NC 4.0; não comercial.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "musicgen-medium-music",
+        "modelId": "musicgen-medium",
+        "task": "music",
+        "notebook": null,
+        "sourceIds": [
+          "musicgenDocs",
+          "musicgenCard"
+        ],
+        "checkpoint": "facebook/musicgen-medium",
+        "setup": "Use AudioCraft ou Transformers conforme model card (melody/style precisam do pipeline específico).",
+        "run": "Execute o exemplo de geração por prompt ou áudio de referência; 8 s inicialmente.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "FP16 quando compatível",
+            "quality": "8 s; batch 1",
+            "notes": "Verifique encoders, duração e memória.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Pesos não comerciais; não use a receita Small sem adaptar condicionamento.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "musicgen-large-music",
+        "modelId": "musicgen-large",
+        "task": "music",
+        "notebook": null,
+        "sourceIds": [
+          "musicgenDocs",
+          "musicgenCard"
+        ],
+        "checkpoint": "facebook/musicgen-large",
+        "setup": "Use AudioCraft ou Transformers conforme model card (melody/style precisam do pipeline específico).",
+        "run": "Execute o exemplo de geração por prompt ou áudio de referência; 8 s inicialmente.",
+        "configs": [
+          {
+            "gpus": [
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "FP16 quando compatível",
+            "quality": "8 s; batch 1",
+            "notes": "Verifique encoders, duração e memória.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Pesos não comerciais; não use a receita Small sem adaptar condicionamento.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "musicgen-melody-music",
+        "modelId": "musicgen-melody",
+        "task": "music",
+        "notebook": null,
+        "sourceIds": [
+          "musicgenDocs",
+          "musicgenCard"
+        ],
+        "checkpoint": "facebook/musicgen-melody",
+        "setup": "Use AudioCraft ou Transformers conforme model card (melody/style precisam do pipeline específico).",
+        "run": "Execute o exemplo de geração por prompt ou áudio de referência; 8 s inicialmente.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "FP16 quando compatível",
+            "quality": "8 s; batch 1",
+            "notes": "Verifique encoders, duração e memória.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Pesos não comerciais; não use a receita Small sem adaptar condicionamento.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "musicgen-stereo-medium-music",
+        "modelId": "musicgen-stereo-medium",
+        "task": "music",
+        "notebook": null,
+        "sourceIds": [
+          "musicgenDocs",
+          "musicgenCard"
+        ],
+        "checkpoint": "facebook/musicgen-stereo-medium",
+        "setup": "Use AudioCraft ou Transformers conforme model card (melody/style precisam do pipeline específico).",
+        "run": "Execute o exemplo de geração por prompt ou áudio de referência; 8 s inicialmente.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "FP16 quando compatível",
+            "quality": "8 s; batch 1",
+            "notes": "Verifique encoders, duração e memória.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Pesos não comerciais; não use a receita Small sem adaptar condicionamento.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "musicgen-stereo-large-music",
+        "modelId": "musicgen-stereo-large",
+        "task": "music",
+        "notebook": null,
+        "sourceIds": [
+          "musicgenDocs",
+          "musicgenCard"
+        ],
+        "checkpoint": "facebook/musicgen-stereo-large",
+        "setup": "Use AudioCraft ou Transformers conforme model card (melody/style precisam do pipeline específico).",
+        "run": "Execute o exemplo de geração por prompt ou áudio de referência; 8 s inicialmente.",
+        "configs": [
+          {
+            "gpus": [
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "FP16 quando compatível",
+            "quality": "8 s; batch 1",
+            "notes": "Verifique encoders, duração e memória.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Pesos não comerciais; não use a receita Small sem adaptar condicionamento.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "musicgen-stereo-melody-music",
+        "modelId": "musicgen-stereo-melody",
+        "task": "music",
+        "notebook": null,
+        "sourceIds": [
+          "musicgenDocs",
+          "musicgenCard"
+        ],
+        "checkpoint": "facebook/musicgen-stereo-melody",
+        "setup": "Use AudioCraft ou Transformers conforme model card (melody/style precisam do pipeline específico).",
+        "run": "Execute o exemplo de geração por prompt ou áudio de referência; 8 s inicialmente.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "FP16 quando compatível",
+            "quality": "8 s; batch 1",
+            "notes": "Verifique encoders, duração e memória.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Pesos não comerciais; não use a receita Small sem adaptar condicionamento.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "musicgen-stereo-melody-large-music",
+        "modelId": "musicgen-stereo-melody-large",
+        "task": "music",
+        "notebook": null,
+        "sourceIds": [
+          "musicgenDocs",
+          "musicgenCard"
+        ],
+        "checkpoint": "facebook/musicgen-stereo-melody-large",
+        "setup": "Use AudioCraft ou Transformers conforme model card (melody/style precisam do pipeline específico).",
+        "run": "Execute o exemplo de geração por prompt ou áudio de referência; 8 s inicialmente.",
+        "configs": [
+          {
+            "gpus": [
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "FP16 quando compatível",
+            "quality": "8 s; batch 1",
+            "notes": "Verifique encoders, duração e memória.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Pesos não comerciais; não use a receita Small sem adaptar condicionamento.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "musicgen-style-music",
+        "modelId": "musicgen-style",
+        "task": "music",
+        "notebook": null,
+        "sourceIds": [
+          "musicgenDocs",
+          "musicgenCard"
+        ],
+        "checkpoint": "facebook/musicgen-style",
+        "setup": "Use AudioCraft ou Transformers conforme model card (melody/style precisam do pipeline específico).",
+        "run": "Execute o exemplo de geração por prompt ou áudio de referência; 8 s inicialmente.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "FP16 quando compatível",
+            "quality": "8 s; batch 1",
+            "notes": "Verifique encoders, duração e memória.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Pesos não comerciais; não use a receita Small sem adaptar condicionamento.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "htdemucs-musicEdit",
+        "modelId": "htdemucs",
+        "task": "musicEdit",
+        "notebook": "colab-demucs-music-edit.ipynb",
+        "sourceIds": [
+          "demucs"
+        ],
+        "checkpoint": "htdemucs",
+        "setup": "pip install demucs==4.0.1 soundfile; apt-get install ffmpeg",
+        "run": "model=\"htdemucs\"; envie música; ajuste gains (0 remove, 1 mantém).",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "Padrão do Demucs",
+            "quality": "segment=7 s; WAV; batch 1",
+            "notes": "Runtime legado; se memória insuficiente reduza segmento suportado. Não medido.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Separa stems e recombina com ganho; não é edição generativa. 6s é experimental.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "htdemucs-ft-musicEdit",
+        "modelId": "htdemucs-ft",
+        "task": "musicEdit",
+        "notebook": "colab-demucs-music-edit.ipynb",
+        "sourceIds": [
+          "demucs"
+        ],
+        "checkpoint": "htdemucs_ft",
+        "setup": "pip install demucs==4.0.1 soundfile; apt-get install ffmpeg",
+        "run": "model=\"htdemucs_ft\"; envie música; ajuste gains (0 remove, 1 mantém).",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "Padrão do Demucs",
+            "quality": "segment=7 s; WAV; batch 1",
+            "notes": "Runtime legado; se memória insuficiente reduza segmento suportado. Não medido.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Separa stems e recombina com ganho; não é edição generativa. 6s é experimental.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "htdemucs-6s-musicEdit",
+        "modelId": "htdemucs-6s",
+        "task": "musicEdit",
+        "notebook": "colab-demucs-music-edit.ipynb",
+        "sourceIds": [
+          "demucs"
+        ],
+        "checkpoint": "htdemucs_6s",
+        "setup": "pip install demucs==4.0.1 soundfile; apt-get install ffmpeg",
+        "run": "model=\"htdemucs_6s\"; envie música; ajuste gains (0 remove, 1 mantém).",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "Padrão do Demucs",
+            "quality": "segment=7 s; WAV; batch 1",
+            "notes": "Runtime legado; se memória insuficiente reduza segmento suportado. Não medido.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Separa stems e recombina com ganho; não é edição generativa. 6s é experimental.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "stable-audio-open-1-sound",
+        "modelId": "stable-audio-open-1",
+        "task": "sound",
+        "notebook": "colab-stable-audio.ipynb",
+        "sourceIds": [
+          "stableAudioOpen",
+          "stableAudioDiffusers"
+        ],
+        "checkpoint": "stabilityai/stable-audio-open-1.0",
+        "setup": "pip install diffusers==0.36.0 transformers==4.57.1 accelerate==1.11.0 sentencepiece safetensors",
+        "run": "duration=8; steps=50; prompt de efeito ou loop.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "FP16",
+            "quality": "8 s; batch 1",
+            "notes": "CPU offload; T4 experimental, aceite licença HF.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Não é modelo de músicas cantadas.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "audiogen-medium-sound",
+        "modelId": "audiogen-medium",
+        "task": "sound",
+        "notebook": null,
+        "sourceIds": [
+          "audiogenDocs"
+        ],
+        "checkpoint": "facebook/audiogen-medium",
+        "setup": "Instale AudioCraft seguindo versão recomendada no README.",
+        "run": "Use AudioGen.get_pretrained e generate com duração curta.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "Padrão AudioCraft",
+            "quality": "5 s; 16 kHz; batch 1",
+            "notes": "Memória e dependências específicas; sem teste.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Verificar licença dos pesos.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "triposr-mesh",
+        "modelId": "triposr",
+        "task": "mesh",
+        "notebook": "colab-triposr-3d.ipynb",
+        "sourceIds": [
+          "triposr"
+        ],
+        "checkpoint": "stabilityai/TripoSR",
+        "setup": "git clone https://github.com/VAST-AI-Research/TripoSR; pip install -r requirements.txt",
+        "run": "Envie uma imagem; texture=True; resolution=1024; python run.py IMAGE --output-dir output --bake-texture --texture-resolution 1024",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "Padrão do repositório",
+            "quality": "Uma imagem; textura 1024; OBJ",
+            "notes": "6 GB declarados, compilação torchmcubes e CUDA precisam combinar.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Não garante topologia para impressão 3D.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "stable-fast-3d-mesh",
+        "modelId": "stable-fast-3d",
+        "task": "mesh",
+        "notebook": "colab-stability-3d.ipynb",
+        "sourceIds": [
+          "sf3d"
+        ],
+        "checkpoint": "stabilityai/stable-fast-3d",
+        "setup": "Clone repositório, pip install -r requirements.txt, aceite termos HF e notebook_login.",
+        "run": "model=\"sf3d\"; envie imagem; low_vram=True no SPAR3D.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "Padrão do repositório",
+            "quality": "Uma imagem; GLB",
+            "notes": "SF3D ~6 GB; SPAR3D ~7 GB low VRAM / 10,5 GB padrão. Compilação CUDA não validada.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Aceite de licença obrigatório se gated; não presumir impressão 3D.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "spar3d-mesh",
+        "modelId": "spar3d",
+        "task": "mesh",
+        "notebook": "colab-stability-3d.ipynb",
+        "sourceIds": [
+          "spar3d"
+        ],
+        "checkpoint": "stabilityai/stable-point-aware-3d",
+        "setup": "Clone repositório, pip install -r requirements.txt, aceite termos HF e notebook_login.",
+        "run": "model=\"spar3d\"; envie imagem; low_vram=True no SPAR3D.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "Padrão do repositório",
+            "quality": "Uma imagem; GLB",
+            "notes": "SF3D ~6 GB; SPAR3D ~7 GB low VRAM / 10,5 GB padrão. Compilação CUDA não validada.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Aceite de licença obrigatório se gated; não presumir impressão 3D.",
+        "status": "notebook-unverified"
+      },
+      {
+        "id": "hunyuan3d-2-mesh",
+        "modelId": "hunyuan3d-2",
+        "task": "mesh",
+        "notebook": null,
+        "sourceIds": [
+          "hunyuan2"
+        ],
+        "checkpoint": "tencent/Hunyuan3D-2",
+        "setup": "Siga instalação oficial do repositório e as versões CUDA/PyTorch exigidas.",
+        "run": "Execute o exemplo Python da variante oficial; forneça imagem ou prompt conforme checkpoint.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "Padrão da implementação",
+            "quality": "Somente geometria 6 GB",
+            "notes": "Textura + geometria 16 GB; prefira L4.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Guia de orientação; notebook dedicado ainda pendente.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "hunyuan3d-2-1-mesh",
+        "modelId": "hunyuan3d-2-1",
+        "task": "mesh",
+        "notebook": null,
+        "sourceIds": [
+          "hunyuan21"
+        ],
+        "checkpoint": "tencent/Hunyuan3D-2.1",
+        "setup": "Siga instalação oficial do repositório e as versões CUDA/PyTorch exigidas.",
+        "run": "Execute o exemplo Python da variante oficial; forneça imagem ou prompt conforme checkpoint.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "Padrão da implementação",
+            "quality": "Somente geometria 10 GB",
+            "notes": "Textura 21 GB; completo 29 GB, preferir A100/H100.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Guia de orientação; notebook dedicado ainda pendente.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "trellis-image-large-mesh",
+        "modelId": "trellis-image-large",
+        "task": "mesh",
+        "notebook": null,
+        "sourceIds": [
+          "trellis"
+        ],
+        "checkpoint": "microsoft/TRELLIS-image-large",
+        "setup": "Siga instalação oficial do repositório e as versões CUDA/PyTorch exigidas.",
+        "run": "Execute o exemplo Python da variante oficial; forneça imagem ou prompt conforme checkpoint.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "Padrão da implementação",
+            "quality": "Imagem → malha/Gaussian; 16 GB",
+            "notes": "L4 ou superior; instalação CUDA customizada.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Guia de orientação; notebook dedicado ainda pendente.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "trellis-text-xlarge-mesh",
+        "modelId": "trellis-text-xlarge",
+        "task": "mesh",
+        "notebook": null,
+        "sourceIds": [
+          "trellis"
+        ],
+        "checkpoint": "microsoft/TRELLIS-text-xlarge",
+        "setup": "Siga instalação oficial do repositório e as versões CUDA/PyTorch exigidas.",
+        "run": "Execute o exemplo Python da variante oficial; forneça imagem ou prompt conforme checkpoint.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "Padrão da implementação",
+            "quality": "Texto → 3D; 16 GB",
+            "notes": "L4 ou superior; instalação CUDA customizada.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Guia de orientação; notebook dedicado ainda pendente.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "trellis-2-4b-mesh",
+        "modelId": "trellis-2-4b",
+        "task": "mesh",
+        "notebook": null,
+        "sourceIds": [
+          "trellis2Readme"
+        ],
+        "checkpoint": "microsoft/TRELLIS.2-4B",
+        "setup": "Siga instalação oficial do repositório e as versões CUDA/PyTorch exigidas.",
+        "run": "Execute o exemplo Python da variante oficial; forneça imagem ou prompt conforme checkpoint.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "Padrão da implementação",
+            "quality": "512³ inicial; 24 GB mínimo",
+            "notes": "Fornecedor testou A100/H100; L4 no limite não validada.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Guia de orientação; notebook dedicado ainda pendente.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "triposg-1-5b-mesh",
+        "modelId": "triposg-1-5b",
+        "task": "mesh",
+        "notebook": null,
+        "sourceIds": [
+          "tripoSG"
+        ],
+        "checkpoint": "VAST-AI/TripoSG",
+        "setup": "Siga instalação oficial do repositório e as versões CUDA/PyTorch exigidas.",
+        "run": "Execute o exemplo Python da variante oficial; forneça imagem ou prompt conforme checkpoint.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80",
+              "v100"
+            ],
+            "precision": "Padrão da implementação",
+            "quality": "Imagem → geometria; 8 GB",
+            "notes": "CUDA/PyTorch específicos.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Guia de orientação; notebook dedicado ainda pendente.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "instantmesh-mesh",
+        "modelId": "instantmesh",
+        "task": "mesh",
+        "notebook": null,
+        "sourceIds": [
+          "instantMesh"
+        ],
+        "checkpoint": "TencentARC/InstantMesh",
+        "setup": "Siga instalação oficial do repositório e as versões CUDA/PyTorch exigidas.",
+        "run": "python run.py configs/instant-mesh-large.yaml IMAGE",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "Padrão da implementação",
+            "quality": "Imagem → multiview → mesh",
+            "notes": "VRAM N/D; escolha L4/A100 para tentativa.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Guia de orientação; notebook dedicado ainda pendente.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "triposplat-mesh",
+        "modelId": "triposplat",
+        "task": "mesh",
+        "notebook": null,
+        "sourceIds": [
+          "tripoSplat"
+        ],
+        "checkpoint": "VAST-AI/TripoSplat",
+        "setup": "Siga instalação oficial do repositório e as versões CUDA/PyTorch exigidas.",
+        "run": "Execute o exemplo Python da variante oficial; forneça imagem ou prompt conforme checkpoint.",
+        "configs": [
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "Padrão da implementação",
+            "quality": "Imagem → Gaussian Splatting",
+            "notes": "VRAM N/D; não é malha de impressão.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Guia de orientação; notebook dedicado ainda pendente.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "pixal3d-mesh",
+        "modelId": "pixal3d",
+        "task": "mesh",
+        "notebook": null,
+        "sourceIds": [
+          "pixal3d",
+          "pixal3dCard"
+        ],
+        "checkpoint": "TencentARC/Pixal3D",
+        "setup": "Instale TRELLIS.2 primeiro; depois requirements.txt do Pixal3D, NATTEN 0.21.0 compilado para sua arquitetura e utils3d conforme README.",
+        "run": "ATTN_BACKEND=sdpa python inference.py --image input.png --output output.glb --low_vram --resolution 1024",
+        "configs": [
+          {
+            "gpus": [
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "Padrão upstream",
+            "quality": "1024³ low_vram; GLB PBR",
+            "notes": "A100/H100 candidatas; VRAM mínima desconhecida. Não declarar L4/T4 suportadas.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Main baseada em TRELLIS.2; paper usa outro backbone.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "pixal3d-multiview-mesh",
+        "modelId": "pixal3d-multiview",
+        "task": "mesh",
+        "notebook": null,
+        "sourceIds": [
+          "pixal3d"
+        ],
+        "checkpoint": "TencentARC/Pixal3D (pipeline_mv.json)",
+        "setup": "Mesmo ambiente Pixal3D; preparar views_dir com imagens, máscaras opcionais e transforms.json calibrado.",
+        "run": "ATTN_BACKEND=sdpa python inference_mv.py --views_dir input_views --output output.glb --low_vram --resolution 1024",
+        "configs": [
+          {
+            "gpus": [
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "Padrão upstream",
+            "quality": "1024³; multiview; GLB",
+            "notes": "Checkpoint separado; primeira vista canônica; custo varia com número de imagens.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Não atribuir scores de single-view ao modelo multiview.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "step1x-3d-mesh",
+        "modelId": "step1x-3d",
+        "task": "mesh",
+        "notebook": null,
+        "sourceIds": [
+          "step1x3d"
+        ],
+        "checkpoint": "stepfun-ai/Step1X-3D / Step1X-3D-Geometry-1300m + Step1X-3D-Texture",
+        "setup": "Python 3.10, CUDA 12.4, PyTorch 2.5.1; instalar extensões rasterizer, renderer e pytorch3d conforme README.",
+        "run": "Executar exemplo oficial de Step1X3DGeometryPipeline e Step1X3DTexturePipeline em sequência; exportar GLB.",
+        "configs": [
+          {
+            "gpus": [
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "Padrão upstream",
+            "quality": "50 passos, forma + textura",
+            "notes": "27 GB (normal) ou 29 GB (label) documentados; sem GPU exata/Colab.",
+            "evidence": "vendor"
+          }
+        ],
+        "notes": "Não presumir texturização completa na L4.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "step1x-3d-label-mesh",
+        "modelId": "step1x-3d-label",
+        "task": "mesh",
+        "notebook": null,
+        "sourceIds": [
+          "step1x3d"
+        ],
+        "checkpoint": "stepfun-ai/Step1X-3D / Step1X-3D-Geometry-Label-1300m + Step1X-3D-Texture",
+        "setup": "Python 3.10, CUDA 12.4, PyTorch 2.5.1; instalar extensões rasterizer, renderer e pytorch3d conforme README.",
+        "run": "Executar exemplo oficial de Step1X3DGeometryPipeline e Step1X3DTexturePipeline em sequência; exportar GLB.",
+        "configs": [
+          {
+            "gpus": [
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "Padrão upstream",
+            "quality": "50 passos, forma + textura",
+            "notes": "27 GB (normal) ou 29 GB (label) documentados; sem GPU exata/Colab.",
+            "evidence": "vendor"
+          }
+        ],
+        "notes": "Não presumir texturização completa na L4.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "direct3d-s2-mesh",
+        "modelId": "direct3d-s2",
+        "task": "mesh",
+        "notebook": null,
+        "sourceIds": [
+          "direct3ds2"
+        ],
+        "checkpoint": "wushuang98/Direct3D-S2 / direct3d-s2-v-1-1",
+        "setup": "Instale torchsparse, dependências e pip install -e . no repositório oficial.",
+        "run": "from direct3d_s2.pipeline import Direct3DS2Pipeline\npipe=Direct3DS2Pipeline.from_pretrained('wushuang98/Direct3D-S2',subfolder='direct3d-s2-v-1-1').to('cuda:0')\nmesh=pipe('input.png',sdf_resolution=512,remove_interior=True,remesh=False)['mesh']\nmesh.export('output.obj')",
+        "configs": [
+          {
+            "gpus": [
+              "t4"
+            ],
+            "precision": "Padrão upstream",
+            "quality": "512³; OBJ",
+            "notes": "10 GB declarados; Turing/kernel não verificado, qualidade inferior.",
+            "evidence": "estimate"
+          },
+          {
+            "gpus": [
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "Padrão upstream",
+            "quality": "1024³; OBJ",
+            "notes": "24 GB aprox.; L4 no limite, A100/H100 preferíveis.",
+            "evidence": "vendor"
+          }
+        ],
+        "notes": "Mude sdf_resolution para 1024 na GPU apropriada; remesh=True reduz triângulos conforme upstream.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "direct3d-v3-mesh",
+        "modelId": "direct3d-v3",
+        "task": "mesh",
+        "notebook": null,
+        "sourceIds": [
+          "direct3dv3"
+        ],
+        "checkpoint": "Direct3D-V3 + VecShape",
+        "setup": "Siga README para dependências, checkpoints e versões CUDA.",
+        "run": "python infer.py --image input.png --no-enhance",
+        "configs": [
+          {
+            "gpus": [
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "Padrão upstream",
+            "quality": "512/1024³; GLB; geometria",
+            "notes": "VRAM desconhecida; candidato experimental, não medido.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Sem --no-enhance, Qwen-Image-2.1-Turbo tem licença de pesquisa própria; texturizador não liberado no README.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "sam-3d-objects-mesh",
+        "modelId": "sam-3d-objects",
+        "task": "mesh",
+        "notebook": null,
+        "sourceIds": [
+          "sam3d",
+          "sam3dSetup"
+        ],
+        "checkpoint": "facebook/sam-3d-objects",
+        "setup": "Siga doc/setup.md; aceite termos dos pesos HF; prepare imagem e máscara do objeto.",
+        "run": "Execute demo.py ou notebook oficial; output['gs'].save_ply('splat.ply').",
+        "configs": [
+          {
+            "gpus": [
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "Padrão upstream",
+            "quality": "Objeto com máscara; PLY splat",
+            "notes": "Mínimo oficial 32 GB; A100/H100 candidatas, não Colab.",
+            "evidence": "vendor"
+          }
+        ],
+        "notes": "PLY de Gaussian Splatting não é malha triangular para impressão.",
+        "status": "official-guide-unverified"
+      }
+    ]
+  },
+  "meshQuality": {
+    "notebookRef": "a106171a7f0dd57824a2378ffc1a8aac772e5c53",
+    "notebook": "colab-mesh-quality.ipynb",
+    "status": "notebook-unverified",
+    "metrics": [
+      [
+        "Elo",
+        "Preferência humana relativa, não percentual",
+        "desc"
+      ],
+      [
+        "Chamfer Distance",
+        "Distância bidirecional entre superfícies amostradas",
+        "asc"
+      ],
+      [
+        "F-score",
+        "Precisão/recall de pontos a um limiar explícito",
+        "desc"
+      ],
+      [
+        "PSNR",
+        "Fidelidade de renderização em dB",
+        "desc"
+      ],
+      [
+        "SSIM",
+        "Similaridade estrutural da imagem renderizada",
+        "desc"
+      ],
+      [
+        "LPIPS",
+        "Distância perceptual entre renderizações",
+        "asc"
+      ],
+      [
+        "ULIP / Uni3D / CLIP",
+        "Alinhamento semântico; não certifica topologia",
+        "desc"
+      ],
+      [
+        "Tempo",
+        "Tempo reportado no protocolo; não transferir para outra GPU",
+        "asc"
+      ]
+    ]
   }
 };
 if(typeof module!=='undefined'&&module.exports)module.exports=MULTIMODAL_CATALOG_2026;

@@ -58,7 +58,7 @@ assert.equal(v.colabRows({gpu:'t4',query:'TRELLIS.2',fit:true}).length,0);
 assert.ok(v.colabRows({gpu:'l4',query:'TRELLIS.2'}).some(x=>x.result==='No limite de memória'));
 assert.ok(v.modelDetail(d.models.find(m=>m.id==='trellis-2-4b')).includes('geometrySeconds'));
 assert.equal(v.completeness()['3d'].counts.models.before,16);
-assert.equal(v.completeness()['3d'].counts.models.count,22);
+assert.equal(v.completeness()['3d'].counts.models.count,46);
 assert.equal(v.creditScenario({monthlyUsd:20,credits:1000,creditsPerOutput:30,outputs:10}).totalUsd,20);
 assert.equal(v.creditScenario({monthlyUsd:20,credits:1000,creditsPerOutput:30,outputs:100}).totalUsd,null);
 assert.equal(v.creditScenario({monthlyUsd:20,credits:1000,creditsPerOutput:30,outputs:100,extraCreditUsd:.01}).totalUsd,40);
@@ -72,3 +72,71 @@ assert.equal(comp.localBrl,5);
 assert.equal(comp.breakEvenApprox,4);
 assert.equal(v.compareExecution({outputs:10,batch:0,minutesPerBatch:6,loadMinutes:30,unitsPerHour:2,usdPerCU:.5,apiUsdPerOutput:.2}),null);
 console.log('Dossiês estruturados, idiomas, triagem, custos e auditoria: OK');
+
+const fs=require('node:fs'), path=require('node:path');
+const tutorials=d.colabTutorials.entries;
+assert.ok(tutorials.length>=70);
+assert.equal(new Set(tutorials.map(t=>t.id)).size,tutorials.length);
+const gpuIds=new Set(d.gpus.map(g=>g.id));
+for(const t of tutorials){
+  const m=d.models.find(m=>m.id===t.modelId);
+  assert.equal(m?.openWeights,true,t.id);
+  assert.ok(d.colabTutorials.tasks[t.task]&&t.checkpoint&&t.setup&&t.run&&t.notes,t.id);
+  assert.ok(t.sourceIds.length&&t.sourceIds.every(s=>d.sources[s]),t.id);
+  assert.ok(t.configs.length,t.id);
+  for(const c of t.configs){
+    assert.ok(c.gpus.length&&c.gpus.every(g=>gpuIds.has(g)),t.id);
+    assert.ok(c.precision&&c.quality&&c.notes,t.id);
+    assert.ok(['vendor','estimate'].includes(c.evidence));
+  }
+  if(t.notebook){
+    assert.equal(t.status,'notebook-unverified');
+    assert.match(t.notebook,/^[a-z0-9-]+\.ipynb$/);
+    const nb=JSON.parse(fs.readFileSync(path.join(__dirname,'../notebooks',t.notebook),'utf8'));
+    assert.equal(nb.nbformat,4);
+    assert.ok(nb.cells.some(c=>c.cell_type==='code'));
+    assert.ok(nb.cells.filter(c=>c.cell_type==='code').every(c=>c.execution_count===null&&c.outputs.length===0));
+    assert.match(v.notebookUrl(t),/^https:\/\/colab\.research\.google\.com\/github\//);
+  } else assert.equal(t.status,'official-guide-unverified');
+}
+assert.ok(v.filterTutorials({task:'musicEdit',gpu:'t4',notebook:true}).some(t=>t.modelId==='ace-step-1-5-turbo'));
+assert.ok(v.filterTutorials({task:'musicEdit',gpu:'t4',notebook:true}).some(t=>t.modelId==='htdemucs'));
+assert.ok(v.filterTutorials({task:'tts',gpu:'t4',notebook:true}).some(t=>t.modelId==='kokoro-82m'));
+assert.ok(v.filterTutorials({task:'mesh',gpu:'t4',notebook:true}).some(t=>t.modelId==='triposr'));
+assert.equal(v.filterTutorials({gpu:'t4',modelId:'trellis-2-4b'}).length,0);
+assert.equal(v.filterTutorials({gpu:'t4',modelId:'flux-1-schnell'}).length,0);
+assert.equal(v.filterTutorials({gpu:'a100-40',modelId:'wan-2-2-t2v-a14b'}).length,0);
+assert.ok(v.filterTutorials({task:'video',gpu:'t4',notebook:true}).some(t=>t.modelId==='wan-2-1-t2v-1-3b'));
+assert.ok(v.filterTutorials({modelId:'gpt-image-2-6-sunburst'}).length===0);
+assert.ok(v.tutorialDetail(tutorials.find(t=>t.modelId==='kokoro-82m'),'t4').includes('Abrir notebook Colab'));
+assert.ok(v.modelDetail(d.models.find(m=>m.id==='kokoro-82m')).includes('#colab?model=kokoro-82m'));
+assert.ok(fs.readFileSync(path.join(__dirname,'../app.js'),'utf8').includes('renderColab(new URLSearchParams(queryPart))'));
+console.log('Tutoriais Colab: '+tutorials.length+' receitas, '+new Set(tutorials.map(t=>t.modelId)).size+' modelos, '+new Set(tutorials.filter(t=>t.notebook).map(t=>t.notebook)).size+' notebooks, filtros e referências OK');
+
+const threeD=d.cohorts.filter(c=>c.category==='3d');
+assert.equal(threeD.length,34);
+assert.equal(threeD.reduce((n,c)=>n+c.rows.length,0),255);
+assert.equal(new Set(d.cohorts.map(c=>c.id)).size,d.cohorts.length);
+for(const c of threeD){
+  assert.ok(c.scope&&['independent','vendor','official'].includes(d.sources[c.source].kind),c.id);
+  assert.equal(new Set(c.rows.map(r=>r.modelId)).size,c.rows.length,c.id);
+  assert.ok(['asc','desc'].includes(c.direction));
+  for(const row of c.rows)assert.ok(row.config&&row.priceUsd===null,c.id);
+}
+assert.equal(v.rank('3d-spar-gso-cd')[0].modelId,'spar3d');
+assert.equal(v.rank('3d-spar-gso-time')[0].modelId,'triposr');
+assert.equal(v.rank('3d-spar-omni-fs01')[0].modelId,'spar3d');
+assert.equal(v.rank('3d-rapidata-live-overall',{open:'yes'})[0].modelId,'trellis-2-4b');
+assert.equal(v.rank('3d-rapidata-snapshot-geometry',{open:'yes'})[0].score,1056);
+assert.ok(v.modelBenchmarks('hunyuan3d-2-1').some(x=>x.kind==='independent'));
+assert.ok(v.modelBenchmarks('hunyuan3d-2-1').some(x=>x.kind==='vendor'||x.kind==='official'));
+assert.equal(v.modelBenchmarks('pixal3d-multiview').length,0);
+assert.ok(v.modelDetail(d.models.find(m=>m.id==='trellis-2-4b')).includes('Rapidata'));
+assert.ok(v.modelDetail(d.models.find(m=>m.id==='trellis-2-4b')).includes('Avaliar a malha'));
+assert.equal(v.filterTutorials({modelId:'sam-3d-objects',gpu:'t4'}).length,0);
+assert.ok(v.filterTutorials({modelId:'pixal3d',gpu:'a100-40'}).length);
+assert.equal(v.filterTutorials({modelId:'pixal3d',gpu:'t4'}).length,0);
+const meshNb=JSON.parse(fs.readFileSync(path.join(__dirname,'../notebooks',d.meshQuality.notebook),'utf8'));
+assert.equal(meshNb.nbformat,4);
+assert.ok(meshNb.cells.filter(c=>c.cell_type==='code').every(c=>c.execution_count===null&&c.outputs.length===0));
+console.log('3D: '+threeD.length+' coortes, '+threeD.reduce((n,c)=>n+c.rows.length,0)+' resultados e avaliador de malhas OK');
