@@ -372,6 +372,143 @@ const RELEASE_CATALOG_2026 = {
       "url": "https://developers.openai.com/api/docs/deprecations",
       "kind": "official",
       "date": "2026-12-11"
+    },
+    "gemma4Card": {
+      "url": "https://gemma.ai/models/gemma-4/model-card/",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "diffusionGemmaCard": {
+      "url": "https://ai.google.dev/gemma/docs/diffusiongemma",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "mimoFlashMopdCard": {
+      "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "mimoProMopdCard": {
+      "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-MOPD",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "mimoApiDec": {
+      "url": "https://mimo.mi.com/platform/docs/en-US/pricing",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "mimoPlanDec": {
+      "url": "https://mimo.mi.com/platform/token-plan",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "longcatCard": {
+      "url": "https://huggingface.co/meituan-longcat/LongCat-2.5",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "longcatGateway": {
+      "url": "https://vercel.com/ai-gateway/models/meituan/longcat-2.5",
+      "kind": "provider",
+      "date": "2026-12-11"
+    },
+    "kimiPricingDec": {
+      "url": "https://www.kimi.ai/resources/kimi-k3-1-pro-pricing",
+      "kind": "official",
+      "date": "2026-12-11",
+      "publishedAt": "2026-12-08"
+    },
+    "qwenMaxCard": {
+      "url": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "qwenPlanLifecycle": {
+      "url": "https://www.alibabacloud.com/help/en/model-studio/token-plan-product-updates",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "deepseekPricingDec": {
+      "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "bolt74BF16": {
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "bolt74IQ2": {
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "boltE4BF16": {
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "boltE4Q4": {
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "nanbeigeCard": {
+      "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "nanbeigeAA": {
+      "url": "https://artificialanalysis.ai/articles/nanbeige4-3-3b-is-the-highest-scoring-open-weights-model-under-20b-total-parameters",
+      "kind": "independent",
+      "date": "2026-12-11",
+      "publishedAt": "2026-12-09"
+    },
+    "miniCPMCard": {
+      "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+      "kind": "official",
+      "date": "2026-12-11"
+    },
+    "miniCPMAA": {
+      "url": "https://artificialanalysis.ai/articles/openbmb-s-minicpm5-15b-a2-5b-scores-the-highest-of-any-open-weights-model-under-4b-active-parameters",
+      "kind": "independent",
+      "date": "2026-12-11",
+      "publishedAt": "2026-12-02"
+    },
+    "aaCalendar": {
+      "url": "https://artificialanalysis.ai/articles/aa-calendarbench",
+      "kind": "independent",
+      "date": "2026-12-11",
+      "publishedAt": "2026-12-10"
+    },
+    "aaOffice": {
+      "url": "https://artificialanalysis.ai/articles/ai-agents-office-work-browser",
+      "kind": "independent",
+      "date": "2026-12-11",
+      "publishedAt": "2026-12-08"
+    },
+    "aaDecision21": {
+      "url": "https://artificialanalysis.ai/articles/snap-1-3-scores-77-on-the-decision-index-v2-1",
+      "kind": "independent",
+      "date": "2026-12-11",
+      "publishedAt": "2026-12-07"
+    },
+    "aaSafetyDec": {
+      "url": "https://artificialanalysis.ai/articles/artificial-analysis-safety-index/",
+      "kind": "independent",
+      "date": "2026-12-11",
+      "publishedAt": "2026-12-01"
+    },
+    "aaApiV3": {
+      "url": "https://artificialanalysis.ai/data-api/docs/reference",
+      "kind": "independent",
+      "date": "2026-12-11"
+    },
+    "aaDiarization": {
+      "url": "https://artificialanalysis.ai/articles",
+      "kind": "independent",
+      "date": "2026-12-11"
     }
   },
   "records": [
@@ -839,7 +976,7 @@ const RELEASE_CATALOG_2026 = {
       "family": "Kimi",
       "provider": "Moonshot AI",
       "released": "2026-10",
-      "contextTokens": 1000000,
+      "contextTokens": 1048576,
       "maxOutputTokens": null,
       "modalities": [
         "text",
@@ -853,11 +990,22 @@ const RELEASE_CATALOG_2026 = {
         "aaKimi",
         "go",
         "console",
-        "plotly"
+        "plotly",
+        "kimiPricingDec"
       ],
       "predecessor": "kimi-k3",
-      "notes": "Uma configuração publicada no AA. Pesos abertos disponibilizados em novembro; não confundir com licença permissiva sem verificar.",
-      "pricing": null,
+      "notes": "Uma configuração publicada no AA. Pesos abertos disponibilizados em novembro; não confundir com licença permissiva sem verificar. Highspeed é SKU de execução, não checkpoint independente comprovado.",
+      "pricing": {
+        "input": 2,
+        "cacheRead": 0.2,
+        "output": 10,
+        "source": "kimiPricingDec",
+        "unit": "USD/1M tokens",
+        "effectiveFrom": "2026-10-24",
+        "cacheWrite5m": 2,
+        "cacheWrite1h": 4,
+        "surface": "Kimi API direta; preços checados pelo provedor em 24/10, artigo atualizado 08/12"
+      },
       "efforts": {
         "reported": {
           "effort": "reported",
@@ -879,6 +1027,20 @@ const RELEASE_CATALOG_2026 = {
           "effort": "reported",
           "source": "tb40"
         }
+      ],
+      "apiId": "kimi-k3.1-pro",
+      "pricingVariants": [
+        {
+          "id": "highspeed",
+          "label": "Kimi K3.1 Pro Highspeed",
+          "apiId": "kimi-k3.1-pro-highspeed",
+          "input": 4,
+          "cacheRead": 0.2,
+          "output": 20,
+          "cacheWrite5m": 4,
+          "cacheWrite1h": 8,
+          "source": "kimiPricingDec"
+        }
       ]
     },
     {
@@ -887,8 +1049,8 @@ const RELEASE_CATALOG_2026 = {
       "family": "Qwen",
       "provider": "Alibaba",
       "released": "2026-11",
-      "contextTokens": 984000,
-      "maxOutputTokens": null,
+      "contextTokens": 1000000,
+      "maxOutputTokens": 262144,
       "modalities": [
         "text",
         "image",
@@ -900,11 +1062,20 @@ const RELEASE_CATALOG_2026 = {
         "aa",
         "aaRank",
         "go",
-        "tracker"
+        "tracker",
+        "qwenMaxCard"
       ],
       "predecessor": "qwen3-8-max",
-      "notes": "Contexto 984k no AA, 1M arredondado na oferta Go.",
-      "pricing": null,
+      "notes": "Contexto oficial 1M; AA endpoint 984k aproximado. Thinking entrada 983.616/saída 262.144; sem thinking entrada 991.808/saída 131.072. Tarifa Global distinta; cache não confirmado nesta coleta.",
+      "pricing": {
+        "input": 1.5,
+        "cacheRead": null,
+        "output": 4.5,
+        "source": "qwenMaxCard",
+        "unit": "USD/1M tokens",
+        "effectiveFrom": "2026-12-11",
+        "surface": "Singapore International (até 1M tokens)"
+      },
       "efforts": {
         "reported": {
           "effort": "reported",
@@ -918,7 +1089,36 @@ const RELEASE_CATALOG_2026 = {
           "automation": null
         }
       },
-      "extraBenchmarks": []
+      "extraBenchmarks": [],
+      "maxInputTokens": 983616,
+      "apiId": "qwen4-max",
+      "defaultEffort": "high",
+      "supportedEfforts": [
+        "low",
+        "high",
+        "xhigh"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "pricingVariants": [
+        {
+          "id": "global",
+          "label": "Global / China",
+          "input": 1.413,
+          "cacheRead": null,
+          "output": 4.24,
+          "source": "qwenMaxCard"
+        },
+        {
+          "id": "batch-china",
+          "label": "China Batch File",
+          "input": 0.707,
+          "cacheRead": null,
+          "output": 2.12,
+          "source": "qwenMaxCard"
+        }
+      ]
     },
     {
       "id": "qwen3-8-flash-next",
@@ -1015,11 +1215,21 @@ const RELEASE_CATALOG_2026 = {
         "aa",
         "aaRank",
         "go",
-        "tracker"
+        "tracker",
+        "mimoApiDec",
+        "mimoPlanDec"
       ],
       "predecessor": "mimo-v2-5-pro",
-      "notes": "Go e AA têm superfícies distintas.",
-      "pricing": null,
+      "notes": "Go e AA têm superfícies distintas. Preço internacional em USD; Token Plan usa saldo separado. Não atribuir pesos MOPD à oferta de API.",
+      "pricing": {
+        "input": 0.435,
+        "cacheRead": 0.0036,
+        "output": 0.87,
+        "source": "mimoApiDec",
+        "unit": "USD/1M tokens",
+        "effectiveFrom": "2026-12-11",
+        "surface": "API internacional Xiaomi (real-time)"
+      },
       "efforts": {
         "reported": {
           "effort": "reported",
@@ -1033,7 +1243,8 @@ const RELEASE_CATALOG_2026 = {
           "automation": null
         }
       },
-      "extraBenchmarks": []
+      "extraBenchmarks": [],
+      "apiId": "mimo-v2.6-pro"
     },
     {
       "id": "mimo-v2-6-flash",
@@ -1053,11 +1264,21 @@ const RELEASE_CATALOG_2026 = {
         "aa",
         "aaRank",
         "go",
-        "tracker"
+        "tracker",
+        "mimoApiDec",
+        "mimoPlanDec"
       ],
       "predecessor": "mimo-v2-5",
-      "notes": "Uma medição AA; custo baixo não garante latência baixa.",
-      "pricing": null,
+      "notes": "Uma medição AA; custo baixo não garante latência baixa. Preço internacional em USD; Token Plan usa saldo separado. Não atribuir pesos MOPD à oferta de API.",
+      "pricing": {
+        "input": 0.14,
+        "cacheRead": 0.0028,
+        "output": 0.28,
+        "source": "mimoApiDec",
+        "unit": "USD/1M tokens",
+        "effectiveFrom": "2026-12-11",
+        "surface": "API internacional Xiaomi (real-time)"
+      },
       "efforts": {
         "reported": {
           "effort": "reported",
@@ -1071,7 +1292,8 @@ const RELEASE_CATALOG_2026 = {
           "automation": null
         }
       },
-      "extraBenchmarks": []
+      "extraBenchmarks": [],
+      "apiId": "mimo-v2.6-flash"
     },
     {
       "id": "mimo-v2-6-flash-mopd",
@@ -1079,23 +1301,43 @@ const RELEASE_CATALOG_2026 = {
       "family": "MiMo",
       "provider": "Xiaomi",
       "released": "2026-09",
-      "contextTokens": null,
+      "contextTokens": 1000000,
       "maxOutputTokens": null,
-      "modalities": null,
+      "modalities": [
+        "text",
+        "image",
+        "video",
+        "audio"
+      ],
       "openWeights": true,
       "status": "released",
       "sourceIds": [
-        "plotly"
+        "plotly",
+        "mimoFlashMopdCard"
       ],
       "predecessor": "mimo-v2-6-flash",
-      "notes": "Pesos abertos MoE: 309B totais / 15B ativos; avaliação externa não equivale ao AA.",
+      "notes": "MOPD2 do checkpoint RL, melhora repetição de chamadas de ferramentas; sem copiar pontuações da variante comercial.",
       "pricing": null,
       "efforts": {},
       "extraBenchmarks": [],
       "parameters": {
         "totalBillions": 309,
-        "activeBillions": 15
-      }
+        "activeBillions": 15,
+        "layers": 48,
+        "routedExperts": 256,
+        "activatedExperts": 8
+      },
+      "license": "MIT",
+      "outputModalities": [
+        "text"
+      ],
+      "architecture": "MoE esparso com atenção global/local, encoder visual e de áudio; MTP 5 camadas",
+      "architectureType": "MoE",
+      "localRuntimes": [
+        "SGLang",
+        "vLLM"
+      ],
+      "modelCard": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD"
     },
     {
       "id": "hy4",
@@ -1256,23 +1498,356 @@ const RELEASE_CATALOG_2026 = {
       "provider": "Meituan",
       "released": "2026-11",
       "contextTokens": 1000000,
-      "maxOutputTokens": null,
+      "maxOutputTokens": 131000,
       "modalities": [
         "text",
-        "image"
+        "image",
+        "video"
       ],
-      "openWeights": null,
+      "openWeights": true,
       "status": "released",
       "sourceIds": [
         "go",
         "tracker",
-        "typing"
+        "typing",
+        "longcatCard",
+        "longcatGateway"
       ],
       "predecessor": "longcat-2-0",
-      "notes": "Oferta Go limitada regionalmente; sem score AA v5.0.2 confirmado nesta coleta.",
-      "pricing": null,
+      "notes": "Pesos MIT confirmados. 1,6T / ~48B ativos segundo fabricante (não tamanho de tensor do HF). Benchmarks abaixo medidos internamente, sem equivalência automática ao AA. Saída 131K observada no gateway; confirmar API direta. Oferta Go sujeita a região Global.",
+      "pricing": {
+        "input": 0.3,
+        "cacheRead": 0.006,
+        "output": 1.2,
+        "source": "longcatGateway",
+        "unit": "USD/1M tokens",
+        "effectiveFrom": "2026-12-11",
+        "status": "provisional",
+        "surface": "Vercel AI Gateway — oferta Meituan LongCat; não tarifa direta confirmada"
+      },
       "efforts": {},
-      "extraBenchmarks": []
+      "extraBenchmarks": [
+        {
+          "benchmark": "Terminal-Bench 2.1",
+          "value": 88.4,
+          "unit": "percent",
+          "source": "longcatCard",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "thinking on, temperatura 1/top_p .95 salvo exceções; harness específico no card."
+        },
+        {
+          "benchmark": "Terminal-Bench 4.0",
+          "value": 38.5,
+          "unit": "percent",
+          "source": "longcatCard",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "thinking on, temperatura 1/top_p .95 salvo exceções; harness específico no card."
+        },
+        {
+          "benchmark": "ProgramBench (Almost Resolved)",
+          "value": 25.5,
+          "unit": "percent",
+          "source": "longcatCard",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "thinking on, temperatura 1/top_p .95 salvo exceções; harness específico no card."
+        },
+        {
+          "benchmark": "DeepSWE v1.1",
+          "value": 64.6,
+          "unit": "percent",
+          "source": "longcatCard",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "thinking on, temperatura 1/top_p .95 salvo exceções; harness específico no card."
+        },
+        {
+          "benchmark": "PaperBench",
+          "value": 82.1,
+          "unit": "percent",
+          "source": "longcatCard",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "thinking on, temperatura 1/top_p .95 salvo exceções; harness específico no card."
+        },
+        {
+          "benchmark": "SWE Atlas Codebase QnA",
+          "value": 58.3,
+          "unit": "percent",
+          "source": "longcatCard",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "thinking on, temperatura 1/top_p .95 salvo exceções; harness específico no card."
+        },
+        {
+          "benchmark": "SWE Atlas Refactoring",
+          "value": 55.2,
+          "unit": "percent",
+          "source": "longcatCard",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "thinking on, temperatura 1/top_p .95 salvo exceções; harness específico no card."
+        },
+        {
+          "benchmark": "SWE Atlas Test Writing",
+          "value": 47.8,
+          "unit": "percent",
+          "source": "longcatCard",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "thinking on, temperatura 1/top_p .95 salvo exceções; harness específico no card."
+        },
+        {
+          "benchmark": "NL2Repo",
+          "value": 60.5,
+          "unit": "percent",
+          "source": "longcatCard",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "thinking on, temperatura 1/top_p .95 salvo exceções; harness específico no card."
+        },
+        {
+          "benchmark": "LongCat AppDev (interno)",
+          "value": 73.7,
+          "unit": "percent",
+          "source": "longcatCard",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "thinking on, temperatura 1/top_p .95 salvo exceções; harness específico no card."
+        },
+        {
+          "benchmark": "BrowseComp",
+          "value": 91.9,
+          "unit": "percent",
+          "source": "longcatCard",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "thinking on, temperatura 1/top_p .95 salvo exceções; harness específico no card."
+        },
+        {
+          "benchmark": "AutomationBench v1.0.6",
+          "value": 51.8,
+          "unit": "percent",
+          "source": "longcatCard",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "thinking on, temperatura 1/top_p .95 salvo exceções; harness específico no card."
+        },
+        {
+          "benchmark": "HLE com ferramentas",
+          "value": 63.1,
+          "unit": "percent",
+          "source": "longcatCard",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "thinking on, temperatura 1/top_p .95 salvo exceções; harness específico no card."
+        },
+        {
+          "benchmark": "ALE v1.1",
+          "value": 38.5,
+          "unit": "percent",
+          "source": "longcatCard",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "thinking on, temperatura 1/top_p .95 salvo exceções; harness específico no card."
+        },
+        {
+          "benchmark": "ResearchRubrics",
+          "value": 81,
+          "unit": "percent",
+          "source": "longcatCard",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "thinking on, temperatura 1/top_p .95 salvo exceções; harness específico no card."
+        },
+        {
+          "benchmark": "MCP Atlas",
+          "value": 83.1,
+          "unit": "percent",
+          "source": "longcatCard",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "thinking on, temperatura 1/top_p .95 salvo exceções; harness específico no card."
+        },
+        {
+          "benchmark": "JobBench",
+          "value": 65.4,
+          "unit": "percent",
+          "source": "longcatCard",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "thinking on, temperatura 1/top_p .95 salvo exceções; harness específico no card."
+        },
+        {
+          "benchmark": "SkillsBench",
+          "value": 63.3,
+          "unit": "percent",
+          "source": "longcatCard",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "thinking on, temperatura 1/top_p .95 salvo exceções; harness específico no card."
+        },
+        {
+          "benchmark": "GDPVal-AA rubrics",
+          "value": 84.8,
+          "unit": "percent",
+          "source": "longcatCard",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "thinking on, temperatura 1/top_p .95 salvo exceções; harness específico no card."
+        },
+        {
+          "benchmark": "FrontierScience",
+          "value": 77,
+          "unit": "percent",
+          "source": "longcatCard",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "thinking on, temperatura 1/top_p .95 salvo exceções; harness específico no card."
+        },
+        {
+          "benchmark": "SpreadsheetBench 2",
+          "value": 34.9,
+          "unit": "percent",
+          "source": "longcatCard",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "thinking on, temperatura 1/top_p .95 salvo exceções; harness específico no card."
+        },
+        {
+          "benchmark": "FinSearchComp T3",
+          "value": 63.4,
+          "unit": "percent",
+          "source": "longcatCard",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "thinking on, temperatura 1/top_p .95 salvo exceções; harness específico no card."
+        },
+        {
+          "benchmark": "Claw-Eval pass^3",
+          "value": 78.3,
+          "unit": "percent",
+          "source": "longcatCard",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "thinking on, temperatura 1/top_p .95 salvo exceções; harness específico no card."
+        },
+        {
+          "benchmark": "LongCatClawBench FORTE",
+          "value": 83.3,
+          "unit": "percent",
+          "source": "longcatCard",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "thinking on, temperatura 1/top_p .95 salvo exceções; harness específico no card."
+        },
+        {
+          "benchmark": "3DCodeBench Text→3D",
+          "value": 55.4,
+          "unit": "percent",
+          "source": "longcatCard",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "thinking on, temperatura 1/top_p .95 salvo exceções; harness específico no card."
+        },
+        {
+          "benchmark": "Vision2Web",
+          "value": 78.6,
+          "unit": "percent",
+          "source": "longcatCard",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "thinking on, temperatura 1/top_p .95 salvo exceções; harness específico no card."
+        },
+        {
+          "benchmark": "CharXiv-RQ com ferramentas",
+          "value": 90.2,
+          "unit": "percent",
+          "source": "longcatCard",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "thinking on, temperatura 1/top_p .95 salvo exceções; harness específico no card."
+        },
+        {
+          "benchmark": "MathVision com ferramentas",
+          "value": 96.5,
+          "unit": "percent",
+          "source": "longcatCard",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "thinking on, temperatura 1/top_p .95 salvo exceções; harness específico no card."
+        },
+        {
+          "benchmark": "VideoMME",
+          "value": 85.2,
+          "unit": "percent",
+          "source": "longcatCard",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "thinking on, temperatura 1/top_p .95 salvo exceções; harness específico no card."
+        },
+        {
+          "benchmark": "PosterBench",
+          "value": 77.4,
+          "unit": "percent",
+          "source": "longcatCard",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "thinking on, temperatura 1/top_p .95 salvo exceções; harness específico no card."
+        },
+        {
+          "benchmark": "LongCatClawBench FORTE-MM",
+          "value": 72.1,
+          "unit": "percent",
+          "source": "longcatCard",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "thinking on, temperatura 1/top_p .95 salvo exceções; harness específico no card."
+        }
+      ],
+      "license": "MIT",
+      "modelCard": "https://huggingface.co/meituan-longcat/LongCat-2.5",
+      "parameters": {
+        "totalBillions": 1600,
+        "activeBillions": 48
+      },
+      "architectureType": "MoE multimodal",
+      "outputModalities": [
+        "text"
+      ]
     },
     {
       "id": "step-5-preview",
@@ -1587,26 +2162,38 @@ const RELEASE_CATALOG_2026 = {
       "family": "Nemotron",
       "provider": "NVIDIA",
       "released": "2026-10",
-      "contextTokens": 262000,
+      "contextTokens": 262144,
       "maxOutputTokens": null,
       "modalities": [
         "text",
-        "image"
+        "image",
+        "video"
       ],
       "openWeights": true,
       "status": "released",
       "sourceIds": [
-        "aa"
+        "aa",
+        "bolt74BF16"
       ],
       "predecessor": null,
-      "notes": "74B totais, 9B ativos; VRAM não calculada sem formato/quantização.",
+      "notes": "Checkpoint BF16; separado de IQ2. Não usar 24GB como requisito BF16.",
       "pricing": null,
       "efforts": {},
       "extraBenchmarks": [],
       "parameters": {
         "totalBillions": 74,
         "activeBillions": 9
-      }
+      },
+      "license": "OpenMDW-1.1",
+      "outputModalities": [
+        "text"
+      ],
+      "architectureType": "Hybrid Mamba-2 Transformer LatentMoE",
+      "quantization": "BF16",
+      "modelCard": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16",
+      "localRuntimes": [
+        "vLLM"
+      ]
     },
     {
       "id": "nemotron-3-5-bolt-e4b",
@@ -1614,22 +2201,34 @@ const RELEASE_CATALOG_2026 = {
       "family": "Nemotron",
       "provider": "NVIDIA",
       "released": "2026-10",
-      "contextTokens": 131000,
-      "maxOutputTokens": null,
+      "contextTokens": 65536,
+      "maxOutputTokens": 65536,
       "modalities": [
-        "text",
-        "image"
+        "text"
       ],
       "openWeights": true,
       "status": "released",
       "sourceIds": [
-        "aa"
+        "aa",
+        "boltE4Q4"
       ],
       "predecessor": null,
-      "notes": "Nome do modelo inclui 4GB; não representa requisito total de execução.",
+      "notes": "Variante 4GB Q4_K_M oficial; 8B totais/4B efetivos. Contexto de 64K, texto. Alias explícito do registro Q4_K_M; não duplicar ranking.",
       "pricing": null,
       "efforts": {},
-      "extraBenchmarks": []
+      "extraBenchmarks": [],
+      "license": "OpenMDW-1.1",
+      "outputModalities": [
+        "text"
+      ],
+      "parameters": {
+        "totalBillions": 8,
+        "effectiveBillions": 4
+      },
+      "architectureType": "Gemma 4 E4B",
+      "quantization": "Q4_K_M",
+      "modelCard": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+      "canonicalId": "nemotron-3-5-bolt-e4b-q4-k-m"
     },
     {
       "id": "gemma-4-e2b",
@@ -1648,13 +2247,146 @@ const RELEASE_CATALOG_2026 = {
       "openWeights": true,
       "status": "released",
       "sourceIds": [
-        "aa"
+        "aa",
+        "gemma4Card"
       ],
       "predecessor": null,
-      "notes": "Dados de catálogo AA; não confundir contexto com limite de saída.",
+      "notes": "Card Gemma 4 IT. Parâmetros efetivos (PLE) não são ativos MoE; números de benchmark do fabricante e não AA. Contexto nominal conforme card.",
       "pricing": null,
       "efforts": {},
-      "extraBenchmarks": []
+      "extraBenchmarks": [
+        {
+          "benchmark": "MMLU Pro",
+          "value": 60,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "AIME 2026 sem ferramentas",
+          "value": 37.5,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "LiveCodeBench v6",
+          "value": 44,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "Codeforces Elo",
+          "value": 633,
+          "unit": "elo",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "GPQA Diamond",
+          "value": 43.4,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "Tau2 média de 3",
+          "value": 24.5,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "BIG-Bench Extra Hard",
+          "value": 21.9,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "MMMLU",
+          "value": 67.4,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "MMMU Pro",
+          "value": 44.2,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "OmniDocBench 1.5 edit distance",
+          "value": 0.29,
+          "unit": "edit distance",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "MATH-Vision",
+          "value": 52.4,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "MRCR v2 8 needle 128K",
+          "value": 19.1,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        }
+      ],
+      "license": "Apache-2.0",
+      "outputModalities": [
+        "text"
+      ],
+      "architectureType": "Dense",
+      "parameters": {
+        "totalBillions": 5.1,
+        "effectiveBillions": 2.3,
+        "activeBillions": null,
+        "layers": 35
+      }
     },
     {
       "id": "gemma-4-e4b",
@@ -1673,10 +2405,11 @@ const RELEASE_CATALOG_2026 = {
       "openWeights": true,
       "status": "released",
       "sourceIds": [
-        "aa"
+        "aa",
+        "gemma4Card"
       ],
       "predecessor": null,
-      "notes": "Dados de catálogo AA; não confundir contexto com limite de saída.",
+      "notes": "Card Gemma 4 IT. Parâmetros efetivos (PLE) não são ativos MoE; números de benchmark do fabricante e não AA. Contexto nominal conforme card.",
       "pricing": null,
       "efforts": {
         "reported": {
@@ -1691,7 +2424,139 @@ const RELEASE_CATALOG_2026 = {
           "automation": null
         }
       },
-      "extraBenchmarks": []
+      "extraBenchmarks": [
+        {
+          "benchmark": "MMLU Pro",
+          "value": 69.4,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "AIME 2026 sem ferramentas",
+          "value": 42.5,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "LiveCodeBench v6",
+          "value": 52,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "Codeforces Elo",
+          "value": 940,
+          "unit": "elo",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "GPQA Diamond",
+          "value": 58.6,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "Tau2 média de 3",
+          "value": 42.2,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "BIG-Bench Extra Hard",
+          "value": 33.1,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "MMMLU",
+          "value": 76.6,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "MMMU Pro",
+          "value": 52.6,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "OmniDocBench 1.5 edit distance",
+          "value": 0.181,
+          "unit": "edit distance",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "MATH-Vision",
+          "value": 59.5,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "MRCR v2 8 needle 128K",
+          "value": 25.4,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        }
+      ],
+      "license": "Apache-2.0",
+      "outputModalities": [
+        "text"
+      ],
+      "architectureType": "Dense",
+      "parameters": {
+        "totalBillions": 8,
+        "effectiveBillions": 4.5,
+        "activeBillions": null,
+        "layers": 42
+      }
     },
     {
       "id": "gemma-4-12b",
@@ -1699,7 +2564,7 @@ const RELEASE_CATALOG_2026 = {
       "family": "Gemma",
       "provider": "Google",
       "released": "2026-06",
-      "contextTokens": 262000,
+      "contextTokens": 256000,
       "maxOutputTokens": null,
       "modalities": [
         "text",
@@ -1710,13 +2575,156 @@ const RELEASE_CATALOG_2026 = {
       "openWeights": true,
       "status": "released",
       "sourceIds": [
-        "aa"
+        "aa",
+        "gemma4Card"
       ],
       "predecessor": null,
-      "notes": "Dados de catálogo AA; não confundir contexto com limite de saída.",
+      "notes": "Card Gemma 4 IT. Parâmetros efetivos (PLE) não são ativos MoE; números de benchmark do fabricante e não AA. Contexto nominal conforme card.",
       "pricing": null,
       "efforts": {},
-      "extraBenchmarks": []
+      "extraBenchmarks": [
+        {
+          "benchmark": "MMLU Pro",
+          "value": 77.2,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "AIME 2026 sem ferramentas",
+          "value": 77.5,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "LiveCodeBench v6",
+          "value": 72,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "Codeforces Elo",
+          "value": 1659,
+          "unit": "elo",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "GPQA Diamond",
+          "value": 78.8,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "Tau2 média de 3",
+          "value": 69,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "HLE sem ferramentas",
+          "value": 5.2,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "BIG-Bench Extra Hard",
+          "value": 53,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "MMMLU",
+          "value": 83.4,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "MMMU Pro",
+          "value": 69.1,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "OmniDocBench 1.5 edit distance",
+          "value": 0.164,
+          "unit": "edit distance",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "MATH-Vision",
+          "value": 79.7,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "MRCR v2 8 needle 128K",
+          "value": 43.4,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        }
+      ],
+      "license": "Apache-2.0",
+      "outputModalities": [
+        "text"
+      ],
+      "architectureType": "Dense",
+      "parameters": {
+        "totalBillions": 11.95,
+        "effectiveBillions": null,
+        "activeBillions": null,
+        "layers": 48
+      }
     },
     {
       "id": "gemma-4-26b-a4b",
@@ -1734,10 +2742,11 @@ const RELEASE_CATALOG_2026 = {
       "openWeights": true,
       "status": "released",
       "sourceIds": [
-        "aa"
+        "aa",
+        "gemma4Card"
       ],
       "predecessor": null,
-      "notes": "Dados de catálogo AA; não confundir contexto com limite de saída.",
+      "notes": "Card Gemma 4 IT. Parâmetros efetivos (PLE) não são ativos MoE; números de benchmark do fabricante e não AA. Contexto nominal conforme card.",
       "pricing": null,
       "efforts": {
         "reported": {
@@ -1752,7 +2761,159 @@ const RELEASE_CATALOG_2026 = {
           "automation": null
         }
       },
-      "extraBenchmarks": []
+      "extraBenchmarks": [
+        {
+          "benchmark": "MMLU Pro",
+          "value": 82.6,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "AIME 2026 sem ferramentas",
+          "value": 88.3,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "LiveCodeBench v6",
+          "value": 77.1,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "Codeforces Elo",
+          "value": 1718,
+          "unit": "elo",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "GPQA Diamond",
+          "value": 82.3,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "Tau2 média de 3",
+          "value": 68.2,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "HLE sem ferramentas",
+          "value": 8.7,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "HLE com search",
+          "value": 17.2,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "BIG-Bench Extra Hard",
+          "value": 64.8,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "MMMLU",
+          "value": 86.3,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "MMMU Pro",
+          "value": 73.8,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "OmniDocBench 1.5 edit distance",
+          "value": 0.149,
+          "unit": "edit distance",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "MATH-Vision",
+          "value": 82.4,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "MRCR v2 8 needle 128K",
+          "value": 44.1,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        }
+      ],
+      "license": "Apache-2.0",
+      "outputModalities": [
+        "text"
+      ],
+      "architectureType": "MoE",
+      "parameters": {
+        "totalBillions": 25.2,
+        "effectiveBillions": null,
+        "activeBillions": 3.8,
+        "layers": 30
+      }
     },
     {
       "id": "gemma-4-31b",
@@ -1770,10 +2931,11 @@ const RELEASE_CATALOG_2026 = {
       "openWeights": true,
       "status": "released",
       "sourceIds": [
-        "aa"
+        "aa",
+        "gemma4Card"
       ],
       "predecessor": null,
-      "notes": "Dados de catálogo AA; não confundir contexto com limite de saída.",
+      "notes": "Card Gemma 4 IT. Parâmetros efetivos (PLE) não são ativos MoE; números de benchmark do fabricante e não AA. Contexto nominal conforme card.",
       "pricing": null,
       "efforts": {
         "reported": {
@@ -1788,7 +2950,159 @@ const RELEASE_CATALOG_2026 = {
           "automation": null
         }
       },
-      "extraBenchmarks": []
+      "extraBenchmarks": [
+        {
+          "benchmark": "MMLU Pro",
+          "value": 85.2,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "AIME 2026 sem ferramentas",
+          "value": 89.2,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "LiveCodeBench v6",
+          "value": 80,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "Codeforces Elo",
+          "value": 2150,
+          "unit": "elo",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "GPQA Diamond",
+          "value": 84.3,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "Tau2 média de 3",
+          "value": 76.9,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "HLE sem ferramentas",
+          "value": 19.5,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "HLE com search",
+          "value": 26.5,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "BIG-Bench Extra Hard",
+          "value": 74.4,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "MMMLU",
+          "value": 88.4,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "MMMU Pro",
+          "value": 76.9,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "OmniDocBench 1.5 edit distance",
+          "value": 0.131,
+          "unit": "edit distance",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "MATH-Vision",
+          "value": 85.6,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        },
+        {
+          "benchmark": "MRCR v2 8 needle 128K",
+          "value": 66.4,
+          "unit": "percent",
+          "source": "gemma4Card",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "instruction-tuned"
+        }
+      ],
+      "license": "Apache-2.0",
+      "outputModalities": [
+        "text"
+      ],
+      "architectureType": "Dense",
+      "parameters": {
+        "totalBillions": 30.7,
+        "effectiveBillions": null,
+        "activeBillions": null,
+        "layers": 60
+      }
     },
     {
       "id": "diffusiongemma-26b-a4b",
@@ -1806,13 +3120,23 @@ const RELEASE_CATALOG_2026 = {
       "openWeights": true,
       "status": "released",
       "sourceIds": [
-        "aa"
+        "aa",
+        "diffusionGemmaCard"
       ],
       "predecessor": null,
-      "notes": "Dados de catálogo AA; não confundir contexto com limite de saída.",
+      "notes": "Experimental; difusão discreta em blocos de 256 tokens; 18 GB VRAM em variante quantizada segundo fabricante, não requisito universal. Melhor uso baixa concorrência local.",
       "pricing": null,
       "efforts": {},
-      "extraBenchmarks": []
+      "extraBenchmarks": [],
+      "license": "Apache-2.0",
+      "parameters": {
+        "totalBillions": 26,
+        "activeBillions": 4
+      },
+      "architectureType": "MoE diffusion encoder-decoder",
+      "outputModalities": [
+        "text"
+      ]
     },
     {
       "id": "gemini-3-5-flash-lite",
@@ -3882,7 +5206,7 @@ const RELEASE_CATALOG_2026 = {
       "family": "MiniCPM",
       "provider": "OpenBMB",
       "released": "2026-12",
-      "contextTokens": 524000,
+      "contextTokens": 524288,
       "maxOutputTokens": null,
       "modalities": [
         "text"
@@ -3892,17 +5216,19 @@ const RELEASE_CATALOG_2026 = {
       "sourceIds": [
         "aaDec",
         "decTracker",
-        "aaReleasesDec"
+        "aaReleasesDec",
+        "miniCPMCard",
+        "miniCPMAA"
       ],
       "predecessor": null,
-      "notes": "Presença e especificações aproximadas no AA em 11/12/2026. Pesos conforme classificação AA; licença e card primário ainda requerem verificação. Custo arredondado a $0,00 não é evidência de gratuidade.",
+      "notes": "Modelo edge com hybrid thinking e contexto 524.288; pesos Apache 2.0.",
       "pricing": null,
       "efforts": {
         "reported": {
           "effort": "reported",
           "intelligence": 11,
           "costUsd": null,
-          "minutes": null,
+          "minutes": 10.2,
           "benchmarkVersion": "5.0.2",
           "source": "aaReleasesDec",
           "terminal": null,
@@ -3911,11 +5237,59 @@ const RELEASE_CATALOG_2026 = {
           "observedAt": "2026-12-11"
         }
       },
-      "extraBenchmarks": [],
+      "extraBenchmarks": [
+        {
+          "benchmark": "AA-Omniscience net",
+          "value": -2,
+          "unit": "points",
+          "source": "miniCPMAA",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "independent"
+        },
+        {
+          "benchmark": "AA-Omniscience accuracy",
+          "value": 23,
+          "unit": "percent",
+          "source": "miniCPMAA",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "independent"
+        },
+        {
+          "benchmark": "AA-Omniscience hallucination rate",
+          "value": 33,
+          "unit": "percent",
+          "source": "miniCPMAA",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "independent"
+        },
+        {
+          "benchmark": "Tokens de saída por tarefa AA",
+          "value": 84000,
+          "unit": "tokens",
+          "source": "miniCPMAA",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "independent"
+        }
+      ],
       "parameters": {
         "totalBillions": 15,
-        "activeBillions": 2.5
-      }
+        "activeBillions": 2.5,
+        "layers": 28,
+        "routedExperts": 160,
+        "activatedExperts": 16,
+        "sharedExperts": 1
+      },
+      "license": "Apache-2.0",
+      "modelCard": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+      "architectureType": "MiniCPM5 MoE",
+      "localRuntimes": [
+        "Transformers",
+        "vLLM"
+      ]
     },
     {
       "id": "ripple-65b-preview",
@@ -4491,7 +5865,7 @@ const RELEASE_CATALOG_2026 = {
       "family": "Nanbeige",
       "provider": "Nanbeige",
       "released": "2026-12",
-      "contextTokens": 524000,
+      "contextTokens": 524288,
       "maxOutputTokens": null,
       "modalities": [
         "text"
@@ -4499,10 +5873,12 @@ const RELEASE_CATALOG_2026 = {
       "openWeights": true,
       "status": "released",
       "sourceIds": [
-        "aaReleasesDec"
+        "aaReleasesDec",
+        "nanbeigeCard",
+        "nanbeigeAA"
       ],
       "predecessor": null,
-      "notes": "Presença e especificações aproximadas no AA em 11/12/2026. Pesos conforme classificação AA; licença e card primário ainda requerem verificação. Custo arredondado a $0,00 não é evidência de gratuidade.",
+      "notes": "Nome 3B, mas AA registra 4,17B totais. Recomendações de geração: 65.536 agentic e 131.072 reasoning/chat, não limite máximo absoluto.",
       "pricing": null,
       "efforts": {
         "reported": {
@@ -4518,7 +5894,54 @@ const RELEASE_CATALOG_2026 = {
           "observedAt": "2026-12-11"
         }
       },
-      "extraBenchmarks": []
+      "extraBenchmarks": [
+        {
+          "benchmark": "AA-Omniscience net",
+          "value": -3,
+          "unit": "points",
+          "source": "nanbeigeAA",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "independent"
+        },
+        {
+          "benchmark": "AA-Omniscience accuracy",
+          "value": 19,
+          "unit": "percent",
+          "source": "nanbeigeAA",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "independent"
+        },
+        {
+          "benchmark": "AA-Omniscience hallucination rate",
+          "value": 27,
+          "unit": "percent",
+          "source": "nanbeigeAA",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "independent"
+        },
+        {
+          "benchmark": "Tokens de saída por tarefa AA",
+          "value": 121000,
+          "unit": "tokens",
+          "source": "nanbeigeAA",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "independent"
+        }
+      ],
+      "license": "Apache-2.0",
+      "modelCard": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+      "parameters": {
+        "totalBillions": 4.17
+      },
+      "localRuntimes": [
+        "Transformers",
+        "SGLang",
+        "vLLM"
+      ]
     },
     {
       "id": "jt-4-1-flash",
@@ -5280,22 +6703,478 @@ const RELEASE_CATALOG_2026 = {
       "name": "Nemotron 3.5 Bolt E4B (Q4_K_M)",
       "family": "Nemotron",
       "provider": "NVIDIA",
-      "released": "2026-10",
-      "contextTokens": 131000,
-      "maxOutputTokens": null,
+      "released": "2026-10-23",
+      "contextTokens": 65536,
+      "maxOutputTokens": 65536,
       "modalities": [
         "text"
       ],
       "openWeights": true,
       "status": "released",
       "sourceIds": [
-        "aaReleasesDec"
+        "aaReleasesDec",
+        "boltE4Q4"
       ],
       "predecessor": null,
-      "notes": "Presença e especificações aproximadas no AA em 11/12/2026. Pesos conforme classificação AA; licença e card primário ainda requerem verificação. Custo arredondado a $0,00 não é evidência de gratuidade.",
+      "notes": "Checkpoint Q4_K_M. Não confundir com BF16, não somar entrada/saída.",
       "pricing": null,
       "efforts": {},
-      "extraBenchmarks": []
+      "extraBenchmarks": [
+        {
+          "benchmark": "MultiChallenge",
+          "value": 55.6,
+          "unit": "points",
+          "source": "boltE4Q4",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "Q4_K_M"
+        },
+        {
+          "benchmark": "RoleBench",
+          "value": 71.21,
+          "unit": "points",
+          "source": "boltE4Q4",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "Q4_K_M"
+        },
+        {
+          "benchmark": "RoleMRC",
+          "value": 79.12,
+          "unit": "points",
+          "source": "boltE4Q4",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "Q4_K_M"
+        },
+        {
+          "benchmark": "EQ-Bench v3",
+          "value": 39.31,
+          "unit": "points",
+          "source": "boltE4Q4",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "Q4_K_M"
+        },
+        {
+          "benchmark": "Brevity Benchmark",
+          "value": 82.84,
+          "unit": "points",
+          "source": "boltE4Q4",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "Q4_K_M"
+        },
+        {
+          "benchmark": "BFCL-v3",
+          "value": 65.03,
+          "unit": "points",
+          "source": "boltE4Q4",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "Q4_K_M"
+        },
+        {
+          "benchmark": "When2Call Multi-Turn",
+          "value": 60.5,
+          "unit": "points",
+          "source": "boltE4Q4",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "Q4_K_M"
+        }
+      ],
+      "license": "OpenMDW-1.1",
+      "outputModalities": [
+        "text"
+      ],
+      "parameters": {
+        "totalBillions": 8,
+        "effectiveBillions": 4
+      },
+      "architectureType": "Gemma 4 E4B",
+      "quantization": "Q4_K_M",
+      "modelCard": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+      "localRuntimes": [
+        "llama.cpp"
+      ]
+    },
+    {
+      "id": "longcat-2-5-w4a4",
+      "name": "LongCat 2.5 W4A4",
+      "family": "LongCat",
+      "provider": "Meituan",
+      "released": null,
+      "contextTokens": 1000000,
+      "maxOutputTokens": null,
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "openWeights": true,
+      "status": "released",
+      "sourceIds": [
+        "longcatCard"
+      ],
+      "predecessor": "longcat-2-5",
+      "notes": "Artefato quantizado oficial. Não atribuir medições do checkpoint base ao quantizado sem teste identificado.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": [],
+      "license": "MIT",
+      "modelCard": "https://huggingface.co/meituan-longcat/LongCat-2.5-W4A4",
+      "parameters": {
+        "totalBillions": 1600,
+        "activeBillions": 48
+      },
+      "quantization": "W4A4"
+    },
+    {
+      "id": "mimo-v2-6-pro-mopd",
+      "name": "MiMo V2.6 Pro MOPD",
+      "family": "MiMo",
+      "provider": "Xiaomi",
+      "released": null,
+      "contextTokens": 1000000,
+      "maxOutputTokens": null,
+      "modalities": [
+        "text",
+        "image",
+        "video",
+        "audio"
+      ],
+      "openWeights": true,
+      "status": "released",
+      "sourceIds": [
+        "mimoProMopdCard"
+      ],
+      "predecessor": "mimo-v2-6-pro",
+      "notes": "Checkpoint MOPD2 derivado do RL, pesos MIT, distinto da oferta API. Nenhum score AA específico confirmado.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": [],
+      "license": "MIT",
+      "outputModalities": [
+        "text"
+      ],
+      "parameters": {
+        "totalBillions": 1020,
+        "activeBillions": 42,
+        "layers": 70,
+        "routedExperts": 384,
+        "activatedExperts": 8
+      },
+      "architecture": "MoE esparso com atenção global/local, encoder visual e de áudio; MTP 5 camadas",
+      "architectureType": "MoE",
+      "localRuntimes": [
+        "SGLang",
+        "vLLM"
+      ],
+      "modelCard": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-MOPD"
+    },
+    {
+      "id": "nemotron-3-5-bolt-74b-a9b-24gb",
+      "name": "Nemotron 3.5 Bolt 74B A9B 24GB IQ2",
+      "family": "Nemotron",
+      "provider": "NVIDIA",
+      "released": "2026-10-15",
+      "contextTokens": 262144,
+      "maxOutputTokens": null,
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "openWeights": true,
+      "status": "released",
+      "sourceIds": [
+        "bolt74IQ2"
+      ],
+      "predecessor": "nemotron-3-5-bolt-74b-a9b",
+      "notes": "24GB denomina a variante, não VRAM universal. Receitas oficiais GGUF: GPU 32GB+ (65.536 tokens) ou 48GB+ (262.144 tokens), uma sequência.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": [
+        {
+          "benchmark": "GDPVal-AA-V2",
+          "value": 28.47,
+          "unit": "percent",
+          "source": "bolt74IQ2",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "IQ2, avaliação NVIDIA"
+        },
+        {
+          "benchmark": "Terminal-Bench 2.1",
+          "value": 50.98,
+          "unit": "percent",
+          "source": "bolt74IQ2",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "IQ2, avaliação NVIDIA"
+        },
+        {
+          "benchmark": "Tau3 Banking",
+          "value": 17.01,
+          "unit": "percent",
+          "source": "bolt74IQ2",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "IQ2, avaliação NVIDIA"
+        },
+        {
+          "benchmark": "HLE sem ferramentas",
+          "value": 25.3,
+          "unit": "percent",
+          "source": "bolt74IQ2",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "IQ2, avaliação NVIDIA"
+        },
+        {
+          "benchmark": "AA-Omniscience accuracy",
+          "value": 16.9,
+          "unit": "percent",
+          "source": "bolt74IQ2",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "IQ2, avaliação NVIDIA"
+        },
+        {
+          "benchmark": "SciCode",
+          "value": 41.02,
+          "unit": "percent",
+          "source": "bolt74IQ2",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "IQ2, avaliação NVIDIA"
+        },
+        {
+          "benchmark": "GPQA Diamond",
+          "value": 86.43,
+          "unit": "percent",
+          "source": "bolt74IQ2",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "IQ2, avaliação NVIDIA"
+        },
+        {
+          "benchmark": "AA-LCR",
+          "value": 64.06,
+          "unit": "percent",
+          "source": "bolt74IQ2",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "IQ2, avaliação NVIDIA"
+        },
+        {
+          "benchmark": "AA-Omniscience non-hallucination",
+          "value": 61.27,
+          "unit": "percent",
+          "source": "bolt74IQ2",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "IQ2, avaliação NVIDIA"
+        },
+        {
+          "benchmark": "PinchBench",
+          "value": 87.82,
+          "unit": "percent",
+          "source": "bolt74IQ2",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "IQ2, avaliação NVIDIA"
+        },
+        {
+          "benchmark": "MCP-Atlas",
+          "value": 52.2,
+          "unit": "percent",
+          "source": "bolt74IQ2",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "IQ2, avaliação NVIDIA"
+        },
+        {
+          "benchmark": "BrowseComp",
+          "value": 66.75,
+          "unit": "percent",
+          "source": "bolt74IQ2",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "IQ2, avaliação NVIDIA"
+        },
+        {
+          "benchmark": "WebArena vision",
+          "value": 50.86,
+          "unit": "percent",
+          "source": "bolt74IQ2",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "IQ2, avaliação NVIDIA"
+        }
+      ],
+      "license": "OpenMDW-1.1",
+      "outputModalities": [
+        "text"
+      ],
+      "parameters": {
+        "totalBillions": 74,
+        "activeBillions": 9
+      },
+      "architectureType": "Hybrid Mamba-2 Transformer LatentMoE",
+      "quantization": "IQ2 (mixed precision GGUF)",
+      "modelCard": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF",
+      "localRuntimes": [
+        "llama.cpp"
+      ],
+      "hardwareProfiles": [
+        {
+          "contextTokens": 65536,
+          "concurrency": 1,
+          "gpuMemoryGb": 32,
+          "recipeGb": 28,
+          "kvCache": "Q8_0",
+          "draftTokens": 6,
+          "source": "bolt74IQ2"
+        },
+        {
+          "contextTokens": 262144,
+          "concurrency": 1,
+          "gpuMemoryGb": 48,
+          "recipeGb": 32,
+          "draftTokens": 7,
+          "source": "bolt74IQ2"
+        }
+      ]
+    },
+    {
+      "id": "nemotron-3-5-bolt-e4b-bf16",
+      "name": "Nemotron 3.5 Bolt E4B BF16",
+      "family": "Nemotron",
+      "provider": "NVIDIA",
+      "released": "2026-10-23",
+      "contextTokens": 65536,
+      "maxOutputTokens": 65536,
+      "modalities": [
+        "text"
+      ],
+      "openWeights": true,
+      "status": "released",
+      "sourceIds": [
+        "boltE4BF16",
+        "boltE4Q4"
+      ],
+      "predecessor": null,
+      "notes": "Full precision; 8B totais/4B efetivos.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": [
+        {
+          "benchmark": "MultiChallenge",
+          "value": 53.1,
+          "unit": "points",
+          "source": "boltE4Q4",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "BF16"
+        },
+        {
+          "benchmark": "RoleBench",
+          "value": 67.05,
+          "unit": "points",
+          "source": "boltE4Q4",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "BF16"
+        },
+        {
+          "benchmark": "RoleMRC",
+          "value": 80.63,
+          "unit": "points",
+          "source": "boltE4Q4",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "BF16"
+        },
+        {
+          "benchmark": "EQ-Bench v3",
+          "value": 39.4,
+          "unit": "points",
+          "source": "boltE4Q4",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "BF16"
+        },
+        {
+          "benchmark": "Brevity Benchmark",
+          "value": 82.52,
+          "unit": "points",
+          "source": "boltE4Q4",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "BF16"
+        },
+        {
+          "benchmark": "BFCL-v3",
+          "value": 68.51,
+          "unit": "points",
+          "source": "boltE4Q4",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "BF16"
+        },
+        {
+          "benchmark": "When2Call Multi-Turn",
+          "value": 63.36,
+          "unit": "points",
+          "source": "boltE4Q4",
+          "effort": "reported",
+          "observedAt": "2026-12-11",
+          "nature": "vendor",
+          "configuration": "BF16"
+        }
+      ],
+      "license": "OpenMDW-1.1",
+      "outputModalities": [
+        "text"
+      ],
+      "parameters": {
+        "totalBillions": 8,
+        "effectiveBillions": 4
+      },
+      "architectureType": "Gemma 4 E4B",
+      "quantization": "BF16",
+      "modelCard": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
+      "localRuntimes": [
+        "vLLM"
+      ]
     }
   ],
   "specials": [
@@ -5532,6 +7411,51 @@ const RELEASE_CATALOG_2026 = {
       "source": "consoleDec",
       "pricing": null,
       "notes": "US$ 0,01/M entrada."
+    },
+    {
+      "id": "subq-snap-1-3",
+      "name": "SubQ Snap 1.3",
+      "provider": "Subquadratic",
+      "type": "decision",
+      "source": "aaDecision21",
+      "pricing": null,
+      "notes": "77 pontos Decision Index v2.1; 384K contexto; US$ 0,04/M entrada; gratuito até 13/12; US$137/M tarefas na tarifa normal."
+    },
+    {
+      "id": "subq-snap-1-2",
+      "name": "SubQ Snap 1.2",
+      "provider": "Subquadratic",
+      "type": "decision",
+      "source": "aaDecision21",
+      "pricing": null,
+      "notes": "73 pontos Decision Index v2.1; US$137/M tarefas."
+    },
+    {
+      "id": "subq-snap-1-1",
+      "name": "SubQ Snap 1.1",
+      "provider": "Subquadratic",
+      "type": "decision",
+      "source": "aaDecision21",
+      "pricing": null,
+      "notes": "68 pontos Decision Index v2.1."
+    },
+    {
+      "id": "liquid-d1-3-ultra",
+      "name": "d1.3-ultra",
+      "provider": "Liquid AI",
+      "type": "decision",
+      "source": "aaDecision21",
+      "pricing": null,
+      "notes": "76 pontos Decision Index v2.1; US$133/M tarefas."
+    },
+    {
+      "id": "base-bison-31b",
+      "name": "Bison 31B",
+      "provider": "Base Labs",
+      "type": "decision",
+      "source": "aaDecision21",
+      "pricing": null,
+      "notes": "76 pontos Decision Index v2.1."
     }
   ],
   "go": {
@@ -7082,6 +9006,16 @@ const RELEASE_CATALOG_2026 = {
       "DeepSeek V4.1 Flash",
       "Ultra Fast temporário Console; não herdar tarifas para Go; ZDR Go válido até 31/12.",
       "consoleDec"
+    ],
+    [
+      "DeepSeek API peak/off-peak",
+      "1017: peak .30/.006/1.20; off-peak .15/.003/.60. Pro: peak 1.32/.044/3.96; off-peak .66/.022/1.98. Peak dias úteis chineses 01–04 e 06–10 UTC, exceto feriados chineses. Busca/fetch server-side desde 18/11 não cobrados à parte; conteúdo entra no contexto.",
+      "deepseekPricingDec"
+    ],
+    [
+      "MiMo V2.6",
+      "Pro .435/.0036/.87; Flash .14/.0028/.28 USD/M API internacional. Token Plan não compartilha saldo PAYG.",
+      "mimoApiDec"
     ]
   ],
   "watch": [
@@ -7262,7 +9196,8 @@ const RELEASE_CATALOG_2026 = {
     "A integração não altera histórico AA v4.1.1. Registros anteriores com IDs idênticos são reutilizados, não duplicados.",
     "Atualização 11/12/2026: preservar datas das fontes de novembro; dados não coletados novamente não ganham frescor artificial. Novos benchmarks da Meta são resultados publicados pelo fabricante, não execuções locais. Ofertas de Console e Go são separadas. Modelos especializados e candidatos não recebem pontuações inventadas.",
     "Revisão complementar 11/12: registros AA com data de consulta por execução, resultados agregados sem esforço explícito como reported. Custo arredondado $0,00 tratado como desconhecido; preço observado de API não equivale à tarifa oficial. Console PAYG não implica disponibilidade Go.",
-    "As ofertas de assinatura atuais são notas de escopo por plano, não inferência de acesso individual. GLM-5.4 preço direto confirmado; MiniMax M4 preço de gateway continua provisório. Preços legados Z.ai revalidados separadamente. Não inferir que remoção na API direta significa retirada de Console."
+    "As ofertas de assinatura atuais são notas de escopo por plano, não inferência de acesso individual. GLM-5.4 preço direto confirmado; MiniMax M4 preço de gateway continua provisório. Preços legados Z.ai revalidados separadamente. Não inferir que remoção na API direta significa retirada de Console.",
+    "Revisão .3: resultados de model cards marcados vendor, por checkpoint e harness; tabelas de calendário, decisão e Office independentes com suas próprias unidades. Nenhuma pontuação de inteligência foi inferida desses testes. Campo performance legado AA desativado 10/12; preserve v3 e janela de observação."
   ],
   "previousDate": "2026-11-29",
   "lifecycle": [
@@ -7457,6 +9392,30 @@ const RELEASE_CATALOG_2026 = {
       "encerramento anunciado",
       "GPT-6 Luna",
       "openaiLifecycleDec"
+    ],
+    [
+      "Xiaomi API",
+      "MiMo V2.5 Pro",
+      "2026-10-21",
+      "encerrado",
+      "MiMo V2.6 Pro",
+      "mimoPlanDec"
+    ],
+    [
+      "Xiaomi API",
+      "MiMo V2.5",
+      "2026-10-21",
+      "encerrado",
+      "MiMo V2.6 Flash",
+      "mimoPlanDec"
+    ],
+    [
+      "Alibaba Token Plan",
+      "qwen4-max-preview",
+      "2026-11-25",
+      "encerrado",
+      "qwen4-max",
+      "qwenPlanLifecycle"
     ]
   ],
   "console": {
@@ -8855,7 +10814,7 @@ const RELEASE_CATALOG_2026 = {
       }
     ]
   },
-  "revision": "2026-12-11.2",
+  "revision": "2026-12-11.3",
   "modelMetadata": {
     "gpt-6-2-sol": {
       "knowledgeCutoff": "2026-06-01",
@@ -8956,6 +10915,22 @@ const RELEASE_CATALOG_2026 = {
       "sourceIds": [
         "googleLifecycleDec"
       ]
+    },
+    "deepseek-v4-1-flash-1017": {
+      "apiId": "deepseek-flash",
+      "contextTokens": 1000000,
+      "maxOutputTokens": 384000,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "sourceIds": [
+        "deepseekPricingDec"
+      ],
+      "notes": "API atual serve 1017; aliases V4 Flash e Vision Exp redirecionados. Limite de concorrência 2500; preço peak/off-peak na fonte oficial."
     }
   },
   "legacyTariffUpdates": {
@@ -8994,6 +10969,34 @@ const RELEASE_CATALOG_2026 = {
       "unit": "USD/1M tokens",
       "effectiveFrom": "2026-12-11",
       "surface": "Z.ai API; cache storage gratuito por tempo limitado"
+    },
+    "deepseek-v4-pro-0813": {
+      "input": 1.32,
+      "cacheRead": 0.044,
+      "output": 3.96,
+      "source": "deepseekPricingDec",
+      "unit": "USD/1M tokens",
+      "effectiveFrom": "2026-12-11",
+      "surface": "DeepSeek API peak",
+      "offPeak": {
+        "input": 0.66,
+        "cacheRead": 0.022,
+        "output": 1.98
+      }
+    },
+    "deepseek-v4-1-flash-1017": {
+      "input": 0.3,
+      "cacheRead": 0.006,
+      "output": 1.2,
+      "source": "deepseekPricingDec",
+      "unit": "USD/1M tokens",
+      "effectiveFrom": "2026-12-11",
+      "surface": "DeepSeek API peak",
+      "offPeak": {
+        "input": 0.15,
+        "cacheRead": 0.003,
+        "output": 0.6
+      }
     }
   },
   "subscriptionUpdates": [
@@ -9108,6 +11111,343 @@ const RELEASE_CATALOG_2026 = {
       "Work / Codex",
       "Ultrafast cobrado em créditos do workspace, sujeito a permissões.",
       "workCodexDec"
+    ],
+    [
+      "Moonshot / Kimi",
+      "Free",
+      "Web / Work / Code",
+      "K3.1 Pro uso limitado, sem Code; Highspeed não incluído; 1 tarefas concorrentes, 2 agendadas, 2 projetos, 0 subtarefas Swarm; chat extra-longo 1M não incluído.",
+      "kimiPricingDec"
+    ],
+    [
+      "Moonshot / Kimi",
+      "Plus — US$ 15/mês efetivo anual",
+      "Web / Work / Code",
+      "K3.1 Pro incluído com Code; Highspeed não incluído; 2 tarefas concorrentes, 10 agendadas, 20 projetos, 2 subtarefas Swarm; chat extra-longo 1M não incluído.",
+      "kimiPricingDec"
+    ],
+    [
+      "Moonshot / Kimi",
+      "Pro — US$ 31/mês efetivo anual",
+      "Web / Work / Code",
+      "K3.1 Pro incluído com Code; Highspeed incluído; 2 tarefas concorrentes, 15 agendadas, 20 projetos, 4 subtarefas Swarm; chat extra-longo 1M não incluído.",
+      "kimiPricingDec"
+    ],
+    [
+      "Moonshot / Kimi",
+      "Max — US$ 79/mês efetivo anual",
+      "Web / Work / Code",
+      "K3.1 Pro incluído com Code; Highspeed incluído; 4 tarefas concorrentes, 20 agendadas, 100 projetos, 8 subtarefas Swarm; chat extra-longo 1M incluído.",
+      "kimiPricingDec"
+    ],
+    [
+      "Moonshot / Kimi",
+      "Ultra — US$ 159/mês efetivo anual",
+      "Web / Work / Code",
+      "K3.1 Pro incluído com Code; Highspeed incluído; 4 tarefas concorrentes, 25 agendadas, 100 projetos, 8 subtarefas Swarm; chat extra-longo 1M incluído.",
+      "kimiPricingDec"
+    ]
+  ],
+  "legacyModelMetadata": {
+    "deepseek-v4-pro-0813": {
+      "apiId": "deepseek-v4-pro",
+      "contextTokens": 1000000,
+      "maxOutputTokens": 384000,
+      "modalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "sourceIds": [
+        "deepseekPricingDec"
+      ],
+      "notes": "Concorrência 500, thinking e non-thinking; visão não suportada."
+    }
+  },
+  "researchCohorts": [
+    {
+      "id": "aa-decision-v2-1-dec",
+      "title": "AA Decision Index v2.1 — 07/12",
+      "version": "2.1",
+      "source": "aaDecision21",
+      "publishedAt": "2026-12-07",
+      "unit": "pontos",
+      "note": "Índice de decisão calibrada, distinto de inteligência geral; custo em USD por milhão de tarefas, não por milhão de tokens.",
+      "rows": [
+        [
+          "subq-snap-1-3",
+          "SubQ Snap 1.3",
+          "reported",
+          77,
+          137
+        ],
+        [
+          "liquid-d1-3-ultra",
+          "Liquid AI d1.3-ultra",
+          "reported",
+          76,
+          133
+        ],
+        [
+          "base-bison-31b",
+          "Base Labs Bison 31B",
+          "reported",
+          76,
+          null
+        ],
+        [
+          "subq-snap-1-2",
+          "SubQ Snap 1.2",
+          "reported",
+          73,
+          137
+        ],
+        [
+          "subq-snap-1-1",
+          "SubQ Snap 1.1",
+          "reported",
+          68,
+          null
+        ]
+      ],
+      "costUnit": "USD/1M tarefas"
+    },
+    {
+      "id": "aa-calendar-v0-1-dec",
+      "title": "AA-CalendarBench v0.1 — pass^5",
+      "version": "0.1",
+      "source": "aaCalendar",
+      "publishedAt": "2026-12-10",
+      "unit": "%",
+      "note": "Pass^5 = cenários aprovados em todas as cinco execuções, ≥90% e sem hard fail; custo por execução, não índice geral.",
+      "rows": [
+        [
+          "gpt-6-2-astra",
+          "GPT-6.2 Astra",
+          "max",
+          84.6,
+          1.52
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "max",
+          84.6,
+          null
+        ],
+        [
+          "claude-fable-5-2",
+          "Claude Fable 5.2",
+          "max",
+          84.6,
+          null
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "max",
+          84.6,
+          null
+        ],
+        [
+          "claude-fable-5-2",
+          "Claude Fable 5.2",
+          "high",
+          84.6,
+          null
+        ],
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "max",
+          76.9,
+          0.4
+        ],
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "medium",
+          69.2,
+          0.27
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "medium",
+          38.5,
+          null
+        ],
+        [
+          "muse-ember-1-1",
+          "Muse Ember 1.1",
+          "max",
+          30.8,
+          0.03
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "high",
+          7.7,
+          null
+        ],
+        [
+          "hy4",
+          "Hy4",
+          "reported",
+          7.7,
+          null
+        ],
+        [
+          "muse-ember",
+          "Muse Ember 1.0",
+          "xhigh",
+          0,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa"
+    },
+    {
+      "id": "aa-office-browser-dec",
+      "title": "AA Office — navegador, 52 tarefas",
+      "version": "2026-12-08",
+      "source": "aaOffice",
+      "publishedAt": "2026-12-08",
+      "unit": "%",
+      "note": "Média da rubrica de 52 tarefas reais em Excel, Word e PowerPoint Web; sem código direto, sem acesso ao arquivo interno.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "max",
+          98,
+          null
+        ],
+        [
+          "gpt-6-1-terra",
+          "GPT-6.1 Terra",
+          "max",
+          98,
+          0.17
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "max",
+          98,
+          2.9
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "max",
+          97,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa"
+    },
+    {
+      "id": "aa-office-code-dec",
+      "title": "AA Office — ferramentas de código, 52 tarefas",
+      "version": "2026-12-08",
+      "source": "aaOffice",
+      "publishedAt": "2026-12-08",
+      "unit": "%",
+      "note": "Mesmos briefs e arquivos, ferramentas código/imagem/finish. Não misturar com navegador.",
+      "rows": [
+        [
+          "gpt-6-1-terra",
+          "GPT-6.1 Terra",
+          "max",
+          100,
+          0.087
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "max",
+          100,
+          0.94
+        ]
+      ],
+      "costUnit": "USD/tarefa"
+    },
+    {
+      "id": "aa-office-banking-dec",
+      "title": "AA Office — 25 tarefas bancárias longas",
+      "version": "2026-12-08",
+      "source": "aaOffice",
+      "publishedAt": "2026-12-08",
+      "unit": "%",
+      "note": "25 tarefas, protocolo específico; comparações por superfície na coluna configuração.",
+      "rows": [
+        [
+          "gpt-6-1-terra",
+          "GPT-6.1 Terra",
+          "max / código",
+          89,
+          null
+        ],
+        [
+          "gpt-6-1-terra",
+          "GPT-6.1 Terra",
+          "max / navegador",
+          87,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "max / código",
+          83,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "max / navegador",
+          67,
+          null
+        ],
+        [
+          "claude-haiku-5-5",
+          "Claude Haiku 5.5",
+          "max / código",
+          93,
+          null
+        ],
+        [
+          "mimo-v2-6-pro",
+          "MiMo V2.6 Pro",
+          "reported / código",
+          93,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa"
+    }
+  ],
+  "researchWatch": [
+    [
+      "AA Safety Index",
+      "01/12/2026",
+      "Cinco avaliações, 55 modelos no lançamento. Endpoints proprietários e modelos locais sem classificador externo não são condições equivalentes; não confundir segurança com inteligência. Pontuações individuais pendentes.",
+      "aaSafetyDec"
+    ],
+    [
+      "AA Diarization Index",
+      "10/12/2026",
+      "WDER: atribuição de palavras ao falante correto; menor é melhor. Incluir em ASR, não LLM geral.",
+      "aaDiarization"
+    ],
+    [
+      "AA API performance_v3",
+      "10/12/2026",
+      "Campo performance legado retorna null; migrar coletor para performance_v3. Não interpretar null como velocidade 0; média versus mediana legada deve ser versionada. Campos Pro não vêm no Free.",
+      "aaApiV3"
     ]
   ]
 };

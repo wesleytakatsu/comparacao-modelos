@@ -109,6 +109,14 @@ assert.equal(center.apiTariffs('muse-ember-1-1','2026-12-11').find(item=>item.id
 assert.equal(center.apiTariffs('muse-ember-1-1','2026-12-16').find(item=>item.id==='standard').rates.input,.07);
 assert.equal(center.apiTariffs('minimax-m4').length,0);
 assert.equal(center.apiTariffs('glm-5-4').find(item=>item.id==='standard').rates.input,1.4);
+assert.equal(center.apiTariffs('kimi-k3-1-pro').find(item=>item.id==='highspeed').rates.output,20);
+assert.equal(center.apiTariffs('qwen4-max').find(item=>item.id==='global').rates.output,4.24);
+assert.equal(center.apiTariffs('deepseek-v4-1-flash-1017').find(item=>item.id==='off-peak').rates.output,.6);
+assert.equal(center.apiTariffs('deepseek-v4-pro-0813').find(item=>item.id==='standard').rates.output,3.96);
+assert.equal(center.apiTariffs('deepseek-v4-pro-0813').find(item=>item.id==='off-peak').rates.output,1.98);
+assert.equal(center.allCohorts.get('aa-calendar-v0-1-dec').rows.find(r=>r.modelId==='gpt-6-2-sol'&&r.effort==='medium').score,69.2);
+assert.ok(center.allCohorts.get('aa-office-browser-dec').rows.some(r=>r.modelId==='gpt-6-1-terra'&&r.score===98));
+assert.equal(center.allCohorts.has('aa-decision-v2-1-dec'),false);
 assert.equal(center.apiTariffs('glm-5-4').find(item=>item.id==='standard').rates.cacheRead,.26);
 assert.equal(center.apiTariffs('glm-5-3').find(item=>item.id==='standard').rates.output,4.4);
 assert.ok(center.plans.some(p=>p.id==='opencode-go-teams'&&p.modelAccess.some(m=>m.modelId==='minimax-m4')));

@@ -105,6 +105,14 @@
     });
   }
 
+  // Decisão especializada não é LLM geral; permanece em tabela própria do catálogo.
+  for(const c of release.researchCohorts??[]){
+    if(c.id==='aa-decision-v2-1-dec'||c.id==='aa-office-banking-dec')continue;
+    const doc=release.sources[c.source];
+    register({key:c.id,id:c.id,label:c.title,version:c.version,unit:c.unit,nature:'direct',metric:c.id.includes('calendar')?'Pass^5':'Pontuação média',costLabel:c.costUnit,comparableCost:true,source:{name:'Artificial Analysis',url:doc.url,date:c.publishedAt},note:c.note,rows:c.rows.map(([modelId,name,effort,score,costUsd])=>({modelId,effort,score,costUsd,evidenceDate:c.publishedAt}))});
+    const targets=c.id.includes('calendar')?['agentes','consistencia','plano-complexo']:['agentes','analise-dados','extracao'];
+    targets.forEach(id=>{const category=categories.get(id);if(category&&!category.indirect)category.cohorts.push(c.id);});
+  }
   const aaSource = { name: 'Artificial Analysis', url: aaMethod, date };
   register({
     key: 'aa-current', id: 'aa-current', label: 'Intelligence Index · atual (nov/dez)', version: release.benchmarkVersion,
@@ -232,11 +240,11 @@
     const releaseDay = (model.api?.released ?? model.released ?? model.releaseDate)?.match(/^\d{4}-\d{2}(?:-\d{2})?$/)?.[0];
     const validFrom = standard.effectiveFrom ?? observed;
     if (asOf < validFrom || releaseDay && asOf.slice(0, releaseDay.length) < releaseDay) return [];
-    const primary = sourceFor(model.api?.source ?? standard.source ?? model.sources?.[0] ??
+    const primary = sourceFor(standard.source ?? model.api?.source ?? model.sources?.[0] ??
       model.sourceIds?.find(id => ['openai','claude','google','deepseek','xai'].includes(id)) ?? model.source);
     const windowDocumentation = ['gpt-6-2-sol','gpt-6-1-terra','gpt-6-2-astra','gpt-6-luna'].includes(modelId) ?
       { name:'Ficha da API OpenAI',url:'https://developers.openai.com/api/docs/models/' + modelId,date } : null;
-    const maxInput = model.api?.maxInputTokens ?? (modelId === 'gpt-6-2-astra' ? 922000 : model.contextTokens ?? model.contextWindow);
+    const maxInput = model.maxInputTokens ?? model.api?.maxInputTokens ?? (modelId === 'gpt-6-2-astra' ? 922000 : model.contextTokens ?? model.contextWindow);
     const contextRate = contextRates.get(modelId);
     const threshold = published.longContextThreshold ?? contextRate?.threshold ?? null;
     const multiplier = published.longContextMultiplier ?? contextRate?.multiplier;
@@ -304,7 +312,14 @@
       add('background-2h','Background elegível · 2 h',scale(0.7),background,multiplier);
       add('background-8h','Background elegível · 8 h',scale(0.6),background,multiplier);
     }
+    for(const variant of model.pricingVariants??[]){
+      if(!variant.source||asOf<(release.sources[variant.source]?.date??date))continue;
+      add(variant.id,variant.label,{input:variant.input,cacheRead:variant.cacheRead,output:variant.output,cacheWrite:null},sourceFor(variant.source));
+      for(const [field,suffix] of [['cacheWrite5m','5m'],['cacheWrite1h','1h']])if(finite(variant[field]))add(variant.id+'-write-'+suffix,variant.label+' · gravação '+suffix,{input:variant.input,cacheRead:variant.cacheRead,output:variant.output,cacheWrite:variant[field]},sourceFor(variant.source));
+    }
+    if(activeStandard.offPeak)add('off-peak','Fora de pico',activeStandard.offPeak,primary);
     for (const variant of prior.pricingVariants.filter(entry => entry.id === modelId)) {
+      if(refreshed&&activeStandard.offPeak)continue;
       if (!variant.source || !/pico/i.test(variant.label)) continue;
       add(variant.label.includes('Fora') ? 'off-peak' : 'peak', variant.label, variant, sourceFor(variant.source));
     }
@@ -454,6 +469,7 @@
     return [...models.values()].filter(model => {
       const info = hardware.get(model.id);
       const inCurrent = currentIds.has(model.id);
+      if(model.canonicalId&&!ids?.has(model.id))return false; // keep alias deep-link, no duplicate default ranking
       if (ids?.size && !ids.has(model.id)) return false;
       if (filter.period && filter.period !== (inCurrent ? 'current' : 'historical')) return false;
       if (providerFilter && clean(provider(model)) !== providerFilter) return false;

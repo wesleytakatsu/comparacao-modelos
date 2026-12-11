@@ -72,6 +72,7 @@
   const consoleTable=(list=consoleOffers)=>table(['Modelo','API ID','Endpoint','Entrada / cache / saída / gravação (USD/M)','Contexto longo (USD/M)','Condição','Fonte'],list.map(o=>[byId.has(o.modelId)||historical.some(m=>m.id===o.modelId)?link(modelLink(o.modelId,o.name)):o.name,o.apiId,o.endpoint,[o.price?.input,o.price?.cacheRead,o.price?.output,o.price?.cacheWrite].map(fmt).join(' / '),o.price?.longContext?'Acima de '+fmt(o.price.longContext.threshold)+' tokens: '+[o.price.longContext.input,o.price.longContext.cacheRead,o.price.longContext.output,o.price.longContext.cacheWrite].map(fmt).join(' / '):null,o.notes,link(src(o.price?.source))]));
   const billingTable=()=>table(['Plano','Meses','Total USD','USD/mês'],d.go.plans.flatMap(p=>(p.billingTerms??[]).map(t=>[p.name,t.months,usd(t.totalUsd),usd(t.monthlyUsd)])))+'<p>'+esc(d.go.billingNote)+' '+src(d.go.billingSource)+'</p>';
   const subscriptionTable=()=>table(['Provedor','Plano','Superfície','Regra atual','Fonte'],(d.subscriptionUpdates??[]).map(([provider,plan,surface,rule,source])=>[provider,plan,surface,rule,link(src(source))]));
+  const researchTable=(id=null)=>(d.researchCohorts??[]).filter(c=>!id||c.rows.some(r=>r[0]===id)).map(c=>{const rows=c.rows.filter(r=>!id||r[0]===id);return disclosure(c.title,'<p>'+esc(c.note)+' '+src(c.source)+'</p>'+table(['Modelo','Configuração','Resultado ('+c.unit+')',c.costUnit],rows.map(([key,name,effort,score,cost])=>[byId.has(key)||historical.some(m=>m.id===key)?link(modelLink(key,name)):name,effort,score,cost==null?null:usd(cost)])));}).join('');
   const sourcesTable=()=>table(['Fonte','Tipo','Data da coleta'],Object.entries(d.sources).map(([id,s])=>[link(src(id)),s.kind,s.date]));
   function catalogCard(m) {
     const isCurrent = byId.has(m.id);
@@ -115,6 +116,8 @@
       '<div class="workbench-toolbar"><span class="workbench-meta" data-pick-hint role="status"></span><div class="workbench-actions" data-compare-links></div></div></div>' +
       '<div class="workbench-toolbar"><p class="workbench-meta" role="status" data-count></p><button type="button" class="workbench-button" data-reset hidden>Limpar filtros</button></div>' +
       '<div class="workbench-grid" data-results></div><div class="workbench-toolbar"><button type="button" class="workbench-button" data-more hidden>Mostrar mais modelos</button></div>' +
+      disclosure('Avaliações novas: decisão, calendário e Office',researchTable()) +
+      disclosure('Mudanças na metodologia e API AA',table(['Avaliação / API','Data','Impacto','Fonte'],(d.researchWatch??[]).map(([name,date,note,source])=>[name,date,note,link(src(source))]))) +
       disclosure('Mídia e serviços especializados',table(['Serviço','Provedor','Tipo','Detalhes','Fonte'],d.specials.map(s=>[s.name,s.provider,s.type,s.notes,link(src(s.source))]))) +
       disclosure('Famílias auditadas e variantes em observação',table(['Provedor','Família','Resultado'],d.familyAudit) +
         table(['Modelo','Situação','Fonte'],d.watch.map(([a,b,c])=>[a,b,link(src(c))]))) +
@@ -329,24 +332,27 @@
         ['Pesos abertos',m.openWeights == null ? null : m.openWeights ? 'Sim' : 'Não'],
         ['Disponibilidade dos pesos',m.weightAvailability], ['Licença',m.license], ['ID de API / repositório',m.apiId], ['Runtimes locais',m.localRuntimes?.join(', ')], ['Corte de conhecimento',m.knowledgeCutoff], ['Níveis de esforço suportados pela API',m.supportedEfforts?.join(', ')], ['Entrada máxima (tokens)',m.maxInputTokens], ['API disponível desde',m.apiReleased], ['Esforço recomendado',m.recommendedEffort], ['Esforço padrão',m.defaultEffort], ['Retirada não antes de',m.earliestRetirement], ['Contexto unificado',m.contextUnified?'Sim':null], ['Long decode (dentro do contexto total)',m.longDecodeTokens], ['Modalidades de saída',formatModalities(m.outputModalities)],
         ['Ciclo de vida',m.lifecycle ? m.lifecycle.action+' em '+m.lifecycle.effectiveDate+' → '+m.lifecycle.replacement : null],
-        ['Arquitetura',m.architecture??m.architectureType], ['Parâmetros',m.parameters ? JSON.stringify(m.parameters) : null],
+        ['Artefato dos pesos',m.modelCard?link('<a href="'+esc(m.modelCard)+'" target="_blank" rel="noopener noreferrer">Model card ↗</a>'):null], ['Quantização',m.quantization], ['Alias de',m.canonicalId?link(modelLink(m.canonicalId)):null], ['Arquitetura',m.architecture??m.architectureType], ['Parâmetros',m.parameters ? JSON.stringify(m.parameters) : null],
         ['Predecessor',m.predecessor ? link(modelLink(m.predecessor)) : null],
         ['Esforço recomendado no snapshot',m.recommended], ['Harness sugerido no snapshot',m.harness]
       ])) +
+      (m.hardwareProfiles?.length?disclosure('Receitas de hardware documentadas pelo fabricante', '<p>Configurações específicas da variante; não representam requisitos universais.</p>'+table(['Contexto','Sequências concorrentes','GPU (GB)','Receita (GB)','KV cache','Draft tokens','Fonte'],m.hardwareProfiles.map(p=>[p.contextTokens,p.concurrency,p.gpuMemoryGb,p.recipeGb,p.kvCache,p.draftTokens,link(src(p.source))]))):'')+
       (weights ? disclosure('Estimativa de armazenamento dos pesos', '<p>Estimativa teórica em GB decimais; não é VRAM mínima. Usa parâmetros totais, não apenas ativos. Exclui KV cache, metadados de quantização, buffers e overhead. Componentes adicionais podem usar precisão diferente ou ser opcionais.</p>'+table(['Bits por peso','Pesos principais (GB)','Incluindo componentes adicionais declarados (GB)'],weights.rows.map(r=>[r.bits,r.mainGB,r.totalGB]))) : '') +
       disclosure('Tarifas de API e variantes', priceBody +
+        ((m.pricingVariants??[]).length?table(['Variante','API ID','Entrada','Cache','Saída','Gravação 5m','Gravação 1h','Fonte'],m.pricingVariants.map(x=>[x.label,x.apiId,usd(x.input),usd(x.cacheRead),usd(x.output),usd(x.cacheWrite5m),usd(x.cacheWrite1h),link(src(x.source))])):'')+
         (variants.length ? table(['Variante','Entrada (USD/M)','Cache lido (USD/M)','Saída (USD/M)','Fonte'],
           variants.map(v => [v.label,usd(v.input),usd(v.cacheRead),usd(v.output),link(src('prior:' + v.source))])) : '') +
         (p?.next ? table(['Mudança de tarifa','Valor'],Object.entries(p.next).map(([key,value]) =>
           [priceLabels[key] ?? key, priceLabels[key] && typeof value === 'number' ? usd(value) : value])) : '')) +
       disclosure('Visão, 3D, agentes e outros benchmarks',
-        (extra.length ? table(['Benchmark','Resultado','Esforço','Fonte'], extra.map(b =>
+        (extra.length ? table(['Benchmark','Resultado','Esforço','Natureza / configuração','Fonte'], extra.map(b =>
           [b.benchmark ?? b.name, (b.value ?? b.score) + ' ' + (b.unit === 'percent' ? '%' : (b.unit ?? '')),
-            effortNames[b.effort] ?? b.effort, link(src(b.source))])) : '') +
+            effortNames[b.effort] ?? b.effort, [b.nature==='vendor'?'Fabricante':b.nature==='independent'?'Independente':null,b.configuration].filter(Boolean).join(' · ')||null, link(src(b.source))])) : '') +
         detailTables.map(t => section(t.title, '<p>' + esc(t.status === 'verified' ? 'Verificado. ' : 'Provisório. ') +
           esc(t.note) + ' ' + src(t.source ? 'prior:' + t.source : null) + '</p>' +
           table(t.columns.slice(1),t.rows.map(row => row.slice(1))))).join('') +
         (!extra.length && !detailTables.length ? '<p>Sem avaliação especializada registrada para este modelo.</p>' : '')) +
+      researchTable(id)+
       disclosure('Acesso pelo OpenCode Go', (matchingOffers.length ? offersTable(matchingOffers,'go','monthly') :
         '<p>Sem oferta confirmada pelo ID nesta coleta.</p>') + '<p><a href="#go-current">Consultar ofertas e simulador Go</a></p>') +
       disclosure('OpenCode Console / Zen', consoleOffers.some(o=>o.modelId===id)?consoleTable(consoleOffers.filter(o=>o.modelId===id)):'<p>Sem oferta PAYG verificada nesta atualização.</p>') +
@@ -370,6 +376,6 @@
     else body='<p><a href="#releases">Catálogo atualizado de lançamentos ↗</a> · <a href="#november-2026">Comparativo AA v5.0.2 ↗</a> · <a href="#go-current">Ofertas Go atuais ↗</a>. Avaliações antigas continuam versionadas.</p>';
     el.innerHTML=section('Atualização de '+d.date,body);el.dataset.rendered='true';
   }
-  const api={currentModels,hasModel:id=>byId.has(id),getModel:id=>byId.get(id),filterModels,filterOffers,allowanceUsage,weightEstimate,detailHtml,renderCatalog,renderGo,renderDetail,renderPreview};
+  const api={currentModels,hasModel:id=>byId.has(id),getModel:id=>byId.get(id),filterModels,filterOffers,allowanceUsage,weightEstimate,researchTable,detailHtml,renderCatalog,renderGo,renderDetail,renderPreview};
   if(node)module.exports=api;else root.ReleaseCatalogView=api;
 })(typeof window!=='undefined'?window:globalThis);
