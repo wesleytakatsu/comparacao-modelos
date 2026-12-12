@@ -574,6 +574,11 @@ const RELEASE_CATALOG_2026 = {
       "url": "https://help.openai.com/en/articles/11165333-chatgpt-enterprise-and-edu-models-and-limits",
       "kind": "official",
       "date": "2026-12-12"
+    },
+    "astra63Compare": {
+      "url": "https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-luna",
+      "kind": "independent",
+      "date": "2026-12-12"
     }
   },
   "records": [
@@ -636,7 +641,8 @@ const RELEASE_CATALOG_2026 = {
         "astra63Picker",
         "astra63Work",
         "astra63Console",
-        "astra63Enterprise"
+        "astra63Enterprise",
+        "astra63Compare"
       ],
       "predecessor": "gpt-6-2-astra",
       "notes": "Áudio nativo na Responses API; vídeo analisado via ferramenta Video Understanding (não endpoint de geração). Saída nativa texto; imagens/artefatos por ferramentas. Persistent em Codex/Responses API, não enviar reasoning.effort=persistent. Fast 2× tarifa, sem Ultrafast. OpenAI relata 25% maior velocidade de serving e 3× franquia em Plus/Pro/Business. Work e Codex elegíveis; 6 Pro no Chat não deve ser renomeado. Pesos fechados: Colab somente via API. Avaliações de lançamento e AA independente preservadas separadamente.",
@@ -658,7 +664,8 @@ const RELEASE_CATALOG_2026 = {
           "cacheWrite12h": 40
         },
         "fastMultiplier": 2,
-        "batchMultiplier": 0.5
+        "batchMultiplier": 0.5,
+        "effectiveFrom": "2026-12-11"
       },
       "efforts": {
         "low": {
@@ -669,9 +676,10 @@ const RELEASE_CATALOG_2026 = {
           "benchmarkVersion": "5.0.2",
           "source": "astra63AAProvider",
           "observedAt": "2026-12-12",
-          "terminal": null,
-          "frontier": null,
-          "automation": null
+          "terminal": 48.5,
+          "frontier": 23.3,
+          "automation": 64.8,
+          "codingSource": "astra63Compare"
         },
         "medium": {
           "effort": "medium",
@@ -681,9 +689,10 @@ const RELEASE_CATALOG_2026 = {
           "benchmarkVersion": "5.0.2",
           "source": "astra63AAProvider",
           "observedAt": "2026-12-12",
-          "terminal": null,
-          "frontier": null,
-          "automation": null
+          "terminal": 60.6,
+          "frontier": 44.8,
+          "automation": 72.3,
+          "codingSource": "astra63Compare"
         },
         "high": {
           "effort": "high",
@@ -693,9 +702,10 @@ const RELEASE_CATALOG_2026 = {
           "benchmarkVersion": "5.0.2",
           "source": "astra63AAProvider",
           "observedAt": "2026-12-12",
-          "terminal": null,
-          "frontier": null,
-          "automation": null
+          "terminal": 64.1,
+          "frontier": 45,
+          "automation": 74.1,
+          "codingSource": "astra63Compare"
         },
         "xhigh": {
           "effort": "xhigh",
@@ -705,9 +715,10 @@ const RELEASE_CATALOG_2026 = {
           "benchmarkVersion": "5.0.2",
           "source": "astra63AAProvider",
           "observedAt": "2026-12-12",
-          "terminal": null,
-          "frontier": null,
-          "automation": null
+          "terminal": 66.7,
+          "frontier": 44.6,
+          "automation": 74.7,
+          "codingSource": "astra63Compare"
         },
         "max": {
           "effort": "max",
@@ -717,9 +728,10 @@ const RELEASE_CATALOG_2026 = {
           "benchmarkVersion": "5.0.2",
           "source": "astra63AAProvider",
           "observedAt": "2026-12-12",
-          "terminal": null,
-          "frontier": null,
-          "automation": null
+          "terminal": 66.2,
+          "frontier": 48.4,
+          "automation": 76.2,
+          "codingSource": "astra63Compare"
         }
       },
       "extraBenchmarks": [
@@ -758,9 +770,9 @@ const RELEASE_CATALOG_2026 = {
           "value": 64.8,
           "unit": "percent",
           "effort": "low",
-          "source": "astra63Unify",
+          "source": "astra63Compare",
           "nature": "independent",
-          "configuration": "Agregador secundário de resultados AA; Reasoning = Persistent no snapshot correspondente",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -798,9 +810,9 @@ const RELEASE_CATALOG_2026 = {
           "value": 72.3,
           "unit": "percent",
           "effort": "medium",
-          "source": "astra63Unify",
+          "source": "astra63Compare",
           "nature": "independent",
-          "configuration": "Agregador secundário de resultados AA; Reasoning = Persistent no snapshot correspondente",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -838,9 +850,9 @@ const RELEASE_CATALOG_2026 = {
           "value": 74.1,
           "unit": "percent",
           "effort": "high",
-          "source": "astra63Unify",
+          "source": "astra63Compare",
           "nature": "independent",
-          "configuration": "Agregador secundário de resultados AA; Reasoning = Persistent no snapshot correspondente",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -878,9 +890,9 @@ const RELEASE_CATALOG_2026 = {
           "value": 74.7,
           "unit": "percent",
           "effort": "xhigh",
-          "source": "astra63Unify",
+          "source": "astra63Compare",
           "nature": "independent",
-          "configuration": "Agregador secundário de resultados AA; Reasoning = Persistent no snapshot correspondente",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -918,9 +930,9 @@ const RELEASE_CATALOG_2026 = {
           "value": 76.2,
           "unit": "percent",
           "effort": "max",
-          "source": "astra63Unify",
+          "source": "astra63Compare",
           "nature": "independent",
-          "configuration": "Agregador secundário de resultados AA; Reasoning = Persistent no snapshot correspondente",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -948,9 +960,9 @@ const RELEASE_CATALOG_2026 = {
           "value": 74.8,
           "unit": "percent",
           "effort": "persistent",
-          "source": "astra63Unify",
+          "source": "astra63Compare",
           "nature": "independent",
-          "configuration": "Agregador secundário de resultados AA; Reasoning = Persistent no snapshot correspondente",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -959,8 +971,8 @@ const RELEASE_CATALOG_2026 = {
           "unit": "Elo",
           "effort": "low",
           "source": "astra63Unify",
-          "nature": "independent",
-          "configuration": "Fonte secundária que reproduz AA; não mesclar com tabela de lançamento",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -969,8 +981,8 @@ const RELEASE_CATALOG_2026 = {
           "unit": "Elo",
           "effort": "medium",
           "source": "astra63Unify",
-          "nature": "independent",
-          "configuration": "Fonte secundária que reproduz AA; não mesclar com tabela de lançamento",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -979,8 +991,8 @@ const RELEASE_CATALOG_2026 = {
           "unit": "Elo",
           "effort": "high",
           "source": "astra63Unify",
-          "nature": "independent",
-          "configuration": "Fonte secundária que reproduz AA; não mesclar com tabela de lançamento",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -989,8 +1001,8 @@ const RELEASE_CATALOG_2026 = {
           "unit": "Elo",
           "effort": "xhigh",
           "source": "astra63Unify",
-          "nature": "independent",
-          "configuration": "Fonte secundária que reproduz AA; não mesclar com tabela de lançamento",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -999,8 +1011,8 @@ const RELEASE_CATALOG_2026 = {
           "unit": "Elo",
           "effort": "max",
           "source": "astra63Unify",
-          "nature": "independent",
-          "configuration": "Fonte secundária que reproduz AA; não mesclar com tabela de lançamento",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -1009,8 +1021,8 @@ const RELEASE_CATALOG_2026 = {
           "unit": "Elo",
           "effort": "persistent",
           "source": "astra63Unify",
-          "nature": "independent",
-          "configuration": "Fonte secundária que reproduz AA; não mesclar com tabela de lançamento",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -1019,8 +1031,8 @@ const RELEASE_CATALOG_2026 = {
           "unit": "percent",
           "effort": "low",
           "source": "astra63Unify",
-          "nature": "independent",
-          "configuration": "Fonte secundária que reproduz AA; não mesclar com tabela de lançamento",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -1029,8 +1041,8 @@ const RELEASE_CATALOG_2026 = {
           "unit": "percent",
           "effort": "medium",
           "source": "astra63Unify",
-          "nature": "independent",
-          "configuration": "Fonte secundária que reproduz AA; não mesclar com tabela de lançamento",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -1039,8 +1051,8 @@ const RELEASE_CATALOG_2026 = {
           "unit": "percent",
           "effort": "high",
           "source": "astra63Unify",
-          "nature": "independent",
-          "configuration": "Fonte secundária que reproduz AA; não mesclar com tabela de lançamento",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -1049,8 +1061,8 @@ const RELEASE_CATALOG_2026 = {
           "unit": "percent",
           "effort": "xhigh",
           "source": "astra63Unify",
-          "nature": "independent",
-          "configuration": "Fonte secundária que reproduz AA; não mesclar com tabela de lançamento",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -1059,8 +1071,8 @@ const RELEASE_CATALOG_2026 = {
           "unit": "percent",
           "effort": "max",
           "source": "astra63Unify",
-          "nature": "independent",
-          "configuration": "Fonte secundária que reproduz AA; não mesclar com tabela de lançamento",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -1069,8 +1081,8 @@ const RELEASE_CATALOG_2026 = {
           "unit": "percent",
           "effort": "persistent",
           "source": "astra63Unify",
-          "nature": "independent",
-          "configuration": "Fonte secundária que reproduz AA; não mesclar com tabela de lançamento",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -1079,8 +1091,8 @@ const RELEASE_CATALOG_2026 = {
           "unit": "percent",
           "effort": "low",
           "source": "astra63Unify",
-          "nature": "independent",
-          "configuration": "Fonte secundária que reproduz AA; não mesclar com tabela de lançamento",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -1089,8 +1101,8 @@ const RELEASE_CATALOG_2026 = {
           "unit": "percent",
           "effort": "medium",
           "source": "astra63Unify",
-          "nature": "independent",
-          "configuration": "Fonte secundária que reproduz AA; não mesclar com tabela de lançamento",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -1099,8 +1111,8 @@ const RELEASE_CATALOG_2026 = {
           "unit": "percent",
           "effort": "high",
           "source": "astra63Unify",
-          "nature": "independent",
-          "configuration": "Fonte secundária que reproduz AA; não mesclar com tabela de lançamento",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -1109,8 +1121,8 @@ const RELEASE_CATALOG_2026 = {
           "unit": "percent",
           "effort": "xhigh",
           "source": "astra63Unify",
-          "nature": "independent",
-          "configuration": "Fonte secundária que reproduz AA; não mesclar com tabela de lançamento",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -1119,8 +1131,8 @@ const RELEASE_CATALOG_2026 = {
           "unit": "percent",
           "effort": "max",
           "source": "astra63Unify",
-          "nature": "independent",
-          "configuration": "Fonte secundária que reproduz AA; não mesclar com tabela de lançamento",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -1129,8 +1141,8 @@ const RELEASE_CATALOG_2026 = {
           "unit": "percent",
           "effort": "persistent",
           "source": "astra63Unify",
-          "nature": "independent",
-          "configuration": "Fonte secundária que reproduz AA; não mesclar com tabela de lançamento",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -1139,8 +1151,8 @@ const RELEASE_CATALOG_2026 = {
           "unit": "percent",
           "effort": "low",
           "source": "astra63Unify",
-          "nature": "independent",
-          "configuration": "Fonte secundária que reproduz AA; não mesclar com tabela de lançamento",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -1149,8 +1161,8 @@ const RELEASE_CATALOG_2026 = {
           "unit": "percent",
           "effort": "medium",
           "source": "astra63Unify",
-          "nature": "independent",
-          "configuration": "Fonte secundária que reproduz AA; não mesclar com tabela de lançamento",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -1159,8 +1171,8 @@ const RELEASE_CATALOG_2026 = {
           "unit": "percent",
           "effort": "high",
           "source": "astra63Unify",
-          "nature": "independent",
-          "configuration": "Fonte secundária que reproduz AA; não mesclar com tabela de lançamento",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -1169,8 +1181,8 @@ const RELEASE_CATALOG_2026 = {
           "unit": "percent",
           "effort": "xhigh",
           "source": "astra63Unify",
-          "nature": "independent",
-          "configuration": "Fonte secundária que reproduz AA; não mesclar com tabela de lançamento",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -1179,8 +1191,8 @@ const RELEASE_CATALOG_2026 = {
           "unit": "percent",
           "effort": "max",
           "source": "astra63Unify",
-          "nature": "independent",
-          "configuration": "Fonte secundária que reproduz AA; não mesclar com tabela de lançamento",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -1189,8 +1201,8 @@ const RELEASE_CATALOG_2026 = {
           "unit": "percent",
           "effort": "low",
           "source": "astra63Unify",
-          "nature": "independent",
-          "configuration": "Fonte secundária que reproduz AA; não mesclar com tabela de lançamento",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -1199,8 +1211,8 @@ const RELEASE_CATALOG_2026 = {
           "unit": "percent",
           "effort": "medium",
           "source": "astra63Unify",
-          "nature": "independent",
-          "configuration": "Fonte secundária que reproduz AA; não mesclar com tabela de lançamento",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -1209,8 +1221,8 @@ const RELEASE_CATALOG_2026 = {
           "unit": "percent",
           "effort": "high",
           "source": "astra63Unify",
-          "nature": "independent",
-          "configuration": "Fonte secundária que reproduz AA; não mesclar com tabela de lançamento",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -1219,8 +1231,8 @@ const RELEASE_CATALOG_2026 = {
           "unit": "percent",
           "effort": "xhigh",
           "source": "astra63Unify",
-          "nature": "independent",
-          "configuration": "Fonte secundária que reproduz AA; não mesclar com tabela de lançamento",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -1229,8 +1241,8 @@ const RELEASE_CATALOG_2026 = {
           "unit": "percent",
           "effort": "max",
           "source": "astra63Unify",
-          "nature": "independent",
-          "configuration": "Fonte secundária que reproduz AA; não mesclar com tabela de lançamento",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -1239,8 +1251,8 @@ const RELEASE_CATALOG_2026 = {
           "unit": "percent",
           "effort": "persistent",
           "source": "astra63Unify",
-          "nature": "independent",
-          "configuration": "Fonte secundária que reproduz AA; não mesclar com tabela de lançamento",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -1258,9 +1270,9 @@ const RELEASE_CATALOG_2026 = {
           "value": 71.5,
           "unit": "percent",
           "effort": "persistent",
-          "source": "astra63AA",
+          "source": "astra63Compare",
           "nature": "independent",
-          "configuration": "FAQ AA; Persistent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -1268,9 +1280,9 @@ const RELEASE_CATALOG_2026 = {
           "value": 48.1,
           "unit": "percent",
           "effort": "persistent",
-          "source": "astra63AA",
+          "source": "astra63Compare",
           "nature": "independent",
-          "configuration": "FAQ AA; Persistent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -1278,9 +1290,9 @@ const RELEASE_CATALOG_2026 = {
           "value": 74.6,
           "unit": "percent",
           "effort": "persistent",
-          "source": "astra63AA",
+          "source": "astra63Compare",
           "nature": "independent",
-          "configuration": "FAQ AA; Persistent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -1288,9 +1300,9 @@ const RELEASE_CATALOG_2026 = {
           "value": 63.6,
           "unit": "percent",
           "effort": "persistent",
-          "source": "astra63AA",
+          "source": "astra63Compare",
           "nature": "independent",
-          "configuration": "FAQ AA; Persistent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
           "observedAt": "2026-12-12"
         },
         {
@@ -1421,6 +1433,206 @@ const RELEASE_CATALOG_2026 = {
           "source": "astra63Launch",
           "nature": "vendor",
           "configuration": "Até 24h por problema; não comparar diretamente com AA",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 48.5,
+          "unit": "percent",
+          "effort": "low",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "FrontierCode-AA 2.0",
+          "value": 23.3,
+          "unit": "percent",
+          "effort": "low",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 45.9,
+          "unit": "percent",
+          "effort": "low",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "CritPt v2 Hard Subset",
+          "value": 58,
+          "unit": "percent",
+          "effort": "low",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 60.6,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "FrontierCode-AA 2.0",
+          "value": 44.8,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 56.2,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "CritPt v2 Hard Subset",
+          "value": 66.5,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 64.1,
+          "unit": "percent",
+          "effort": "high",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "FrontierCode-AA 2.0",
+          "value": 45,
+          "unit": "percent",
+          "effort": "high",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 66,
+          "unit": "percent",
+          "effort": "high",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "CritPt v2 Hard Subset",
+          "value": 70.5,
+          "unit": "percent",
+          "effort": "high",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 66.7,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "FrontierCode-AA 2.0",
+          "value": 44.6,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 69.1,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "CritPt v2 Hard Subset",
+          "value": 71,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 66.2,
+          "unit": "percent",
+          "effort": "max",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "FrontierCode-AA 2.0",
+          "value": 48.4,
+          "unit": "percent",
+          "effort": "max",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 73.9,
+          "unit": "percent",
+          "effort": "max",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "CritPt v2 Hard Subset",
+          "value": 72,
+          "unit": "percent",
+          "effort": "max",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
           "observedAt": "2026-12-12"
         }
       ],
@@ -10491,7 +10703,8 @@ const RELEASE_CATALOG_2026 = {
     "Atualização 11/12/2026: preservar datas das fontes de novembro; dados não coletados novamente não ganham frescor artificial. Novos benchmarks da Meta são resultados publicados pelo fabricante, não execuções locais. Ofertas de Console e Go são separadas. Modelos especializados e candidatos não recebem pontuações inventadas.",
     "Revisão complementar 11/12: registros AA com data de consulta por execução, resultados agregados sem esforço explícito como reported. Custo arredondado $0,00 tratado como desconhecido; preço observado de API não equivale à tarifa oficial. Console PAYG não implica disponibilidade Go.",
     "As ofertas de assinatura atuais são notas de escopo por plano, não inferência de acesso individual. GLM-5.4 preço direto confirmado; MiniMax M4 preço de gateway continua provisório. Preços legados Z.ai revalidados separadamente. Não inferir que remoção na API direta significa retirada de Console.",
-    "Revisão .3: resultados de model cards marcados vendor, por checkpoint e harness; tabelas de calendário, decisão e Office independentes com suas próprias unidades. Nenhuma pontuação de inteligência foi inferida desses testes. Campo performance legado AA desativado 10/12; preserve v3 e janela de observação."
+    "Revisão .3: resultados de model cards marcados vendor, por checkpoint e harness; tabelas de calendário, decisão e Office independentes com suas próprias unidades. Nenhuma pontuação de inteligência foi inferida desses testes. Campo performance legado AA desativado 10/12; preserve v3 e janela de observação.",
+    "GPT-6.3 Astra: AA Terminal-Bench 4.1 Max 66,2% (snapshot 12/12) difere dos 67,3% da tabela de lançamento. Science Max 82,9% AA vs 78,9% lançamento; preservar coortes e configurações. Persistent é protocolo de execução, não valor reasoning.effort."
   ],
   "previousDate": "2026-11-29",
   "lifecycle": [
@@ -12767,38 +12980,39 @@ const RELEASE_CATALOG_2026 = {
       "source": "astra63Launch",
       "publishedAt": "2026-12-11",
       "unit": "%",
-      "note": "Tabela de lançamento da OpenAI, configuração publicada sem esforço explícito na tabela. Não substituir medições AA independentes, especialmente Science. N/D não equivale a zero.",
+      "note": "Tabela de lançamento da OpenAI, configuração publicada sem esforço explícito na tabela. Não substituir medições AA independentes, especialmente Science. N/D não equivale a zero. Esforço reportado, não equivalente a Max.",
       "rows": [
         [
           "gpt-6-3-astra",
           "GPT-6.3 Astra",
-          "lançamento / reportado",
+          "reported",
           71.7,
           15.94
         ],
         [
           "claude-opus-5-5",
           "Claude Opus 5.5",
-          "lançamento / reportado",
+          "reported",
           68.6,
           24.93
         ],
         [
           "claude-fable-5-2",
           "Claude Fable 5.2",
-          "lançamento / reportado",
+          "reported",
           70.4,
           17.93
         ],
         [
           "gemini-4-neon",
           "Gemini 4 Neon",
-          "lançamento / reportado",
+          "reported",
           69.8,
           7.36
         ]
       ],
-      "costUnit": "USD/tarefa"
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
     },
     {
       "id": "astra63-launch-aa-index",
@@ -12807,38 +13021,39 @@ const RELEASE_CATALOG_2026 = {
       "source": "astra63Launch",
       "publishedAt": "2026-12-11",
       "unit": "points",
-      "note": "Tabela de lançamento da OpenAI, configuração publicada sem esforço explícito na tabela. Não substituir medições AA independentes, especialmente Science. N/D não equivale a zero.",
+      "note": "Tabela de lançamento da OpenAI, configuração publicada sem esforço explícito na tabela. Não substituir medições AA independentes, especialmente Science. N/D não equivale a zero. Esforço reportado, não equivalente a Max.",
       "rows": [
         [
           "gpt-6-3-astra",
           "GPT-6.3 Astra",
-          "lançamento / reportado",
+          "reported",
           64,
           6.13
         ],
         [
           "claude-opus-5-5",
           "Claude Opus 5.5",
-          "lançamento / reportado",
+          "reported",
           59.1,
           10.04
         ],
         [
           "claude-fable-5-2",
           "Claude Fable 5.2",
-          "lançamento / reportado",
+          "reported",
           64.8,
           26.54
         ],
         [
           "gemini-4-neon",
           "Gemini 4 Neon",
-          "lançamento / reportado",
+          "reported",
           61.5,
           6.44
         ]
       ],
-      "costUnit": "USD/tarefa"
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
     },
     {
       "id": "astra63-launch-terminal",
@@ -12847,38 +13062,39 @@ const RELEASE_CATALOG_2026 = {
       "source": "astra63Launch",
       "publishedAt": "2026-12-11",
       "unit": "%",
-      "note": "Tabela de lançamento da OpenAI, configuração publicada sem esforço explícito na tabela. Não substituir medições AA independentes, especialmente Science. N/D não equivale a zero.",
+      "note": "Tabela de lançamento da OpenAI, configuração publicada sem esforço explícito na tabela. Não substituir medições AA independentes, especialmente Science. N/D não equivale a zero. Esforço reportado, não equivalente a Max.",
       "rows": [
         [
           "gpt-6-3-astra",
           "GPT-6.3 Astra",
-          "lançamento / reportado",
+          "reported",
           67.3,
           4.4
         ],
         [
           "claude-opus-5-5",
           "Claude Opus 5.5",
-          "lançamento / reportado",
+          "reported",
           65.8,
           14.3
         ],
         [
           "claude-fable-5-2",
           "Claude Fable 5.2",
-          "lançamento / reportado",
+          "reported",
           65.8,
           49.98
         ],
         [
           "gemini-4-neon",
           "Gemini 4 Neon",
-          "lançamento / reportado",
+          "reported",
           61.2,
           5.82
         ]
       ],
-      "costUnit": "USD/tarefa"
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
     },
     {
       "id": "astra63-launch-frontier",
@@ -12887,38 +13103,39 @@ const RELEASE_CATALOG_2026 = {
       "source": "astra63Launch",
       "publishedAt": "2026-12-11",
       "unit": "%",
-      "note": "Tabela de lançamento da OpenAI, configuração publicada sem esforço explícito na tabela. Não substituir medições AA independentes, especialmente Science. N/D não equivale a zero.",
+      "note": "Tabela de lançamento da OpenAI, configuração publicada sem esforço explícito na tabela. Não substituir medições AA independentes, especialmente Science. N/D não equivale a zero. Esforço reportado, não equivalente a Max.",
       "rows": [
         [
           "gpt-6-3-astra",
           "GPT-6.3 Astra",
-          "lançamento / reportado",
+          "reported",
           48.4,
           7.78
         ],
         [
           "claude-opus-5-5",
           "Claude Opus 5.5",
-          "lançamento / reportado",
+          "reported",
           46.9,
           13.46
         ],
         [
           "claude-fable-5-2",
           "Claude Fable 5.2",
-          "lançamento / reportado",
+          "reported",
           48.8,
           43.37
         ],
         [
           "gemini-4-neon",
           "Gemini 4 Neon",
-          "lançamento / reportado",
+          "reported",
           44.4,
           8.65
         ]
       ],
-      "costUnit": "USD/tarefa"
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
     },
     {
       "id": "astra63-launch-migration",
@@ -12927,38 +13144,39 @@ const RELEASE_CATALOG_2026 = {
       "source": "astra63Launch",
       "publishedAt": "2026-12-11",
       "unit": "%",
-      "note": "Tabela de lançamento da OpenAI, configuração publicada sem esforço explícito na tabela. Não substituir medições AA independentes, especialmente Science. N/D não equivale a zero.",
+      "note": "Tabela de lançamento da OpenAI, configuração publicada sem esforço explícito na tabela. Não substituir medições AA independentes, especialmente Science. N/D não equivale a zero. Esforço reportado, não equivalente a Max.",
       "rows": [
         [
           "gpt-6-3-astra",
           "GPT-6.3 Astra",
-          "lançamento / reportado",
+          "reported",
           89.6,
           46.77
         ],
         [
           "claude-opus-5-5",
           "Claude Opus 5.5",
-          "lançamento / reportado",
+          "reported",
           80.5,
           72.3
         ],
         [
           "claude-fable-5-2",
           "Claude Fable 5.2",
-          "lançamento / reportado",
+          "reported",
           85.8,
           68.68
         ],
         [
           "gemini-4-neon",
           "Gemini 4 Neon",
-          "lançamento / reportado",
+          "reported",
           75.8,
           18.09
         ]
       ],
-      "costUnit": "USD/tarefa"
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
     },
     {
       "id": "astra63-launch-science",
@@ -12967,38 +13185,39 @@ const RELEASE_CATALOG_2026 = {
       "source": "astra63Launch",
       "publishedAt": "2026-12-11",
       "unit": "%",
-      "note": "Tabela de lançamento da OpenAI, configuração publicada sem esforço explícito na tabela. Não substituir medições AA independentes, especialmente Science. N/D não equivale a zero.",
+      "note": "Tabela de lançamento da OpenAI, configuração publicada sem esforço explícito na tabela. Não substituir medições AA independentes, especialmente Science. N/D não equivale a zero. Esforço reportado, não equivalente a Max.",
       "rows": [
         [
           "gpt-6-3-astra",
           "GPT-6.3 Astra",
-          "lançamento / reportado",
+          "reported",
           78.9,
           10.28
         ],
         [
           "claude-opus-5-5",
           "Claude Opus 5.5",
-          "lançamento / reportado",
+          "reported",
           63.3,
           23.21
         ],
         [
           "claude-fable-5-2",
           "Claude Fable 5.2",
-          "lançamento / reportado",
+          "reported",
           74.6,
           null
         ],
         [
           "gemini-4-neon",
           "Gemini 4 Neon",
-          "lançamento / reportado",
+          "reported",
           70.5,
           null
         ]
       ],
-      "costUnit": "USD/tarefa"
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
     },
     {
       "id": "astra63-launch-law",
@@ -13007,38 +13226,39 @@ const RELEASE_CATALOG_2026 = {
       "source": "astra63Launch",
       "publishedAt": "2026-12-11",
       "unit": "%",
-      "note": "Tabela de lançamento da OpenAI, configuração publicada sem esforço explícito na tabela. Não substituir medições AA independentes, especialmente Science. N/D não equivale a zero.",
+      "note": "Tabela de lançamento da OpenAI, configuração publicada sem esforço explícito na tabela. Não substituir medições AA independentes, especialmente Science. N/D não equivale a zero. Esforço reportado, não equivalente a Max.",
       "rows": [
         [
           "gpt-6-3-astra",
           "GPT-6.3 Astra",
-          "lançamento / reportado",
+          "reported",
           17.5,
           13.22
         ],
         [
           "claude-opus-5-5",
           "Claude Opus 5.5",
-          "lançamento / reportado",
+          "reported",
           4.2,
           17.93
         ],
         [
           "claude-fable-5-2",
           "Claude Fable 5.2",
-          "lançamento / reportado",
+          "reported",
           7.2,
           39.84
         ],
         [
           "gemini-4-neon",
           "Gemini 4 Neon",
-          "lançamento / reportado",
+          "reported",
           5.8,
           7.57
         ]
       ],
-      "costUnit": "USD/tarefa"
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
     },
     {
       "id": "astra63-launch-finance",
@@ -13047,31 +13267,32 @@ const RELEASE_CATALOG_2026 = {
       "source": "astra63Launch",
       "publishedAt": "2026-12-11",
       "unit": "%",
-      "note": "Tabela de lançamento da OpenAI, configuração publicada sem esforço explícito na tabela. Não substituir medições AA independentes, especialmente Science. N/D não equivale a zero.",
+      "note": "Tabela de lançamento da OpenAI, configuração publicada sem esforço explícito na tabela. Não substituir medições AA independentes, especialmente Science. N/D não equivale a zero. Esforço reportado, não equivalente a Max.",
       "rows": [
         [
           "gpt-6-3-astra",
           "GPT-6.3 Astra",
-          "lançamento / reportado",
+          "reported",
           64.7,
           5.99
         ],
         [
           "claude-opus-5-5",
           "Claude Opus 5.5",
-          "lançamento / reportado",
+          "reported",
           54.8,
           8.63
         ],
         [
           "claude-fable-5-2",
           "Claude Fable 5.2",
-          "lançamento / reportado",
+          "reported",
           62,
           37.77
         ]
       ],
-      "costUnit": "USD/tarefa"
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
     },
     {
       "id": "astra63-launch-data",
@@ -13080,38 +13301,39 @@ const RELEASE_CATALOG_2026 = {
       "source": "astra63Launch",
       "publishedAt": "2026-12-11",
       "unit": "%",
-      "note": "Tabela de lançamento da OpenAI, configuração publicada sem esforço explícito na tabela. Não substituir medições AA independentes, especialmente Science. N/D não equivale a zero.",
+      "note": "Tabela de lançamento da OpenAI, configuração publicada sem esforço explícito na tabela. Não substituir medições AA independentes, especialmente Science. N/D não equivale a zero. Esforço reportado, não equivalente a Max.",
       "rows": [
         [
           "gpt-6-3-astra",
           "GPT-6.3 Astra",
-          "lançamento / reportado",
+          "reported",
           51,
           13.83
         ],
         [
           "claude-opus-5-5",
           "Claude Opus 5.5",
-          "lançamento / reportado",
+          "reported",
           38.9,
           15.74
         ],
         [
           "claude-fable-5-2",
           "Claude Fable 5.2",
-          "lançamento / reportado",
+          "reported",
           43.5,
           42.31
         ],
         [
           "gemini-4-neon",
           "Gemini 4 Neon",
-          "lançamento / reportado",
+          "reported",
           45.7,
           5.24
         ]
       ],
-      "costUnit": "USD/tarefa"
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
     }
   ],
   "researchWatch": [
