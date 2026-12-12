@@ -117,7 +117,7 @@
           status: run.codingStatus === 'provisional' ? 'preliminary' : undefined,
           contextCostUsd: run.costUsd,
           evidenceDate: run.observedAt ?? (run.source ? release.sources[run.source]?.date : november.date),
-          sourceUrl: run.source ? release.sources[run.source]?.url : november.sources[model.source]
+          sourceUrl: (run.codingSource ?? run.source) ? release.sources[run.codingSource ?? run.source]?.url : november.sources[model.source]
         })))
     };
   }
