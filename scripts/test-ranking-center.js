@@ -179,3 +179,12 @@ assert.equal(budget.volume,300);
 assert.equal(budget.budgetRemaining,-2);
 assert.equal(projectScenario([{ tasks:1,unitCost:null }],{ days:10,repeats:1,budget:20 }).total,null);
 console.log('Centro de rankings: catálogo, esforço, coortes, pesos, preços, dominância, franquias e campanha verificados.');
+
+assert.equal(costAt('gpt-6-3-astra',272000),2.216);
+assert.equal(costAt('gpt-6-3-astra',300000),4.86);
+assert.equal(costAt('gpt-6-3-astra',300000,'fast'),9.72);
+assert.equal(costAt('gpt-6-3-astra',300000,'batch'),2.43);
+assert.ok(!center.apiTariffs('gpt-6-3-astra').some(item=>item.id==='ultrafast'));
+assert.deepEqual(center.apiTariffs('gpt-6-3-astra','2026-12-10'),[]);
+assert.ok(center.apiTariffs('gpt-6-3-astra','2026-12-11').some(item=>item.id==='standard'));
+console.log('Tarifas Astra 6.3: Standard, Fast, Batch, contexto longo e data.');
