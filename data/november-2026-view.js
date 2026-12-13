@@ -16,9 +16,10 @@
     { html: '<a href="#model/' + encodeURIComponent(id) + '">' + esc(name(id)) + '</a>' } : name(id);
   const codingMetrics = new Set(['terminal', 'frontier', 'automation']);
   const isProvisional = (run, metric) => codingMetrics.has(metric) && run?.codingStatus === 'provisional';
-  const effortSource = (m, run) => source(run?.source ? 'release:' + run.source : m.source);
+  const effortSource = (m, run, metric) => source(run?.source ? 'release:' + (codingMetrics.has(metric)&&run.codingSource ? run.codingSource : run.source) : m.source);
   function cost(pricing, input, cache, output) {
     if (![input,cache,output].every(n=>Number.isFinite(n)&&n>=0)) return null;
+    if (pricing?.longContext && input+cache>pricing.longContext.threshold) pricing=pricing.longContext;
     if (!pricing || [[input,pricing.input],[cache,pricing.cacheRead],[output,pricing.output]].some(([n,p])=>n>0&&(p==null||!Number.isFinite(p)||p<0))) return null;
     return (input*(pricing.input ?? 0) + cache*(pricing.cacheRead ?? 0) + output*(pricing.output ?? 0))/1e6;
   }
@@ -148,7 +149,7 @@
           delta == null ? null : (delta > 0 ? '+' : '') + format(delta),
           ranks.get(m.id) ?? (result.provisional ? 'Provisório' : null),
           ...(isCost ? [validVolume && result.value != null ? usd(result.value * Number(volumeInput.value)) : null] : []),
-          result.value == null ? null : { html: effortSource(m, m.efforts[effort]) }];
+          result.value == null ? null : { html: effortSource(m, m.efforts[effort], metric) }];
       });
       byId('novRanking').setAttribute('aria-pressed', String(!comparing));
       byId('novSelected').setAttribute('aria-pressed', String(comparing));
