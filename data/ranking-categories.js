@@ -35,6 +35,11 @@
     ]],
     ['grafica', 'Computação gráfica, jogos e 3D', [
       ['apps-3d', 'Aplicações 3D', ['arena-3d', 'aa-3d']],
+      ['blender-producao', 'Blender: modelagem, topologia, UV, rigging e animação', [], 'Resultados por trilha e suíte; escolha uma coorte de cada vez. Não confundir versões de modelos.', 'score', 'all'],
+      ['blender-cenas', 'Blender: cenas editáveis a partir de texto e imagens', [], 'BlenderWorld: requisitos e qualidade visual; não equivale a malhas diretas.', 'score', 'all'],
+      ['blender-mcp', 'Blender: agentes MCP — qualidade e custo', [], 'Bradley–Terry, IC 90%; classificações provisórias excluídas por padrão. Contagem de votos não mede tarefas.', 'score', 'all'],
+      ['blender-preferencia', 'Blender: preferência visual GLB (preliminar)', [], 'Placar preliminar. Habilite resultados provisórios; visual não certifica topologia. A tabela completa inclui geradores diretos.', 'score', 'all'],
+      ['blender-procedural', 'Blender: código procedural e CAD (Dust)', [], 'Avaliação do fabricante, uma tentativa. Compare execução, F1 e IoU em suas coortes específicas.', 'score', 'all'],
       ['jogos', 'Desenvolvimento de jogos', ['arena-3d'], 'Cenas interativas web cobrem parte da criação de jogos.'],
       ['shaders', 'Shaders', ['campaign-shaders', 'practical-shaders']],
       ['geometria', 'Matemática e geometria 3D'],
