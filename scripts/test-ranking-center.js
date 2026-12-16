@@ -188,3 +188,19 @@ assert.ok(!center.apiTariffs('gpt-6-3-astra').some(item=>item.id==='ultrafast'))
 assert.deepEqual(center.apiTariffs('gpt-6-3-astra','2026-12-10'),[]);
 assert.ok(center.apiTariffs('gpt-6-3-astra','2026-12-11').some(item=>item.id==='standard'));
 console.log('Tarifas Astra 6.3: Standard, Fast, Batch, contexto longo e data.');
+
+const blenderCategories = ['blender-producao','blender-cenas','blender-mcp','blender-preferencia','blender-procedural'];
+for (const id of blenderCategories) {
+  const category = center.categories.get(id);
+  assert.ok(category,id);
+  assert.ok(center.categoryStatus(category).cohorts.length,id);
+  assert.ok(center.categoryStatus(category).cohorts.every(c => c.id.startsWith('blender-')),id);
+}
+const glb = center.allCohorts.get('blender-glb-preliminary');
+assert.ok(glb.rows.length);
+assert.ok(glb.rows.every(row => row.status === 'preliminary'));
+assert.equal(center.rank(center.categories.get('blender-preferencia'),glb,{effort:'all'}).rows.length,0);
+assert.ok(center.allCohorts.has('blender-mcp-rating'));
+assert.ok(!center.allCohorts.has('blender-mcp-votes'));
+assert.ok(!center.categoryStatus(general).cohorts.some(c=>c.id.startsWith('blender-')));
+console.log('Blender: categorias isoladas, preferência preliminar e métricas auxiliares verificadas.');
