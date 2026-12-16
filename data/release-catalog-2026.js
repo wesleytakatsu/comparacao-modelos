@@ -724,6 +724,36 @@ const RELEASE_CATALOG_2026 = {
       "url": "https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/",
       "kind": "official",
       "date": "2026-12-15"
+    },
+    "drexAAReported": {
+      "url": "https://www.nace.ai/blog/drex-max-v2-artificial-analysis",
+      "kind": "official",
+      "date": "2026-12-15"
+    },
+    "nexN3AA": {
+      "url": "https://artificialanalysis.ai/models/nex-n3-flash-preview/",
+      "kind": "independent",
+      "date": "2026-12-15"
+    },
+    "nexN3Official": {
+      "url": "https://nex.sii.edu.cn/",
+      "kind": "official",
+      "date": "2026-12-15"
+    },
+    "beam2AA": {
+      "url": "https://artificialanalysis.ai/models/reflection-beam-2-0-pre-rl-checkpoint",
+      "kind": "independent",
+      "date": "2026-12-15"
+    },
+    "openCodeData": {
+      "url": "https://opencode.ai/data/",
+      "kind": "official",
+      "date": "2026-12-15"
+    },
+    "metaEmberPromo": {
+      "url": "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1",
+      "kind": "official",
+      "date": "2026-12-15"
     }
   },
   "records": [
@@ -2340,6 +2370,86 @@ const RELEASE_CATALOG_2026 = {
           "effort": "xhigh",
           "nature": "independent",
           "configuration": "Diferença publicada; não é score absoluto.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Custo por teste Vals Index",
+          "value": 1.68,
+          "unit": "USD",
+          "source": "astraValsEffort",
+          "effort": "low",
+          "nature": "independent",
+          "configuration": "",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Tempo médio Vals Index",
+          "value": 6,
+          "unit": "min",
+          "source": "astraValsEffort",
+          "effort": "low",
+          "nature": "independent",
+          "configuration": "",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Custo por teste Vals Index",
+          "value": 5.31,
+          "unit": "USD",
+          "source": "astraValsEffort",
+          "effort": "high",
+          "nature": "independent",
+          "configuration": "",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Tempo médio Vals Index",
+          "value": 16.8,
+          "unit": "min",
+          "source": "astraValsEffort",
+          "effort": "high",
+          "nature": "independent",
+          "configuration": "",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Delta vs melhor anterior Vals — SWE-bench Multimodal",
+          "value": -27.1,
+          "unit": "pp",
+          "source": "astraValsEffort",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Astra 43.1; melhor anterior 70.2; valores arredondados.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Delta vs melhor anterior Vals — Tax Agent Bench",
+          "value": -23.9,
+          "unit": "pp",
+          "source": "astraValsEffort",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Astra 31; melhor anterior 54.9; valores arredondados.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Delta vs melhor anterior Vals — Public Benefits Bench",
+          "value": -11.5,
+          "unit": "pp",
+          "source": "astraValsEffort",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Astra 65.4; melhor anterior 76.9; valores arredondados.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Delta vs melhor anterior Vals — HLAB",
+          "value": -10.8,
+          "unit": "pp",
+          "source": "astraValsEffort",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Astra 17.1; melhor anterior 27.9; valores arredondados.",
           "observedAt": "2026-12-15"
         }
       ],
@@ -6030,10 +6140,11 @@ const RELEASE_CATALOG_2026 = {
         "metaEmber11Specs",
         "goDec15",
         "goDocsDec15",
-        "museEmberAA15"
+        "museEmberAA15",
+        "metaEmberPromo"
       ],
       "predecessor": "muse-ember",
-      "notes": "API Meta e Muse Code. Gratuito até 15/12 inclusive segundo anúncio; tarifa de lista após promoção, sem adicional por contexto longo. 40,8 AA e custo por tarefa a preço de lista, publicados pela Meta em 08/12 (não teste próprio). API Meta aceita áudio, vídeo e PDF; saída textual. Arena 3D mede experiências 3D por código, não malhas. Promoção API direta e Go têm condições independentes.",
+      "notes": "API Meta e Muse Code. Gratuito até 15/12 inclusive segundo anúncio; tarifa de lista após promoção, sem adicional por contexto longo. 40,8 AA e custo por tarefa a preço de lista, publicados pela Meta em 08/12 (não teste próprio). API Meta aceita áudio, vídeo e PDF; saída textual. Arena 3D mede experiências 3D por código, não malhas. Promoção API direta e Go têm condições independentes. Anúncio developer explicita 15/12 23:59 PST = 16/12 04:59 BRT, incluindo parceiros, sujeito a capacidade/regras. Campo diário permanece snapshot; horário explícito registrado, não comprova disponibilidade de conta.",
       "pricing": {
         "input": 0,
         "cacheRead": 0,
@@ -6047,7 +6158,8 @@ const RELEASE_CATALOG_2026 = {
           "input": 0.07,
           "cacheRead": 0.002,
           "output": 0.35
-        }
+        },
+        "validThroughInstant": "2026-12-15T23:59:00-08:00"
       },
       "efforts": {
         "max": {
@@ -10079,7 +10191,98 @@ const RELEASE_CATALOG_2026 = {
       },
       "pricing": null,
       "efforts": {},
-      "extraBenchmarks": [],
+      "extraBenchmarks": [
+        {
+          "benchmark": "3DCodeBench multiview — execução",
+          "value": 98.6,
+          "unit": "%",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "3DCodeBench multiview — rigid F1",
+          "value": 0.452,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "3DCodeBench multiview — SigLIP-2",
+          "value": 0.766,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "3DCodeBench multiview — Uni3D",
+          "value": 0.533,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "CADBench — sólidos válidos (VSR)",
+          "value": 0.955,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "CADBench — IoU mediana",
+          "value": 0.509,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "CADBench — rigid F1 mediana",
+          "value": 0.686,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Sand3D-Bench — rigid F1",
+          "value": 0.627,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Sand3D-Bench — DINOv3",
+          "value": 0.766,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        }
+      ],
       "notes": "Especialista em gerar programas Sand3D (Python sobre Blender), não malha direta nem agente geral. Pesos não comerciais. Candidato Colab; memória de pesos BF16 teórica 4 GB; engine Sand3D e renderização adicionais; sem teste GPU."
     },
     {
@@ -10112,7 +10315,98 @@ const RELEASE_CATALOG_2026 = {
       },
       "pricing": null,
       "efforts": {},
-      "extraBenchmarks": [],
+      "extraBenchmarks": [
+        {
+          "benchmark": "3DCodeBench multiview — execução",
+          "value": 99.5,
+          "unit": "%",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "3DCodeBench multiview — rigid F1",
+          "value": 0.467,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "3DCodeBench multiview — SigLIP-2",
+          "value": 0.782,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "3DCodeBench multiview — Uni3D",
+          "value": 0.562,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "CADBench — sólidos válidos (VSR)",
+          "value": 0.949,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "CADBench — IoU mediana",
+          "value": 0.54,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "CADBench — rigid F1 mediana",
+          "value": 0.694,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Sand3D-Bench — rigid F1",
+          "value": 0.663,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Sand3D-Bench — DINOv3",
+          "value": 0.785,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        }
+      ],
       "notes": "Especialista em gerar programas Sand3D (Python sobre Blender), não malha direta nem agente geral. Pesos não comerciais. Candidato Colab; memória de pesos BF16 teórica 8 GB; engine Sand3D e renderização adicionais; sem teste GPU."
     },
     {
@@ -10145,8 +10439,172 @@ const RELEASE_CATALOG_2026 = {
       },
       "pricing": null,
       "efforts": {},
-      "extraBenchmarks": [],
+      "extraBenchmarks": [
+        {
+          "benchmark": "3DCodeBench multiview — execução",
+          "value": 99.5,
+          "unit": "%",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "3DCodeBench multiview — rigid F1",
+          "value": 0.475,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "3DCodeBench multiview — SigLIP-2",
+          "value": 0.783,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "3DCodeBench multiview — Uni3D",
+          "value": 0.568,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "CADBench — sólidos válidos (VSR)",
+          "value": 0.945,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "CADBench — IoU mediana",
+          "value": 0.507,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "CADBench — rigid F1 mediana",
+          "value": 0.712,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Sand3D-Bench — rigid F1",
+          "value": 0.666,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Sand3D-Bench — DINOv3",
+          "value": 0.788,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        }
+      ],
       "notes": "Especialista em gerar programas Sand3D (Python sobre Blender), não malha direta nem agente geral. Pesos não comerciais. Candidato Colab; memória de pesos BF16 teórica 18 GB; engine Sand3D e renderização adicionais; sem teste GPU."
+    },
+    {
+      "maxOutputTokens": null,
+      "modalities": null,
+      "outputModalities": null,
+      "status": "preview",
+      "predecessor": null,
+      "pricing": null,
+      "extraBenchmarks": [],
+      "id": "nex-n3-flash-preview",
+      "name": "Nex N3 Flash Preview",
+      "family": "Nex",
+      "provider": "Shanghai Innovation Institute",
+      "released": "2026-12-11",
+      "contextTokens": 1048576,
+      "openWeights": false,
+      "sourceIds": [
+        "nexN3AA",
+        "nexN3Official"
+      ],
+      "parameters": {
+        "totalBillions": 266,
+        "activeBillions": 13
+      },
+      "efforts": {
+        "max": {
+          "effort": "max",
+          "intelligence": 30,
+          "costUsd": null,
+          "minutes": null,
+          "benchmarkVersion": "5.0.2",
+          "source": "nexN3AA",
+          "terminal": null,
+          "frontier": null,
+          "automation": null,
+          "observedAt": "2026-12-15"
+        }
+      },
+      "notes": "Preview avaliado no AA. Não confundir com N3-266B-Base aberto. Preço e endpoint público não confirmados."
+    },
+    {
+      "maxOutputTokens": null,
+      "modalities": null,
+      "outputModalities": null,
+      "status": "preview",
+      "predecessor": null,
+      "pricing": null,
+      "extraBenchmarks": [],
+      "id": "beam-2-0-pre-rl",
+      "name": "Beam 2.0 (Pre-RL Checkpoint)",
+      "family": "Beam",
+      "provider": "Reflection",
+      "released": "2026-12-11",
+      "contextTokens": 1000000,
+      "openWeights": null,
+      "sourceIds": [
+        "beam2AA"
+      ],
+      "efforts": {
+        "reported": {
+          "effort": "reported",
+          "intelligence": 31,
+          "costUsd": null,
+          "minutes": null,
+          "benchmarkVersion": "5.0.2",
+          "source": "beam2AA",
+          "terminal": null,
+          "frontier": null,
+          "automation": null,
+          "observedAt": "2026-12-15"
+        }
+      },
+      "notes": "Checkpoint pré-RL avaliado pela AA, não produto final nem prova de correspondência ao Beam Contributor."
     }
   ],
   "specials": [
@@ -18810,6 +19268,2200 @@ const RELEASE_CATALOG_2026 = {
       ],
       "costUnit": "USD/tarefa",
       "nature": "independent"
+    },
+    {
+      "id": "blender-dust-3dcode-exec",
+      "title": "Dust paper — 3DCodeBench multiview — execução",
+      "source": "dustPaper",
+      "version": "2026-12-13",
+      "publishedAt": "2026-12-13",
+      "unit": "%",
+      "note": "Tabela 2, 1 geração por tarefa, falhas = 0; 210 categorias 3DCodeBench, 1500 CADBench, 600 Sand3D-Bench. Dust usa Sand3D sobre Blender; baselines com linguagens e esforços próprios. Autor do modelo, não avaliação independente.",
+      "rows": [
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "reported",
+          98.1,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          98.6,
+          null
+        ],
+        [
+          "gpt-5-5",
+          "GPT-5.5",
+          "reported",
+          93.3,
+          null
+        ],
+        [
+          "claude-opus-4-7",
+          "Claude Opus 4.7",
+          "reported",
+          93.3,
+          null
+        ],
+        [
+          "gemini-3-1-pro",
+          "Gemini 3.1 Pro",
+          "reported",
+          76.7,
+          null
+        ],
+        [
+          "kimi-k3-1-pro",
+          "Kimi K3.1 Pro",
+          "reported",
+          94.8,
+          null
+        ],
+        [
+          "mistral-large-4",
+          "Mistral Large 4",
+          "reported",
+          84.3,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (revisão não confirmada)",
+          "reported",
+          61,
+          null
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          63.3,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4-35B-A3B",
+          "reported",
+          67.1,
+          null
+        ],
+        [
+          "qwen3-8-27b-base",
+          "Qwen3.8-27B base",
+          "reported",
+          73.3,
+          null
+        ],
+        [
+          "codingdino-27b",
+          "CodingDINO 27B",
+          "reported",
+          81,
+          null
+        ],
+        [
+          "dust-research-v1-2b",
+          "Dust 2B",
+          "none",
+          98.6,
+          null
+        ],
+        [
+          "dust-research-v1-4b",
+          "Dust 4B",
+          "none",
+          99.5,
+          null
+        ],
+        [
+          "dust-research-v1-9b",
+          "Dust 9B",
+          "none",
+          99.5,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "blender-dust-3dcode-f1",
+      "title": "Dust paper — 3DCodeBench multiview — rigid F1",
+      "source": "dustPaper",
+      "version": "2026-12-13",
+      "publishedAt": "2026-12-13",
+      "unit": "0–1",
+      "note": "Tabela 2, 1 geração por tarefa, falhas = 0; 210 categorias 3DCodeBench, 1500 CADBench, 600 Sand3D-Bench. Dust usa Sand3D sobre Blender; baselines com linguagens e esforços próprios. Autor do modelo, não avaliação independente.",
+      "rows": [
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "reported",
+          0.537,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          0.485,
+          null
+        ],
+        [
+          "gpt-5-5",
+          "GPT-5.5",
+          "reported",
+          0.468,
+          null
+        ],
+        [
+          "claude-opus-4-7",
+          "Claude Opus 4.7",
+          "reported",
+          0.38,
+          null
+        ],
+        [
+          "gemini-3-1-pro",
+          "Gemini 3.1 Pro",
+          "reported",
+          0.364,
+          null
+        ],
+        [
+          "kimi-k3-1-pro",
+          "Kimi K3.1 Pro",
+          "reported",
+          0.438,
+          null
+        ],
+        [
+          "mistral-large-4",
+          "Mistral Large 4",
+          "reported",
+          0.357,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (revisão não confirmada)",
+          "reported",
+          0.258,
+          null
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          0.271,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4-35B-A3B",
+          "reported",
+          0.294,
+          null
+        ],
+        [
+          "qwen3-8-27b-base",
+          "Qwen3.8-27B base",
+          "reported",
+          0.278,
+          null
+        ],
+        [
+          "codingdino-27b",
+          "CodingDINO 27B",
+          "reported",
+          0.314,
+          null
+        ],
+        [
+          "dust-research-v1-2b",
+          "Dust 2B",
+          "none",
+          0.452,
+          null
+        ],
+        [
+          "dust-research-v1-4b",
+          "Dust 4B",
+          "none",
+          0.467,
+          null
+        ],
+        [
+          "dust-research-v1-9b",
+          "Dust 9B",
+          "none",
+          0.475,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "blender-dust-3dcode-siglip",
+      "title": "Dust paper — 3DCodeBench multiview — SigLIP-2",
+      "source": "dustPaper",
+      "version": "2026-12-13",
+      "publishedAt": "2026-12-13",
+      "unit": "0–1",
+      "note": "Tabela 2, 1 geração por tarefa, falhas = 0; 210 categorias 3DCodeBench, 1500 CADBench, 600 Sand3D-Bench. Dust usa Sand3D sobre Blender; baselines com linguagens e esforços próprios. Autor do modelo, não avaliação independente.",
+      "rows": [
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "reported",
+          0.837,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          0.79,
+          null
+        ],
+        [
+          "gpt-5-5",
+          "GPT-5.5",
+          "reported",
+          0.785,
+          null
+        ],
+        [
+          "claude-opus-4-7",
+          "Claude Opus 4.7",
+          "reported",
+          0.751,
+          null
+        ],
+        [
+          "gemini-3-1-pro",
+          "Gemini 3.1 Pro",
+          "reported",
+          0.626,
+          null
+        ],
+        [
+          "kimi-k3-1-pro",
+          "Kimi K3.1 Pro",
+          "reported",
+          0.782,
+          null
+        ],
+        [
+          "mistral-large-4",
+          "Mistral Large 4",
+          "reported",
+          0.681,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (revisão não confirmada)",
+          "reported",
+          0.484,
+          null
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          0.506,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4-35B-A3B",
+          "reported",
+          0.538,
+          null
+        ],
+        [
+          "qwen3-8-27b-base",
+          "Qwen3.8-27B base",
+          "reported",
+          0.572,
+          null
+        ],
+        [
+          "codingdino-27b",
+          "CodingDINO 27B",
+          "reported",
+          0.633,
+          null
+        ],
+        [
+          "dust-research-v1-2b",
+          "Dust 2B",
+          "none",
+          0.766,
+          null
+        ],
+        [
+          "dust-research-v1-4b",
+          "Dust 4B",
+          "none",
+          0.782,
+          null
+        ],
+        [
+          "dust-research-v1-9b",
+          "Dust 9B",
+          "none",
+          0.783,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "blender-dust-3dcode-uni3d",
+      "title": "Dust paper — 3DCodeBench multiview — Uni3D",
+      "source": "dustPaper",
+      "version": "2026-12-13",
+      "publishedAt": "2026-12-13",
+      "unit": "0–1",
+      "note": "Tabela 2, 1 geração por tarefa, falhas = 0; 210 categorias 3DCodeBench, 1500 CADBench, 600 Sand3D-Bench. Dust usa Sand3D sobre Blender; baselines com linguagens e esforços próprios. Autor do modelo, não avaliação independente.",
+      "rows": [
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "reported",
+          0.675,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          0.601,
+          null
+        ],
+        [
+          "gpt-5-5",
+          "GPT-5.5",
+          "reported",
+          0.553,
+          null
+        ],
+        [
+          "claude-opus-4-7",
+          "Claude Opus 4.7",
+          "reported",
+          0.481,
+          null
+        ],
+        [
+          "gemini-3-1-pro",
+          "Gemini 3.1 Pro",
+          "reported",
+          0.455,
+          null
+        ],
+        [
+          "kimi-k3-1-pro",
+          "Kimi K3.1 Pro",
+          "reported",
+          0.554,
+          null
+        ],
+        [
+          "mistral-large-4",
+          "Mistral Large 4",
+          "reported",
+          0.463,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (revisão não confirmada)",
+          "reported",
+          0.341,
+          null
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          0.317,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4-35B-A3B",
+          "reported",
+          0.369,
+          null
+        ],
+        [
+          "qwen3-8-27b-base",
+          "Qwen3.8-27B base",
+          "reported",
+          0.346,
+          null
+        ],
+        [
+          "codingdino-27b",
+          "CodingDINO 27B",
+          "reported",
+          0.378,
+          null
+        ],
+        [
+          "dust-research-v1-2b",
+          "Dust 2B",
+          "none",
+          0.533,
+          null
+        ],
+        [
+          "dust-research-v1-4b",
+          "Dust 4B",
+          "none",
+          0.562,
+          null
+        ],
+        [
+          "dust-research-v1-9b",
+          "Dust 9B",
+          "none",
+          0.568,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "blender-dust-cad-vsr",
+      "title": "Dust paper — CADBench — sólidos válidos (VSR)",
+      "source": "dustPaper",
+      "version": "2026-12-13",
+      "publishedAt": "2026-12-13",
+      "unit": "0–1",
+      "note": "Tabela 2, 1 geração por tarefa, falhas = 0; 210 categorias 3DCodeBench, 1500 CADBench, 600 Sand3D-Bench. Dust usa Sand3D sobre Blender; baselines com linguagens e esforços próprios. Autor do modelo, não avaliação independente.",
+      "rows": [
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "reported",
+          0.935,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          0.954,
+          null
+        ],
+        [
+          "claude-opus-4-7",
+          "Claude Opus 4.7",
+          "reported",
+          0.859,
+          null
+        ],
+        [
+          "gemini-3-1-unspecified",
+          "Gemini 3.1 (variante não especificada)",
+          "reported",
+          0.791,
+          null
+        ],
+        [
+          "kimi-k3-1-pro",
+          "Kimi K3.1 Pro",
+          "reported",
+          0.749,
+          null
+        ],
+        [
+          "mistral-large-4",
+          "Mistral Large 4",
+          "reported",
+          0.929,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (revisão não confirmada)",
+          "reported",
+          0.645,
+          null
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          0.783,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4-35B-A3B",
+          "reported",
+          0.749,
+          null
+        ],
+        [
+          "qwen3-8-27b-base",
+          "Qwen3.8-27B base",
+          "reported",
+          0.669,
+          null
+        ],
+        [
+          "cad-coder",
+          "CAD-Coder 13.4B",
+          "reported",
+          0.927,
+          null
+        ],
+        [
+          "dust-research-v1-2b",
+          "Dust 2B",
+          "none",
+          0.955,
+          null
+        ],
+        [
+          "dust-research-v1-4b",
+          "Dust 4B",
+          "none",
+          0.949,
+          null
+        ],
+        [
+          "dust-research-v1-9b",
+          "Dust 9B",
+          "none",
+          0.945,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "blender-dust-cad-iou",
+      "title": "Dust paper — CADBench — IoU mediana",
+      "source": "dustPaper",
+      "version": "2026-12-13",
+      "publishedAt": "2026-12-13",
+      "unit": "0–1",
+      "note": "Tabela 2, 1 geração por tarefa, falhas = 0; 210 categorias 3DCodeBench, 1500 CADBench, 600 Sand3D-Bench. Dust usa Sand3D sobre Blender; baselines com linguagens e esforços próprios. Autor do modelo, não avaliação independente.",
+      "rows": [
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "reported",
+          0.754,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          0.585,
+          null
+        ],
+        [
+          "claude-opus-4-7",
+          "Claude Opus 4.7",
+          "reported",
+          0.452,
+          null
+        ],
+        [
+          "gemini-3-1-unspecified",
+          "Gemini 3.1 (variante não especificada)",
+          "reported",
+          0.464,
+          null
+        ],
+        [
+          "kimi-k3-1-pro",
+          "Kimi K3.1 Pro",
+          "reported",
+          0.382,
+          null
+        ],
+        [
+          "mistral-large-4",
+          "Mistral Large 4",
+          "reported",
+          0.434,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (revisão não confirmada)",
+          "reported",
+          0.224,
+          null
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          0.373,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4-35B-A3B",
+          "reported",
+          0.319,
+          null
+        ],
+        [
+          "qwen3-8-27b-base",
+          "Qwen3.8-27B base",
+          "reported",
+          0.242,
+          null
+        ],
+        [
+          "cad-coder",
+          "CAD-Coder 13.4B",
+          "reported",
+          0.341,
+          null
+        ],
+        [
+          "dust-research-v1-2b",
+          "Dust 2B",
+          "none",
+          0.509,
+          null
+        ],
+        [
+          "dust-research-v1-4b",
+          "Dust 4B",
+          "none",
+          0.54,
+          null
+        ],
+        [
+          "dust-research-v1-9b",
+          "Dust 9B",
+          "none",
+          0.507,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "blender-dust-cad-f1",
+      "title": "Dust paper — CADBench — rigid F1 mediana",
+      "source": "dustPaper",
+      "version": "2026-12-13",
+      "publishedAt": "2026-12-13",
+      "unit": "0–1",
+      "note": "Tabela 2, 1 geração por tarefa, falhas = 0; 210 categorias 3DCodeBench, 1500 CADBench, 600 Sand3D-Bench. Dust usa Sand3D sobre Blender; baselines com linguagens e esforços próprios. Autor do modelo, não avaliação independente.",
+      "rows": [
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "reported",
+          0.959,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          0.777,
+          null
+        ],
+        [
+          "claude-opus-4-7",
+          "Claude Opus 4.7",
+          "reported",
+          0.533,
+          null
+        ],
+        [
+          "gemini-3-1-unspecified",
+          "Gemini 3.1 (variante não especificada)",
+          "reported",
+          0.577,
+          null
+        ],
+        [
+          "kimi-k3-1-pro",
+          "Kimi K3.1 Pro",
+          "reported",
+          0.509,
+          null
+        ],
+        [
+          "mistral-large-4",
+          "Mistral Large 4",
+          "reported",
+          0.512,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (revisão não confirmada)",
+          "reported",
+          0.28,
+          null
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          0.448,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4-35B-A3B",
+          "reported",
+          0.339,
+          null
+        ],
+        [
+          "qwen3-8-27b-base",
+          "Qwen3.8-27B base",
+          "reported",
+          0.26,
+          null
+        ],
+        [
+          "cad-coder",
+          "CAD-Coder 13.4B",
+          "reported",
+          0.393,
+          null
+        ],
+        [
+          "dust-research-v1-2b",
+          "Dust 2B",
+          "none",
+          0.686,
+          null
+        ],
+        [
+          "dust-research-v1-4b",
+          "Dust 4B",
+          "none",
+          0.694,
+          null
+        ],
+        [
+          "dust-research-v1-9b",
+          "Dust 9B",
+          "none",
+          0.712,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "blender-dust-sand-f1",
+      "title": "Dust paper — Sand3D-Bench — rigid F1",
+      "source": "dustPaper",
+      "version": "2026-12-13",
+      "publishedAt": "2026-12-13",
+      "unit": "0–1",
+      "note": "Tabela 2, 1 geração por tarefa, falhas = 0; 210 categorias 3DCodeBench, 1500 CADBench, 600 Sand3D-Bench. Dust usa Sand3D sobre Blender; baselines com linguagens e esforços próprios. Autor do modelo, não avaliação independente.",
+      "rows": [
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "reported",
+          0.717,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          0.625,
+          null
+        ],
+        [
+          "kimi-k3-1-pro",
+          "Kimi K3.1 Pro",
+          "reported",
+          0.581,
+          null
+        ],
+        [
+          "mistral-large-4",
+          "Mistral Large 4",
+          "reported",
+          0.441,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (revisão não confirmada)",
+          "reported",
+          0.276,
+          null
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          0.252,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4-35B-A3B",
+          "reported",
+          0.324,
+          null
+        ],
+        [
+          "qwen3-8-27b-base",
+          "Qwen3.8-27B base",
+          "reported",
+          0.37,
+          null
+        ],
+        [
+          "codingdino-27b",
+          "CodingDINO 27B",
+          "reported",
+          0.335,
+          null
+        ],
+        [
+          "dust-research-v1-2b",
+          "Dust 2B",
+          "none",
+          0.627,
+          null
+        ],
+        [
+          "dust-research-v1-4b",
+          "Dust 4B",
+          "none",
+          0.663,
+          null
+        ],
+        [
+          "dust-research-v1-9b",
+          "Dust 9B",
+          "none",
+          0.666,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "blender-dust-sand-dino",
+      "title": "Dust paper — Sand3D-Bench — DINOv3",
+      "source": "dustPaper",
+      "version": "2026-12-13",
+      "publishedAt": "2026-12-13",
+      "unit": "0–1",
+      "note": "Tabela 2, 1 geração por tarefa, falhas = 0; 210 categorias 3DCodeBench, 1500 CADBench, 600 Sand3D-Bench. Dust usa Sand3D sobre Blender; baselines com linguagens e esforços próprios. Autor do modelo, não avaliação independente.",
+      "rows": [
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "reported",
+          0.844,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          0.772,
+          null
+        ],
+        [
+          "kimi-k3-1-pro",
+          "Kimi K3.1 Pro",
+          "reported",
+          0.744,
+          null
+        ],
+        [
+          "mistral-large-4",
+          "Mistral Large 4",
+          "reported",
+          0.634,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (revisão não confirmada)",
+          "reported",
+          0.386,
+          null
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          0.353,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4-35B-A3B",
+          "reported",
+          0.44,
+          null
+        ],
+        [
+          "qwen3-8-27b-base",
+          "Qwen3.8-27B base",
+          "reported",
+          0.485,
+          null
+        ],
+        [
+          "codingdino-27b",
+          "CodingDINO 27B",
+          "reported",
+          0.445,
+          null
+        ],
+        [
+          "dust-research-v1-2b",
+          "Dust 2B",
+          "none",
+          0.766,
+          null
+        ],
+        [
+          "dust-research-v1-4b",
+          "Dust 4B",
+          "none",
+          0.785,
+          null
+        ],
+        [
+          "dust-research-v1-9b",
+          "Dust 9B",
+          "none",
+          0.788,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "blender-dust-text-exec",
+      "title": "Dust paper — 3DCodeBench texto: Execução",
+      "source": "dustPaper",
+      "version": "2026-12-13",
+      "publishedAt": "2026-12-13",
+      "unit": "%",
+      "note": "Tabela A16; 210 categorias, falhas = 0; modelo do autor avaliado no próprio protocolo. Não misturar SigLIP texto com SigLIP multiview.",
+      "rows": [
+        [
+          "gpt-5-5",
+          "GPT-5.5",
+          "reported",
+          87.6,
+          null
+        ],
+        [
+          "claude-opus-4-7",
+          "Claude Opus 4.7",
+          "reported",
+          89,
+          null
+        ],
+        [
+          "gemini-3-1-pro",
+          "Gemini 3.1 Pro",
+          "reported",
+          69.5,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          98.6,
+          null
+        ],
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "reported",
+          98.1,
+          null
+        ],
+        [
+          "kimi-k3-1-pro",
+          "Kimi K3.1 Pro",
+          "reported",
+          86.2,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (revisão não confirmada)",
+          "reported",
+          62.9,
+          null
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          51,
+          null
+        ],
+        [
+          "mistral-large-4",
+          "Mistral Large 4",
+          "reported",
+          86.2,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4-35B-A3B",
+          "reported",
+          71,
+          null
+        ],
+        [
+          "dust-research-v1-2b",
+          "Dust 2B",
+          "none",
+          100,
+          null
+        ],
+        [
+          "dust-research-v1-4b",
+          "Dust 4B",
+          "none",
+          98.6,
+          null
+        ],
+        [
+          "dust-research-v1-9b",
+          "Dust 9B",
+          "none",
+          98.1,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "blender-dust-text-siglip",
+      "title": "Dust paper — 3DCodeBench texto: SigLIP-2",
+      "source": "dustPaper",
+      "version": "2026-12-13",
+      "publishedAt": "2026-12-13",
+      "unit": "0–1",
+      "note": "Tabela A16; 210 categorias, falhas = 0; modelo do autor avaliado no próprio protocolo. Não misturar SigLIP texto com SigLIP multiview.",
+      "rows": [
+        [
+          "gpt-5-5",
+          "GPT-5.5",
+          "reported",
+          0.153,
+          null
+        ],
+        [
+          "claude-opus-4-7",
+          "Claude Opus 4.7",
+          "reported",
+          0.143,
+          null
+        ],
+        [
+          "gemini-3-1-pro",
+          "Gemini 3.1 Pro",
+          "reported",
+          0.111,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          0.163,
+          null
+        ],
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "reported",
+          0.178,
+          null
+        ],
+        [
+          "kimi-k3-1-pro",
+          "Kimi K3.1 Pro",
+          "reported",
+          0.15,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (revisão não confirmada)",
+          "reported",
+          0.096,
+          null
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          0.079,
+          null
+        ],
+        [
+          "mistral-large-4",
+          "Mistral Large 4",
+          "reported",
+          0.136,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4-35B-A3B",
+          "reported",
+          0.111,
+          null
+        ],
+        [
+          "dust-research-v1-2b",
+          "Dust 2B",
+          "none",
+          0.141,
+          null
+        ],
+        [
+          "dust-research-v1-4b",
+          "Dust 4B",
+          "none",
+          0.138,
+          null
+        ],
+        [
+          "dust-research-v1-9b",
+          "Dust 9B",
+          "none",
+          0.141,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "blender-dust-text-uni3d",
+      "title": "Dust paper — 3DCodeBench texto: Uni3D",
+      "source": "dustPaper",
+      "version": "2026-12-13",
+      "publishedAt": "2026-12-13",
+      "unit": "0–1",
+      "note": "Tabela A16; 210 categorias, falhas = 0; modelo do autor avaliado no próprio protocolo. Não misturar SigLIP texto com SigLIP multiview.",
+      "rows": [
+        [
+          "gpt-5-5",
+          "GPT-5.5",
+          "reported",
+          0.232,
+          null
+        ],
+        [
+          "claude-opus-4-7",
+          "Claude Opus 4.7",
+          "reported",
+          0.225,
+          null
+        ],
+        [
+          "gemini-3-1-pro",
+          "Gemini 3.1 Pro",
+          "reported",
+          0.176,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          0.267,
+          null
+        ],
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "reported",
+          0.274,
+          null
+        ],
+        [
+          "kimi-k3-1-pro",
+          "Kimi K3.1 Pro",
+          "reported",
+          0.234,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (revisão não confirmada)",
+          "reported",
+          0.157,
+          null
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          0.129,
+          null
+        ],
+        [
+          "mistral-large-4",
+          "Mistral Large 4",
+          "reported",
+          0.222,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4-35B-A3B",
+          "reported",
+          0.181,
+          null
+        ],
+        [
+          "dust-research-v1-2b",
+          "Dust 2B",
+          "none",
+          0.246,
+          null
+        ],
+        [
+          "dust-research-v1-4b",
+          "Dust 4B",
+          "none",
+          0.244,
+          null
+        ],
+        [
+          "dust-research-v1-9b",
+          "Dust 9B",
+          "none",
+          0.247,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-drex2-public",
+      "title": "Drex Max v2 — Public Decision Index",
+      "source": "drexMaxV2",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Relatório do fabricante. USD 0,04/M entrada; probabilidade por opção, sem geração livre. Latência mediana divulgada 171 ms.",
+      "rows": [
+        [
+          "drex-max-v2",
+          "Drex Max v2",
+          "reported",
+          71.8,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-drex2-decision",
+      "title": "Drex Max v2 — Decision Bench",
+      "source": "drexMaxV2",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Relatório do fabricante. USD 0,04/M entrada; probabilidade por opção, sem geração livre. Latência mediana divulgada 171 ms.",
+      "rows": [
+        [
+          "drex-max-v2",
+          "Drex Max v2",
+          "reported",
+          94.3,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-drex2-jev",
+      "title": "Drex Max v2 — JevBench",
+      "source": "drexMaxV2",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Relatório do fabricante. USD 0,04/M entrada; probabilidade por opção, sem geração livre. Latência mediana divulgada 171 ms.",
+      "rows": [
+        [
+          "drex-max-v2",
+          "Drex Max v2",
+          "reported",
+          93.5,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-drex2-bfcl",
+      "title": "Drex Max v2 — BFCL",
+      "source": "drexMaxV2",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Relatório do fabricante. USD 0,04/M entrada; probabilidade por opção, sem geração livre. Latência mediana divulgada 171 ms.",
+      "rows": [
+        [
+          "drex-max-v2",
+          "Drex Max v2",
+          "reported",
+          98.4,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-drex2-ragtruth",
+      "title": "Drex Max v2 — RAGTruth",
+      "source": "drexMaxV2",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Relatório do fabricante. USD 0,04/M entrada; probabilidade por opção, sem geração livre. Latência mediana divulgada 171 ms.",
+      "rows": [
+        [
+          "drex-max-v2",
+          "Drex Max v2",
+          "reported",
+          85.8,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-drex2-when",
+      "title": "Drex Max v2 — When2Call",
+      "source": "drexMaxV2",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Relatório do fabricante. USD 0,04/M entrada; probabilidade por opção, sem geração livre. Latência mediana divulgada 171 ms.",
+      "rows": [
+        [
+          "drex-max-v2",
+          "Drex Max v2",
+          "reported",
+          91.8,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-drex2-hellaswag",
+      "title": "Drex Max v2 — HellaSwag",
+      "source": "drexMaxV2",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Relatório do fabricante. USD 0,04/M entrada; probabilidade por opção, sem geração livre. Latência mediana divulgada 171 ms.",
+      "rows": [
+        [
+          "drex-max-v2",
+          "Drex Max v2",
+          "reported",
+          98.2,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-aa-dec14",
+      "title": "AA Decision Index v2.1 — 14/12",
+      "source": "drexAAReported",
+      "version": "2026-12-14",
+      "publishedAt": "2026-12-14",
+      "unit": "pontos",
+      "note": "Resultados independentes AA reproduzidos pelo fabricante Nace.AI; não misturar com Public Decision Index.",
+      "rows": [
+        [
+          "glide-v1-3",
+          "GLiDE v1.3",
+          "reported",
+          79,
+          null
+        ],
+        [
+          "subq-snap-1-3",
+          "SubQ Snap 1.3",
+          "reported",
+          77,
+          null
+        ],
+        [
+          "drex-max-v2",
+          "Drex Max v2",
+          "reported",
+          77,
+          137
+        ],
+        [
+          "liquid-d1-3-ultra",
+          "d1.3-ultra",
+          "reported",
+          76,
+          null
+        ],
+        [
+          "bison-31b",
+          "Bison 31B",
+          "reported",
+          76,
+          null
+        ],
+        [
+          "drex-max-v1-2",
+          "Drex Max v1.2",
+          "reported",
+          75,
+          null
+        ]
+      ],
+      "costUnit": "USD/1M tarefas",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-drex2-aa-aa-paperclip",
+      "title": "Drex — AA-Paperclip",
+      "source": "drexAAReported",
+      "version": "2026-12-14",
+      "publishedAt": "2026-12-14",
+      "unit": "pontos",
+      "note": "AA reportado por Nace.AI; arredondado.",
+      "rows": [
+        [
+          "drex-max-v2",
+          "Drex Max v2",
+          "reported",
+          79,
+          null
+        ],
+        [
+          "drex-max-v1-2",
+          "Drex Max v1.2",
+          "reported",
+          78,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-drex2-aa-aa-symmetry",
+      "title": "Drex — AA-Symmetry",
+      "source": "drexAAReported",
+      "version": "2026-12-14",
+      "publishedAt": "2026-12-14",
+      "unit": "pontos",
+      "note": "AA reportado por Nace.AI; arredondado.",
+      "rows": [
+        [
+          "drex-max-v2",
+          "Drex Max v2",
+          "reported",
+          91,
+          null
+        ],
+        [
+          "drex-max-v1-2",
+          "Drex Max v1.2",
+          "reported",
+          83,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-drex2-aa-evalsafe-o-net-aa",
+      "title": "Drex — EvalSafe-O*NET-AA",
+      "source": "drexAAReported",
+      "version": "2026-12-14",
+      "publishedAt": "2026-12-14",
+      "unit": "pontos",
+      "note": "AA reportado por Nace.AI; arredondado.",
+      "rows": [
+        [
+          "drex-max-v2",
+          "Drex Max v2",
+          "reported",
+          89,
+          null
+        ],
+        [
+          "drex-max-v1-2",
+          "Drex Max v1.2",
+          "reported",
+          88,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-drex2-aa-aa-omniscience-decision",
+      "title": "Drex — AA-Omniscience-Decision",
+      "source": "drexAAReported",
+      "version": "2026-12-14",
+      "publishedAt": "2026-12-14",
+      "unit": "pontos",
+      "note": "AA reportado por Nace.AI; arredondado.",
+      "rows": [
+        [
+          "drex-max-v2",
+          "Drex Max v2",
+          "reported",
+          60,
+          null
+        ],
+        [
+          "drex-max-v1-2",
+          "Drex Max v1.2",
+          "reported",
+          60,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-drex2-aa-hle-multichoice",
+      "title": "Drex — HLE-MultiChoice",
+      "source": "drexAAReported",
+      "version": "2026-12-14",
+      "publishedAt": "2026-12-14",
+      "unit": "pontos",
+      "note": "AA reportado por Nace.AI; arredondado.",
+      "rows": [
+        [
+          "drex-max-v2",
+          "Drex Max v2",
+          "reported",
+          50,
+          null
+        ],
+        [
+          "drex-max-v1-2",
+          "Drex Max v1.2",
+          "reported",
+          51,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-drex2-aa-when2call",
+      "title": "Drex — When2Call",
+      "source": "drexAAReported",
+      "version": "2026-12-14",
+      "publishedAt": "2026-12-14",
+      "unit": "pontos",
+      "note": "AA reportado por Nace.AI; arredondado.",
+      "rows": [
+        [
+          "drex-max-v2",
+          "Drex Max v2",
+          "reported",
+          96,
+          null
+        ],
+        [
+          "drex-max-v1-2",
+          "Drex Max v1.2",
+          "reported",
+          95,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-clef2-bfcl-case-exact",
+      "title": "Clef 2 — BFCL case exact",
+      "source": "clef2Launch",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Comparação do fabricante. Clef 2 Apache-2.0, Workers AI @cf/cloudflare/clef-2, USD 0,24/M entrada; sem geração livre.",
+      "rows": [
+        [
+          "clef-2",
+          "Clef 2",
+          "reported",
+          99.4,
+          null
+        ],
+        [
+          "clef",
+          "Clef",
+          "reported",
+          98.5,
+          null
+        ],
+        [
+          "clef-flash",
+          "Clef-flash",
+          "reported",
+          98.8,
+          null
+        ],
+        [
+          "jev-1-14",
+          "Jev 1.14",
+          "reported",
+          96.4,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-clef2-toolret-ndcg-10",
+      "title": "Clef 2 — ToolRet nDCG@10",
+      "source": "clef2Launch",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Comparação do fabricante. Clef 2 Apache-2.0, Workers AI @cf/cloudflare/clef-2, USD 0,24/M entrada; sem geração livre.",
+      "rows": [
+        [
+          "clef-2",
+          "Clef 2",
+          "reported",
+          65.3,
+          null
+        ],
+        [
+          "clef",
+          "Clef",
+          "reported",
+          69.1,
+          null
+        ],
+        [
+          "clef-flash",
+          "Clef-flash",
+          "reported",
+          66.2,
+          null
+        ],
+        [
+          "jev-1-14",
+          "Jev 1.14",
+          "reported",
+          65.1,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-clef2-api-bank-accuracy",
+      "title": "Clef 2 — API-Bank accuracy",
+      "source": "clef2Launch",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Comparação do fabricante. Clef 2 Apache-2.0, Workers AI @cf/cloudflare/clef-2, USD 0,24/M entrada; sem geração livre.",
+      "rows": [
+        [
+          "clef-2",
+          "Clef 2",
+          "reported",
+          94.9,
+          null
+        ],
+        [
+          "clef",
+          "Clef",
+          "reported",
+          91.9,
+          null
+        ],
+        [
+          "clef-flash",
+          "Clef-flash",
+          "reported",
+          93.1,
+          null
+        ],
+        [
+          "jev-1-14",
+          "Jev 1.14",
+          "reported",
+          86.6,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-clef2-home-appliances-case-exact",
+      "title": "Clef 2 — Home appliances case exact",
+      "source": "clef2Launch",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Comparação do fabricante. Clef 2 Apache-2.0, Workers AI @cf/cloudflare/clef-2, USD 0,24/M entrada; sem geração livre.",
+      "rows": [
+        [
+          "clef-2",
+          "Clef 2",
+          "reported",
+          87.5,
+          null
+        ],
+        [
+          "clef",
+          "Clef",
+          "reported",
+          80.7,
+          null
+        ],
+        [
+          "clef-flash",
+          "Clef-flash",
+          "reported",
+          97.7,
+          null
+        ],
+        [
+          "jev-1-14",
+          "Jev 1.14",
+          "reported",
+          45.5,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-clef2-when2call-accuracy",
+      "title": "Clef 2 — When2Call accuracy",
+      "source": "clef2Launch",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Comparação do fabricante. Clef 2 Apache-2.0, Workers AI @cf/cloudflare/clef-2, USD 0,24/M entrada; sem geração livre.",
+      "rows": [
+        [
+          "clef-2",
+          "Clef 2",
+          "reported",
+          96.7,
+          null
+        ],
+        [
+          "clef",
+          "Clef",
+          "reported",
+          72.5,
+          null
+        ],
+        [
+          "clef-flash",
+          "Clef-flash",
+          "reported",
+          65.3,
+          null
+        ],
+        [
+          "jev-1-14",
+          "Jev 1.14",
+          "reported",
+          81.7,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-clef2-banking77-macro-f1",
+      "title": "Clef 2 — BANKING77 macro-F1",
+      "source": "clef2Launch",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Comparação do fabricante. Clef 2 Apache-2.0, Workers AI @cf/cloudflare/clef-2, USD 0,24/M entrada; sem geração livre.",
+      "rows": [
+        [
+          "clef-2",
+          "Clef 2",
+          "reported",
+          96,
+          null
+        ],
+        [
+          "clef",
+          "Clef",
+          "reported",
+          94.1,
+          null
+        ],
+        [
+          "clef-flash",
+          "Clef-flash",
+          "reported",
+          90.8,
+          null
+        ],
+        [
+          "jev-1-14",
+          "Jev 1.14",
+          "reported",
+          79.9,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-clef2-clinc150-oos-macro-f1",
+      "title": "Clef 2 — CLINC150+OOS macro-F1",
+      "source": "clef2Launch",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Comparação do fabricante. Clef 2 Apache-2.0, Workers AI @cf/cloudflare/clef-2, USD 0,24/M entrada; sem geração livre.",
+      "rows": [
+        [
+          "clef-2",
+          "Clef 2",
+          "reported",
+          99,
+          null
+        ],
+        [
+          "clef",
+          "Clef",
+          "reported",
+          97.4,
+          null
+        ],
+        [
+          "clef-flash",
+          "Clef-flash",
+          "reported",
+          66.9,
+          null
+        ],
+        [
+          "jev-1-14",
+          "Jev 1.14",
+          "reported",
+          90.3,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-clef2-bright-ndcg-10",
+      "title": "Clef 2 — BRIGHT nDCG@10",
+      "source": "clef2Launch",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Comparação do fabricante. Clef 2 Apache-2.0, Workers AI @cf/cloudflare/clef-2, USD 0,24/M entrada; sem geração livre.",
+      "rows": [
+        [
+          "clef-2",
+          "Clef 2",
+          "reported",
+          47.2,
+          null
+        ],
+        [
+          "clef",
+          "Clef",
+          "reported",
+          47.5,
+          null
+        ],
+        [
+          "clef-flash",
+          "Clef-flash",
+          "reported",
+          38.3,
+          null
+        ],
+        [
+          "jev-1-14",
+          "Jev 1.14",
+          "reported",
+          47.1,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-clef2-amazon-esci-macro-f1",
+      "title": "Clef 2 — Amazon ESCI macro-F1",
+      "source": "clef2Launch",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Comparação do fabricante. Clef 2 Apache-2.0, Workers AI @cf/cloudflare/clef-2, USD 0,24/M entrada; sem geração livre.",
+      "rows": [
+        [
+          "clef-2",
+          "Clef 2",
+          "reported",
+          72.9,
+          null
+        ],
+        [
+          "clef",
+          "Clef",
+          "reported",
+          57.4,
+          null
+        ],
+        [
+          "clef-flash",
+          "Clef-flash",
+          "reported",
+          57.4,
+          null
+        ],
+        [
+          "jev-1-14",
+          "Jev 1.14",
+          "reported",
+          57.2,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-clef2-phishnchips-accuracy",
+      "title": "Clef 2 — PhishNChips accuracy",
+      "source": "clef2Launch",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Comparação do fabricante. Clef 2 Apache-2.0, Workers AI @cf/cloudflare/clef-2, USD 0,24/M entrada; sem geração livre.",
+      "rows": [
+        [
+          "clef-2",
+          "Clef 2",
+          "reported",
+          99.8,
+          null
+        ],
+        [
+          "clef",
+          "Clef",
+          "reported",
+          79.4,
+          null
+        ],
+        [
+          "clef-flash",
+          "Clef-flash",
+          "reported",
+          75.1,
+          null
+        ],
+        [
+          "jev-1-14",
+          "Jev 1.14",
+          "reported",
+          83.8,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-clef2-mmlu-pro-accuracy",
+      "title": "Clef 2 — MMLU-Pro accuracy",
+      "source": "clef2Launch",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Comparação do fabricante. Clef 2 Apache-2.0, Workers AI @cf/cloudflare/clef-2, USD 0,24/M entrada; sem geração livre.",
+      "rows": [
+        [
+          "clef-2",
+          "Clef 2",
+          "reported",
+          91,
+          null
+        ],
+        [
+          "clef",
+          "Clef",
+          "reported",
+          66,
+          null
+        ],
+        [
+          "clef-flash",
+          "Clef-flash",
+          "reported",
+          65.2,
+          null
+        ],
+        [
+          "jev-1-14",
+          "Jev 1.14",
+          "reported",
+          82.1,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-clef2-musr-accuracy",
+      "title": "Clef 2 — MuSR accuracy",
+      "source": "clef2Launch",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Comparação do fabricante. Clef 2 Apache-2.0, Workers AI @cf/cloudflare/clef-2, USD 0,24/M entrada; sem geração livre.",
+      "rows": [
+        [
+          "clef-2",
+          "Clef 2",
+          "reported",
+          94.9,
+          null
+        ],
+        [
+          "clef",
+          "Clef",
+          "reported",
+          83.8,
+          null
+        ],
+        [
+          "clef-flash",
+          "Clef-flash",
+          "reported",
+          86.2,
+          null
+        ],
+        [
+          "jev-1-14",
+          "Jev 1.14",
+          "reported",
+          72.6,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "opencode-usage-7d",
+      "title": "OpenCode — utilização em 7 dias (16/12 02:11 UTC)",
+      "source": "openCodeData",
+      "version": "2026-12-16",
+      "publishedAt": "2026-12-16",
+      "unit": "trilhões de tokens",
+      "note": "Coleta publicada 15/12 23:11 BRT; agregado por SKU, não checkpoint 1214; popularidade não é inteligência.",
+      "rows": [
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (SKU)",
+          "reported",
+          186,
+          null
+        ],
+        [
+          "muse-ember-1-1",
+          "Muse Ember 1.1",
+          "reported",
+          41,
+          null
+        ],
+        [
+          "subq-savant-1-4",
+          "SubQ Savant 1.4",
+          "reported",
+          30,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
     }
   ],
   "researchWatch": [
@@ -18860,6 +21512,18 @@ const RELEASE_CATALOG_2026 = {
       "2026",
       "CAD paramétrico, texto/imagem/montagem, executabilidade e restrições estruturais. Notas individuais pendentes.",
       "p3dBench"
+    ],
+    [
+      "Seaglass Alpha",
+      "15/12/2026",
+      "SKU observado em estatísticas OpenCode; fabricante e correspondência não verificados. Não atribuir notas.",
+      "openCodeData"
+    ],
+    [
+      "MAI Code 2.1 / 2",
+      "15/12/2026",
+      "AA lista entradas sem nota de inteligência; não inventar benchmark.",
+      "nexN3AA"
     ]
   ]
 };
