@@ -13,7 +13,7 @@ Grafo temporal analítico e plataforma interativa de tomada de decisão para eng
 
 ## Atualização de modelos — 15/12/2026
 
-[Catálogo de lançamentos](https://wesleytakatsu.github.io/comparacao-modelos/#releases) · [OpenCode Go](https://wesleytakatsu.github.io/comparacao-modelos/#go-current). Revisão 2026-12-15.1: DeepSeek V4.1 Flash 1214, 34 observações complementares e cinco coortes oficiais; 29 observações Vals para GPT-6.3 Astra; modalidades do Muse Ember 1.1 e ofertas Go/Console revalidadas. 114 registros de lançamento (123 com snapshot complementar). Consulte a [auditoria de 15/12](docs/audits/2026-12-15-release-catalog.md). Preservado o histórico 1017 e a expansão multimodal/Colab.
+[Catálogo de lançamentos](https://wesleytakatsu.github.io/comparacao-modelos/#releases) · [OpenCode Go](https://wesleytakatsu.github.io/comparacao-modelos/#go-current). Revisões 2026-12-15.1 e .2: DeepSeek V4.1 Flash 1214, 34 observações complementares e cinco coortes oficiais; 29 observações Vals para GPT-6.3 Astra; modalidades do Muse Ember 1.1 e ofertas Go/Console revalidadas. 120 registros de lançamento (129 com snapshot complementar). Revisão .2: 616 resultados em 66 coortes específicas de Blender, incluindo BlenderArena, BlenderWorld, MCP, preferência GLB, Refresh e Dust. Novos registros Dust 2B/4B/9B, Flint 1.1, Nex N3 Flash Preview e Beam 2.0 pre-RL. [Auditoria Blender e método de avaliação](docs/audits/2026-12-15-blender-benchmarks.md). Consulte a [auditoria de 15/12](docs/audits/2026-12-15-release-catalog.md). Preservado o histórico 1017 e a expansão multimodal/Colab.
 
 ## Atualização de modelos — 11/12/2026
 
