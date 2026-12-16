@@ -271,12 +271,12 @@
     const matchingOffers = d.go.offers.filter(offer => offer.modelId === id);
     const effortNames = {
       none: 'Sem raciocínio', low: 'Low', medium: 'Medium', high: 'High',
-      xhigh: 'XHigh', max: 'Max', reported: 'Publicado (sem equivalência)'
+      xhigh: 'XHigh', max: 'Max', persistent: 'Persistent (modo separado)', reported: 'Publicado (sem equivalência)'
     };
     const effortRows = d.efforts.filter(e => m.efforts?.[e]).map(e => {
       const run = m.efforts[e];
       return [effortNames[e], run.intelligence, run.costUsd, run.minutes, run.terminal, run.frontier, run.automation,
-        link(src(run.source ?? 'prior:' + m.source)), run.observedAt??(d.sources[run.source]?.date??prior.date), run.codingStatus === 'provisional' ? 'Código provisório' : null];
+        link(src(run.source ?? 'prior:' + m.source)+(run.codingSource?' · '+src(run.codingSource,'Testes de código'):'')), run.observedAt??(d.sources[run.source]?.date??prior.date), run.codingStatus === 'provisional' ? 'Código provisório' : null];
     });
     const detailTables = prior.tables.map(t => ({ ...t, rows: t.rows.filter(row => row[0] === id) }))
       .filter(t => t.rows.length);
@@ -301,6 +301,8 @@
     const priceBody = p ? table(['Tarifa da API', 'USD por milhão de tokens'],
       Object.entries(priceLabels).map(([key, label]) => [label, p[key] == null ? null : usd(p[key])])
         .filter(([label, value], i) => i < 3 || value != null)) +
+      (p.longContext ? '<p>Acima de '+fmt(p.longContext.threshold)+' tokens de entrada: tarifa aplicada a toda a requisição.</p>'+table(['Tarifa de contexto longo','USD/M'],Object.entries(priceLabels).filter(([k])=>p.longContext[k]!=null).map(([k,label])=>[label,usd(p.longContext[k])])) : '')+
+      (p.fastMultiplier?'<p>Fast: '+fmt(p.fastMultiplier)+'× Standard. Batch: '+fmt(p.batchMultiplier)+'× Standard, mesma faixa de contexto.</p>':'')+
       (p.status==='provisional'?'<p>Tarifa provisória, fora da projeção econômica.</p>':'')+(p.next?.effectiveFrom<=d.date?'<p>Tarifa inicial histórica; a tarifa seguinte já está vigente na data do catálogo.</p>':'')+(p.surface ? '<p>Acesso: ' + esc(p.surface) + '.</p>' : '') +
       (p.validThrough ? '<p>Tarifa válida até ' + esc(p.validThrough) + '.</p>' : '') +
       '<p>' + src(p.source ?? 'prior:' + m.source) + '</p>' :
@@ -327,7 +329,7 @@
           ...(m.api.maxInputTokens ? [['Entrada máxima (tokens)', m.api.maxInputTokens]] : []),
           ...(m.api.longDecodeTokens ? [['Saída no modo long decode (tokens, dentro do contexto total)', m.api.longDecodeTokens]] : []),
           ...(m.api.defaultEffort ? [['Esforço padrão da API', m.api.defaultEffort]] : []),
-          ['Proveniência', link(src('prior:' + m.api.source, 'Documentação do provedor'))]
+          ['Proveniência', link(src(d.sources[m.api.source]?m.api.source:'prior:' + m.api.source, 'Documentação do provedor'))]
         ] : []),
         ['Pesos abertos',m.openWeights == null ? null : m.openWeights ? 'Sim' : 'Não'],
         ['Disponibilidade dos pesos',m.weightAvailability], ['Licença',m.license], ['ID de API / repositório',m.apiId], ['Runtimes locais',m.localRuntimes?.join(', ')], ['Corte de conhecimento',m.knowledgeCutoff], ['Níveis de esforço suportados pela API',m.supportedEfforts?.join(', ')], ['Entrada máxima (tokens)',m.maxInputTokens], ['API disponível desde',m.apiReleased], ['Esforço recomendado',m.recommendedEffort], ['Esforço padrão',m.defaultEffort], ['Retirada não antes de',m.earliestRetirement], ['Contexto unificado',m.contextUnified?'Sim':null], ['Long decode (dentro do contexto total)',m.longDecodeTokens], ['Modalidades de saída',formatModalities(m.outputModalities)],
@@ -336,6 +338,7 @@
         ['Predecessor',m.predecessor ? link(modelLink(m.predecessor)) : null],
         ['Esforço recomendado no snapshot',m.recommended], ['Harness sugerido no snapshot',m.harness]
       ])) +
+      (m.capabilities?.tools?disclosure('Ferramentas e limites da API',table(['Recurso','Disponibilidade'],[['Streaming',m.capabilities.streaming?'Sim':'Não'],['Function calling',m.capabilities.functionCalling?'Sim':'Não'],['Structured outputs',m.capabilities.structuredOutputs?'Sim':'Não'],['Fine-tuning',m.capabilities.fineTuning?'Sim':'Não'],['Fast',m.capabilities.fast?'Sim':'Não'],['Ultrafast',m.capabilities.ultrafast?'Sim':'Não'],['Persistent',m.persistentMode?'Sim — modo separado do esforço fixo':'Não'],['Ferramentas',m.capabilities.tools.join(', ')]])+table(['Tier','RPM','TPM'],m.capabilities.rateLimits??[])):'')+
       (m.hardwareProfiles?.length?disclosure('Receitas de hardware documentadas pelo fabricante', '<p>Configurações específicas da variante; não representam requisitos universais.</p>'+table(['Contexto','Sequências concorrentes','GPU (GB)','Receita (GB)','KV cache','Draft tokens','Fonte'],m.hardwareProfiles.map(p=>[p.contextTokens,p.concurrency,p.gpuMemoryGb,p.recipeGb,p.kvCache,p.draftTokens,link(src(p.source))]))):'')+
       (weights ? disclosure('Estimativa de armazenamento dos pesos', '<p>Estimativa teórica em GB decimais; não é VRAM mínima. Usa parâmetros totais, não apenas ativos. Exclui KV cache, metadados de quantização, buffers e overhead. Componentes adicionais podem usar precisão diferente ou ser opcionais.</p>'+table(['Bits por peso','Pesos principais (GB)','Incluindo componentes adicionais declarados (GB)'],weights.rows.map(r=>[r.bits,r.mainGB,r.totalGB]))) : '') +
       disclosure('Tarifas de API e variantes', priceBody +
@@ -347,7 +350,7 @@
       disclosure('Visão, 3D, agentes e outros benchmarks',
         (extra.length ? table(['Benchmark','Resultado','Esforço','Natureza / configuração','Fonte'], extra.map(b =>
           [b.benchmark ?? b.name, (b.value ?? b.score) + ' ' + (b.unit === 'percent' ? '%' : (b.unit ?? '')),
-            effortNames[b.effort] ?? b.effort, [b.nature==='vendor'?'Fabricante':b.nature==='independent'?'Independente':null,b.configuration].filter(Boolean).join(' · ')||null, link(src(b.source))])) : '') +
+            effortNames[b.effort] ?? b.effort, [b.nature==='vendor'?'Fabricante':b.nature==='independent'?'Independente':b.nature==='secondary'?'Compilação secundária':null,b.configuration].filter(Boolean).join(' · ')||null, link(src(b.source))])) : '') +
         detailTables.map(t => section(t.title, '<p>' + esc(t.status === 'verified' ? 'Verificado. ' : 'Provisório. ') +
           esc(t.note) + ' ' + src(t.source ? 'prior:' + t.source : null) + '</p>' +
           table(t.columns.slice(1),t.rows.map(row => row.slice(1))))).join('') +

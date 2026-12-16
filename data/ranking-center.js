@@ -109,8 +109,8 @@
   for(const c of release.researchCohorts??[]){
     if(c.id==='aa-decision-v2-1-dec'||c.id==='aa-office-banking-dec')continue;
     const doc=release.sources[c.source];
-    register({key:c.id,id:c.id,label:c.title,version:c.version,unit:c.unit,nature:'direct',metric:c.id.includes('calendar')?'Pass^5':'Pontuação média',costLabel:c.costUnit,comparableCost:true,source:{name:'Artificial Analysis',url:doc.url,date:c.publishedAt},note:c.note,rows:c.rows.map(([modelId,name,effort,score,costUsd])=>({modelId,effort,score,costUsd,evidenceDate:c.publishedAt}))});
-    const targets=c.id.includes('calendar')?['agentes','consistencia','plano-complexo']:['agentes','analise-dados','extracao'];
+    register({key:c.id,id:c.id,label:c.title,version:c.version,unit:c.unit,nature:c.nature??'direct',metric:c.id.includes('calendar')?'Pass^5':'Pontuação média',costLabel:c.costUnit,comparableCost:true,source:{name:c.nature==='vendor'?'OpenAI — lançamento':'Artificial Analysis',url:doc.url,date:c.publishedAt},note:c.note,rows:c.rows.map(([modelId,name,effort,score,costUsd])=>({modelId,effort,score,costUsd,evidenceDate:c.publishedAt}))});
+    const targets=c.id.startsWith('astra63-launch-')?(c.id.includes('terminal')||c.id.includes('frontier')||c.id.includes('migration')?['agentes','migracoes','refatoracao']:c.id.endsWith('-data')||c.id.endsWith('-finance')?['analise-dados']:['agentes']):c.id.includes('calendar')?['agentes','consistencia','plano-complexo']:['agentes','analise-dados','extracao'];
     targets.forEach(id=>{const category=categories.get(id);if(category&&!category.indirect)category.cohorts.push(c.id);});
   }
   const aaSource = { name: 'Artificial Analysis', url: aaMethod, date };
@@ -221,7 +221,7 @@
     threshold: 272000, multiplier: { input: 2, cacheRead: 2, cacheWrite: 2, output: 1.5 }
   };
   const contextRates = new Map([
-    ...['gpt-6-2-astra','gpt-6-2-sol','gpt-6-1-terra','gpt-6-luna'].map(id => [id, openAIContextRate]),
+    ...['gpt-6-3-astra','gpt-6-2-astra','gpt-6-2-sol','gpt-6-1-terra','gpt-6-luna'].map(id => [id, openAIContextRate]),
     ['claude-haiku-5-5', { threshold: 100000, multiplier: { input: 5, cacheRead: 5, cacheWrite: 5, output: 5 } }]
   ]);
 
@@ -242,7 +242,7 @@
     if (asOf < validFrom || releaseDay && asOf.slice(0, releaseDay.length) < releaseDay) return [];
     const primary = sourceFor(standard.source ?? model.api?.source ?? model.sources?.[0] ??
       model.sourceIds?.find(id => ['openai','claude','google','deepseek','xai'].includes(id)) ?? model.source);
-    const windowDocumentation = ['gpt-6-2-sol','gpt-6-1-terra','gpt-6-2-astra','gpt-6-luna'].includes(modelId) ?
+    const windowDocumentation = ['gpt-6-3-astra','gpt-6-2-sol','gpt-6-1-terra','gpt-6-2-astra','gpt-6-luna'].includes(modelId) ?
       { name:'Ficha da API OpenAI',url:'https://developers.openai.com/api/docs/models/' + modelId,date } : null;
     const maxInput = model.maxInputTokens ?? model.api?.maxInputTokens ?? (modelId === 'gpt-6-2-astra' ? 922000 : model.contextTokens ?? model.contextWindow);
     const contextRate = contextRates.get(modelId);
@@ -305,12 +305,14 @@
       if (modelId === 'gpt-6-1-terra' || modelId === 'gpt-6-luna') {
         add('flex','Flex',scale(0.5),source,multiplier);
         add('regional','Standard · processamento regional',scale(1.1),source,multiplier);
-      } else {
+      } else if(modelId !== 'gpt-6-3-astra') {
         add('ultrafast','Ultrafast',scale(asOf < '2027-03-01' ? 3 : 6),source,multiplier);
       }
       const background = { name:'Tarifas OpenAI para conclusão em Background',url:'https://developers.openai.com/api/docs/guides/background#use-discounted-completion-windows',date };
-      add('background-2h','Background elegível · 2 h',scale(0.7),background,multiplier);
-      add('background-8h','Background elegível · 8 h',scale(0.6),background,multiplier);
+      if(modelId !== 'gpt-6-3-astra') {
+        add('background-2h','Background elegível · 2 h',scale(0.7),background,multiplier);
+        add('background-8h','Background elegível · 8 h',scale(0.6),background,multiplier);
+      }
     }
     for(const variant of model.pricingVariants??[]){
       if(!variant.source||asOf<(release.sources[variant.source]?.date??date))continue;

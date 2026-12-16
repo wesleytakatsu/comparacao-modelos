@@ -1,7 +1,7 @@
 'use strict';
-// Inventário revisado 11/12/2026. Histórico preservado no Git.
+// Inventário revisado 12/12/2026. Histórico preservado no Git.
 const RELEASE_CATALOG_2026 = {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "benchmarkVersion": "5.0.2",
   "efforts": [
     "none",
@@ -524,9 +524,1157 @@ const RELEASE_CATALOG_2026 = {
       "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
       "kind": "official",
       "date": "2026-12-11"
+    },
+    "apiAstra63": {
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "kind": "official",
+      "date": "2026-12-12"
+    },
+    "astra63Launch": {
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "kind": "official",
+      "date": "2026-12-12"
+    },
+    "astra63AA": {
+      "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+      "kind": "independent",
+      "date": "2026-12-12"
+    },
+    "astra63AAProvider": {
+      "url": "https://artificialanalysis.ai/providers/openai",
+      "kind": "independent",
+      "date": "2026-12-12"
+    },
+    "astra63System": {
+      "url": "https://deploymentsafety.openai.com/gpt-6-3-astra",
+      "kind": "official",
+      "date": "2026-12-12"
+    },
+    "astra63Unify": {
+      "url": "https://unifybench.ai/models/gpt-6-3-astra",
+      "kind": "secondary",
+      "date": "2026-12-12"
+    },
+    "astra63Picker": {
+      "url": "https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt",
+      "kind": "official",
+      "date": "2026-12-12"
+    },
+    "astra63Work": {
+      "url": "https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex",
+      "kind": "official",
+      "date": "2026-12-12"
+    },
+    "astra63Console": {
+      "url": "https://opencode.ai/docs/console/models/",
+      "kind": "official",
+      "date": "2026-12-12"
+    },
+    "astra63Enterprise": {
+      "url": "https://help.openai.com/en/articles/11165333-chatgpt-enterprise-and-edu-models-and-limits",
+      "kind": "official",
+      "date": "2026-12-12"
+    },
+    "astra63Compare": {
+      "url": "https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-luna",
+      "kind": "independent",
+      "date": "2026-12-12"
     }
   },
   "records": [
+    {
+      "id": "gpt-6-3-astra",
+      "name": "GPT-6.3 Astra",
+      "family": "GPT",
+      "provider": "OpenAI",
+      "released": "2026-12-11",
+      "apiReleased": "2026-12-11",
+      "contextTokens": 1050000,
+      "maxInputTokens": 922000,
+      "maxOutputTokens": 128000,
+      "api": {
+        "id": "gpt-6.3-astra",
+        "source": "apiAstra63",
+        "contextTokens": 1050000,
+        "maxInputTokens": 922000,
+        "maxOutputTokens": 128000,
+        "input": [
+          "text",
+          "image",
+          "audio",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "apiId": "gpt-6.3-astra",
+      "modalities": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "openWeights": false,
+      "license": "Proprietária",
+      "weightAvailability": "Pesos e número de parâmetros não publicados",
+      "knowledgeCutoff": "2026-05-18",
+      "supportedEfforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "persistentMode": true,
+      "status": "released",
+      "sourceIds": [
+        "apiAstra63",
+        "astra63Launch",
+        "astra63AA",
+        "astra63AAProvider",
+        "astra63System",
+        "astra63Unify",
+        "astra63Picker",
+        "astra63Work",
+        "astra63Console",
+        "astra63Enterprise",
+        "astra63Compare"
+      ],
+      "predecessor": "gpt-6-2-astra",
+      "notes": "Áudio nativo na Responses API; vídeo analisado via ferramenta Video Understanding (não endpoint de geração). Saída nativa texto; imagens/artefatos por ferramentas. Persistent em Codex/Responses API, não enviar reasoning.effort=persistent. Fast 2× tarifa, sem Ultrafast. OpenAI relata 25% maior velocidade de serving e 3× franquia em Plus/Pro/Business. Work e Codex elegíveis; 6 Pro no Chat não deve ser renomeado. Pesos fechados: Colab somente via API. Avaliações de lançamento e AA independente preservadas separadamente.",
+      "pricing": {
+        "input": 8,
+        "cacheRead": 0.4,
+        "output": 40,
+        "cacheWrite30m": 10,
+        "cacheWrite12h": 20,
+        "source": "apiAstra63",
+        "unit": "USD/1M tokens",
+        "surface": "API direta Standard; texto; acima de 272k toda requisição é recalculada",
+        "longContext": {
+          "threshold": 272000,
+          "input": 16,
+          "cacheRead": 0.8,
+          "output": 60,
+          "cacheWrite30m": 20,
+          "cacheWrite12h": 40
+        },
+        "fastMultiplier": 2,
+        "batchMultiplier": 0.5,
+        "effectiveFrom": "2026-12-11"
+      },
+      "efforts": {
+        "low": {
+          "effort": "low",
+          "intelligence": 43,
+          "costUsd": 0.39,
+          "minutes": 1,
+          "benchmarkVersion": "5.0.2",
+          "source": "astra63AAProvider",
+          "observedAt": "2026-12-12",
+          "terminal": 48.5,
+          "frontier": 23.3,
+          "automation": 64.8,
+          "codingSource": "astra63Compare"
+        },
+        "medium": {
+          "effort": "medium",
+          "intelligence": 57,
+          "costUsd": 1.01,
+          "minutes": 2.2,
+          "benchmarkVersion": "5.0.2",
+          "source": "astra63AAProvider",
+          "observedAt": "2026-12-12",
+          "terminal": 60.6,
+          "frontier": 44.8,
+          "automation": 72.3,
+          "codingSource": "astra63Compare"
+        },
+        "high": {
+          "effort": "high",
+          "intelligence": 61,
+          "costUsd": 1.95,
+          "minutes": 4.1,
+          "benchmarkVersion": "5.0.2",
+          "source": "astra63AAProvider",
+          "observedAt": "2026-12-12",
+          "terminal": 64.1,
+          "frontier": 45,
+          "automation": 74.1,
+          "codingSource": "astra63Compare"
+        },
+        "xhigh": {
+          "effort": "xhigh",
+          "intelligence": 62,
+          "costUsd": 2.74,
+          "minutes": 5.6,
+          "benchmarkVersion": "5.0.2",
+          "source": "astra63AAProvider",
+          "observedAt": "2026-12-12",
+          "terminal": 66.7,
+          "frontier": 44.6,
+          "automation": 74.7,
+          "codingSource": "astra63Compare"
+        },
+        "max": {
+          "effort": "max",
+          "intelligence": 64,
+          "costUsd": 6.13,
+          "minutes": 12.5,
+          "benchmarkVersion": "5.0.2",
+          "source": "astra63AAProvider",
+          "observedAt": "2026-12-12",
+          "terminal": 66.2,
+          "frontier": 48.4,
+          "automation": 76.2,
+          "codingSource": "astra63Compare"
+        }
+      },
+      "extraBenchmarks": [
+        {
+          "benchmark": "AA primeiro token da resposta",
+          "value": 2.33,
+          "unit": "s",
+          "effort": "low",
+          "source": "astra63AA",
+          "nature": "independent",
+          "configuration": "API OpenAI; snapshot 12/12",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA velocidade de saída",
+          "value": 53,
+          "unit": "tok/s",
+          "effort": "low",
+          "source": "astra63AA",
+          "nature": "independent",
+          "configuration": "API OpenAI; snapshot 12/12",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA tokens de saída por tarefa",
+          "value": 3130,
+          "unit": "tokens",
+          "effort": "low",
+          "source": "astra63AA",
+          "nature": "independent",
+          "configuration": "API OpenAI; snapshot 12/12",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AutomationBench-AA",
+          "value": 64.8,
+          "unit": "percent",
+          "effort": "low",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA primeiro token da resposta",
+          "value": 2.79,
+          "unit": "s",
+          "effort": "medium",
+          "source": "astra63AA",
+          "nature": "independent",
+          "configuration": "API OpenAI; snapshot 12/12",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA velocidade de saída",
+          "value": 59,
+          "unit": "tok/s",
+          "effort": "medium",
+          "source": "astra63AA",
+          "nature": "independent",
+          "configuration": "API OpenAI; snapshot 12/12",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA tokens de saída por tarefa",
+          "value": 7940,
+          "unit": "tokens",
+          "effort": "medium",
+          "source": "astra63AA",
+          "nature": "independent",
+          "configuration": "API OpenAI; snapshot 12/12",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AutomationBench-AA",
+          "value": 72.3,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA primeiro token da resposta",
+          "value": 7.02,
+          "unit": "s",
+          "effort": "high",
+          "source": "astra63AA",
+          "nature": "independent",
+          "configuration": "API OpenAI; snapshot 12/12",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA velocidade de saída",
+          "value": 57,
+          "unit": "tok/s",
+          "effort": "high",
+          "source": "astra63AA",
+          "nature": "independent",
+          "configuration": "API OpenAI; snapshot 12/12",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA tokens de saída por tarefa",
+          "value": 14000,
+          "unit": "tokens",
+          "effort": "high",
+          "source": "astra63AA",
+          "nature": "independent",
+          "configuration": "API OpenAI; snapshot 12/12",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AutomationBench-AA",
+          "value": 74.1,
+          "unit": "percent",
+          "effort": "high",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA primeiro token da resposta",
+          "value": 15.91,
+          "unit": "s",
+          "effort": "xhigh",
+          "source": "astra63AA",
+          "nature": "independent",
+          "configuration": "API OpenAI; snapshot 12/12",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA velocidade de saída",
+          "value": 60,
+          "unit": "tok/s",
+          "effort": "xhigh",
+          "source": "astra63AA",
+          "nature": "independent",
+          "configuration": "API OpenAI; snapshot 12/12",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA tokens de saída por tarefa",
+          "value": 20200,
+          "unit": "tokens",
+          "effort": "xhigh",
+          "source": "astra63AA",
+          "nature": "independent",
+          "configuration": "API OpenAI; snapshot 12/12",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AutomationBench-AA",
+          "value": 74.7,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA primeiro token da resposta",
+          "value": 93.76,
+          "unit": "s",
+          "effort": "max",
+          "source": "astra63AA",
+          "nature": "independent",
+          "configuration": "API OpenAI; snapshot 12/12",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA velocidade de saída",
+          "value": 60,
+          "unit": "tok/s",
+          "effort": "max",
+          "source": "astra63AA",
+          "nature": "independent",
+          "configuration": "API OpenAI; snapshot 12/12",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA tokens de saída por tarefa",
+          "value": 44600,
+          "unit": "tokens",
+          "effort": "max",
+          "source": "astra63AA",
+          "nature": "independent",
+          "configuration": "API OpenAI; snapshot 12/12",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AutomationBench-AA",
+          "value": 76.2,
+          "unit": "percent",
+          "effort": "max",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA Intelligence Index v5.0.2",
+          "value": 63,
+          "unit": "points",
+          "effort": "persistent",
+          "source": "astra63AA",
+          "nature": "independent",
+          "configuration": "Persistent: protocolo separado, não reasoning.effort; custo/tempo N/D",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA tokens de saída por tarefa",
+          "value": 83500,
+          "unit": "tokens",
+          "effort": "persistent",
+          "source": "astra63AA",
+          "nature": "independent",
+          "configuration": "API OpenAI; snapshot 12/12",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AutomationBench-AA",
+          "value": 74.8,
+          "unit": "percent",
+          "effort": "persistent",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA-Briefcase v1.1",
+          "value": 1169,
+          "unit": "Elo",
+          "effort": "low",
+          "source": "astra63Unify",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA-Briefcase v1.1",
+          "value": 1489,
+          "unit": "Elo",
+          "effort": "medium",
+          "source": "astra63Unify",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA-Briefcase v1.1",
+          "value": 1646,
+          "unit": "Elo",
+          "effort": "high",
+          "source": "astra63Unify",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA-Briefcase v1.1",
+          "value": 1691,
+          "unit": "Elo",
+          "effort": "xhigh",
+          "source": "astra63Unify",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA-Briefcase v1.1",
+          "value": 1755,
+          "unit": "Elo",
+          "effort": "max",
+          "source": "astra63Unify",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA-Briefcase v1.1",
+          "value": 1737,
+          "unit": "Elo",
+          "effort": "persistent",
+          "source": "astra63Unify",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA-Omniscience Accuracy",
+          "value": 58.7,
+          "unit": "percent",
+          "effort": "low",
+          "source": "astra63Unify",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA-Omniscience Accuracy",
+          "value": 60.4,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "astra63Unify",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA-Omniscience Accuracy",
+          "value": 62.8,
+          "unit": "percent",
+          "effort": "high",
+          "source": "astra63Unify",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA-Omniscience Accuracy",
+          "value": 65.2,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "astra63Unify",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA-Omniscience Accuracy",
+          "value": 65.4,
+          "unit": "percent",
+          "effort": "max",
+          "source": "astra63Unify",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA-Omniscience Accuracy",
+          "value": 66.2,
+          "unit": "percent",
+          "effort": "persistent",
+          "source": "astra63Unify",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "GDP.pdf All-pass",
+          "value": 33.4,
+          "unit": "percent",
+          "effort": "low",
+          "source": "astra63Unify",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "GDP.pdf All-pass",
+          "value": 32.4,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "astra63Unify",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "GDP.pdf All-pass",
+          "value": 32,
+          "unit": "percent",
+          "effort": "high",
+          "source": "astra63Unify",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "GDP.pdf All-pass",
+          "value": 33.2,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "astra63Unify",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "GDP.pdf All-pass",
+          "value": 31.6,
+          "unit": "percent",
+          "effort": "max",
+          "source": "astra63Unify",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "GDP.pdf All-pass",
+          "value": 32,
+          "unit": "percent",
+          "effort": "persistent",
+          "source": "astra63Unify",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "MMMU-Pro",
+          "value": 85.5,
+          "unit": "percent",
+          "effort": "low",
+          "source": "astra63Unify",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "MMMU-Pro",
+          "value": 85.7,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "astra63Unify",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "MMMU-Pro",
+          "value": 87.2,
+          "unit": "percent",
+          "effort": "high",
+          "source": "astra63Unify",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "MMMU-Pro",
+          "value": 87.7,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "astra63Unify",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "MMMU-Pro",
+          "value": 88.5,
+          "unit": "percent",
+          "effort": "max",
+          "source": "astra63Unify",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 41.9,
+          "unit": "percent",
+          "effort": "low",
+          "source": "astra63Unify",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 73.3,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "astra63Unify",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 78.1,
+          "unit": "percent",
+          "effort": "high",
+          "source": "astra63Unify",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 79,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "astra63Unify",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 82.9,
+          "unit": "percent",
+          "effort": "max",
+          "source": "astra63Unify",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 79,
+          "unit": "percent",
+          "effort": "persistent",
+          "source": "astra63Unify",
+          "nature": "secondary",
+          "configuration": "Reprodução secundária de AA via UnifyBench; não mesclar com tabela de lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA-Omniscience Non-Hallucination Rate",
+          "value": 33.66,
+          "unit": "percent",
+          "effort": "persistent",
+          "source": "astra63AA",
+          "nature": "independent",
+          "configuration": "FAQ AA; Persistent",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "CritPt v2 Hard Subset",
+          "value": 71.5,
+          "unit": "percent",
+          "effort": "persistent",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "FrontierCode-AA 2.0",
+          "value": 48.1,
+          "unit": "percent",
+          "effort": "persistent",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 74.6,
+          "unit": "percent",
+          "effort": "persistent",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 63.6,
+          "unit": "percent",
+          "effort": "persistent",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA-PersonalityBench Conviction",
+          "value": 55,
+          "unit": "score",
+          "effort": "max",
+          "source": "astra63AA",
+          "nature": "independent",
+          "configuration": "FAQ AA; não interpretar dimensões como porcentagem de inteligência",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA-PersonalityBench Expressiveness",
+          "value": 60,
+          "unit": "score",
+          "effort": "max",
+          "source": "astra63AA",
+          "nature": "independent",
+          "configuration": "FAQ AA; não interpretar dimensões como porcentagem de inteligência",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA-PersonalityBench Imagination",
+          "value": 80,
+          "unit": "score",
+          "effort": "max",
+          "source": "astra63AA",
+          "nature": "independent",
+          "configuration": "FAQ AA; não interpretar dimensões como porcentagem de inteligência",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA-PersonalityBench Informativeness",
+          "value": 39,
+          "unit": "score",
+          "effort": "max",
+          "source": "astra63AA",
+          "nature": "independent",
+          "configuration": "FAQ AA; não interpretar dimensões como porcentagem de inteligência",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA-PersonalityBench Organization",
+          "value": 22,
+          "unit": "score",
+          "effort": "max",
+          "source": "astra63AA",
+          "nature": "independent",
+          "configuration": "FAQ AA; não interpretar dimensões como porcentagem de inteligência",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA-PersonalityBench Slop",
+          "value": 9,
+          "unit": "score",
+          "effort": "max",
+          "source": "astra63AA",
+          "nature": "independent",
+          "configuration": "FAQ AA; não interpretar dimensões como porcentagem de inteligência",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA-PersonalityBench Transparency",
+          "value": 45,
+          "unit": "score",
+          "effort": "max",
+          "source": "astra63AA",
+          "nature": "independent",
+          "configuration": "FAQ AA; não interpretar dimensões como porcentagem de inteligência",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "AA-PersonalityBench Warmth",
+          "value": 78,
+          "unit": "score",
+          "effort": "max",
+          "source": "astra63AA",
+          "nature": "independent",
+          "configuration": "FAQ AA; não interpretar dimensões como porcentagem de inteligência",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "Resistência jailbreak multiturno",
+          "value": 88.4,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "astra63System",
+          "nature": "vendor",
+          "configuration": "Probabilidade estimada de resistir a todas as tentativas; GPT-6.2 Astra 80,9%.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "Problemas matemáticos de pesquisa internos",
+          "value": 67.3,
+          "unit": "percent",
+          "effort": "max",
+          "source": "astra63Launch",
+          "nature": "vendor",
+          "configuration": "Avaliação interna",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "Problemas matemáticos de pesquisa internos",
+          "value": 78.5,
+          "unit": "percent",
+          "effort": "persistent",
+          "source": "astra63Launch",
+          "nature": "vendor",
+          "configuration": "Até 24h por problema; não comparar diretamente com AA",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "KernelGen 1P interno",
+          "value": 60.8,
+          "unit": "percent",
+          "effort": "max",
+          "source": "astra63Launch",
+          "nature": "vendor",
+          "configuration": "Avaliação interna",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "KernelGen 1P interno",
+          "value": 76.5,
+          "unit": "percent",
+          "effort": "persistent",
+          "source": "astra63Launch",
+          "nature": "vendor",
+          "configuration": "Até 24h por problema; não comparar diretamente com AA",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 48.5,
+          "unit": "percent",
+          "effort": "low",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "FrontierCode-AA 2.0",
+          "value": 23.3,
+          "unit": "percent",
+          "effort": "low",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 45.9,
+          "unit": "percent",
+          "effort": "low",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "CritPt v2 Hard Subset",
+          "value": 58,
+          "unit": "percent",
+          "effort": "low",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 60.6,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "FrontierCode-AA 2.0",
+          "value": 44.8,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 56.2,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "CritPt v2 Hard Subset",
+          "value": 66.5,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 64.1,
+          "unit": "percent",
+          "effort": "high",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "FrontierCode-AA 2.0",
+          "value": 45,
+          "unit": "percent",
+          "effort": "high",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 66,
+          "unit": "percent",
+          "effort": "high",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "CritPt v2 Hard Subset",
+          "value": 70.5,
+          "unit": "percent",
+          "effort": "high",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 66.7,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "FrontierCode-AA 2.0",
+          "value": 44.6,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 69.1,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "CritPt v2 Hard Subset",
+          "value": 71,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 66.2,
+          "unit": "percent",
+          "effort": "max",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "FrontierCode-AA 2.0",
+          "value": 48.4,
+          "unit": "percent",
+          "effort": "max",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 73.9,
+          "unit": "percent",
+          "effort": "max",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "CritPt v2 Hard Subset",
+          "value": 72,
+          "unit": "percent",
+          "effort": "max",
+          "source": "astra63Compare",
+          "nature": "independent",
+          "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
+          "observedAt": "2026-12-12"
+        }
+      ],
+      "capabilities": {
+        "streaming": true,
+        "functionCalling": true,
+        "structuredOutputs": true,
+        "fineTuning": false,
+        "fast": true,
+        "ultrafast": false,
+        "tools": [
+          "web search",
+          "file search",
+          "image generation",
+          "code interpreter",
+          "hosted shell",
+          "apply patch",
+          "skills",
+          "computer use",
+          "MCP",
+          "video understanding",
+          "tool search"
+        ],
+        "rateLimits": [
+          [
+            "Build",
+            5000,
+            1000000
+          ],
+          [
+            "Launch",
+            10000,
+            4000000
+          ],
+          [
+            "Grow",
+            15000,
+            40000000
+          ]
+        ]
+      }
+    },
     {
       "id": "gpt-6-2-astra",
       "name": "GPT-6.2 Astra",
@@ -9316,6 +10464,11 @@ const RELEASE_CATALOG_2026 = {
   },
   "pricingNotes": [
     [
+      "GPT-6.3 Astra",
+      "Standard até 272K: $8/$0,40/$40; acima: $16/$0,80/$60 em toda requisição; cache writes 30min/12h $10/$20 ou $20/$40. Batch 0,5×; Fast 2×; Ultrafast não suportado.",
+      "apiAstra63"
+    ],
+    [
       "GPT-6.2 Astra / Sol",
       "Background elegível: desconto 30% para janela de 2h e 40% para 8h. Fast 2×; Ultrafast 3× até 28/02/2027, 6× a partir de 01/03/2027. Não confundir latência com esforço.",
       "openai"
@@ -9367,6 +10520,11 @@ const RELEASE_CATALOG_2026 = {
     ]
   ],
   "watch": [
+    [
+      "GPT-6.3 Astra",
+      "Persistent: custo/tempo AA ainda N/D; validar multimodalidade por superfície, benchmarks de áudio/vídeo e campanhas práticas próprias. Sem pressupor Go ou pesos disponíveis.",
+      "astra63AA"
+    ],
     [
       "GLM-5.5",
       "Não lançado em 29/11; Reuters 26/11 relata adiamento.",
@@ -9545,7 +10703,8 @@ const RELEASE_CATALOG_2026 = {
     "Atualização 11/12/2026: preservar datas das fontes de novembro; dados não coletados novamente não ganham frescor artificial. Novos benchmarks da Meta são resultados publicados pelo fabricante, não execuções locais. Ofertas de Console e Go são separadas. Modelos especializados e candidatos não recebem pontuações inventadas.",
     "Revisão complementar 11/12: registros AA com data de consulta por execução, resultados agregados sem esforço explícito como reported. Custo arredondado $0,00 tratado como desconhecido; preço observado de API não equivale à tarifa oficial. Console PAYG não implica disponibilidade Go.",
     "As ofertas de assinatura atuais são notas de escopo por plano, não inferência de acesso individual. GLM-5.4 preço direto confirmado; MiniMax M4 preço de gateway continua provisório. Preços legados Z.ai revalidados separadamente. Não inferir que remoção na API direta significa retirada de Console.",
-    "Revisão .3: resultados de model cards marcados vendor, por checkpoint e harness; tabelas de calendário, decisão e Office independentes com suas próprias unidades. Nenhuma pontuação de inteligência foi inferida desses testes. Campo performance legado AA desativado 10/12; preserve v3 e janela de observação."
+    "Revisão .3: resultados de model cards marcados vendor, por checkpoint e harness; tabelas de calendário, decisão e Office independentes com suas próprias unidades. Nenhuma pontuação de inteligência foi inferida desses testes. Campo performance legado AA desativado 10/12; preserve v3 e janela de observação.",
+    "GPT-6.3 Astra: AA Terminal-Bench 4.1 Max 66,2% (snapshot 12/12) difere dos 67,3% da tabela de lançamento. Science Max 82,9% AA vs 78,9% lançamento; preservar coortes e configurações. Persistent é protocolo de execução, não valor reasoning.effort."
   ],
   "previousDate": "2026-11-29",
   "lifecycle": [
@@ -9770,6 +10929,29 @@ const RELEASE_CATALOG_2026 = {
     "date": "2026-12-11",
     "source": "consoleDec",
     "offers": [
+      {
+        "modelId": "gpt-6-3-astra",
+        "name": "GPT 6.3 Astra",
+        "apiId": "gpt-6.3-astra",
+        "endpoint": "https://opencode.ai/inference/openai/v1/responses",
+        "price": {
+          "input": 8,
+          "cacheRead": 0.4,
+          "output": 40,
+          "source": "astra63Console",
+          "unit": "USD/1M tokens",
+          "cacheWrite": 10,
+          "longContext": {
+            "threshold": 272000,
+            "input": 16,
+            "cacheRead": 0.8,
+            "output": 60,
+            "cacheWrite": 20
+          }
+        },
+        "notes": "Listado em Console pago; não implica acesso Go. Acima de 272K tarifa diferenciada.",
+        "status": "listed"
+      },
       {
         "modelId": "amazon-ergo-1-0",
         "name": "Amazon Ergo 1.0",
@@ -11162,7 +12344,7 @@ const RELEASE_CATALOG_2026 = {
       }
     ]
   },
-  "revision": "2026-12-11.4",
+  "revision": "2026-12-12.1",
   "modelMetadata": {
     "gpt-6-2-sol": {
       "knowledgeCutoff": "2026-06-01",
@@ -11348,6 +12530,20 @@ const RELEASE_CATALOG_2026 = {
     }
   },
   "subscriptionUpdates": [
+    [
+      "OpenAI",
+      "Plus / Pro / Business / Enterprise / Edu elegíveis",
+      "Work / Codex",
+      "GPT-6.3 Astra desde 11/12 em rollout; Plus/Pro/Business 3× uso sobre 6.2 Astra; Persistent no Codex. Chat 6 Pro continua GPT-6 Pro. CLI autenticado por ChatGPT 0.177.1 ou posterior.",
+      "astra63Picker"
+    ],
+    [
+      "OpenAI",
+      "Plus / Pro / Business",
+      "Work / Codex",
+      "Fast em modelos compatíveis até 31/12/2026 usa franquia/créditos à taxa Standard; confirmar elegibilidade e controle de workspace.",
+      "astra63Work"
+    ],
     [
       "OpenAI",
       "ChatGPT Free e Go",
@@ -11776,6 +12972,368 @@ const RELEASE_CATALOG_2026 = {
         ]
       ],
       "costUnit": "USD/tarefa"
+    },
+    {
+      "id": "astra63-launch-vals-index",
+      "title": "GPT-6.3 Astra lançamento — Vals Index v2.3",
+      "version": "2026-12-11",
+      "source": "astra63Launch",
+      "publishedAt": "2026-12-11",
+      "unit": "%",
+      "note": "Tabela de lançamento da OpenAI, configuração publicada sem esforço explícito na tabela. Não substituir medições AA independentes, especialmente Science. N/D não equivale a zero. Esforço reportado, não equivalente a Max.",
+      "rows": [
+        [
+          "gpt-6-3-astra",
+          "GPT-6.3 Astra",
+          "reported",
+          71.7,
+          15.94
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          68.6,
+          24.93
+        ],
+        [
+          "claude-fable-5-2",
+          "Claude Fable 5.2",
+          "reported",
+          70.4,
+          17.93
+        ],
+        [
+          "gemini-4-neon",
+          "Gemini 4 Neon",
+          "reported",
+          69.8,
+          7.36
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "astra63-launch-aa-index",
+      "title": "GPT-6.3 Astra lançamento — AA Intelligence Index v5.0.2",
+      "version": "2026-12-11",
+      "source": "astra63Launch",
+      "publishedAt": "2026-12-11",
+      "unit": "points",
+      "note": "Tabela de lançamento da OpenAI, configuração publicada sem esforço explícito na tabela. Não substituir medições AA independentes, especialmente Science. N/D não equivale a zero. Esforço reportado, não equivalente a Max.",
+      "rows": [
+        [
+          "gpt-6-3-astra",
+          "GPT-6.3 Astra",
+          "reported",
+          64,
+          6.13
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          59.1,
+          10.04
+        ],
+        [
+          "claude-fable-5-2",
+          "Claude Fable 5.2",
+          "reported",
+          64.8,
+          26.54
+        ],
+        [
+          "gemini-4-neon",
+          "Gemini 4 Neon",
+          "reported",
+          61.5,
+          6.44
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "astra63-launch-terminal",
+      "title": "GPT-6.3 Astra lançamento — Terminal-Bench 4.1",
+      "version": "2026-12-11",
+      "source": "astra63Launch",
+      "publishedAt": "2026-12-11",
+      "unit": "%",
+      "note": "Tabela de lançamento da OpenAI, configuração publicada sem esforço explícito na tabela. Não substituir medições AA independentes, especialmente Science. N/D não equivale a zero. Esforço reportado, não equivalente a Max.",
+      "rows": [
+        [
+          "gpt-6-3-astra",
+          "GPT-6.3 Astra",
+          "reported",
+          67.3,
+          4.4
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          65.8,
+          14.3
+        ],
+        [
+          "claude-fable-5-2",
+          "Claude Fable 5.2",
+          "reported",
+          65.8,
+          49.98
+        ],
+        [
+          "gemini-4-neon",
+          "Gemini 4 Neon",
+          "reported",
+          61.2,
+          5.82
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "astra63-launch-frontier",
+      "title": "GPT-6.3 Astra lançamento — FrontierCode-AA 2.0",
+      "version": "2026-12-11",
+      "source": "astra63Launch",
+      "publishedAt": "2026-12-11",
+      "unit": "%",
+      "note": "Tabela de lançamento da OpenAI, configuração publicada sem esforço explícito na tabela. Não substituir medições AA independentes, especialmente Science. N/D não equivale a zero. Esforço reportado, não equivalente a Max.",
+      "rows": [
+        [
+          "gpt-6-3-astra",
+          "GPT-6.3 Astra",
+          "reported",
+          48.4,
+          7.78
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          46.9,
+          13.46
+        ],
+        [
+          "claude-fable-5-2",
+          "Claude Fable 5.2",
+          "reported",
+          48.8,
+          43.37
+        ],
+        [
+          "gemini-4-neon",
+          "Gemini 4 Neon",
+          "reported",
+          44.4,
+          8.65
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "astra63-launch-migration",
+      "title": "GPT-6.3 Astra lançamento — Vals Code Migration v1.1",
+      "version": "2026-12-11",
+      "source": "astra63Launch",
+      "publishedAt": "2026-12-11",
+      "unit": "%",
+      "note": "Tabela de lançamento da OpenAI, configuração publicada sem esforço explícito na tabela. Não substituir medições AA independentes, especialmente Science. N/D não equivale a zero. Esforço reportado, não equivalente a Max.",
+      "rows": [
+        [
+          "gpt-6-3-astra",
+          "GPT-6.3 Astra",
+          "reported",
+          89.6,
+          46.77
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          80.5,
+          72.3
+        ],
+        [
+          "claude-fable-5-2",
+          "Claude Fable 5.2",
+          "reported",
+          85.8,
+          68.68
+        ],
+        [
+          "gemini-4-neon",
+          "Gemini 4 Neon",
+          "reported",
+          75.8,
+          18.09
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "astra63-launch-science",
+      "title": "GPT-6.3 Astra lançamento — Terminal-Bench-Science 0.1",
+      "version": "2026-12-11",
+      "source": "astra63Launch",
+      "publishedAt": "2026-12-11",
+      "unit": "%",
+      "note": "Tabela de lançamento da OpenAI, configuração publicada sem esforço explícito na tabela. Não substituir medições AA independentes, especialmente Science. N/D não equivale a zero. Esforço reportado, não equivalente a Max.",
+      "rows": [
+        [
+          "gpt-6-3-astra",
+          "GPT-6.3 Astra",
+          "reported",
+          78.9,
+          10.28
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          63.3,
+          23.21
+        ],
+        [
+          "claude-fable-5-2",
+          "Claude Fable 5.2",
+          "reported",
+          74.6,
+          null
+        ],
+        [
+          "gemini-4-neon",
+          "Gemini 4 Neon",
+          "reported",
+          70.5,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "astra63-launch-law",
+      "title": "GPT-6.3 Astra lançamento — Harvey LAB-AA v1.1",
+      "version": "2026-12-11",
+      "source": "astra63Launch",
+      "publishedAt": "2026-12-11",
+      "unit": "%",
+      "note": "Tabela de lançamento da OpenAI, configuração publicada sem esforço explícito na tabela. Não substituir medições AA independentes, especialmente Science. N/D não equivale a zero. Esforço reportado, não equivalente a Max.",
+      "rows": [
+        [
+          "gpt-6-3-astra",
+          "GPT-6.3 Astra",
+          "reported",
+          17.5,
+          13.22
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          4.2,
+          17.93
+        ],
+        [
+          "claude-fable-5-2",
+          "Claude Fable 5.2",
+          "reported",
+          7.2,
+          39.84
+        ],
+        [
+          "gemini-4-neon",
+          "Gemini 4 Neon",
+          "reported",
+          5.8,
+          7.57
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "astra63-launch-finance",
+      "title": "GPT-6.3 Astra lançamento — Julius DeepFinance",
+      "version": "2026-12-11",
+      "source": "astra63Launch",
+      "publishedAt": "2026-12-11",
+      "unit": "%",
+      "note": "Tabela de lançamento da OpenAI, configuração publicada sem esforço explícito na tabela. Não substituir medições AA independentes, especialmente Science. N/D não equivale a zero. Esforço reportado, não equivalente a Max.",
+      "rows": [
+        [
+          "gpt-6-3-astra",
+          "GPT-6.3 Astra",
+          "reported",
+          64.7,
+          5.99
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          54.8,
+          8.63
+        ],
+        [
+          "claude-fable-5-2",
+          "Claude Fable 5.2",
+          "reported",
+          62,
+          37.77
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "astra63-launch-data",
+      "title": "GPT-6.3 Astra lançamento — Data Science interno",
+      "version": "2026-12-11",
+      "source": "astra63Launch",
+      "publishedAt": "2026-12-11",
+      "unit": "%",
+      "note": "Tabela de lançamento da OpenAI, configuração publicada sem esforço explícito na tabela. Não substituir medições AA independentes, especialmente Science. N/D não equivale a zero. Esforço reportado, não equivalente a Max.",
+      "rows": [
+        [
+          "gpt-6-3-astra",
+          "GPT-6.3 Astra",
+          "reported",
+          51,
+          13.83
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          38.9,
+          15.74
+        ],
+        [
+          "claude-fable-5-2",
+          "Claude Fable 5.2",
+          "reported",
+          43.5,
+          42.31
+        ],
+        [
+          "gemini-4-neon",
+          "Gemini 4 Neon",
+          "reported",
+          45.7,
+          5.24
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
     }
   ],
   "researchWatch": [
