@@ -72,7 +72,7 @@
   const consoleTable=(list=consoleOffers)=>table(['Modelo','API ID','Endpoint','Entrada / cache / saída / gravação (USD/M)','Contexto longo (USD/M)','Condição','Fonte'],list.map(o=>[byId.has(o.modelId)||historical.some(m=>m.id===o.modelId)?link(modelLink(o.modelId,o.name)):o.name,o.apiId,o.endpoint,[o.price?.input,o.price?.cacheRead,o.price?.output,o.price?.cacheWrite].map(fmt).join(' / '),o.price?.longContext?'Acima de '+fmt(o.price.longContext.threshold)+' tokens: '+[o.price.longContext.input,o.price.longContext.cacheRead,o.price.longContext.output,o.price.longContext.cacheWrite].map(fmt).join(' / '):null,o.notes,link(src(o.price?.source))]));
   const billingTable=()=>table(['Plano','Meses','Total USD','USD/mês'],d.go.plans.flatMap(p=>(p.billingTerms??[]).map(t=>[p.name,t.months,usd(t.totalUsd),usd(t.monthlyUsd)])))+'<p>'+esc(d.go.billingNote)+' '+src(d.go.billingSource)+'</p>';
   const subscriptionTable=()=>table(['Provedor','Plano','Superfície','Regra atual','Fonte'],(d.subscriptionUpdates??[]).map(([provider,plan,surface,rule,source])=>[provider,plan,surface,rule,link(src(source))]));
-  const researchTable=(id=null)=>(d.researchCohorts??[]).filter(c=>!id||c.rows.some(r=>r[0]===id)).map(c=>{const rows=c.rows.filter(r=>!id||r[0]===id);return disclosure(c.title,'<p>'+esc(c.note)+' '+src(c.source)+'</p>'+table(['Modelo','Configuração','Resultado ('+c.unit+')',c.costUnit],rows.map(([key,name,effort,score,cost])=>[byId.has(key)||historical.some(m=>m.id===key)?link(modelLink(key,name)):name,effort,score,cost==null?null:usd(cost)])));}).join('');
+  const researchTable=(id=null,group=null)=>(d.researchCohorts??[]).filter(c=>(!group||(group==='blender'?c.id.startsWith('blender-'):!c.id.startsWith('blender-')))&&(!id||c.rows.some(r=>r[0]===id))).map(c=>{const rows=c.rows.filter(r=>!id||r[0]===id);return disclosure(c.title,'<p>'+esc(c.note)+' '+src(c.source)+'</p>'+table(['Modelo','Configuração','Resultado ('+c.unit+')',c.costUnit],rows.map(([key,name,effort,score,cost])=>[byId.has(key)||historical.some(m=>m.id===key)?link(modelLink(key,name)):name,effort,score,cost==null?null:usd(cost)])));}).join('');
   const sourcesTable=()=>table(['Fonte','Tipo','Data da coleta'],Object.entries(d.sources).map(([id,s])=>[link(src(id)),s.kind,s.date]));
   function catalogCard(m) {
     const isCurrent = byId.has(m.id);
@@ -116,7 +116,8 @@
       '<div class="workbench-toolbar"><span class="workbench-meta" data-pick-hint role="status"></span><div class="workbench-actions" data-compare-links></div></div></div>' +
       '<div class="workbench-toolbar"><p class="workbench-meta" role="status" data-count></p><button type="button" class="workbench-button" data-reset hidden>Limpar filtros</button></div>' +
       '<div class="workbench-grid" data-results></div><div class="workbench-toolbar"><button type="button" class="workbench-button" data-more hidden>Mostrar mais modelos</button></div>' +
-      disclosure('Avaliações novas: decisão, calendário e Office',researchTable()) +
+      disclosure('Modelagem 3D no Blender — benchmarks por tarefa, qualidade, custo e tempo','<p>Compare modelos por tipo de trabalho. BlenderArena avalia produção e geometria; BlenderWorld avalia projetos editáveis; MCP avalia agentes em Blender real; preferência GLB compara aparência. Não combine escalas ou protocolos. <a href="#multimodal">Geradores de malhas e texturas</a> · <a href="#colab">Colab</a>.</p>'+researchTable(null,'blender')) +
+      disclosure('Avaliações novas: decisão, calendário e Office',researchTable(null,'other')) +
       disclosure('Mudanças na metodologia e API AA',table(['Avaliação / API','Data','Impacto','Fonte'],(d.researchWatch??[]).map(([name,date,note,source])=>[name,date,note,link(src(source))]))) +
       disclosure('Mídia e serviços especializados',table(['Serviço','Provedor','Tipo','Detalhes','Fonte'],d.specials.map(s=>[s.name,s.provider,s.type,s.notes,link(src(s.source))]))) +
       disclosure('Famílias auditadas e variantes em observação',table(['Provedor','Família','Resultado'],d.familyAudit) +
@@ -259,7 +260,7 @@
   function weightEstimate(id){
     const m=byId.get(id),p=m?.parameters;
     if(m?.openWeights!==true||!Number.isFinite(p?.totalBillions)||p.totalBillions<=0)return null;
-    const main=p.totalBillions, extra=(p.ngramEmbeddingBillions??0)+(p.mtpBillions??0);
+    const main=p.totalBillions, extra=(p.ngramEmbeddingBillions??0)+(p.mtpBillions??0)+(p.engramBillions??0);
     return {main,extra,rows:[4,8,16].map(bits=>({bits,mainGB:main*bits/8,totalGB:(main+extra)*bits/8}))};
   }
   function detailHtml(id){
