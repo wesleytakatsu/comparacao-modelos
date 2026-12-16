@@ -107,7 +107,34 @@
 
   // Decisão especializada não é LLM geral; permanece em tabela própria do catálogo.
   for(const c of release.researchCohorts??[]){
-    if(c.id==='aa-decision-v2-1-dec'||c.id==='aa-office-banking-dec')continue;
+    if(c.id==='aa-decision-v2-1-dec'||c.id==='aa-office-banking-dec'||c.id.startsWith('decision-')||c.id.startsWith('opencode-usage-'))continue;
+    // Preserve benchmark-specific scales and provenance. The release tables retain
+    // all source rows, including models not yet mapped to a canonical LLM.
+    if(c.id.startsWith('blender-')){
+      // Operational counts are descriptive, not quality rankings.
+      if(/^blender-mcp-(votes|runs|done|success|calls|time)$/.test(c.id))continue;
+      const doc=release.sources[c.source];
+      const preliminary=c.id==='blender-glb-preliminary';
+      const bucket=register({key:c.id,id:c.id,label:c.title,version:c.version,unit:c.unit,
+        nature:c.nature==='vendor'?'vendor':'direct',metric:'Resultado publicado',
+        costLabel:c.costUnit,comparableCost:c.id==='blender-mcp-rating'||c.id==='blender-refresh-overall',
+        ratios:false,source:{name:c.title.split(' — ')[0],url:doc.url,date:c.publishedAt},
+        note:c.note,rows:c.rows.map(([modelId,label,configuration,score,costUsd])=>{
+          const effort=validEffort(String(configuration).split(/[\s·]/)[0]);
+          const ci=String(configuration).match(/±([\d.]+)/);
+          return {modelId,effort,score,costUsd,evidenceDate:c.publishedAt,
+            status:preliminary||label.includes('(provisório)')?'preliminary':undefined,
+            interval:ci?[score-Number(ci[1]),score+Number(ci[1])]:undefined};
+        })});
+      const target=c.id.startsWith('blender-arena-')?'blender-producao':
+        c.id.startsWith('blender-world-')?'blender-cenas':
+        c.id.startsWith('blender-dust-')?'blender-procedural':
+        c.id.startsWith('blender-refresh-')?'blender-producao':
+        c.id==='blender-mcp-rating'?'blender-mcp':'blender-preferencia';
+      const category=categories.get(target);
+      if(category&&bucket.rows.length)category.cohorts.push(c.id);
+      continue;
+    }
     const doc=release.sources[c.source];
     register({key:c.id,id:c.id,label:c.title,version:c.version,unit:c.unit,nature:c.nature??'direct',metric:c.id.includes('calendar')?'Pass^5':'Pontuação média',costLabel:c.costUnit,comparableCost:true,source:{name:c.nature==='vendor'?'OpenAI — lançamento':'Artificial Analysis',url:doc.url,date:c.publishedAt},note:c.note,rows:c.rows.map(([modelId,name,effort,score,costUsd])=>({modelId,effort,score,costUsd,evidenceDate:c.publishedAt}))});
     const targets=c.id.startsWith('astra63-launch-')?(c.id.includes('terminal')||c.id.includes('frontier')||c.id.includes('migration')?['agentes','migracoes','refatoracao']:c.id.endsWith('-data')||c.id.endsWith('-finance')?['analise-dados']:['agentes']):c.id.includes('calendar')?['agentes','consistencia','plano-complexo']:['agentes','analise-dados','extracao'];
