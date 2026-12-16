@@ -1,7 +1,7 @@
 'use strict';
-// Inventário revisado 12/12/2026. Histórico preservado no Git.
+// Inventário revisado 15/12/2026. Histórico preservado no Git.
 const RELEASE_CATALOG_2026 = {
-  "date": "2026-12-12",
+  "date": "2026-12-15",
   "benchmarkVersion": "5.0.2",
   "efforts": [
     "none",
@@ -579,6 +579,56 @@ const RELEASE_CATALOG_2026 = {
       "url": "https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-luna",
       "kind": "independent",
       "date": "2026-12-12"
+    },
+    "deepseek1214Launch": {
+      "url": "https://api-docs.deepseek.com/updates/",
+      "kind": "official",
+      "date": "2026-12-15"
+    },
+    "deepseek1214Card": {
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "kind": "official",
+      "date": "2026-12-15"
+    },
+    "deepseek1214Pricing": {
+      "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "kind": "official",
+      "date": "2026-12-15"
+    },
+    "deepseek1214AA": {
+      "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+      "kind": "independent",
+      "date": "2026-12-15"
+    },
+    "deepseek1214Vals": {
+      "url": "https://www.vals-ai.com/models/deepseek_deepseek-v4.1-flash-1214",
+      "kind": "independent",
+      "date": "2026-12-15"
+    },
+    "astra63ValsDec15": {
+      "url": "https://vals-ai.com/models/openai_gpt-6.3-astra",
+      "kind": "independent",
+      "date": "2026-12-15"
+    },
+    "goDec15": {
+      "url": "https://opencode.ai/console/go",
+      "kind": "official",
+      "date": "2026-12-15"
+    },
+    "goDocsDec15": {
+      "url": "https://opencode.ai/docs/console/go/",
+      "kind": "official",
+      "date": "2026-12-15"
+    },
+    "consoleDec15": {
+      "url": "https://opencode.ai/console/models",
+      "kind": "official",
+      "date": "2026-12-15"
+    },
+    "metaEmber11Specs": {
+      "url": "https://dev.meta.ai/docs/choose-a-model",
+      "kind": "official",
+      "date": "2026-12-15"
     }
   },
   "records": [
@@ -642,7 +692,8 @@ const RELEASE_CATALOG_2026 = {
         "astra63Work",
         "astra63Console",
         "astra63Enterprise",
-        "astra63Compare"
+        "astra63Compare",
+        "astra63ValsDec15"
       ],
       "predecessor": "gpt-6-2-astra",
       "notes": "Áudio nativo na Responses API; vídeo analisado via ferramenta Video Understanding (não endpoint de geração). Saída nativa texto; imagens/artefatos por ferramentas. Persistent em Codex/Responses API, não enviar reasoning.effort=persistent. Fast 2× tarifa, sem Ultrafast. OpenAI relata 25% maior velocidade de serving e 3× franquia em Plus/Pro/Business. Work e Codex elegíveis; 6 Pro no Chat não deve ser renomeado. Pesos fechados: Colab somente via API. Avaliações de lançamento e AA independente preservadas separadamente.",
@@ -1634,6 +1685,296 @@ const RELEASE_CATALOG_2026 = {
           "nature": "independent",
           "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
           "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "Vals Index v2.3",
+          "value": 71.74,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±1.13 pp; posição 1/35 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Vals Finance Index",
+          "value": 62.32,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±1.43 pp; posição 10/53 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Vals Legal Index",
+          "value": 75.46,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±1.84 pp; posição 9/44 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Vals Science Index",
+          "value": 73.83,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±2.34 pp; posição 1/33 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Access to Justice Benchmark",
+          "value": 69.13,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±0.74 pp; posição 20/25 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Code Migration v1.1",
+          "value": 91.83,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±0.98 pp; posição 1/33 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "EMB v1.1",
+          "value": 78.23,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±2.37 pp; posição 1/55 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Finance Agent v2.1",
+          "value": 65.95,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±2.02 pp; posição 11/53 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Immigration",
+          "value": 68.61,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±1.48 pp; posição 8/27 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Legal Research Bench v2",
+          "value": 58.17,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±3.43 pp; posição 7/46 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "MedScribe",
+          "value": 88.54,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±1.87 pp; posição 14/113 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "MysteryMechanism",
+          "value": 60.81,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±3.28 pp; posição 1/39 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "SAGE",
+          "value": 93.5,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±1.07 pp; posição 1/32 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Public Benefits Bench v1.1",
+          "value": 65.36,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±1.24 pp; posição 23/52 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "SRE Bench",
+          "value": 82.06,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±2.38 pp; posição 1/40 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Tax Agent Bench",
+          "value": 31.03,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±3.33 pp; posição 39/98 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Vibe Code Bench 1-100 v1.1",
+          "value": 49.28,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±5.3 pp; posição 3/13 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Vibe Code Bench v1.1.1",
+          "value": 85.22,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±2.62 pp; posição 1/58 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "BioMysteryBench",
+          "value": 79.26,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±4.07 pp; posição 8/39 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "HLAB-Vals-1.1",
+          "value": 17.08,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±3.1 pp; posição 13/51 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Autoform-Hard",
+          "value": 91.07,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±3.85 pp; posição 1/11 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "IOI",
+          "value": 94.44,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±5.56 pp; posição 5/49 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "LegalBench",
+          "value": 89.12,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±0.37 pp; posição 1/153 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "ProgramBench",
+          "value": 18.5,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±2.75 pp; posição 2/69 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "SWE-bench Multimodal",
+          "value": 43.13,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±2.26 pp; posição 14/25 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 71.72,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±5.3 pp; posição 1/44 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science",
+          "value": 81.43,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±4.68 pp; posição 1/52 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Custo por teste Vals Index",
+          "value": 19.7,
+          "unit": "USD",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Latência Vals Index",
+          "value": 3398,
+          "unit": "s",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "",
+          "observedAt": "2026-12-15"
         }
       ],
       "capabilities": {
@@ -4861,10 +5202,11 @@ const RELEASE_CATALOG_2026 = {
       "sourceIds": [
         "deepseek",
         "consoleDec",
-        "deepseekDec"
+        "deepseekDec",
+        "deepseek1214Launch"
       ],
       "predecessor": "deepseek-v4-flash-0731",
-      "notes": "Família/versão inicial GA; endpoint deepseek-flash; não duplicar métricas da revisão 1017. DeepSeek V4 Pro mantido; não marcar descontinuação global. Ultra Fast é variante comercial temporária no Console.",
+      "notes": "Família/versão inicial GA; endpoint deepseek-flash; não duplicar métricas da revisão 1017. DeepSeek V4 Pro mantido; não marcar descontinuação global. Ultra Fast é variante comercial temporária no Console. Em 14/12/2026 a API direta migrou para 1214.",
       "pricing": null,
       "efforts": {},
       "extraBenchmarks": []
@@ -5309,16 +5651,22 @@ const RELEASE_CATALOG_2026 = {
       "maxOutputTokens": 512000,
       "modalities": [
         "text",
-        "image"
+        "image",
+        "audio",
+        "video",
+        "pdf"
       ],
       "openWeights": false,
       "status": "released",
       "sourceIds": [
         "metaEmber11",
-        "goDocsDec"
+        "goDocsDec",
+        "metaEmber11Specs",
+        "goDec15",
+        "goDocsDec15"
       ],
       "predecessor": "muse-ember",
-      "notes": "API Meta e Muse Code. Gratuito até 15/12 inclusive segundo anúncio; tarifa de lista após promoção, sem adicional por contexto longo. 40,8 AA e custo por tarefa a preço de lista, publicados pela Meta em 08/12 (não teste próprio).",
+      "notes": "API Meta e Muse Code. Gratuito até 15/12 inclusive segundo anúncio; tarifa de lista após promoção, sem adicional por contexto longo. 40,8 AA e custo por tarefa a preço de lista, publicados pela Meta em 08/12 (não teste próprio). API Meta aceita áudio, vídeo e PDF; saída textual. Arena 3D mede experiências 3D por código, não malhas. Promoção API direta e Go têm condições independentes.",
       "pricing": {
         "input": 0,
         "cacheRead": 0,
@@ -5381,7 +5729,8 @@ const RELEASE_CATALOG_2026 = {
           "value": 1690,
           "unit": "elo",
           "source": "metaEmber11",
-          "effort": "max"
+          "effort": "max",
+          "configuration": "Experiências 3D de navegador por código; não geração de malhas."
         },
         {
           "benchmark": "GDP.pdf-AA",
@@ -5412,7 +5761,10 @@ const RELEASE_CATALOG_2026 = {
           "effort": "max"
         }
       ],
-      "apiId": "muse-ember-1.1"
+      "apiId": "muse-ember-1.1",
+      "outputModalities": [
+        "text"
+      ]
     },
     {
       "id": "qwen4-35b-a3b",
@@ -8671,6 +9023,420 @@ const RELEASE_CATALOG_2026 = {
       "localRuntimes": [
         "vLLM"
       ]
+    },
+    {
+      "id": "deepseek-v4-1-flash-1214",
+      "name": "DeepSeek V4.1 Flash 1214",
+      "family": "DeepSeek",
+      "provider": "DeepSeek",
+      "released": "2026-12-14",
+      "contextTokens": 1000000,
+      "maxOutputTokens": 384000,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "openWeights": true,
+      "status": "released",
+      "license": "MIT",
+      "sourceIds": [
+        "deepseek1214Launch",
+        "deepseek1214Card",
+        "deepseek1214Pricing",
+        "deepseek1214AA",
+        "deepseek1214Vals",
+        "goDec15",
+        "consoleDec15"
+      ],
+      "predecessor": "deepseek-v4-1-flash-1017",
+      "apiId": "deepseek-flash",
+      "modelCard": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "parameters": {
+        "totalBillions": 552,
+        "activeBillions": 16
+      },
+      "notes": "API direta substitui 1017 em 14/12; mesmo alias e tarifa. AA reporta 552B totais/16B ativos; contador Safetensors HF reporta 763B, escopo diferente ou divergente ainda não reconciliado. Não usar parâmetros ativos para estimar VRAM. Mesmo a 2 bits, 552B exigem 138 GB teóricos; 763B exigem 190,75 GB, sem overhead. GPU única Colab usual não comporta pesos integrais; API remota é alternativa. Treinado em NVIDIA e Ascend 950DT; tool calls paralelas, computer use mediante harness. Resultados AA, Vals e fabricante não são intercambiáveis.",
+      "pricing": {
+        "input": 0.3,
+        "cacheRead": 0.006,
+        "output": 1.2,
+        "source": "deepseek1214Pricing",
+        "unit": "USD/1M tokens",
+        "effectiveFrom": "2026-12-14",
+        "surface": "DeepSeek API peak",
+        "offPeak": {
+          "input": 0.15,
+          "cacheRead": 0.003,
+          "output": 0.6
+        }
+      },
+      "efforts": {
+        "max": {
+          "effort": "max",
+          "intelligence": 41,
+          "costUsd": 0.86,
+          "minutes": 14.7,
+          "benchmarkVersion": "5.0.2",
+          "source": "deepseek1214AA",
+          "terminal": 53,
+          "frontier": 28.4,
+          "automation": 73.4,
+          "observedAt": "2026-12-15"
+        }
+      },
+      "extraBenchmarks": [
+        {
+          "benchmark": "AA-Briefcase v1.1",
+          "value": 1636,
+          "unit": "elo",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "AA-Omniscience v1.1 Accuracy",
+          "value": 38.77,
+          "unit": "percent",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "AA-Omniscience v1.1 Non-Hallucination Rate",
+          "value": 35.82,
+          "unit": "percent",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "CritPt v2 (Hard Subset)",
+          "value": 42,
+          "unit": "percent",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "GDP.pdf",
+          "value": 22.8,
+          "unit": "percent",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 33.1,
+          "unit": "percent",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 30.5,
+          "unit": "percent",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Tokens de saída por tarefa AA",
+          "value": 208000,
+          "unit": "tokens",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "TTFA (primeiro token da resposta)",
+          "value": 25.7,
+          "unit": "s",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Conviction Score",
+          "value": 95,
+          "unit": "percentile",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Expressiveness Score",
+          "value": 43,
+          "unit": "percentile",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Imagination Score",
+          "value": 23,
+          "unit": "percentile",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Informativeness Score",
+          "value": 74,
+          "unit": "percentile",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Organization Score",
+          "value": 94,
+          "unit": "percentile",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Slop Score",
+          "value": 38,
+          "unit": "percentile",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Transparency Score",
+          "value": 81,
+          "unit": "percentile",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Warmth Score",
+          "value": 22,
+          "unit": "percentile",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Vals Index v2.3",
+          "value": 61.46,
+          "unit": "percent",
+          "source": "deepseek1214Vals",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±1.3 pp; posição 14/35 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Vals Finance Index",
+          "value": 61.19,
+          "unit": "percent",
+          "source": "deepseek1214Vals",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±1.46 pp; posição 16/53 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Vals Legal Index",
+          "value": 72.24,
+          "unit": "percent",
+          "source": "deepseek1214Vals",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±1.83 pp; posição 21/44 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "EMB v1.1",
+          "value": 69.31,
+          "unit": "percent",
+          "source": "deepseek1214Vals",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±2.41 pp; posição 30/55 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Finance Agent v2.1",
+          "value": 65.22,
+          "unit": "percent",
+          "source": "deepseek1214Vals",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±1.99 pp; posição 16/53 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Legal Research Bench v2",
+          "value": 44.23,
+          "unit": "percent",
+          "source": "deepseek1214Vals",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±3.45 pp; posição 29/46 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Tax Agent Bench",
+          "value": 41.77,
+          "unit": "percent",
+          "source": "deepseek1214Vals",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±3.55 pp; posição 16/98 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Vibe Code Bench v1.1.1",
+          "value": 72.93,
+          "unit": "percent",
+          "source": "deepseek1214Vals",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±4.08 pp; posição 20/58 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "HLAB-Vals-1.1",
+          "value": 15.83,
+          "unit": "percent",
+          "source": "deepseek1214Vals",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±3.07 pp; posição 16/51 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 44.95,
+          "unit": "percent",
+          "source": "deepseek1214Vals",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±5.17 pp; posição 18/44 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Custo por teste Vals Index",
+          "value": 0.872,
+          "unit": "USD",
+          "source": "deepseek1214Vals",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Latência Vals Index",
+          "value": 2272,
+          "unit": "s",
+          "source": "deepseek1214Vals",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 61.1,
+          "unit": "percent",
+          "source": "deepseek1214Launch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "Claude Code",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 46.5,
+          "unit": "percent",
+          "source": "deepseek1214Launch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "Claude Code; conforme tabela do fabricante",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "SWE-sweep",
+          "value": 13.1,
+          "unit": "percent",
+          "source": "deepseek1214Launch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "Claude Code",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "OSWorld V2.1 — offline",
+          "value": 83.3,
+          "unit": "percent",
+          "source": "deepseek1214Launch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "82 tarefas offline; não comparar com suíte integral",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "THU-ResearchMath",
+          "value": 65.7,
+          "unit": "percent",
+          "source": "deepseek1214Launch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "65 problemas privados",
+          "observedAt": "2026-12-15"
+        }
+      ],
+      "capabilities": {
+        "functionCalling": true,
+        "parallelToolCalls": true,
+        "computerUse": true
+      },
+      "api": {
+        "concurrency": 2500
+      }
     }
   ],
   "specials": [
@@ -9891,9 +10657,9 @@ const RELEASE_CATALOG_2026 = {
         "allowanceSource": "goDocsDec"
       },
       {
-        "id": "go:deepseek-v4-1-flash-1017",
-        "modelId": "deepseek-v4-1-flash-1017",
-        "name": "DeepSeek V4.1 Flash 1017",
+        "id": "go:deepseek-v4-1-flash-1214",
+        "modelId": "deepseek-v4-1-flash-1214",
+        "name": "DeepSeek V4.1 Flash 1214",
         "apiId": "deepseek-v4.1-flash",
         "access": "subscription",
         "allowance": {
@@ -9915,21 +10681,21 @@ const RELEASE_CATALOG_2026 = {
           "scope": "Go (fonte secundária; confirmar no Console)",
           "status": "provisional"
         },
-        "source": "goDec",
-        "notes": "Go usa tarifa reportada de $0,15/$0,003/$0,60; Console PAYG tem desconto diferente. Franquias Go/Plus observadas 11/12; Teams = Go + US$ 5 por membro (regra oficial). ZDR mensal até 31/12/2026. Revalidar ZDR após expiração. Configuração Global obrigatória conforme docs.",
+        "source": "goDec15",
+        "notes": "SKU 1214 anunciado 15/12; franquias e requisições estimadas confirmadas, ID de API legado não revalidado em conta. Preço Go secundário preservado; não confundir com PAYG. ZDR mensal até 31/12/2026. Configuração Global obrigatória conforme docs.",
         "availability": "listed",
         "endpoint": "https://opencode.ai/inference/go",
         "privacy": {
           "retentionDays": 0,
           "zdr": true,
           "training": null,
-          "source": "goDocsDec",
+          "source": "goDocsDec15",
           "validThrough": "2026-12-31"
         },
-        "allowanceSource": "goDocsDec",
+        "allowanceSource": "goDec15",
         "restrictions": {
           "requiresGlobal": true,
-          "source": "goDocsDec"
+          "source": "goDocsDec15"
         }
       },
       {
@@ -10178,20 +10944,20 @@ const RELEASE_CATALOG_2026 = {
           "input": 0,
           "cacheRead": 0,
           "output": 0,
-          "source": "goDocsDec",
+          "source": "goDocsDec15",
           "unit": "USD/1M tokens",
           "scope": "Go temporário",
           "status": "official"
         },
-        "source": "goDocsDec",
-        "notes": "Documentação lista; tabela comercial ainda omite. Não assume disponibilidade na conta.",
-        "availability": "conflicting",
+        "source": "goDec15",
+        "notes": "Listado na tabela comercial em 15/12; oferta temporária e regiões autorizadas pela Meta. Sem treinamento, retenção 30 dias; acesso autenticado não verificado. Gratuidade Go não implica mesma data final da API direta.",
+        "availability": "listed",
         "endpoint": null,
         "privacy": {
           "retentionDays": 30,
           "zdr": false,
           "training": false,
-          "source": "goDocsDec"
+          "source": "goDocsDec15"
         }
       }
     ],
@@ -10334,7 +11100,9 @@ const RELEASE_CATALOG_2026 = {
       "goDocs",
       "tracker",
       "goDec",
-      "goDocsDec"
+      "goDocsDec",
+      "goDec15",
+      "goDocsDec15"
     ],
     "note": "Franquias por modelo e janela compartilhadas. Teams = Go + US$ 5 por membro, desde 1 membro. Go/Plus: termos 1, 3, 6 e 12 meses; renovação Pix no Brasil conforme termo. Preços por token secundários de novembro não revalidados; IDs Go autenticados ausentes permanecem N/D. Ofertas Free temporárias e divergências não entram na projeção. Teams não cobre service accounts. Go/Plus cobrem o assinante e chaves do workspace conforme regras oficiais.",
     "api": "https://opencode.ai/inference/go/v1/models",
@@ -10923,6 +11691,14 @@ const RELEASE_CATALOG_2026 = {
       "encerrado",
       "qwen4-max",
       "qwenPlanLifecycle"
+    ],
+    [
+      "DeepSeek API",
+      "DeepSeek V4.1 Flash 1017",
+      "2026-12-14",
+      "revisão substituída (API direta)",
+      "DeepSeek V4.1 Flash 1214",
+      "deepseek1214Launch"
     ]
   ],
   "console": {
@@ -10981,23 +11757,23 @@ const RELEASE_CATALOG_2026 = {
           "unit": "USD/1M tokens",
           "cacheWrite": null
         },
-        "notes": "temporária",
+        "notes": "temporária; revisão de backend não confirmada em 15/12, não atribuir resultados 1214.",
         "status": "listed"
       },
       {
-        "modelId": "deepseek-v4-1-flash-1017",
-        "name": "DeepSeek V4.1 Flash",
+        "modelId": "deepseek-v4-1-flash-1214",
+        "name": "DeepSeek V4.1 Flash 1214",
         "apiId": "deepseek-v4.1-flash",
         "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
         "price": {
           "input": 0.12,
           "cacheRead": 0.0024,
           "output": 0.48,
-          "source": "consoleDec",
+          "source": "consoleDec15",
           "unit": "USD/1M tokens",
           "cacheWrite": null
         },
-        "notes": "60% off; base 0,30 / 0,006 / 1,20",
+        "notes": "60% off sobre 0,30 / 0,006 / 1,20; confirmado 15/12. Identificador legado preservado; não testado.",
         "status": "listed"
       },
       {
@@ -12344,7 +13120,7 @@ const RELEASE_CATALOG_2026 = {
       }
     ]
   },
-  "revision": "2026-12-12.1",
+  "revision": "2026-12-15.1",
   "modelMetadata": {
     "gpt-6-2-sol": {
       "knowledgeCutoff": "2026-06-01",
@@ -12458,9 +13234,10 @@ const RELEASE_CATALOG_2026 = {
         "text"
       ],
       "sourceIds": [
-        "deepseekPricingDec"
+        "deepseekPricingDec",
+        "deepseek1214Launch"
       ],
-      "notes": "API atual serve 1017; aliases V4 Flash e Vision Exp redirecionados. Limite de concorrência 2500; preço peak/off-peak na fonte oficial."
+      "notes": "Revisão histórica 1017 substituída na API direta pelo 1214 em 14/12/2026; endpoint deepseek-flash não fixa revisão. Limites e tarifa anteriores preservados como snapshot."
     }
   },
   "legacyTariffUpdates": {
@@ -13333,6 +14110,136 @@ const RELEASE_CATALOG_2026 = {
         ]
       ],
       "costUnit": "USD/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "deepseek1214-launch-terminal",
+      "title": "DeepSeek lançamento — Terminal-Bench 4.1",
+      "version": "2026-12-14",
+      "source": "deepseek1214Launch",
+      "publishedAt": "2026-12-14",
+      "unit": "%",
+      "note": "Tabela do fabricante; harness Claude Code nos testes de coding agent. Não misturar com AA ou Vals.",
+      "rows": [
+        [
+          "deepseek-v4-1-flash-1214",
+          "DeepSeek V4.1 Flash 1214",
+          "reported",
+          61.1,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash-1017",
+          "DeepSeek V4.1 Flash 1017",
+          "reported",
+          39.2,
+          null
+        ]
+      ],
+      "nature": "vendor"
+    },
+    {
+      "id": "deepseek1214-launch-science",
+      "title": "DeepSeek lançamento — Terminal-Bench-Science 0.1",
+      "version": "2026-12-14",
+      "source": "deepseek1214Launch",
+      "publishedAt": "2026-12-14",
+      "unit": "%",
+      "note": "Tabela do fabricante; harness Claude Code nos testes de coding agent. Não misturar com AA ou Vals.",
+      "rows": [
+        [
+          "deepseek-v4-1-flash-1214",
+          "DeepSeek V4.1 Flash 1214",
+          "reported",
+          46.5,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash-1017",
+          "DeepSeek V4.1 Flash 1017",
+          "reported",
+          11.3,
+          null
+        ]
+      ],
+      "nature": "vendor"
+    },
+    {
+      "id": "deepseek1214-launch-swe",
+      "title": "DeepSeek lançamento — SWE-sweep",
+      "version": "2026-12-14",
+      "source": "deepseek1214Launch",
+      "publishedAt": "2026-12-14",
+      "unit": "%",
+      "note": "Tabela do fabricante; harness Claude Code nos testes de coding agent. Não misturar com AA ou Vals.",
+      "rows": [
+        [
+          "deepseek-v4-1-flash-1214",
+          "DeepSeek V4.1 Flash 1214",
+          "reported",
+          13.1,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash-1017",
+          "DeepSeek V4.1 Flash 1017",
+          "reported",
+          4.9,
+          null
+        ]
+      ],
+      "nature": "vendor"
+    },
+    {
+      "id": "deepseek1214-launch-osworld",
+      "title": "DeepSeek lançamento — OSWorld V2.1 offline",
+      "version": "2026-12-14",
+      "source": "deepseek1214Launch",
+      "publishedAt": "2026-12-14",
+      "unit": "%",
+      "note": "Subconjunto offline de 82 tarefas.",
+      "rows": [
+        [
+          "deepseek-v4-1-flash-1214",
+          "DeepSeek V4.1 Flash 1214",
+          "reported",
+          83.3,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash-1017",
+          "DeepSeek V4.1 Flash 1017",
+          "reported",
+          74.9,
+          null
+        ]
+      ],
+      "nature": "vendor"
+    },
+    {
+      "id": "deepseek1214-launch-math",
+      "title": "DeepSeek lançamento — THU-ResearchMath",
+      "version": "2026-12-14",
+      "source": "deepseek1214Launch",
+      "publishedAt": "2026-12-14",
+      "unit": "%",
+      "note": "Conjunto privado de 65 problemas.",
+      "rows": [
+        [
+          "deepseek-v4-1-flash-1214",
+          "DeepSeek V4.1 Flash 1214",
+          "reported",
+          65.7,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash-1017",
+          "DeepSeek V4.1 Flash 1017",
+          "reported",
+          42.7,
+          null
+        ]
+      ],
       "nature": "vendor"
     }
   ],
