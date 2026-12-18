@@ -1,7 +1,7 @@
 'use strict';
 // Inventário revisado 15/12/2026. Histórico preservado no Git.
 const RELEASE_CATALOG_2026 = {
-  "date": "2026-12-15",
+  "date": "2026-12-18",
   "benchmarkVersion": "5.0.2",
   "efforts": [
     "none",
@@ -754,9 +754,412 @@ const RELEASE_CATALOG_2026 = {
       "url": "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1",
       "kind": "official",
       "date": "2026-12-15"
+    },
+    "heliumLaunch": {
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "kind": "official",
+      "date": "2026-12-18"
+    },
+    "heliumGuide": {
+      "url": "https://aistudio.google.com/docs/whats-new-gemini-helium",
+      "kind": "official",
+      "date": "2026-12-18"
+    },
+    "heliumChangelog": {
+      "url": "https://aistudio.google.com/docs/changelog#12-18-2026",
+      "kind": "official",
+      "date": "2026-12-18"
+    },
+    "heliumModels": {
+      "url": "https://aistudio.google.com/docs/models",
+      "kind": "official",
+      "date": "2026-12-18"
+    },
+    "heliumPricing": {
+      "url": "https://aistudio.google.com/docs/pricing#gemini-helium",
+      "kind": "official",
+      "date": "2026-12-18"
+    },
+    "heliumThinking": {
+      "url": "https://aistudio.google.com/docs/thinking",
+      "kind": "official",
+      "date": "2026-12-18"
+    },
+    "aa51Method": {
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "kind": "independent",
+      "date": "2026-12-18"
+    },
+    "aa51Changelog": {
+      "url": "https://artificialanalysis.ai/changelog",
+      "kind": "independent",
+      "date": "2026-12-18"
+    },
+    "aa51Models": {
+      "url": "https://artificialanalysis.ai/models",
+      "kind": "independent",
+      "date": "2026-12-18"
+    },
+    "heliumAACommunity": {
+      "url": "https://www.reddit.com/r/GeminiAI/comments/1yo0r2e/the_aa_bench_has_been_updated/",
+      "kind": "community",
+      "date": "2026-12-18"
+    },
+    "heliumGoCheck": {
+      "url": "https://opencode.ai/console/go",
+      "kind": "official",
+      "date": "2026-12-18"
+    },
+    "heliumConsoleCheck": {
+      "url": "https://opencode.ai/console/models",
+      "kind": "official",
+      "date": "2026-12-18"
     }
   },
   "records": [
+    {
+      "id": "gemini-helium",
+      "name": "Gemini Helium",
+      "family": "Gemini",
+      "provider": "Google",
+      "released": "2026-12-18",
+      "contextTokens": 1048576,
+      "maxOutputTokens": 65536,
+      "modalities": [
+        "text",
+        "image",
+        "video",
+        "audio",
+        "document"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "openWeights": false,
+      "status": "released",
+      "sourceIds": [
+        "heliumLaunch",
+        "heliumGuide",
+        "heliumChangelog",
+        "heliumModels",
+        "heliumPricing",
+        "heliumThinking",
+        "aa51Method",
+        "aa51Models",
+        "heliumAACommunity",
+        "heliumGoCheck",
+        "heliumConsoleCheck"
+      ],
+      "predecessor": "gemini-4-hydrogen",
+      "apiId": "gemini-helium",
+      "longDecodeTokens": 1048576,
+      "contextUnified": true,
+      "thinkingLevels": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "defaultThinking": "high",
+      "pricing": {
+        "input": 1.5,
+        "cacheRead": 0.075,
+        "output": 7.5,
+        "source": "heliumPricing",
+        "unit": "USD/1M tokens",
+        "effectiveFrom": "2026-12-18",
+        "batch": {
+          "input": 0.75,
+          "cacheRead": 0.0375,
+          "output": 3.75
+        },
+        "flex": {
+          "input": 0.75,
+          "cacheRead": 0.0375,
+          "output": 3.75
+        },
+        "priority": {
+          "input": 2.7,
+          "cacheRead": 0.135,
+          "output": 13.5
+        }
+      },
+      "efforts": {},
+      "extraBenchmarks": [
+        {
+          "benchmark": "AA Intelligence Index v5.1",
+          "value": 55,
+          "unit": "points",
+          "source": "heliumLaunch",
+          "effort": "xhigh",
+          "nature": "vendor",
+          "configuration": "AA independente citado pelo fabricante; não comparável diretamente a v5.0.2.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "AA Intelligence Index v5.1",
+          "value": 50,
+          "unit": "points",
+          "source": "heliumLaunch",
+          "effort": "high",
+          "nature": "vendor",
+          "configuration": "Derivado da afirmação de igualdade entre configuração padrão high e Hydrogen xhigh 50; não tabela AA individual.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "AA Intelligence Index v5.1 — relato comunitário",
+          "value": 21,
+          "unit": "points",
+          "source": "heliumAACommunity",
+          "effort": "minimal",
+          "nature": "secondary",
+          "configuration": "Provisório; confirmação direta AA pendente.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "AA Intelligence Index v5.1 — relato comunitário",
+          "value": 25,
+          "unit": "points",
+          "source": "heliumAACommunity",
+          "effort": "low",
+          "nature": "secondary",
+          "configuration": "Provisório; confirmação direta AA pendente.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Tempo AA por tarefa",
+          "value": 0.8,
+          "unit": "min",
+          "source": "aa51Models",
+          "effort": "minimal",
+          "nature": "independent",
+          "configuration": "Resumo público AA 18/12.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Custo AA por tarefa — relato comunitário",
+          "value": 3.8,
+          "unit": "USD",
+          "source": "heliumAACommunity",
+          "effort": "xhigh",
+          "nature": "secondary",
+          "configuration": "Provisório; confirmação direta AA pendente.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "AutomationBench v1.5 (Zapier)",
+          "value": 52,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "Anúncio; não confundir com execução AutomationBench-AA.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Code Arena WebDev",
+          "value": 1755,
+          "unit": "elo",
+          "source": "heliumLaunch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "Arena citado pelo Google; esforço não explicitado.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Agent Arena Index",
+          "value": 1284,
+          "unit": "elo",
+          "source": "heliumLaunch",
+          "effort": "xhigh",
+          "nature": "vendor",
+          "configuration": "Arena citado pelo Google.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Agent Arena custo mediano",
+          "value": 1.25,
+          "unit": "USD",
+          "source": "heliumLaunch",
+          "effort": "xhigh",
+          "nature": "vendor",
+          "configuration": "Mediana por tarefa.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Agent Arena redução do tempo mediano",
+          "value": 43,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "xhigh",
+          "nature": "vendor",
+          "configuration": "vs Hydrogen xhigh.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Agent Arena redução do custo mediano",
+          "value": 17,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "xhigh",
+          "nature": "vendor",
+          "configuration": "vs Hydrogen xhigh.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "SWE-sweep — mini-SWE",
+          "value": 9.1,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "xhigh",
+          "nature": "vendor",
+          "configuration": "Harness mini-SWE.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "SWE-sweep — Antigravity CLI",
+          "value": 18.9,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "xhigh",
+          "nature": "vendor",
+          "configuration": "Subagentes paralelos; não comparar diretamente ao mini-SWE.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "TrustyWebBench v1.8",
+          "value": 7.5,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "Avaliação interna Google.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "AA-Briefcase",
+          "value": 1753,
+          "unit": "elo",
+          "source": "heliumLaunch",
+          "effort": "xhigh",
+          "nature": "vendor",
+          "configuration": "AA reproduzido no anúncio; posição 4.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 64.7,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "xhigh",
+          "nature": "vendor",
+          "configuration": "Anúncio Google.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Agents’ Last Exam",
+          "value": 74.3,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "Anúncio Google.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "GraphWalks 256K–1M",
+          "value": 86.8,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "Anúncio Google.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Brasswork Bastion — redução de tempo",
+          "value": 36.1,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "Demo 3D WebGL, vs Hydrogen; não benchmark Blender.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Brasswork Bastion — redução de tokens entrada",
+          "value": 56.7,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "Demo 3D WebGL, vs Hydrogen.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Parking Bench 3D — redução de tempo",
+          "value": 15.9,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "Cinco puzzles, demo Google.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Parking Bench 3D — redução de tokens totais",
+          "value": 30.2,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "Cinco puzzles, demo Google.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Live coding — redução de custo (mín.)",
+          "value": 20,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "medium",
+          "nature": "vendor",
+          "configuration": "Interno; faixa 20–30% vs Hydrogen.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Live coding — redução de custo (máx.)",
+          "value": 30,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "medium",
+          "nature": "vendor",
+          "configuration": "Interno; faixa 20–30% vs Hydrogen.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Live coding — redução de releituras",
+          "value": 54,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "Interno vs Hydrogen.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Live coding — redução cancelamentos/reversões",
+          "value": 40,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "Interno vs Hydrogen.",
+          "observedAt": "2026-12-18"
+        }
+      ],
+      "notes": "GA free e paid; Interactions API e generateContent. Entrada texto, imagem, áudio, vídeo, PDF/Office/OpenDocument; saída texto. Contexto compartilhado 1.048.576, 65.536 por chamada síncrona, long decode até 1M via background/continuação. Minimal é quase desligado, não none; High padrão. PDF page_image 288 DPI por padrão; page_text opcional cobrado. Vídeo auto por padrão em SDK suportado síncrono; background cai em static salvo auto explícito. Cache implícito; tokens de thinking cobrados como saída. Parâmetros, arquitetura detalhada e cutoff não confirmados; não há pesos públicos. Sem oferta Go/Console identificada na consulta de 18/12; sem notas Blender confirmadas. AA v5.1 preservado em coorte e extras sem misturar com esforços v5.0.2. Demos CAD, STL e WebGL não são avaliações de malha."
+    },
     {
       "id": "gpt-6-3-astra",
       "name": "GPT-6.3 Astra",
@@ -12453,6 +12856,11 @@ const RELEASE_CATALOG_2026 = {
       "MiMo V2.6",
       "Pro .435/.0036/.87; Flash .14/.0028/.28 USD/M API internacional. Token Plan não compartilha saldo PAYG.",
       "mimoApiDec"
+    ],
+    [
+      "Gemini Helium",
+      "Standard 1,50/0,075/7,50; Batch e Flex 0,75/0,0375/3,75; Priority 2,70/0,135/13,50 USD/M. Cache implícito; thinking cobrado como saída; grounding Search/Maps conforme tabela. Free API com limites.",
+      "heliumPricing"
     ]
   ],
   "watch": [
@@ -12640,7 +13048,8 @@ const RELEASE_CATALOG_2026 = {
     "Revisão complementar 11/12: registros AA com data de consulta por execução, resultados agregados sem esforço explícito como reported. Custo arredondado $0,00 tratado como desconhecido; preço observado de API não equivale à tarifa oficial. Console PAYG não implica disponibilidade Go.",
     "As ofertas de assinatura atuais são notas de escopo por plano, não inferência de acesso individual. GLM-5.4 preço direto confirmado; MiniMax M4 preço de gateway continua provisório. Preços legados Z.ai revalidados separadamente. Não inferir que remoção na API direta significa retirada de Console.",
     "Revisão .3: resultados de model cards marcados vendor, por checkpoint e harness; tabelas de calendário, decisão e Office independentes com suas próprias unidades. Nenhuma pontuação de inteligência foi inferida desses testes. Campo performance legado AA desativado 10/12; preserve v3 e janela de observação.",
-    "GPT-6.3 Astra: AA Terminal-Bench 4.1 Max 66,2% (snapshot 12/12) difere dos 67,3% da tabela de lançamento. Science Max 82,9% AA vs 78,9% lançamento; preservar coortes e configurações. Persistent é protocolo de execução, não valor reasoning.effort."
+    "GPT-6.3 Astra: AA Terminal-Bench 4.1 Max 66,2% (snapshot 12/12) difere dos 67,3% da tabela de lançamento. Science Max 82,9% AA vs 78,9% lançamento; preservar coortes e configurações. Persistent é protocolo de execução, não valor reasoning.effort.",
+    "18/12: AA v5.1 em coorte separada; benchmarkVersion do snapshot histórico de esforços permanece 5.0.2. Helium não recebe nota v5.0.2. Valores comunitários não entram no ranking."
   ],
   "previousDate": "2026-11-29",
   "lifecycle": [
@@ -14288,7 +14697,7 @@ const RELEASE_CATALOG_2026 = {
       }
     ]
   },
-  "revision": "2026-12-15.2",
+  "revision": "2026-12-18.1",
   "modelMetadata": {
     "gpt-6-2-sol": {
       "knowledgeCutoff": "2026-06-01",
@@ -14635,6 +15044,13 @@ const RELEASE_CATALOG_2026 = {
       "Web / Work / Code",
       "K3.1 Pro incluído com Code; Highspeed incluído; 4 tarefas concorrentes, 25 agendadas, 100 projetos, 8 subtarefas Swarm; chat extra-longo 1M incluído.",
       "kimiPricingDec"
+    ],
+    [
+      "Google",
+      "Free / Pro / Ultra; empresas elegíveis",
+      "Gemini app / AI Studio / API / Antigravity / Search / Workspace",
+      "GA 18/12. Free app via seleção automática; Search AI Mode Pro/Ultra; Workspace em rollout por elegibilidade. Free e paid API. Não inferir quota individual.",
+      "heliumLaunch"
     ]
   ],
   "legacyModelMetadata": {
@@ -21462,6 +21878,249 @@ const RELEASE_CATALOG_2026 = {
       ],
       "costUnit": "—",
       "nature": "vendor"
+    },
+    {
+      "id": "aa-index-v51-helium-launch",
+      "title": "AA Intelligence Index v5.1 — Helium, lançamento",
+      "version": "5.1",
+      "source": "heliumLaunch",
+      "publishedAt": "2026-12-18",
+      "unit": "pontos",
+      "note": "Resultados AA v5.1 citados pelo Google. Metodologia nova, sem comparação com índice v5.0.2; High ~50 por afirmação de equivalência, não incluído como medição direta.",
+      "rows": [
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          55,
+          null
+        ],
+        [
+          "gemini-4-hydrogen",
+          "Gemini 4 Hydrogen",
+          "xhigh",
+          50,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "helium-launch-webdev",
+      "title": "Gemini Helium — Code Arena WebDev",
+      "version": "2026-12-18",
+      "source": "heliumLaunch",
+      "publishedAt": "2026-12-18",
+      "unit": "Elo",
+      "note": "Placar citado pelo Google; esforço não especificado.",
+      "rows": [
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "reported",
+          1755,
+          null
+        ],
+        [
+          "gemini-4-hydrogen",
+          "Gemini 4 Hydrogen",
+          "reported",
+          1699,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "helium-launch-agent",
+      "title": "Gemini Helium — Agent Arena Index",
+      "version": "2026-12-18",
+      "source": "heliumLaunch",
+      "publishedAt": "2026-12-18",
+      "unit": "Elo",
+      "note": "Mediana Helium USD 1,25; Hydrogen custo não explicitado. Helium 43% menos tempo e 17% menor custo vs Hydrogen.",
+      "rows": [
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          1284,
+          1.25
+        ],
+        [
+          "gemini-4-hydrogen",
+          "Gemini 4 Hydrogen",
+          "xhigh",
+          1265,
+          null
+        ]
+      ],
+      "costUnit": "USD mediano/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "helium-launch-swe-mini",
+      "title": "Gemini Helium — SWE-sweep mini-SWE",
+      "version": "2026-12-18",
+      "source": "heliumLaunch",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Mesmo harness; não misturar com Antigravity.",
+      "rows": [
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          9.1,
+          null
+        ],
+        [
+          "gemini-4-hydrogen",
+          "Gemini 4 Hydrogen",
+          "xhigh",
+          5.3,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "helium-launch-swe-ag",
+      "title": "Gemini Helium — SWE-sweep Antigravity CLI",
+      "version": "2026-12-18",
+      "source": "heliumLaunch",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Harness com subagentes paralelos.",
+      "rows": [
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          18.9,
+          null
+        ],
+        [
+          "gemini-4-hydrogen",
+          "Gemini 4 Hydrogen",
+          "xhigh",
+          13.5,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "helium-launch-trusty",
+      "title": "Gemini Helium — TrustyWebBench v1.8",
+      "version": "2026-12-18",
+      "source": "heliumLaunch",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Avaliação interna Google.",
+      "rows": [
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "reported",
+          7.5,
+          null
+        ],
+        [
+          "gemini-4-hydrogen",
+          "Gemini 4 Hydrogen",
+          "reported",
+          1.5,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "helium-launch-hle",
+      "title": "Gemini Helium — HLE-Diamond",
+      "version": "2026-12-18",
+      "source": "heliumLaunch",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Anúncio oficial.",
+      "rows": [
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          64.7,
+          null
+        ],
+        [
+          "gemini-4-hydrogen",
+          "Gemini 4 Hydrogen",
+          "xhigh",
+          58.8,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "helium-launch-agents",
+      "title": "Gemini Helium — Agents’ Last Exam",
+      "version": "2026-12-18",
+      "source": "heliumLaunch",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Anúncio oficial.",
+      "rows": [
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "reported",
+          74.3,
+          null
+        ],
+        [
+          "gemini-4-hydrogen",
+          "Gemini 4 Hydrogen",
+          "reported",
+          67.3,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "helium-launch-graph",
+      "title": "Gemini Helium — GraphWalks 256K–1M",
+      "version": "2026-12-18",
+      "source": "heliumLaunch",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Contexto longo; anúncio oficial.",
+      "rows": [
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "reported",
+          86.8,
+          null
+        ],
+        [
+          "gemini-4-hydrogen",
+          "Gemini 4 Hydrogen",
+          "reported",
+          58.5,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
     }
   ],
   "researchWatch": [
@@ -21524,6 +22183,18 @@ const RELEASE_CATALOG_2026 = {
       "15/12/2026",
       "AA lista entradas sem nota de inteligência; não inventar benchmark.",
       "nexN3AA"
+    ],
+    [
+      "AA Intelligence Index v5.1",
+      "18/12/2026",
+      "CritPt hard substituído por FrontierPhysics (10%); AutomationBench-AA v1.5 (100 tarefas, 3 repetições) e GDP.pdf v1.1. Manter série v5.0.2; migração integral exige dados de todos os modelos.",
+      "aa51Changelog"
+    ],
+    [
+      "Gemini Helium — Blender",
+      "18/12/2026",
+      "Google demonstra CAD, STL e cenas WebGL; não localizadas notas diretas BlenderArena/BlenderBench para esta versão. Não atribuir notas de Hydrogen nem de checkpoint anônimo.",
+      "heliumLaunch"
     ]
   ]
 };
