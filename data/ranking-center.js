@@ -135,6 +135,20 @@
       if(category&&bucket.rows.length)category.cohorts.push(c.id);
       continue;
     }
+    if(c.id==='aa-index-v51-helium-launch'||c.id.startsWith('helium-launch-')){
+      const doc=release.sources[c.source];
+      register({key:c.id,id:c.id,label:c.title,version:c.version,unit:c.unit,nature:'vendor',
+        comparableCost:false,ratios:false,metric:'Resultado publicado',costLabel:c.costUnit,
+        source:{name:'Google — lançamento Helium',url:doc.url,date:c.publishedAt},note:c.note,
+        rows:c.rows.map(([modelId,name,effort,score,costUsd])=>({modelId,effort:validEffort(effort),score,costUsd,evidenceDate:c.publishedAt}))});
+      const targets=c.id==='aa-index-v51-helium-launch'?['geral']:
+        c.id.endsWith('-webdev')?['frontend','qualidade-visual']:
+        c.id.includes('-swe-')?['repositorios','agentica']:
+        c.id.endsWith('-graph')?['contexto-longo']:
+        c.id.endsWith('-hle')?['ciencia']:c.id.endsWith('-trusty')?['seguranca']:['agentes'];
+      targets.forEach(id=>{const category=categories.get(id);if(category&&!category.indirect)category.cohorts.push(c.id);});
+      continue;
+    }
     const doc=release.sources[c.source];
     register({key:c.id,id:c.id,label:c.title,version:c.version,unit:c.unit,nature:c.nature??'direct',metric:c.id.includes('calendar')?'Pass^5':'Pontuação média',costLabel:c.costUnit,comparableCost:true,source:{name:c.nature==='vendor'?'OpenAI — lançamento':'Artificial Analysis',url:doc.url,date:c.publishedAt},note:c.note,rows:c.rows.map(([modelId,name,effort,score,costUsd])=>({modelId,effort,score,costUsd,evidenceDate:c.publishedAt}))});
     const targets=c.id.startsWith('astra63-launch-')?(c.id.includes('terminal')||c.id.includes('frontier')||c.id.includes('migration')?['agentes','migracoes','refatoracao']:c.id.endsWith('-data')||c.id.endsWith('-finance')?['analise-dados']:['agentes']):c.id.includes('calendar')?['agentes','consistencia','plano-complexo']:['agentes','analise-dados','extracao'];
@@ -142,10 +156,10 @@
   }
   const aaSource = { name: 'Artificial Analysis', url: aaMethod, date };
   register({
-    key: 'aa-current', id: 'aa-current', label: 'Intelligence Index · atual (nov/dez)', version: release.benchmarkVersion,
+    key: 'aa-current', id: 'aa-current', label: 'Intelligence Index v5.0.2 · snapshot histórico (nov/dez)', version: release.benchmarkVersion,
     unit: ' pontos', costLabel: 'Média USD/tarefa do índice', comparableCost: true,
     timeLabel: 'Minutos/tarefa do índice', source: aaSource,
-    note: 'Qualidade, custo e tempo do índice do AA, na mesma configuração.',
+    note: 'Qualidade, custo e tempo do índice AA v5.0.2; preservado como histórico. A v5.1 de 18/12 usa outra metodologia e coortes separadas.',
     rows: catalog.currentModels.flatMap(model => Object.entries(model.efforts ?? {}).flatMap(([effort, run]) =>
       run && (run.benchmarkVersion ?? release.benchmarkVersion) === release.benchmarkVersion && finite(run.intelligence) ?
         [{ modelId: model.id, effort, score: run.intelligence, time: run.minutes, costUsd: run.costUsd,
@@ -316,7 +330,7 @@
     }
     for (const [id, label, entry] of [
       ['fast', 'Fast', published.fastApi ?? published.fast],
-      ['batch', 'Batch', published.batch], ['flex', 'Flex', published.flex], ['background', 'Background', published.background]
+      ['batch', 'Batch', published.batch], ['flex', 'Flex', published.flex], ['priority', 'Priority', published.priority], ['background', 'Background', published.background]
     ]) {
       if (entry) add(id, label, entry);
     }
