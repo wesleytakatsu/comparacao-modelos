@@ -883,7 +883,9 @@ const RELEASE_CATALOG_2026 = {
           "input": 2.7,
           "cacheRead": 0.135,
           "output": 13.5
-        }
+        },
+        "freeTier": true,
+        "freeTierNote": "Standard e Priority constam como gratuitos na coluna Free, sujeitos aos limites; Batch e Flex indisponíveis no Free. Não pressupor quota."
       },
       "efforts": {},
       "extraBenchmarks": [
@@ -1158,7 +1160,19 @@ const RELEASE_CATALOG_2026 = {
           "observedAt": "2026-12-18"
         }
       ],
-      "notes": "GA free e paid; Interactions API e generateContent. Entrada texto, imagem, áudio, vídeo, PDF/Office/OpenDocument; saída texto. Contexto compartilhado 1.048.576, 65.536 por chamada síncrona, long decode até 1M via background/continuação. Minimal é quase desligado, não none; High padrão. PDF page_image 288 DPI por padrão; page_text opcional cobrado. Vídeo auto por padrão em SDK suportado síncrono; background cai em static salvo auto explícito. Cache implícito; tokens de thinking cobrados como saída. Parâmetros, arquitetura detalhada e cutoff não confirmados; não há pesos públicos. Sem oferta Go/Console identificada na consulta de 18/12; sem notas Blender confirmadas. AA v5.1 preservado em coorte e extras sem misturar com esforços v5.0.2. Demos CAD, STL e WebGL não são avaliações de malha."
+      "notes": "GA free e paid; Interactions API e generateContent. Entrada texto, imagem, áudio, vídeo, PDF/Office/OpenDocument; saída texto. Contexto compartilhado 1.048.576, 65.536 por chamada síncrona, long decode até 1M via background/continuação. Minimal é quase desligado, não none; High padrão. PDF page_image 288 DPI por padrão; page_text opcional cobrado. Vídeo auto por padrão em SDK suportado síncrono; background cai em static salvo auto explícito. Cache implícito; tokens de thinking cobrados como saída. Parâmetros, arquitetura detalhada e cutoff não confirmados; não há pesos públicos. Sem oferta Go/Console identificada na consulta de 18/12; sem notas Blender confirmadas. AA v5.1 preservado em coorte e extras sem misturar com esforços v5.0.2. Demos CAD, STL e WebGL não são avaliações de malha.",
+      "supportedEfforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "defaultEffort": "high",
+      "recommendedEffort": "high",
+      "apiReleased": "2026-12-18",
+      "weightAvailability": "Proprietário; sem pesos públicos",
+      "knowledgeCutoff": null
     },
     {
       "id": "gpt-6-3-astra",
