@@ -240,3 +240,7 @@ assert.equal(center.allCohorts.get('deeprsi-11-elo').rows.find(r=>r.modelId==='c
 assert.ok(center.categories.get('ciencia').cohorts.includes('deeprsi-11-elo'));
 assert.ok(!center.categories.get('geral').cohorts.includes('dory-loop-0'));
 assert.ok(!center.categories.get('blender-producao').cohorts.some(id=>id.startsWith('cascade3-')));
+
+assert.equal(center.apiTariffs('mimo-v2-6-pro').find(x=>x.id==='batch').rates.output,.435);
+assert.equal(center.apiTariffs('mimo-v2-6-pro').find(x=>x.id==='ultraspeed').rates.output,8.7);
+assert.equal(center.apiTariffs('mimo-v2-6-flash').find(x=>x.id==='batch').rates.input,.07);

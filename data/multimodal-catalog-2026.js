@@ -2,7 +2,7 @@
 // Catálogo de modalidades e hardware; medições não equivalem ao índice LLM.
 const MULTIMODAL_CATALOG_2026 = {
   "date": "2026-12-31",
-  "revision": "2026-12-31.3",
+  "revision": "2026-12-31.4",
   "categories": {
     "image": "Imagens",
     "video": "Vídeo",
@@ -730,6 +730,66 @@ const MULTIMODAL_CATALOG_2026 = {
     },
     "voxtral31Card3": {
       "url": "https://docs.mistral.ai/models/voxtral-mini-tts-3-1",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "tripo35Spec31": {
+      "url": "https://developers.tripo3d.ai/en/models/v3-5",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "tripoPrice31": {
+      "url": "https://developers.tripo3d.ai/en/pricing",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "tripoHDocs31": {
+      "url": "https://developers.tripo3d.ai/en/docs/generation-text-to-model/standard",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "tripoChanges31": {
+      "url": "https://developers.tripo3d.ai/en/docs/changelog",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "hy36Spec31": {
+      "url": "https://cloud.tencent.com/act/pro/hy3d-3.6",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "hy36Krea31": {
+      "url": "https://www.krea.ai/docs/api-reference/3d/hunyuan3d-36",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "rodin25Spec31": {
+      "url": "https://docs.hyper3d.ai/en/api-specification/rodin-gen2-5",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "meshV2Models31": {
+      "url": "https://docs.meshy.ai/en/api/v2/models",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "meshV2Image31": {
+      "url": "https://docs.meshy.ai/en/api/v2/image-to-3d",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "meshV2Migration31": {
+      "url": "https://docs.meshy.ai/en/api/migrate-to-v2",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "meshPrice31": {
+      "url": "https://docs.meshy.ai/en/api/pricing",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "meshWeb31": {
+      "url": "https://docs.meshy.ai/en/webapp/pricing",
       "kind": "official",
       "date": "2026-12-31"
     }
@@ -6640,7 +6700,14 @@ const MULTIMODAL_CATALOG_2026 = {
         "4K textura",
         "8K textura"
       ],
-      "formats": [],
+      "formats": [
+        "GLB",
+        "OBJ",
+        "FBX",
+        "STL",
+        "USDZ",
+        "3MF"
+      ],
       "capabilities": [
         "image-to-3d",
         "mesh",
@@ -6699,6 +6766,13 @@ const MULTIMODAL_CATALOG_2026 = {
           "source": "meshPriceCurrent",
           "variant": "Adicional low-poly",
           "surface": "API"
+        },
+        {
+          "amount": 25,
+          "unit": "créditos web/modelo",
+          "source": "meshWeb31",
+          "variant": "Ultra 2K/4K geometria — padrão planos pagos exceto Enterprise",
+          "surface": "Web"
         }
       ],
       "profiles": [],
@@ -6706,9 +6780,14 @@ const MULTIMODAL_CATALOG_2026 = {
         "meshyWeb",
         "meshyApi",
         "meshModels",
-        "meshPriceCurrent"
+        "meshPriceCurrent",
+        "meshV2Models31",
+        "meshV2Image31",
+        "meshV2Migration31",
+        "meshPrice31",
+        "meshWeb31"
       ],
-      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados.",
+      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados. API v2: ai_model e texture_model separados; target_formats seleciona exportações, padrão GLB; URLs expiram. v1 encerra 15/03/2027. Ver compatibilidade do par geometria/textura no endpoint. Web Ultra 25 créditos, distinto do custo API. Multi-imagem 4K geométrico exige 7.5/latest. Adicional low-poly API apenas 7.5/latest.",
       "technicalFacts": [
         {
           "key": "apiModelParameter",
@@ -6749,6 +6828,14 @@ const MULTIMODAL_CATALOG_2026 = {
           "source": "meshModels",
           "scope": "Exemplo de malha 4K",
           "evidence": "vendor"
+        },
+        {
+          "key": "defaultExport",
+          "value": "GLB",
+          "unit": null,
+          "source": "meshV2Image31",
+          "scope": "API v2 imagem-para-3D",
+          "evidence": "vendor"
         }
       ]
     },
@@ -6767,7 +6854,14 @@ const MULTIMODAL_CATALOG_2026 = {
         "4K textura",
         "8K textura"
       ],
-      "formats": [],
+      "formats": [
+        "GLB",
+        "OBJ",
+        "FBX",
+        "STL",
+        "USDZ",
+        "3MF"
+      ],
       "capabilities": [
         "image-to-3d",
         "mesh",
@@ -6817,6 +6911,13 @@ const MULTIMODAL_CATALOG_2026 = {
           "source": "meshPriceCurrent",
           "variant": "Adicional Ultra geometria",
           "surface": "API"
+        },
+        {
+          "amount": 25,
+          "unit": "créditos web/modelo",
+          "source": "meshWeb31",
+          "variant": "Ultra 2K/4K geometria — padrão planos pagos exceto Enterprise",
+          "surface": "Web"
         }
       ],
       "profiles": [],
@@ -6826,9 +6927,14 @@ const MULTIMODAL_CATALOG_2026 = {
         "meshModels",
         "meshPriceCurrent",
         "rapidata3dLive",
-        "rapidata3dSnapshot"
+        "rapidata3dSnapshot",
+        "meshV2Models31",
+        "meshV2Image31",
+        "meshV2Migration31",
+        "meshPrice31",
+        "meshWeb31"
       ],
-      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados.",
+      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados. API v2: ai_model e texture_model separados; target_formats seleciona exportações, padrão GLB; URLs expiram. v1 encerra 15/03/2027. Ver compatibilidade do par geometria/textura no endpoint. Web Ultra 25 créditos, distinto do custo API. Multi-imagem 4K geométrico exige 7.5/latest. Adicional low-poly API apenas 7.5/latest.",
       "technicalFacts": [
         {
           "key": "apiModelParameter",
@@ -6853,6 +6959,14 @@ const MULTIMODAL_CATALOG_2026 = {
           "source": "meshModels",
           "scope": "Geometria",
           "evidence": "vendor"
+        },
+        {
+          "key": "defaultExport",
+          "value": "GLB",
+          "unit": null,
+          "source": "meshV2Image31",
+          "scope": "API v2 imagem-para-3D",
+          "evidence": "vendor"
         }
       ]
     },
@@ -6871,7 +6985,14 @@ const MULTIMODAL_CATALOG_2026 = {
         "4K textura",
         "8K textura"
       ],
-      "formats": [],
+      "formats": [
+        "GLB",
+        "OBJ",
+        "FBX",
+        "STL",
+        "USDZ",
+        "3MF"
+      ],
       "capabilities": [
         "image-to-3d",
         "mesh",
@@ -6921,9 +7042,13 @@ const MULTIMODAL_CATALOG_2026 = {
         "meshyWeb",
         "meshyApi",
         "meshModels",
-        "meshPriceCurrent"
+        "meshPriceCurrent",
+        "meshV2Models31",
+        "meshV2Image31",
+        "meshV2Migration31",
+        "meshPrice31"
       ],
-      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados.",
+      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados. API v2: ai_model e texture_model separados; target_formats seleciona exportações, padrão GLB; URLs expiram. v1 encerra 15/03/2027. Ver compatibilidade do par geometria/textura no endpoint.",
       "technicalFacts": [
         {
           "key": "apiModelParameter",
@@ -6948,6 +7073,14 @@ const MULTIMODAL_CATALOG_2026 = {
           "source": "meshModels",
           "scope": "Geometria",
           "evidence": "vendor"
+        },
+        {
+          "key": "defaultExport",
+          "value": "GLB",
+          "unit": null,
+          "source": "meshV2Image31",
+          "scope": "API v2 imagem-para-3D",
+          "evidence": "vendor"
         }
       ]
     },
@@ -6966,7 +7099,14 @@ const MULTIMODAL_CATALOG_2026 = {
         "4K textura",
         "8K textura"
       ],
-      "formats": [],
+      "formats": [
+        "GLB",
+        "OBJ",
+        "FBX",
+        "STL",
+        "USDZ",
+        "3MF"
+      ],
       "capabilities": [
         "image-to-3d",
         "mesh",
@@ -7016,9 +7156,13 @@ const MULTIMODAL_CATALOG_2026 = {
         "meshyWeb",
         "meshyApi",
         "meshModels",
-        "meshPriceCurrent"
+        "meshPriceCurrent",
+        "meshV2Models31",
+        "meshV2Image31",
+        "meshV2Migration31",
+        "meshPrice31"
       ],
-      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados.",
+      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados. API v2: ai_model e texture_model separados; target_formats seleciona exportações, padrão GLB; URLs expiram. v1 encerra 15/03/2027. Ver compatibilidade do par geometria/textura no endpoint.",
       "technicalFacts": [
         {
           "key": "apiModelParameter",
@@ -7043,6 +7187,14 @@ const MULTIMODAL_CATALOG_2026 = {
           "source": "meshModels",
           "scope": "Geometria",
           "evidence": "vendor"
+        },
+        {
+          "key": "defaultExport",
+          "value": "GLB",
+          "unit": null,
+          "source": "meshV2Image31",
+          "scope": "API v2 imagem-para-3D",
+          "evidence": "vendor"
         }
       ]
     },
@@ -7061,7 +7213,14 @@ const MULTIMODAL_CATALOG_2026 = {
         "4K textura",
         "8K textura"
       ],
-      "formats": [],
+      "formats": [
+        "GLB",
+        "OBJ",
+        "FBX",
+        "STL",
+        "USDZ",
+        "3MF"
+      ],
       "capabilities": [
         "smart topology",
         "mesh",
@@ -7111,9 +7270,13 @@ const MULTIMODAL_CATALOG_2026 = {
         "meshyWeb",
         "meshyApi",
         "meshModels",
-        "meshPriceCurrent"
+        "meshPriceCurrent",
+        "meshV2Models31",
+        "meshV2Image31",
+        "meshV2Migration31",
+        "meshPrice31"
       ],
-      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados.",
+      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados. API v2: ai_model e texture_model separados; target_formats seleciona exportações, padrão GLB; URLs expiram. v1 encerra 15/03/2027. Ver compatibilidade do par geometria/textura no endpoint.",
       "technicalFacts": [
         {
           "key": "apiModelParameter",
@@ -7138,6 +7301,14 @@ const MULTIMODAL_CATALOG_2026 = {
           "source": "meshModels",
           "scope": "Geometria",
           "evidence": "vendor"
+        },
+        {
+          "key": "defaultExport",
+          "value": "GLB",
+          "unit": null,
+          "source": "meshV2Image31",
+          "scope": "API v2 imagem-para-3D",
+          "evidence": "vendor"
         }
       ]
     },
@@ -7156,7 +7327,14 @@ const MULTIMODAL_CATALOG_2026 = {
         "4K textura",
         "8K textura"
       ],
-      "formats": [],
+      "formats": [
+        "GLB",
+        "OBJ",
+        "FBX",
+        "STL",
+        "USDZ",
+        "3MF"
+      ],
       "capabilities": [
         "smart topology",
         "mesh",
@@ -7206,9 +7384,13 @@ const MULTIMODAL_CATALOG_2026 = {
         "meshyWeb",
         "meshyApi",
         "meshModels",
-        "meshPriceCurrent"
+        "meshPriceCurrent",
+        "meshV2Models31",
+        "meshV2Image31",
+        "meshV2Migration31",
+        "meshPrice31"
       ],
-      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados.",
+      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados. API v2: ai_model e texture_model separados; target_formats seleciona exportações, padrão GLB; URLs expiram. v1 encerra 15/03/2027. Ver compatibilidade do par geometria/textura no endpoint.",
       "technicalFacts": [
         {
           "key": "apiModelParameter",
@@ -7233,6 +7415,14 @@ const MULTIMODAL_CATALOG_2026 = {
           "source": "meshModels",
           "scope": "Geometria",
           "evidence": "vendor"
+        },
+        {
+          "key": "defaultExport",
+          "value": "GLB",
+          "unit": null,
+          "source": "meshV2Image31",
+          "scope": "API v2 imagem-para-3D",
+          "evidence": "vendor"
         }
       ]
     },
@@ -7247,47 +7437,89 @@ const MULTIMODAL_CATALOG_2026 = {
       "languages": [],
       "languageCount": null,
       "resolutions": [],
-      "formats": [],
+      "formats": [
+        "GLB",
+        "FBX (quad)"
+      ],
       "capabilities": [
         "text-to-3d",
         "image-to-3d",
         "mesh",
-        "textura"
+        "textura",
+        "multi-image-to-3d",
+        "PBR",
+        "quad",
+        "smart low-poly"
       ],
       "prices": [
         {
           "amount": 0.1,
           "unit": "USD/modelo",
-          "source": "tripoApi",
-          "variant": "Sem textura",
+          "source": "tripoPrice31",
+          "variant": "Texto sem textura",
           "surface": "API"
         },
         {
           "amount": 0.2,
           "unit": "USD/modelo",
-          "source": "tripoApi",
-          "variant": "Textura standard",
+          "source": "tripoPrice31",
+          "variant": "Texto standard",
+          "surface": "API"
+        },
+        {
+          "amount": 0.2,
+          "unit": "USD/modelo",
+          "source": "tripoPrice31",
+          "variant": "Imagem/multiview sem textura",
+          "surface": "API"
+        },
+        {
+          "amount": 0.3,
+          "unit": "USD/modelo",
+          "source": "tripoPrice31",
+          "variant": "Imagem/multiview standard",
           "surface": "API"
         },
         {
           "amount": 0.1,
           "unit": "USD/modelo",
-          "source": "tripoApi",
-          "variant": "Adicional textura HD",
+          "source": "tripoPrice31",
+          "variant": "Adicional HD textura",
           "surface": "API"
         },
         {
           "amount": 0.2,
           "unit": "USD/modelo",
-          "source": "tripoApi",
-          "variant": "Adicional textura 8K Ultra",
+          "source": "tripoPrice31",
+          "variant": "Adicional 8K",
           "surface": "API"
         },
         {
           "amount": 0.2,
           "unit": "USD/modelo",
-          "source": "tripoApi",
-          "variant": "Adicional geometria HD",
+          "source": "tripoPrice31",
+          "variant": "Adicional HD geometria",
+          "surface": "API"
+        },
+        {
+          "amount": 0.05,
+          "unit": "USD/modelo",
+          "source": "tripoPrice31",
+          "variant": "Adicional quad",
+          "surface": "API"
+        },
+        {
+          "amount": 0.1,
+          "unit": "USD/modelo",
+          "source": "tripoPrice31",
+          "variant": "Adicional smart low-poly",
+          "surface": "API"
+        },
+        {
+          "amount": 0.2,
+          "unit": "USD/modelo",
+          "source": "tripoPrice31",
+          "variant": "Adicional partes",
           "surface": "API"
         }
       ],
@@ -7295,34 +7527,156 @@ const MULTIMODAL_CATALOG_2026 = {
       "sourceIds": [
         "tripoApi",
         "rapidata3dLive",
-        "rapidata3dSnapshot"
+        "rapidata3dSnapshot",
+        "tripoPrice31",
+        "tripo35Spec31",
+        "tripoHDocs31"
       ],
-      "notes": "1 crédito API = US$0,01; H3.5 tem preços preview, não herdar H3.1."
+      "notes": "1 crédito API = US$0,01; H3.5 tem preços preview, não herdar H3.1. Correção: texto e imagem/multiview não custam igual. H3.1 permanece disponível e suporta quad/smart low-poly; confirmar combinações permitidas na API.",
+      "apiId": "v3.1-20260211"
     },
     {
       "id": "tripo-h3-5",
       "name": "Tripo H3.5 Preview",
       "provider": "Tripo",
       "category": "3d",
-      "status": "preview",
+      "status": "released",
       "openWeights": false,
       "license": null,
       "languages": [],
       "languageCount": null,
-      "resolutions": [],
-      "formats": [],
+      "resolutions": [
+        "Textura até 8K"
+      ],
+      "formats": [
+        "GLB"
+      ],
       "capabilities": [
         "text-to-3d",
         "image-to-3d",
         "mesh",
-        "textura"
+        "textura",
+        "multi-image-to-3d",
+        "PBR",
+        "decomposição de partes",
+        "UV"
       ],
-      "prices": [],
+      "prices": [
+        {
+          "amount": 0.3,
+          "unit": "USD/modelo",
+          "source": "tripoHDocs31",
+          "variant": "Standard — Sem textura",
+          "surface": "API"
+        },
+        {
+          "amount": 0.4,
+          "unit": "USD/modelo",
+          "source": "tripoHDocs31",
+          "variant": "Standard — Standard / Fast",
+          "surface": "API"
+        },
+        {
+          "amount": 0.5,
+          "unit": "USD/modelo",
+          "source": "tripoHDocs31",
+          "variant": "Standard — Detailed",
+          "surface": "API"
+        },
+        {
+          "amount": 0.6,
+          "unit": "USD/modelo",
+          "source": "tripoHDocs31",
+          "variant": "Standard — Extreme 8K",
+          "surface": "API"
+        },
+        {
+          "amount": 0.45,
+          "unit": "USD/modelo",
+          "source": "tripoHDocs31",
+          "variant": "Detailed — Sem textura",
+          "surface": "API"
+        },
+        {
+          "amount": 0.55,
+          "unit": "USD/modelo",
+          "source": "tripoHDocs31",
+          "variant": "Detailed — Standard / Fast",
+          "surface": "API"
+        },
+        {
+          "amount": 0.65,
+          "unit": "USD/modelo",
+          "source": "tripoHDocs31",
+          "variant": "Detailed — Detailed",
+          "surface": "API"
+        },
+        {
+          "amount": 0.75,
+          "unit": "USD/modelo",
+          "source": "tripoHDocs31",
+          "variant": "Detailed — Extreme 8K",
+          "surface": "API"
+        },
+        {
+          "amount": 0.6,
+          "unit": "USD/modelo",
+          "source": "tripoHDocs31",
+          "variant": "Standard — partes, sem textura",
+          "surface": "API"
+        },
+        {
+          "amount": 0.75,
+          "unit": "USD/modelo",
+          "source": "tripoHDocs31",
+          "variant": "Detailed — partes, sem textura",
+          "surface": "API"
+        }
+      ],
       "profiles": [],
       "sourceIds": [
-        "tripoApi"
+        "tripoApi",
+        "tripo35Spec31",
+        "tripoPrice31",
+        "tripoHDocs31",
+        "tripoChanges31"
       ],
-      "notes": "1 crédito API = US$0,01; H3.5 tem preços preview, não herdar H3.1."
+      "notes": "H3.5 GA confirmado no changelog de dezembro; snapshot v3.5-20261108 não é data de GA. Texto/imagem/multiview têm mesmo preço por configuração. Partes requerem textura e PBR desligados; quad e smart low-poly indisponíveis na geração H3.5. Upscale de entrada sem adicional. Retopologia e conversão são endpoints separados. Não implica malha pronta para impressão.",
+      "apiId": "v3.5-20261108",
+      "technicalFacts": [
+        {
+          "key": "standardFaceMax",
+          "value": 2000000,
+          "unit": "faces",
+          "source": "tripo35Spec31",
+          "scope": "triângulos",
+          "evidence": "vendor"
+        },
+        {
+          "key": "detailedFaceMax",
+          "value": 5000000,
+          "unit": "faces",
+          "source": "tripo35Spec31",
+          "scope": "geometry_quality=detailed",
+          "evidence": "vendor"
+        },
+        {
+          "key": "concurrency",
+          "value": 10,
+          "unit": "tarefas",
+          "source": "tripo35Spec31",
+          "scope": "limite H-series publicado",
+          "evidence": "vendor"
+        },
+        {
+          "key": "textMax",
+          "value": 1024,
+          "unit": "caracteres",
+          "source": "tripo35Spec31",
+          "scope": "texto-para-3D",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "nemotron-3-5-transcribe",
@@ -7981,7 +8335,14 @@ const MULTIMODAL_CATALOG_2026 = {
         "4K textura",
         "8K textura"
       ],
-      "formats": [],
+      "formats": [
+        "GLB",
+        "OBJ",
+        "FBX",
+        "STL",
+        "USDZ",
+        "3MF"
+      ],
       "capabilities": [
         "smart topology",
         "mesh",
@@ -8023,9 +8384,13 @@ const MULTIMODAL_CATALOG_2026 = {
       "sourceIds": [
         "meshyApi",
         "meshModels",
-        "meshPriceCurrent"
+        "meshPriceCurrent",
+        "meshV2Models31",
+        "meshV2Image31",
+        "meshV2Migration31",
+        "meshPrice31"
       ],
-      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados.",
+      "notes": "API exige Pro ou superior e consome créditos mensais do plano; pacotes adicionais disponíveis. Preço em créditos, não USD. Textura meshy-7; multi-imagem somente nos modelos suportados. API v2: ai_model e texture_model separados; target_formats seleciona exportações, padrão GLB; URLs expiram. v1 encerra 15/03/2027. Ver compatibilidade do par geometria/textura no endpoint.",
       "technicalFacts": [
         {
           "key": "apiModelParameter",
@@ -8049,6 +8414,14 @@ const MULTIMODAL_CATALOG_2026 = {
           "unit": "images",
           "source": "meshModels",
           "scope": "Geometria",
+          "evidence": "vendor"
+        },
+        {
+          "key": "defaultExport",
+          "value": "GLB",
+          "unit": null,
+          "source": "meshV2Image31",
+          "scope": "API v2 imagem-para-3D",
           "evidence": "vendor"
         }
       ]
@@ -10346,9 +10719,21 @@ const MULTIMODAL_CATALOG_2026 = {
       "profiles": [],
       "sourceIds": [
         "rapidata3dLive",
-        "rapidata3dSnapshot"
+        "rapidata3dSnapshot",
+        "meshV2Image31",
+        "meshV2Migration31"
       ],
-      "notes": "Entrada avaliada na Rapidata; endpoint, pesos, preços e licença não confirmados nesta coleta. Não inferir execução local."
+      "notes": "Entrada avaliada na Rapidata; endpoint, pesos, preços e licença não confirmados nesta coleta. Não inferir execução local. Geometria meshy-7 tem retirada anunciada 31/12/2026; texture_model meshy-7 permanece disponível. Registro de avaliação histórica preservado, não inferir que o endpoint de geometria ainda funciona.",
+      "technicalFacts": [
+        {
+          "key": "geometryRetirement",
+          "value": "2026-12-31",
+          "unit": null,
+          "source": "meshV2Image31",
+          "scope": "somente geometria; textura continua",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "hunyuan3d-3-6",
@@ -10360,17 +10745,116 @@ const MULTIMODAL_CATALOG_2026 = {
       "license": null,
       "languages": [],
       "languageCount": null,
-      "resolutions": [],
-      "formats": [],
-      "capabilities": [
-        "image-to-3d"
+      "resolutions": [
+        "2K PBR",
+        "4K PBR",
+        "8K PBR (Tencent)"
       ],
-      "prices": [],
+      "formats": [
+        "OBJ",
+        "GLB",
+        "STL",
+        "USDZ",
+        "FBX"
+      ],
+      "capabilities": [
+        "image-to-3d",
+        "text-to-3d",
+        "multi-image-to-3d",
+        "mesh",
+        "PBR",
+        "UV",
+        "retopologia (serviço separado)",
+        "rigging (serviço separado)",
+        "segmentação (serviço separado)"
+      ],
+      "prices": [
+        {
+          "amount": 0.6,
+          "unit": "USD/modelo",
+          "source": "hy36Krea31",
+          "variant": "Imagem — malha",
+          "surface": "API — Krea"
+        },
+        {
+          "amount": 0.8,
+          "unit": "USD/modelo",
+          "source": "hy36Krea31",
+          "variant": "Texto/multiview — malha",
+          "surface": "API — Krea"
+        },
+        {
+          "amount": 1.4,
+          "unit": "USD/modelo",
+          "source": "hy36Krea31",
+          "variant": "Imagem — texturizado",
+          "surface": "API — Krea"
+        },
+        {
+          "amount": 2,
+          "unit": "USD/modelo",
+          "source": "hy36Krea31",
+          "variant": "Texto/multiview — texturizado",
+          "surface": "API — Krea"
+        }
+      ],
       "profiles": [],
       "sourceIds": [
-        "rapidata3dLive"
+        "rapidata3dLive",
+        "hy36Spec31",
+        "hy36Krea31"
       ],
-      "notes": "Entrada avaliada na Rapidata; endpoint, pesos, preços e licença não confirmados nesta coleta. Não inferir execução local."
+      "notes": "Tencent Cloud TokenHub, API comercial documentada; pesos públicos específicos 3.6 não confirmados. Geração e pós-processamento são APIs separadas. Tencent anuncia malhas estanques; validar na exportação. Krea limita a 4 vistas/4K PBR; não transferir limites da Tencent para gateway. Tarifas Krea por geração, não preço Tencent.",
+      "technicalFacts": [
+        {
+          "key": "faceMin",
+          "value": 1000,
+          "unit": "faces",
+          "source": "hy36Spec31",
+          "scope": "Tencent",
+          "evidence": "vendor"
+        },
+        {
+          "key": "faceMax",
+          "value": 2000000,
+          "unit": "faces",
+          "source": "hy36Spec31",
+          "scope": "Tencent",
+          "evidence": "vendor"
+        },
+        {
+          "key": "textureMax",
+          "value": "8K",
+          "unit": null,
+          "source": "hy36Spec31",
+          "scope": "Tencent",
+          "evidence": "vendor"
+        },
+        {
+          "key": "maxChineseChars",
+          "value": 1024,
+          "unit": "caracteres",
+          "source": "hy36Spec31",
+          "scope": "Tencent",
+          "evidence": "vendor"
+        },
+        {
+          "key": "partGenMin",
+          "value": 50,
+          "unit": "partes",
+          "source": "hy36Spec31",
+          "scope": "50+ serviço PartGen",
+          "evidence": "vendor"
+        },
+        {
+          "key": "maxViews",
+          "value": 8,
+          "unit": "vistas",
+          "source": "hy36Spec31",
+          "scope": "Tencent; 4/8 vistas",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "hunyuan3d-3-1-pro",
@@ -10428,18 +10912,77 @@ const MULTIMODAL_CATALOG_2026 = {
       "license": null,
       "languages": [],
       "languageCount": null,
-      "resolutions": [],
-      "formats": [],
-      "capabilities": [
-        "image-to-3d"
+      "resolutions": [
+        "2K padrão",
+        "4K HighPack",
+        "6K extreme-high",
+        "12K extreme-high + HighPack"
       ],
-      "prices": [],
+      "formats": [
+        "GLB",
+        "USDZ",
+        "FBX",
+        "OBJ",
+        "STL"
+      ],
+      "capabilities": [
+        "image-to-3d",
+        "text-to-3d",
+        "multi-image-to-3d",
+        "mesh",
+        "PBR",
+        "quad"
+      ],
+      "prices": [
+        {
+          "amount": 0.5,
+          "unit": "créditos API/requisição",
+          "source": "rodin25Spec31",
+          "variant": "Geração base",
+          "surface": "API"
+        },
+        {
+          "amount": 2.5,
+          "unit": "créditos API/requisição",
+          "source": "rodin25Spec31",
+          "variant": "Base + textura extreme-high",
+          "surface": "API"
+        }
+      ],
       "profiles": [],
       "sourceIds": [
         "rapidata3dLive",
-        "rapidata3dSnapshot"
+        "rapidata3dSnapshot",
+        "rodin25Spec31"
       ],
-      "notes": "Entrada avaliada na Rapidata; endpoint, pesos, preços e licença não confirmados nesta coleta. Não inferir execução local."
+      "notes": "Tier API Gen-2.5-High como referência documentada; rótulo Rapidata High/Low não comprova igualdade de configuração do teste. 1–5 imagens; Raw triângulos ou Quad. HighPack exige acesso de exportação de alta resolução; 8K via UHD afeta só base color, demais mapas não mudam. Preços em créditos Hyper3D, sem conversão USD presumida. Pesos N/D.",
+      "apiId": "Gen-2.5-High",
+      "technicalFacts": [
+        {
+          "key": "faceMax",
+          "value": 2000000,
+          "unit": "faces",
+          "source": "rodin25Spec31",
+          "scope": "Gen-2.5-High; quality_override",
+          "evidence": "vendor"
+        },
+        {
+          "key": "quadMax",
+          "value": 200000,
+          "unit": "faces",
+          "source": "rodin25Spec31",
+          "scope": "mesh_mode=Quad",
+          "evidence": "vendor"
+        },
+        {
+          "key": "maxImages",
+          "value": 5,
+          "unit": "imagens",
+          "source": "rodin25Spec31",
+          "scope": "image-to-3D",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "rodin-2-5-low",
@@ -10451,18 +10994,77 @@ const MULTIMODAL_CATALOG_2026 = {
       "license": null,
       "languages": [],
       "languageCount": null,
-      "resolutions": [],
-      "formats": [],
-      "capabilities": [
-        "image-to-3d"
+      "resolutions": [
+        "2K padrão",
+        "4K HighPack",
+        "6K extreme-high",
+        "12K extreme-high + HighPack"
       ],
-      "prices": [],
+      "formats": [
+        "GLB",
+        "USDZ",
+        "FBX",
+        "OBJ",
+        "STL"
+      ],
+      "capabilities": [
+        "image-to-3d",
+        "text-to-3d",
+        "multi-image-to-3d",
+        "mesh",
+        "PBR",
+        "quad"
+      ],
+      "prices": [
+        {
+          "amount": 0.5,
+          "unit": "créditos API/requisição",
+          "source": "rodin25Spec31",
+          "variant": "Geração base",
+          "surface": "API"
+        },
+        {
+          "amount": 2.5,
+          "unit": "créditos API/requisição",
+          "source": "rodin25Spec31",
+          "variant": "Base + textura extreme-high",
+          "surface": "API"
+        }
+      ],
       "profiles": [],
       "sourceIds": [
         "rapidata3dLive",
-        "rapidata3dSnapshot"
+        "rapidata3dSnapshot",
+        "rodin25Spec31"
       ],
-      "notes": "Entrada avaliada na Rapidata; endpoint, pesos, preços e licença não confirmados nesta coleta. Não inferir execução local."
+      "notes": "Tier API Gen-2.5-Low como referência documentada; rótulo Rapidata High/Low não comprova igualdade de configuração do teste. 1–5 imagens; Raw triângulos ou Quad. HighPack exige acesso de exportação de alta resolução; 8K via UHD afeta só base color, demais mapas não mudam. Preços em créditos Hyper3D, sem conversão USD presumida. Pesos N/D.",
+      "apiId": "Gen-2.5-Low",
+      "technicalFacts": [
+        {
+          "key": "faceMax",
+          "value": 1000000,
+          "unit": "faces",
+          "source": "rodin25Spec31",
+          "scope": "Gen-2.5-Low; quality_override",
+          "evidence": "vendor"
+        },
+        {
+          "key": "quadMax",
+          "value": 200000,
+          "unit": "faces",
+          "source": "rodin25Spec31",
+          "scope": "mesh_mode=Quad",
+          "evidence": "vendor"
+        },
+        {
+          "key": "maxImages",
+          "value": 5,
+          "unit": "imagens",
+          "source": "rodin25Spec31",
+          "scope": "image-to-3D",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "idol-max",

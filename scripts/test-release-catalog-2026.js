@@ -91,7 +91,7 @@ assert.equal(v.weightEstimate('qwen4-35b-a3b').rows[0].totalGB,28.5);
 assert.equal(v.weightEstimate('qwen4-35b-a3b').rows[0].mainGB,17.5);
 assert.equal(v.weightEstimate('minimax-m4'),null);
 assert.ok(v.detailHtml('qwen4-35b-a3b').includes('não é VRAM mínima'));
-assert.equal(d.revision,'2026-12-31.5');
+assert.equal(d.revision,'2026-12-31.6');
 assert.equal(v.getModel('gemma-4-e4b').parameters.totalBillions,8);
 assert.equal(v.getModel('gemma-4-e4b').parameters.activeBillions,null);
 assert.equal(v.getModel('gemma-4-e4b').license,'Apache-2.0');
@@ -252,3 +252,8 @@ for(const m of v.currentModels){
 }
 for(const m of d.records)for(const s of m.technicalSections??[])for(const row of s.rows??[])assert.ok(d.sources[row[2]],m.id+': '+row[2]);
 console.log('Dossiês de lançamentos: '+v.currentModels.length+' renderizados e auditados.');
+
+assert.equal(v.getModel('mimo-v2-6-flash').maxOutputTokens,128000);
+assert.ok(v.getModel('mimo-v2-6-flash').modalities.includes('audio'));
+assert.equal(v.getModel('mimo-v2-6-pro').pricing.batch.output,.435);
+assert.ok(v.detailHtml('deepseek-v4-1-flash-1214').includes('381,5 GB'));

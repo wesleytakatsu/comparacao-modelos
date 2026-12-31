@@ -162,3 +162,11 @@ for(const m of d.models){
   assert.ok(h.includes('#colab?model='),m.id);
 }
 console.log('Dossiês multimodais: '+d.models.length+' renderizados e auditados.');
+
+const h35=d.models.find(m=>m.id==='tripo-h3-5');
+assert.equal(h35.status,'released');
+assert.equal(h35.prices.find(p=>p.variant==='Detailed — Extreme 8K').amount,.75);
+assert.equal(h35.technicalFacts.find(f=>f.key==='detailedFaceMax').value,5000000);
+assert.equal(d.models.find(m=>m.id==='hunyuan3d-3-6').prices[0].amount,.6);
+assert.ok(v.modelDetail(d.models.find(m=>m.id==='rodin-2-5-high')).includes('200.000'));
+assert.ok(d.models.find(m=>m.id==='meshy-7-5').formats.includes('3MF'));
