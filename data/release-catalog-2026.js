@@ -1155,6 +1155,36 @@ const RELEASE_CATALOG_2026 = {
       "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF",
       "kind": "official",
       "date": "2026-12-31"
+    },
+    "mimoPrice31": {
+      "url": "https://mimo.mi.com/docs/en-US/price/pay-as-you-go",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "mimoProSpec31": {
+      "url": "https://mimo.mi.com/models/en-US/mimo-v2.6-pro",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "mimoFlashSpec31": {
+      "url": "https://mimo.mi.com/models/en-US/mimo-v2.6-flash",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "mimoProRL31": {
+      "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "mimoFlashRL31": {
+      "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "mimoBatch31": {
+      "url": "https://mimo.mi.com/docs/quick-start/usage-guide/text-generation/batch-api",
+      "kind": "official",
+      "date": "2026-12-31"
     }
   },
   "records": [
@@ -9862,7 +9892,34 @@ const RELEASE_CATALOG_2026 = {
             40000000
           ]
         ]
-      }
+      },
+      "technicalSections": [
+        {
+          "title": "Acesso, modos e limites",
+          "rows": [
+            [
+              "Identidade",
+              "API gpt-6.3-astra; Work/Codex não é a opção Pro do ChatGPT.",
+              "apiAstra63"
+            ],
+            [
+              "Persistent",
+              "Modo separado de agente, não valor reasoning.effort; não misturar com Max.",
+              "astra63Launch"
+            ],
+            [
+              "Tarifas",
+              "Standard/Fast/Batch e faixa acima de 272K; verificar tabela e condições.",
+              "apiAstra63"
+            ],
+            [
+              "Modelagem",
+              "Gera código e aciona ferramentas; não gera malha nativamente. Não atribuir BenchCAD/Blender de outra versão.",
+              "astra63System"
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "gpt-6-2-astra",
@@ -10998,7 +11055,7 @@ const RELEASE_CATALOG_2026 = {
       "provider": "Xiaomi",
       "released": "2026-09",
       "contextTokens": 1000000,
-      "maxOutputTokens": null,
+      "maxOutputTokens": 128000,
       "modalities": [
         "text",
         "image",
@@ -11013,18 +11070,27 @@ const RELEASE_CATALOG_2026 = {
         "go",
         "tracker",
         "mimoApiDec",
-        "mimoPlanDec"
+        "mimoPlanDec",
+        "mimoProSpec31",
+        "mimoProRL31",
+        "mimoPrice31",
+        "mimoBatch31"
       ],
       "predecessor": "mimo-v2-5-pro",
-      "notes": "Go e AA têm superfícies distintas. Preço internacional em USD; Token Plan usa saldo separado. Não atribuir pesos MOPD à oferta de API.",
+      "notes": "Go e AA têm superfícies distintas. Preço internacional em USD; Token Plan usa saldo separado. Não atribuir pesos MOPD à oferta de API. Ficha oficial confirma entradas texto/imagem/vídeo/áudio e saída texto, contexto 1M e saída 128K. Pesos RL e MOPD publicados separadamente; não atribuir benchmark de um checkpoint a outro. API batch assíncrona tem tarifa própria; sem assumir velocidade de serviço.",
       "pricing": {
         "input": 0.435,
         "cacheRead": 0.0036,
         "output": 0.87,
-        "source": "mimoApiDec",
+        "source": "mimoPrice31",
         "unit": "USD/1M tokens",
         "effectiveFrom": "2026-12-11",
-        "surface": "API internacional Xiaomi (real-time)"
+        "surface": "API internacional Xiaomi (real-time)",
+        "batch": {
+          "input": 0.2175,
+          "cacheRead": 0.0018,
+          "output": 0.435
+        }
       },
       "efforts": {
         "reported": {
@@ -11040,7 +11106,69 @@ const RELEASE_CATALOG_2026 = {
         }
       },
       "extraBenchmarks": [],
-      "apiId": "mimo-v2.6-pro"
+      "apiId": "mimo-v2.6-pro",
+      "outputModalities": [
+        "text"
+      ],
+      "parameters": {
+        "totalBillions": 1020,
+        "activeBillions": 42
+      },
+      "architecture": "MoE esparso, atenção híbrida SWA, encoders multimodais e MTP",
+      "modelCard": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
+      "localRuntimes": [
+        "vLLM",
+        "SGLang"
+      ],
+      "license": "MIT (checkpoint RL; conferir termos de uso do serviço)",
+      "pricingVariants": [
+        {
+          "id": "ultraspeed",
+          "label": "Pro Ultraspeed — PAYG",
+          "apiId": "mimo-v2.6-pro-ultraspeed",
+          "input": 4.35,
+          "cacheRead": 0.036,
+          "output": 8.7,
+          "source": "mimoPrice31"
+        }
+      ],
+      "technicalSections": [
+        {
+          "title": "API, variantes e execução",
+          "rows": [
+            [
+              "Limites",
+              "100 RPM / 10M TPM na ficha pública; limites de conta podem variar.",
+              "mimoProSpec31"
+            ],
+            [
+              "Ferramentas",
+              "Streaming, tool calls, busca web, saída estruturada e cache; busca internacional US$5/1000 chamadas.",
+              "mimoPrice31"
+            ],
+            [
+              "Raciocínio",
+              "API oferece controle thinking; exemplo oficial disabled. Não mapear a AA reported.",
+              "mimoProSpec31"
+            ],
+            [
+              "Batch",
+              "Agendamento off-peak 01–08, API de lotes, chave PAYG; não confundir com Token Plan.",
+              "mimoBatch31"
+            ],
+            [
+              "Hardware",
+              "Checkpoint RL 1020B/42B ativos; piso 4 bits 510 GB antes de overhead. Não cabe em GPU única Colab; receitas multi-GPU no card.",
+              "mimoProRL31"
+            ],
+            [
+              "Planos",
+              "Token Plan com chave e saldo separados; não presumir cotas de conta.",
+              "mimoProSpec31"
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "mimo-v2-6-flash",
@@ -11049,10 +11177,12 @@ const RELEASE_CATALOG_2026 = {
       "provider": "Xiaomi",
       "released": "2026-09",
       "contextTokens": 1000000,
-      "maxOutputTokens": null,
+      "maxOutputTokens": 128000,
       "modalities": [
         "text",
-        "image"
+        "image",
+        "video",
+        "audio"
       ],
       "openWeights": true,
       "status": "released",
@@ -11062,18 +11192,27 @@ const RELEASE_CATALOG_2026 = {
         "go",
         "tracker",
         "mimoApiDec",
-        "mimoPlanDec"
+        "mimoPlanDec",
+        "mimoFlashSpec31",
+        "mimoFlashRL31",
+        "mimoPrice31",
+        "mimoBatch31"
       ],
       "predecessor": "mimo-v2-5",
-      "notes": "Uma medição AA; custo baixo não garante latência baixa. Preço internacional em USD; Token Plan usa saldo separado. Não atribuir pesos MOPD à oferta de API.",
+      "notes": "Uma medição AA; custo baixo não garante latência baixa. Preço internacional em USD; Token Plan usa saldo separado. Não atribuir pesos MOPD à oferta de API. Ficha oficial confirma entradas texto/imagem/vídeo/áudio e saída texto, contexto 1M e saída 128K. Pesos RL e MOPD publicados separadamente; não atribuir benchmark de um checkpoint a outro. API batch assíncrona tem tarifa própria; sem assumir velocidade de serviço.",
       "pricing": {
         "input": 0.14,
         "cacheRead": 0.0028,
         "output": 0.28,
-        "source": "mimoApiDec",
+        "source": "mimoPrice31",
         "unit": "USD/1M tokens",
         "effectiveFrom": "2026-12-11",
-        "surface": "API internacional Xiaomi (real-time)"
+        "surface": "API internacional Xiaomi (real-time)",
+        "batch": {
+          "input": 0.07,
+          "cacheRead": 0.0014,
+          "output": 0.14
+        }
       },
       "efforts": {
         "reported": {
@@ -11089,7 +11228,58 @@ const RELEASE_CATALOG_2026 = {
         }
       },
       "extraBenchmarks": [],
-      "apiId": "mimo-v2.6-flash"
+      "apiId": "mimo-v2.6-flash",
+      "outputModalities": [
+        "text"
+      ],
+      "parameters": {
+        "totalBillions": 309,
+        "activeBillions": 15
+      },
+      "architecture": "MoE esparso, atenção híbrida SWA, encoders multimodais e MTP",
+      "modelCard": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL",
+      "localRuntimes": [
+        "vLLM",
+        "SGLang"
+      ],
+      "license": "MIT (checkpoint RL; conferir termos de uso do serviço)",
+      "technicalSections": [
+        {
+          "title": "API, variantes e execução",
+          "rows": [
+            [
+              "Limites",
+              "100 RPM / 10M TPM na ficha pública; limites de conta podem variar.",
+              "mimoFlashSpec31"
+            ],
+            [
+              "Ferramentas",
+              "Streaming, tool calls, busca web, saída estruturada e cache; busca internacional US$5/1000 chamadas.",
+              "mimoPrice31"
+            ],
+            [
+              "Raciocínio",
+              "API oferece controle thinking; exemplo oficial disabled. Não mapear a AA reported.",
+              "mimoFlashSpec31"
+            ],
+            [
+              "Batch",
+              "Agendamento off-peak 01–08, API de lotes, chave PAYG; não confundir com Token Plan.",
+              "mimoBatch31"
+            ],
+            [
+              "Hardware",
+              "Checkpoint RL 309B/15B ativos; piso 4 bits 154.5 GB antes de overhead. Não cabe em GPU única Colab; receitas multi-GPU no card.",
+              "mimoFlashRL31"
+            ],
+            [
+              "Planos",
+              "Token Plan com chave e saldo separados; não presumir cotas de conta.",
+              "mimoFlashSpec31"
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "mimo-v2-6-flash-mopd",
@@ -11133,7 +11323,24 @@ const RELEASE_CATALOG_2026 = {
         "SGLang",
         "vLLM"
       ],
-      "modelCard": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD"
+      "modelCard": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD",
+      "technicalSections": [
+        {
+          "title": "Checkpoint local MOPD2",
+          "rows": [
+            [
+              "Identidade",
+              "Distinto do checkpoint RL; não transferir resultados, latência ou tarifas do endpoint comercial.",
+              "mimoFlashMopdCard"
+            ],
+            [
+              "Execução",
+              "MoE 309B totais; piso 4 bits 154.5 GB; não GPU única Colab.",
+              "mimoFlashMopdCard"
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "hy4",
@@ -17433,7 +17640,24 @@ const RELEASE_CATALOG_2026 = {
         "SGLang",
         "vLLM"
       ],
-      "modelCard": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-MOPD"
+      "modelCard": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-MOPD",
+      "technicalSections": [
+        {
+          "title": "Checkpoint local MOPD2",
+          "rows": [
+            [
+              "Identidade",
+              "Distinto do checkpoint RL; não transferir resultados, latência ou tarifas do endpoint comercial.",
+              "mimoProMopdCard"
+            ],
+            [
+              "Execução",
+              "MoE 1020B totais; piso 4 bits 510 GB; não GPU única Colab.",
+              "mimoProMopdCard"
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "nemotron-3-5-bolt-74b-a9b-24gb",
@@ -18173,6 +18397,38 @@ const RELEASE_CATALOG_2026 = {
       "localRuntimes": [
         "vLLM",
         "SGLang"
+      ],
+      "technicalSections": [
+        {
+          "title": "Inferência local e escopo dos pesos",
+          "rows": [
+            [
+              "Licença e checkpoint",
+              "MIT; repositório 1214, não 1017. HF lista 763B tensores; backbone 552B + Engram ~196B segundo receita vLLM.",
+              "deepseek1214Card"
+            ],
+            [
+              "Precisões do repositório",
+              "BF16/F32/FP8 E4M3/I8 mistos; não é benchmark comparativo de quantizações.",
+              "deepseek1214Card"
+            ],
+            [
+              "Inferência",
+              "temperature=1, top_p=1, max_tokens recomendado >=256K; contexto 1M. Recomendações do card, não garantia de qualidade.",
+              "deepseek1214Card"
+            ],
+            [
+              "Ferramentas",
+              "deepseek-recipe fornece conversão de protocolos e parsing de tool calls. Paralelismo reduz viagens de ferramenta; não prova qualidade Blender.",
+              "deepseek1214Card"
+            ],
+            [
+              "Hardware",
+              "Pisos 4-bit: 276 GB backbone; ~374 GB backbone+Engram; 381,5 GB pelo contador HF. RAM offload depende de runtime; sem medição Colab.",
+              "deepseekVllm1214"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -22849,7 +23105,7 @@ const RELEASE_CATALOG_2026 = {
       }
     ]
   },
-  "revision": "2026-12-31.5",
+  "revision": "2026-12-31.6",
   "modelMetadata": {
     "gpt-6-2-sol": {
       "knowledgeCutoff": "2026-06-01",
