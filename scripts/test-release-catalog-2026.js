@@ -6,12 +6,12 @@ const d=require('../data/release-catalog-2026.js');
 const v=require('../data/release-catalog-view.js');
 const nov=require('../data/november-2026-view.js');
 const historical=require('../data.js').AI_MODELS_DATA;
-assert.equal(d.records.length,121);
-assert.equal(v.currentModels.length,130);
+assert.equal(d.records.length,123);
+assert.equal(v.currentModels.length,132);
 assert.equal(new Set(v.currentModels.map(m=>m.id)).size,v.currentModels.length);
 for(const m of d.records){
   for(const s of m.sourceIds)assert.ok(d.sources[s],m.id+': '+s);
-  for(const [k,e] of Object.entries(m.efforts)){assert.ok(d.efforts.includes(k));assert.equal(e.benchmarkVersion,d.benchmarkVersion);assert.ok(d.sources[e.source]);}
+  for(const [k,e] of Object.entries(m.efforts)){assert.ok(d.efforts.includes(k));assert.ok([d.benchmarkVersion,'5.1.1'].includes(e.benchmarkVersion));assert.ok(d.sources[e.source]);}
   if(m.pricing)assert.ok(d.sources[m.pricing.source]);
   if(m.predecessor)assert.ok(v.hasModel(m.predecessor)||historical[m.predecessor],m.predecessor);
 }
@@ -50,7 +50,7 @@ assert.equal(v.getModel('gemini-4-hydrogen').api.longDecodeTokens,1048576);
 assert.ok(v.detailHtml('gemini-4-hydrogen').includes('https://aistudio.google.com/docs/models/gemini-4-hydrogen'));
 const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
 for(const id of ['view-releases','view-go-current','view-release-detail','releaseCatalogContainer','goCurrentContainer','releaseDetailContainer'])assert.ok(html.includes('id="'+id+'"'),id);
-assert.equal(d.date,'2026-12-18');
+assert.equal(d.date,'2026-12-30');
 assert.equal(d.previousDate,'2026-11-29');
 assert.equal(v.getModel('gemini-4-argon').lifecycle.effectiveDate,'2026-12-15');
 assert.equal(v.getModel('gemini-4-argon').lifecycle.replacement,'gemini-4-carbon');
@@ -83,7 +83,7 @@ assert.equal(v.getModel('gemini-4-carbon').released,'2026-11-10');
 assert.equal(v.getModel('gemini-4-carbon').maxOutputTokens,65536);
 assert.equal(v.getModel('claude-fable-5-2').maxOutputTokens,128000);
 assert.equal(new Set(d.console.offers.map(o=>o.apiId)).size,d.console.offers.length);
-assert.equal(d.console.offers.length,77);
+assert.equal(d.console.offers.length,80);
 for(const o of d.console.offers){assert.ok(d.sources[o.price.source]);assert.ok(o.endpoint.startsWith('https://opencode.ai/inference/'));if(o.price.longContext)assert.ok(o.price.longContext.threshold>0);}
 assert.equal(d.console.offers.find(o=>o.apiId==='gpt-6.2-sol').price.longContext.output,15);
 assert.ok(v.detailHtml('gemini-4-carbon').includes('Long decode'));
@@ -91,7 +91,7 @@ assert.equal(v.weightEstimate('qwen4-35b-a3b').rows[0].totalGB,28.5);
 assert.equal(v.weightEstimate('qwen4-35b-a3b').rows[0].mainGB,17.5);
 assert.equal(v.weightEstimate('minimax-m4'),null);
 assert.ok(v.detailHtml('qwen4-35b-a3b').includes('não é VRAM mínima'));
-assert.equal(d.revision,'2026-12-18.1');
+assert.equal(d.revision,'2026-12-31.2');
 assert.equal(v.getModel('gemma-4-e4b').parameters.totalBillions,8);
 assert.equal(v.getModel('gemma-4-e4b').parameters.activeBillions,null);
 assert.equal(v.getModel('gemma-4-e4b').license,'Apache-2.0');
@@ -160,7 +160,7 @@ const blender=d.researchCohorts.filter(c=>c.id.startsWith('blender-'));
 assert.equal(blender.length,66);
 assert.equal(blender.reduce((n,c)=>n+c.rows.length,0),616);
 assert.equal(new Set(d.researchCohorts.map(c=>c.id)).size,d.researchCohorts.length);
-for(const c of d.researchCohorts){assert.ok(d.sources[c.source],c.id);for(const r of c.rows){assert.equal(r.length,5,c.id);assert.ok(Number.isFinite(r[3]),c.id);}}
+for(const c of d.researchCohorts){assert.ok(d.sources[c.source],c.id);for(const r of c.rows){assert.equal(r.length,c.id==='aa-511-dec30'?6:5,c.id);assert.ok(Number.isFinite(r[3]),c.id);}}
 assert.equal(blender.find(c=>c.id==='blender-arena-d1').rows[0][3],84.9);
 assert.ok(!blender.find(c=>c.id==='blender-arena-micro').rows.some(r=>r[0]==='gpt-6-3-astra'||r[0]==='deepseek-v4-1-flash-1214'));
 assert.equal(blender.find(c=>c.id==='blender-glb-preliminary').rows[0][3],1594);
@@ -185,11 +185,35 @@ assert.equal(helium.defaultEffort,'high');
 assert.equal(helium.pricing.input,1.5);
 assert.equal(helium.pricing.priority.cacheRead,.135);
 assert.equal(helium.pricing.freeTier,true);
-assert.equal(helium.extraBenchmarks.length,27);
-assert.deepEqual(helium.efforts,{}); // 5.1 must not leak into the 5.0.2 comparison
+assert.equal(helium.extraBenchmarks.length,110);
+assert.equal(nov.compare('intelligence','high',[helium.id],'5.0.2')[0].value,null);
 assert.equal(d.researchCohorts.find(c=>c.id==='aa-index-v51-helium-launch').version,'5.1');
 assert.equal(d.researchCohorts.find(c=>c.id==='aa-index-v51-helium-launch').rows[0][3],55);
 assert.ok(!d.go.offers.some(o=>o.modelId===helium.id));
-assert.ok(!d.console.offers.some(o=>o.modelId===helium.id));
+assert.ok(d.console.offers.some(o=>o.modelId===helium.id));
 assert.ok(v.detailHtml(helium.id).includes('minimal'));
 console.log('Gemini Helium: limites, preços, esforços, proveniência e coorte AA v5.1 verificados.');
+
+for(const id of ['claude-opus-5-6','claude-sonnet-5-6','gemini-helium']){const m=v.getModel(id);assert.equal(m.openWeights,false);assert.equal(Object.keys(m.efforts).length,5);assert.ok(Object.values(m.efforts).every(e=>e.benchmarkVersion==='5.1.1'));assert.ok(d.console.offers.some(o=>o.modelId===id));assert.ok(v.detailHtml(id).includes('5.1.1'));}
+assert.equal(v.getModel('gemini-helium').efforts.minimal.intelligence,21);
+assert.equal(v.getModel('claude-opus-5-6').extraBenchmarks.find(b=>b.benchmark==='BenchCAD 2.1 (with tools)').value,91.4);
+assert.equal(d.researchCohorts.find(c=>c.id==='aa-511-dec30').rows.length,15);
+
+for(const id of ['claude-opus-5-6','claude-sonnet-5-6','gemini-helium']){const m=v.getModel(id);assert.ok(m.technicalSections.length>=4);for(const s of m.technicalSections)for(const row of s.rows)assert.ok(d.sources[row[2]],row[2]);assert.ok(v.detailHtml(id).includes(m.technicalSections[0].title));}
+assert.equal(v.getModel('claude-opus-5-6').extraBenchmarks.find(b=>b.benchmark==='BenchCAD 2.1 (without tools)').value,89.5);
+assert.equal(nov.compare('intelligence','high',['claude-opus-5-6'],'5.0.2')[0].value,null);
+assert.equal(nov.compare('intelligence','high',['claude-opus-5-6'],'5.1.1')[0].value,61);
+assert.equal(d.researchCohorts.find(c=>c.id==='claude56-launch-7').rows.length,6);
+
+assert.equal(nov.compare('intelligence','high',['claude-opus-5-6'])[0].value,null);
+assert.ok(v.detailHtml('gemini-helium').includes('Multimodalidade e limites de arquivos'));
+assert.ok(v.detailHtml('claude-opus-5-6').includes('Golden Gate Bridge'));
+
+assert.equal(d.researchCohorts.length,175);
+assert.equal(d.records.filter(m=>m.id==='gemini-helium').length,1);
+assert.ok(helium.extraBenchmarks.some(b=>b.benchmark==='Parking Bench 3D — redução de tempo'));
+assert.equal(helium.pricing.batch.output,3.75);
+assert.equal(helium.pricing.flex.cacheRead,.0375);
+assert.ok(helium.sourceIds.includes('heliumGuide')&&helium.sourceIds.includes('heliumCloudGuideDec30'));
+assert.ok(v.detailHtml(helium.id).includes('Priority'));
+assert.ok(v.researchTable(null,'blender').includes('BlenderArena')&&!v.researchTable(null,'other').includes('BlenderArena'));

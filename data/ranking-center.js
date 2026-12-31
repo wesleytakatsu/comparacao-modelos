@@ -150,8 +150,8 @@
       continue;
     }
     const doc=release.sources[c.source];
-    register({key:c.id,id:c.id,label:c.title,version:c.version,unit:c.unit,nature:c.nature??'direct',metric:c.id.includes('calendar')?'Pass^5':'Pontuação média',costLabel:c.costUnit,comparableCost:true,source:{name:c.nature==='vendor'?'OpenAI — lançamento':'Artificial Analysis',url:doc.url,date:c.publishedAt},note:c.note,rows:c.rows.map(([modelId,name,effort,score,costUsd])=>({modelId,effort,score,costUsd,evidenceDate:c.publishedAt}))});
-    const targets=c.id.startsWith('astra63-launch-')?(c.id.includes('terminal')||c.id.includes('frontier')||c.id.includes('migration')?['agentes','migracoes','refatoracao']:c.id.endsWith('-data')||c.id.endsWith('-finance')?['analise-dados']:['agentes']):c.id.includes('calendar')?['agentes','consistencia','plano-complexo']:['agentes','analise-dados','extracao'];
+    register({key:c.id,id:c.id,label:c.title,version:c.version,unit:c.unit,nature:c.nature??'direct',metric:c.id.includes('calendar')?'Pass^5':'Pontuação média',costLabel:c.costUnit,comparableCost:c.rows.some(r=>finite(r[4])),source:{name:c.nature==='vendor'?(c.id.startsWith('claude56')?'Anthropic — avaliação publicada':c.id.startsWith('helium-card')?'Google — Model Card':'OpenAI — lançamento'):'Artificial Analysis',url:doc.url,date:c.publishedAt},note:c.note,rows:c.rows.map(([modelId,name,effort,score,costUsd,time])=>({modelId,effort,score,costUsd,time,sourceUrl:sourceFor(c.rowSources?.[modelId]??c.source)?.url,evidenceDate:c.publishedAt}))});
+    const targets=c.targets??(c.id==='claude56-launch-7'?['cad-parametrico']:c.id==='aa-511-dec30'?['geral','custo-tarefa','valor-medium','valor-high','tempo-tarefa','produtividade-tempo','plataforma']:c.id.startsWith('aa-511-dec30-')?({'5':['automacao'],'6':['terminal-code','avancada'],'7':['repositorios','agentica','avancada'],'8':['trabalho'],'9':['ciencia'],'10':['ciencia'],'11':['ciencia']}[c.id.slice('aa-511-dec30-'.length)]??[]):c.id.startsWith('claude56-launch-')?({'0':['repositorios','agentica'],'1':['terminal-code','avancada'],'2':['ciencia'],'5':['automacao']}[c.id.slice('claude56-launch-'.length)]??[]):c.id.startsWith('astra63-launch-')?(c.id.includes('terminal')||c.id.includes('frontier')||c.id.includes('migration')?['agentes','migracoes','refatoracao']:c.id.endsWith('-data')||c.id.endsWith('-finance')?['analise-dados']:['agentes']):c.id.includes('calendar')?['agentes','consistencia','plano-complexo']:['agentes','analise-dados','extracao']);
     targets.forEach(id=>{const category=categories.get(id);if(category&&!category.indirect)category.cohorts.push(c.id);});
   }
   const aaSource = { name: 'Artificial Analysis', url: aaMethod, date };
@@ -159,7 +159,7 @@
     key: 'aa-current', id: 'aa-current', label: 'Intelligence Index v5.0.2 · snapshot histórico (nov/dez)', version: release.benchmarkVersion,
     unit: ' pontos', costLabel: 'Média USD/tarefa do índice', comparableCost: true,
     timeLabel: 'Minutos/tarefa do índice', source: aaSource,
-    note: 'Qualidade, custo e tempo do índice AA v5.0.2; preservado como histórico. A v5.1 de 18/12 usa outra metodologia e coortes separadas.',
+    note: 'Qualidade, custo e tempo do índice AA v5.0.2; preservado como histórico. As versões 5.1 (18/12) e 5.1.1 (30/12) usam coortes separadas.',
     rows: catalog.currentModels.flatMap(model => Object.entries(model.efforts ?? {}).flatMap(([effort, run]) =>
       run && (run.benchmarkVersion ?? release.benchmarkVersion) === release.benchmarkVersion && finite(run.intelligence) ?
         [{ modelId: model.id, effort, score: run.intelligence, time: run.minutes, costUsd: run.costUsd,

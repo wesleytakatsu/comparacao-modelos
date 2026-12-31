@@ -18,7 +18,7 @@
   const tableById = new Map(november.tables.map(table => [table.id, table]));
 
   const efforts = {
-    'medium-high': 'Medium e High', none: 'Sem raciocínio', low: 'Low',
+    'medium-high': 'Medium e High', none: 'Sem raciocínio', minimal: 'Minimal', low: 'Low',
     medium: 'Medium', high: 'High', xhigh: 'XHigh', max: 'Max',
     default: 'Padrão publicado', reported: 'Publicado sem equivalência', aggregate: 'Agregado por modelo'
   };

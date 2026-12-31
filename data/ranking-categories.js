@@ -43,6 +43,7 @@
       ['jogos', 'Desenvolvimento de jogos', ['arena-3d'], 'Cenas interativas web cobrem parte da criação de jogos.'],
       ['shaders', 'Shaders', ['campaign-shaders', 'practical-shaders']],
       ['geometria', 'Matemática e geometria 3D'],
+      ['cad-parametrico', 'CAD paramétrico com ferramentas', [], 'BenchCAD mede raciocínio e trabalho CAD com ferramentas; não mede topologia de malha ou qualidade Blender.'],
       ['pbr', 'PBR e técnicas gráficas avançadas', ['campaign-pbr', 'practical-pbr']],
       ['otimizacao-3d', 'Otimização gráfica'],
       ['engines', 'Engines e recompilações']

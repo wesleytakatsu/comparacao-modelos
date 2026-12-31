@@ -218,3 +218,14 @@ assert.equal(heliumV51.rows.find(r=>r.modelId==='gemini-helium').score,55);
 assert.ok(center.categoryStatus(center.categories.get('geral')).cohorts.some(c=>c.id===heliumV51.id));
 assert.ok(!center.categoryStatus(center.categories.get('blender-producao')).cohorts.some(c=>c.id.startsWith('helium-')));
 console.log('Helium: tarifas por modalidade e preservação do índice 5.0.2 verificadas.');
+
+assert.equal(center.allCohorts.get('aa-511-dec30').version,'5.1.1');
+assert.equal(center.allCohorts.get('aa-511-dec30').rows.length,15);
+assert.equal(center.allCohorts.get('aa-511-dec30').rows.find(r=>r.modelId==='gemini-helium'&&r.effort==='minimal').time,.9);
+assert.ok(center.categories.get('geral').cohorts.includes('aa-511-dec30'));
+assert.ok(center.categories.get('cad-parametrico').cohorts.includes('claude56-launch-7'));
+assert.ok(!center.categories.get('modelagem').cohorts.includes('claude56-launch-7'));
+
+assert.ok(center.categories.get('cad-parametrico').cohorts.includes('claude56-system-0'));
+assert.ok(center.categories.get('contexto-longo').cohorts.includes('helium-card-8'));
+assert.equal(center.allCohorts.get('claude56-system-0').rows.find(r=>r.modelId==='claude-opus-5-6').score,89.5);
