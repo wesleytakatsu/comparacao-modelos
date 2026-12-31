@@ -72,7 +72,7 @@
   const consoleTable=(list=consoleOffers)=>table(['Modelo','API ID','Endpoint','Entrada / cache / saída / gravação (USD/M)','Contexto longo (USD/M)','Condição','Fonte'],list.map(o=>[byId.has(o.modelId)||historical.some(m=>m.id===o.modelId)?link(modelLink(o.modelId,o.name)):o.name,o.apiId,o.endpoint,[o.price?.input,o.price?.cacheRead,o.price?.output,o.price?.cacheWrite].map(fmt).join(' / '),o.price?.longContext?'Acima de '+fmt(o.price.longContext.threshold)+' tokens: '+[o.price.longContext.input,o.price.longContext.cacheRead,o.price.longContext.output,o.price.longContext.cacheWrite].map(fmt).join(' / '):null,o.notes,link(src(o.price?.source))]));
   const billingTable=()=>table(['Plano','Meses','Total USD','USD/mês'],d.go.plans.flatMap(p=>(p.billingTerms??[]).map(t=>[p.name,t.months,usd(t.totalUsd),usd(t.monthlyUsd)])))+'<p>'+esc(d.go.billingNote)+' '+src(d.go.billingSource)+'</p>';
   const subscriptionTable=()=>table(['Provedor','Plano','Superfície','Regra atual','Fonte'],(d.subscriptionUpdates??[]).map(([provider,plan,surface,rule,source])=>[provider,plan,surface,rule,link(src(source))]));
-  const researchTable=(id=null)=>(d.researchCohorts??[]).filter(c=>!id||c.rows.some(r=>r[0]===id)).map(c=>{const rows=c.rows.filter(r=>!id||r[0]===id);return disclosure(c.title,'<p>'+esc(c.note)+' '+src(c.source)+'</p>'+table(['Modelo','Configuração','Resultado ('+c.unit+')',c.costUnit,'Fonte'],rows.map(([key,name,effort,score,cost])=>[byId.has(key)||historical.some(m=>m.id===key)?link(modelLink(key,name)):name,effort,score,cost==null?null:usd(cost),link(src(c.rowSources?.[key]??c.source))])));}).join('');
+  const researchTable=(id=null,group=null)=>(d.researchCohorts??[]).filter(c=>(!group||(group==='blender'?c.id.startsWith('blender-'):!c.id.startsWith('blender-')))&&(!id||c.rows.some(r=>r[0]===id))).map(c=>{const rows=c.rows.filter(r=>!id||r[0]===id);return disclosure(c.title,'<p>'+esc(c.note)+' '+src(c.source)+'</p>'+table(['Modelo','Configuração','Resultado ('+c.unit+')',c.costUnit,'Fonte'],rows.map(([key,name,effort,score,cost])=>[byId.has(key)||historical.some(m=>m.id===key)?link(modelLink(key,name)):name,effort,score,cost==null?null:usd(cost),link(src(c.rowSources?.[key]??c.source))])));}).join('');
   const sourcesTable=()=>table(['Fonte','Tipo','Data da coleta'],Object.entries(d.sources).map(([id,s])=>[link(src(id)),s.kind,s.date]));
   function catalogCard(m) {
     const isCurrent = byId.has(m.id);
@@ -116,7 +116,8 @@
       '<div class="workbench-toolbar"><span class="workbench-meta" data-pick-hint role="status"></span><div class="workbench-actions" data-compare-links></div></div></div>' +
       '<div class="workbench-toolbar"><p class="workbench-meta" role="status" data-count></p><button type="button" class="workbench-button" data-reset hidden>Limpar filtros</button></div>' +
       '<div class="workbench-grid" data-results></div><div class="workbench-toolbar"><button type="button" class="workbench-button" data-more hidden>Mostrar mais modelos</button></div>' +
-      disclosure('Avaliações novas: coortes versionadas',researchTable()) +
+      disclosure('Modelagem 3D no Blender — benchmarks por tarefa, qualidade, custo e tempo','<p>Compare modelos por tipo de trabalho. BlenderArena avalia produção e geometria; BlenderWorld avalia projetos editáveis; MCP avalia agentes em Blender real; preferência GLB compara aparência. Não combine escalas ou protocolos. <a href="#multimodal">Geradores de malhas e texturas</a> · <a href="#colab">Colab</a>.</p>'+researchTable(null,'blender')) +
+      disclosure('Avaliações novas: coortes versionadas',researchTable(null,'other')) +
       disclosure('Mudanças na metodologia e API AA',table(['Avaliação / API','Data','Impacto','Fonte'],(d.researchWatch??[]).map(([name,date,note,source])=>[name,date,note,link(src(source))]))) +
       disclosure('Mídia e serviços especializados',table(['Serviço','Provedor','Tipo','Detalhes','Fonte'],d.specials.map(s=>[s.name,s.provider,s.type,s.notes,link(src(s.source))]))) +
       disclosure('Famílias auditadas e variantes em observação',table(['Provedor','Família','Resultado'],d.familyAudit) +
@@ -260,7 +261,7 @@
   function weightEstimate(id){
     const m=byId.get(id),p=m?.parameters;
     if(m?.openWeights!==true||!Number.isFinite(p?.totalBillions)||p.totalBillions<=0)return null;
-    const main=p.totalBillions, extra=(p.ngramEmbeddingBillions??0)+(p.mtpBillions??0);
+    const main=p.totalBillions, extra=(p.ngramEmbeddingBillions??0)+(p.mtpBillions??0)+(p.engramBillions??0);
     return {main,extra,rows:[4,8,16].map(bits=>({bits,mainGB:main*bits/8,totalGB:(main+extra)*bits/8}))};
   }
   function detailHtml(id){
@@ -305,6 +306,8 @@
       (p.longContext ? '<p>Acima de '+fmt(p.longContext.threshold)+' tokens de entrada: tarifa aplicada a toda a requisição.</p>'+table(['Tarifa de contexto longo','USD/M'],Object.entries(priceLabels).filter(([k])=>p.longContext[k]!=null).map(([k,label])=>[label,usd(p.longContext[k])])) : '')+
       (p.batchMultiplier&&!p.fastMultiplier?'<p>Batch: '+fmt(p.batchMultiplier)+'× entrada/saída Standard; cache conforme fonte.</p>':'')+
       (p.fastMultiplier?'<p>Fast: '+fmt(p.fastMultiplier)+'× Standard. Batch: '+fmt(p.batchMultiplier)+'× Standard, mesma faixa de contexto.</p>':'')+
+      (['batch','flex','priority','fastApi','fast'].some(k=>p[k])?table(['Modalidade API','Entrada USD/M','Cache lido USD/M','Saída USD/M'],['batch','flex','priority','fastApi','fast'].filter(k=>p[k]).map(k=>[k,usd(p[k].input),usd(p[k].cacheRead),usd(p[k].output)])):'')+
+      (p.freeTier?'<p>Free Tier: '+esc(p.freeTierNote??'Sujeito a limites da plataforma.')+'</p>':'')+
       (p.status==='provisional'?'<p>Tarifa provisória, fora da projeção econômica.</p>':'')+(p.next?.effectiveFrom<=d.date?'<p>Tarifa inicial histórica; a tarifa seguinte já está vigente na data do catálogo.</p>':'')+(p.surface ? '<p>Acesso: ' + esc(p.surface) + '.</p>' : '') +
       (p.validThrough ? '<p>Tarifa válida até ' + esc(p.validThrough) + '.</p>' : '') +
       '<p>' + src(p.source ?? 'prior:' + m.source) + '</p>' :
@@ -373,13 +376,13 @@
   function renderPreview(route){
     const el=document.querySelector('[data-release-preview="'+route+'"]');if(!el||el.dataset.rendered==='true')return;
     let body='';
-    if(route==='models'||route==='dashboard'){body='<p>'+currentModels.length+' registros atuais, incluindo previews e dados provisórios. <a href="#releases">Explorar catálogo pesquisável e dossiês ↗</a></p>'+catalogTable(route==='dashboard'?currentModels.filter(m=>score(m,'high')!=null&&(m.efforts?.high?.benchmarkVersion??d.benchmarkVersion)==='5.1.1').sort((a,b)=>score(b,'high')-score(a,'high')).slice(0,5):currentModels);}
+    if(route==='models'||route==='dashboard'){body='<p>'+currentModels.length+' registros atuais, incluindo previews e dados provisórios. <a href="#releases">Explorar catálogo pesquisável e dossiês ↗</a></p>'+catalogTable(route==='dashboard'?['5.1.1',d.benchmarkVersion].flatMap(version=>currentModels.filter(m=>score(m,'high')!=null&&(m.efforts?.high?.benchmarkVersion??d.benchmarkVersion)===version).sort((a,b)=>score(b,'high')-score(a,'high')).slice(0,5)):currentModels);}
     else if(['platforms','plans'].includes(route)){body='<p>Planos Go / Plus / Teams e ofertas em '+esc(d.date)+'. <a href="#go-current">Catálogo atual e simulador de franquias ↗</a>. Tabelas antigas abaixo são históricas.</p>'+table(['Plano','USD/mês por membro','Mín. membros'],d.go.plans.map(p=>[p.name,p.monthlyUsd,p.minMembers]))+billingTable()+subscriptionTable()+offersTable(d.go.offers,'go','monthly')+consoleTable()+lifecycleTable();}
     else if(route==='history'){body=lifecycleTable()+table(['Lançamento','Modelo','Predecessor','Status'],d.records.filter(m=>m.released).sort((a,b)=>b.released.localeCompare(a.released)).map(m=>[m.released,link(modelLink(m.id,m.name)),m.predecessor?link(modelLink(m.predecessor)):null,statusLabels[m.status]]));}
     else if(route==='use-cases')body='<p>Recomendações calibradas de setembro abaixo são históricas. Para evidência e disponibilidade atualizadas, consulte <a href="#rankings">rankings atuais</a> e <a href="#task-comparisons">comparação por tarefa</a>.</p>';
     else if(route==='sources')body=sourcesTable();
     else if(route==='data-health'){body=table(['Verificação','Quantidade'],[['Registros atuais',currentModels.length],['Sem tarifa direta confirmada',currentModels.filter(m=>!m.pricing||m.pricing.status==='provisional').length],['Sem limite de saída',currentModels.filter(m=>!m.maxOutputTokens).length],['Sem parâmetros',currentModels.filter(m=>!m.parameters).length],['Sem licença',currentModels.filter(m=>!m.license).length],['Sem medição AA',currentModels.filter(m=>!Object.values(m.efforts||{}).some(e=>e?.intelligence!=null)).length],['Ofertas Go sem ID confirmado',d.go.offers.filter(o=>!o.apiId).length],['Registros provisórios',currentModels.filter(m=>m.status==='provisional').length],['Ofertas divergentes',d.go.offers.filter(o=>o.availability==='conflicting').length]])+'<p><a href="#releases">Fontes, watchlist e metodologia ↗</a></p>';}
-    else body='<p><a href="#releases">Catálogo atualizado de lançamentos ↗</a> · <a href="#november-2026">Comparativo AA v5.0.2 ↗</a> · <a href="#go-current">Ofertas Go atuais ↗</a>. Avaliações antigas continuam versionadas.</p>';
+    else body='<p><a href="#releases">Catálogo atualizado de lançamentos ↗</a> · <a href="#november-2026">Comparativo AA por versão ↗</a> · <a href="#go-current">Ofertas Go atuais ↗</a>. Avaliações antigas continuam versionadas.</p>';
     el.innerHTML=section('Atualização de '+d.date,body);el.dataset.rendered='true';
   }
   const api={currentModels,hasModel:id=>byId.has(id),getModel:id=>byId.get(id),filterModels,filterOffers,allowanceUsage,weightEstimate,researchTable,detailHtml,renderCatalog,renderGo,renderDetail,renderPreview};
