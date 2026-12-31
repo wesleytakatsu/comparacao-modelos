@@ -58,7 +58,7 @@ assert.equal(v.colabRows({gpu:'t4',query:'TRELLIS.2',fit:true}).length,0);
 assert.ok(v.colabRows({gpu:'l4',query:'TRELLIS.2'}).some(x=>x.result==='No limite de memória'));
 assert.ok(v.modelDetail(d.models.find(m=>m.id==='trellis-2-4b')).includes('geometrySeconds'));
 assert.equal(v.completeness()['3d'].counts.models.before,16);
-assert.equal(v.completeness()['3d'].counts.models.count,46);
+assert.equal(v.completeness()['3d'].counts.models.count,47);
 assert.equal(v.creditScenario({monthlyUsd:20,credits:1000,creditsPerOutput:30,outputs:10}).totalUsd,20);
 assert.equal(v.creditScenario({monthlyUsd:20,credits:1000,creditsPerOutput:30,outputs:100}).totalUsd,null);
 assert.equal(v.creditScenario({monthlyUsd:20,credits:1000,creditsPerOutput:30,outputs:100,extraCreditUsd:.01}).totalUsd,40);
@@ -140,3 +140,6 @@ const meshNb=JSON.parse(fs.readFileSync(path.join(__dirname,'../notebooks',d.mes
 assert.equal(meshNb.nbformat,4);
 assert.ok(meshNb.cells.filter(c=>c.cell_type==='code').every(c=>c.execution_count===null&&c.outputs.length===0));
 console.log('3D: '+threeD.length+' coortes, '+threeD.reduce((n,c)=>n+c.rows.length,0)+' resultados e avaliador de malhas OK');
+
+assert.equal(d.models.length,227);
+console.log('Atualização multimodal 31/12: catálogo expandido.');

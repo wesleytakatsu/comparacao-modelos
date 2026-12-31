@@ -229,3 +229,7 @@ assert.ok(!center.categories.get('modelagem').cohorts.includes('claude56-launch-
 assert.ok(center.categories.get('cad-parametrico').cohorts.includes('claude56-system-0'));
 assert.ok(center.categories.get('contexto-longo').cohorts.includes('helium-card-8'));
 assert.equal(center.allCohorts.get('claude56-system-0').rows.find(r=>r.modelId==='claude-opus-5-6').score,89.5);
+
+assert.equal(center.allCohorts.get('aa-511-dec31-new').rows.length,10);
+assert.equal(center.allCohorts.get('aa-511-dec31-new').version,'5.1.1');
+assert.ok(center.categories.get('geral').cohorts.includes('aa-511-dec31-new'));

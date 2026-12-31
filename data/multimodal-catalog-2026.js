@@ -1,8 +1,8 @@
 'use strict';
 // Catálogo de modalidades e hardware; medições não equivalem ao índice LLM.
 const MULTIMODAL_CATALOG_2026 = {
-  "date": "2026-12-11",
-  "revision": "2026-12-11.7",
+  "date": "2026-12-31",
+  "revision": "2026-12-31.1",
   "categories": {
     "image": "Imagens",
     "video": "Vídeo",
@@ -627,6 +627,36 @@ const MULTIMODAL_CATALOG_2026 = {
       "url": "https://github.com/NIRVANALAN/LN3Diff",
       "kind": "official",
       "date": "2026-12-11"
+    },
+    "voxtral31": {
+      "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family/",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "seed3d3": {
+      "url": "https://seed.bytedance.com/en/blog/introducing-seed3d-3-0-finer-detail-more-control",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "lyria4Card": {
+      "url": "https://deepmind.google/models/model-cards/lyria-4/",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "lyria4Demo": {
+      "url": "https://deepmind.google/models/lyria/",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "flux31Video": {
+      "url": "https://bfl.ai/blog/flux-3-1-video",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "bflDec31": {
+      "url": "https://bfl.ai/pricing?category=flux+3+video",
+      "kind": "official",
+      "date": "2026-12-31"
     }
   },
   "models": [
@@ -1060,18 +1090,65 @@ const MULTIMODAL_CATALOG_2026 = {
       ],
       "prices": [
         {
-          "amount": 15,
-          "unit": "USD/1000 imagens",
-          "source": "aaImage",
-          "variant": "Fast",
-          "surface": "Referência AA"
+          "amount": 0.015,
+          "unit": "USD/imagem",
+          "source": "bflDec31",
+          "variant": "1K (base)",
+          "surface": "API"
+        },
+        {
+          "amount": 0.024,
+          "unit": "USD/imagem",
+          "source": "bflDec31",
+          "variant": "1.5K (base)",
+          "surface": "API"
+        },
+        {
+          "amount": 0.04,
+          "unit": "USD/imagem",
+          "source": "bflDec31",
+          "variant": "2K (base)",
+          "surface": "API"
+        },
+        {
+          "amount": 0.066,
+          "unit": "USD/imagem",
+          "source": "bflDec31",
+          "variant": "2.5K (base)",
+          "surface": "API"
+        },
+        {
+          "amount": 0.089,
+          "unit": "USD/imagem",
+          "source": "bflDec31",
+          "variant": "3.5K (base)",
+          "surface": "API"
+        },
+        {
+          "amount": 0.11,
+          "unit": "USD/imagem",
+          "source": "bflDec31",
+          "variant": "4K (base)",
+          "surface": "API"
         }
       ],
       "profiles": [],
       "sourceIds": [
-        "aaImage"
+        "aaImage",
+        "bflDec31"
       ],
-      "released": "2026-12"
+      "released": "2026-12",
+      "notes": "undefined Coleta 31/12: tarifa-base por resolução; 25% off até 31/12, não pressupor desconto em janeiro. Referências incluídas nos limites do endpoint.",
+      "technicalFacts": [
+        {
+          "key": "discountPercent",
+          "value": 25,
+          "unit": "%",
+          "source": "bflDec31",
+          "scope": "até 31/12/2026",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "flux-3-1-quality",
@@ -1090,18 +1167,65 @@ const MULTIMODAL_CATALOG_2026 = {
       ],
       "prices": [
         {
-          "amount": 30,
-          "unit": "USD/1000 imagens",
-          "source": "aaImage",
-          "variant": "Quality",
-          "surface": "Referência AA"
+          "amount": 0.03,
+          "unit": "USD/imagem",
+          "source": "bflDec31",
+          "variant": "1K (base)",
+          "surface": "API"
+        },
+        {
+          "amount": 0.042,
+          "unit": "USD/imagem",
+          "source": "bflDec31",
+          "variant": "1.5K (base)",
+          "surface": "API"
+        },
+        {
+          "amount": 0.06,
+          "unit": "USD/imagem",
+          "source": "bflDec31",
+          "variant": "2K (base)",
+          "surface": "API"
+        },
+        {
+          "amount": 0.13,
+          "unit": "USD/imagem",
+          "source": "bflDec31",
+          "variant": "2.5K (base)",
+          "surface": "API"
+        },
+        {
+          "amount": 0.203,
+          "unit": "USD/imagem",
+          "source": "bflDec31",
+          "variant": "3.5K (base)",
+          "surface": "API"
+        },
+        {
+          "amount": 0.28,
+          "unit": "USD/imagem",
+          "source": "bflDec31",
+          "variant": "4K (base)",
+          "surface": "API"
         }
       ],
       "profiles": [],
       "sourceIds": [
-        "aaImage"
+        "aaImage",
+        "bflDec31"
       ],
-      "released": "2026-12"
+      "released": "2026-12",
+      "notes": "undefined Coleta 31/12: tarifa-base por resolução; 25% off até 31/12, não pressupor desconto em janeiro. Referências incluídas nos limites do endpoint.",
+      "technicalFacts": [
+        {
+          "key": "discountPercent",
+          "value": 25,
+          "unit": "%",
+          "source": "bflDec31",
+          "scope": "até 31/12/2026",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "kling-image-4",
@@ -10312,6 +10436,535 @@ const MULTIMODAL_CATALOG_2026 = {
         "hunyuan21"
       ],
       "notes": "Baseline do relatório Tencent; checkpoint/licença/hardware não verificados."
+    },
+    {
+      "id": "voxtral-mini-transcribe-3-1",
+      "name": "Voxtral Mini Transcribe 3.1",
+      "provider": "Mistral",
+      "category": "transcription",
+      "released": "2026-12-21",
+      "status": "preview",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": 54,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "speech-to-text",
+        "diarização"
+      ],
+      "prices": [
+        {
+          "amount": 0.0035,
+          "unit": "USD/min áudio",
+          "source": "voxtral31",
+          "variant": "Public Preview",
+          "surface": "API"
+        }
+      ],
+      "profiles": [],
+      "sourceIds": [
+        "voxtral31"
+      ],
+      "notes": "Transcrição offline; arquivos até 2 GB API e 1 GB AI Studio; até cinco idiomas candidatos; speaker_references.",
+      "technicalFacts": [
+        {
+          "key": "languageCount",
+          "value": 54,
+          "unit": "idiomas",
+          "source": "voxtral31",
+          "scope": "Public Preview",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "voxtral-mini-transcribe-realtime-3-1",
+      "name": "Voxtral Mini Transcribe Realtime 3.1",
+      "provider": "Mistral",
+      "category": "transcription",
+      "released": "2026-12-21",
+      "status": "preview",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": 46,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "speech-to-text",
+        "streaming"
+      ],
+      "prices": [
+        {
+          "amount": 0.008,
+          "unit": "USD/min áudio",
+          "source": "voxtral31",
+          "variant": "Public Preview",
+          "surface": "API"
+        }
+      ],
+      "profiles": [],
+      "sourceIds": [
+        "voxtral31"
+      ],
+      "notes": "Streaming sub-500ms reportado, detecção fim de turno e flush sob demanda; contagem inclui idiomas/dialetos.",
+      "technicalFacts": [
+        {
+          "key": "languageCount",
+          "value": 46,
+          "unit": "idiomas/dialetos",
+          "source": "voxtral31",
+          "scope": "Public Preview",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "voxtral-small-transcribe-3-1",
+      "name": "Voxtral Small Transcribe 3.1",
+      "provider": "Mistral",
+      "category": "transcription",
+      "released": "2026-12-21",
+      "status": "preview",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": 54,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "speech-to-text",
+        "diarização"
+      ],
+      "prices": [
+        {
+          "amount": 0.004,
+          "unit": "USD/min áudio",
+          "source": "voxtral31",
+          "variant": "Public Preview",
+          "surface": "API"
+        }
+      ],
+      "profiles": [],
+      "sourceIds": [
+        "voxtral31"
+      ],
+      "notes": "Flagship offline; speaker_references, 2 GB API / 1 GB Studio.",
+      "technicalFacts": [
+        {
+          "key": "languageCount",
+          "value": 54,
+          "unit": "idiomas",
+          "source": "voxtral31",
+          "scope": "Public Preview",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "voxtral-mini-tts-3-1",
+      "name": "Voxtral Mini TTS 3.1",
+      "provider": "Mistral",
+      "category": "speech",
+      "released": "2026-12-21",
+      "status": "preview",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": 39,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "text-to-speech",
+        "streaming",
+        "voice cloning"
+      ],
+      "prices": [
+        {
+          "amount": 13,
+          "unit": "USD/1M caracteres",
+          "source": "voxtral31",
+          "variant": "Public Preview",
+          "surface": "API"
+        }
+      ],
+      "profiles": [],
+      "sourceIds": [
+        "voxtral31"
+      ],
+      "notes": "39 idiomas e mais de 50 dialetos, 43 vozes preset; referência clonagem até 30 s, pausas, expressividade 1–4, phoneme hints em realtime. Lista exata por idioma ainda N/D; não inferir pt-BR.",
+      "technicalFacts": [
+        {
+          "key": "languageCount",
+          "value": 39,
+          "unit": "idiomas",
+          "source": "voxtral31",
+          "scope": "Public Preview",
+          "evidence": "vendor"
+        },
+        {
+          "key": "presetVoices",
+          "value": 43,
+          "unit": "vozes",
+          "source": "voxtral31",
+          "scope": "TTS",
+          "evidence": "vendor"
+        },
+        {
+          "key": "referenceClipMax",
+          "value": 30,
+          "unit": "s",
+          "source": "voxtral31",
+          "scope": "clonagem",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "seed3d-3",
+      "name": "Seed3D 3.0",
+      "provider": "ByteDance",
+      "category": "3d",
+      "released": "2026-12-14",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [
+        "Até 4K geometria",
+        "4K PBR",
+        "8K PBR"
+      ],
+      "formats": [],
+      "capabilities": [
+        "image-to-3d",
+        "multi-image-to-3d",
+        "mesh",
+        "textura PBR",
+        "decomposição de partes",
+        "refinamento local"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "seed3d3"
+      ],
+      "notes": "Escolha de precisão (Low para clay/preview; níveis superiores para detalhe, Ultra até 4K geométrico); vistas múltiplas para controlar partes ocluídas. Gera partes fechadas, IDs e coordenadas mantidos na montagem. Anúncio diz API BytePlus planejada; preço por modelo, formatos, pesos e disponibilidade autenticada N/D. 120 avaliadores profissionais, comparação por pares com cinco modelos; sem nota quantitativa extraída, não comparar com BlenderArena. Não confundir resolução geométrica com número de faces ou textura.",
+      "technicalFacts": [
+        {
+          "key": "geometryResolutionMax",
+          "value": "4K",
+          "unit": null,
+          "source": "seed3d3",
+          "scope": "resolução geométrica, não contagem de faces",
+          "evidence": "vendor"
+        },
+        {
+          "key": "textureResolutionMax",
+          "value": "8K PBR",
+          "unit": null,
+          "source": "seed3d3",
+          "scope": "textura",
+          "evidence": "vendor"
+        },
+        {
+          "key": "humanEvaluators",
+          "value": 120,
+          "unit": "avaliadores",
+          "source": "seed3d3",
+          "scope": "avaliação do fabricante",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "lyria-4",
+      "name": "Lyria 4",
+      "provider": "Google",
+      "category": "music",
+      "released": "2026-12-15",
+      "status": "released",
+      "openWeights": false,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "text-to-music",
+        "audio-to-music",
+        "music editing",
+        "stem generation",
+        "lyric translation"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "lyria4Card",
+        "lyria4Demo"
+      ],
+      "notes": "Geração/edição por texto e áudio; 45 s a ~5 min, padrão até 3 min. Troca de gênero, edição localizada, alteração de letra preservando melodia e voz conforme demos. Model card reporta maior preferência, fidelidade e coesão vs 3.5; não inventar Elo. Preço e lista de idiomas por superfície ainda N/D.",
+      "technicalFacts": [
+        {
+          "key": "minDuration",
+          "value": 45,
+          "unit": "s",
+          "source": "lyria4Card",
+          "scope": "faixa de duração",
+          "evidence": "vendor"
+        },
+        {
+          "key": "maxDurationApprox",
+          "value": 300,
+          "unit": "s",
+          "source": "lyria4Card",
+          "scope": "aproximado",
+          "evidence": "vendor"
+        },
+        {
+          "key": "defaultMaxDuration",
+          "value": 180,
+          "unit": "s",
+          "source": "lyria4Card",
+          "scope": "padrão",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "flux-3-1-video-quality",
+      "name": "FLUX 3.1 Video Quality",
+      "provider": "Black Forest Labs",
+      "category": "video",
+      "released": "2026-12-09",
+      "status": "released",
+      "openWeights": false,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [
+        "HD",
+        "FHD",
+        "QHD (2K)",
+        "UHD (4K)"
+      ],
+      "formats": [],
+      "capabilities": [
+        "text-to-video",
+        "image-to-video",
+        "reference-to-video",
+        "video editing",
+        "audio sincronizado"
+      ],
+      "prices": [
+        {
+          "amount": 0.12,
+          "unit": "USD/s vídeo",
+          "source": "bflDec31",
+          "variant": "Texto/imagem HD (tarifa-base)",
+          "surface": "API"
+        },
+        {
+          "amount": 0.22,
+          "unit": "USD/s vídeo",
+          "source": "bflDec31",
+          "variant": "Texto/imagem FHD (tarifa-base)",
+          "surface": "API"
+        },
+        {
+          "amount": 0.28,
+          "unit": "USD/s vídeo",
+          "source": "bflDec31",
+          "variant": "Texto/imagem QHD (tarifa-base)",
+          "surface": "API"
+        },
+        {
+          "amount": 0.41,
+          "unit": "USD/s vídeo",
+          "source": "bflDec31",
+          "variant": "Texto/imagem UHD (tarifa-base)",
+          "surface": "API"
+        },
+        {
+          "amount": 0.13,
+          "unit": "USD/s vídeo",
+          "source": "bflDec31",
+          "variant": "Referência HD (tarifa-base)",
+          "surface": "API"
+        },
+        {
+          "amount": 0.23,
+          "unit": "USD/s vídeo",
+          "source": "bflDec31",
+          "variant": "Referência FHD (tarifa-base)",
+          "surface": "API"
+        },
+        {
+          "amount": 0.3,
+          "unit": "USD/s vídeo",
+          "source": "bflDec31",
+          "variant": "Referência QHD (tarifa-base)",
+          "surface": "API"
+        },
+        {
+          "amount": 0.44,
+          "unit": "USD/s vídeo",
+          "source": "bflDec31",
+          "variant": "Referência UHD (tarifa-base)",
+          "surface": "API"
+        }
+      ],
+      "profiles": [],
+      "sourceIds": [
+        "flux31Video",
+        "bflDec31"
+      ],
+      "notes": "Promoção 25% até 06/01/2027, preços-base na tabela; duração até 20 s, áudio incluído; até oito referências de imagem/vídeo/áudio conforme anúncio. Cobrança arredondada ao segundo de saída; referências não cobradas. Peso licenciado a empresas, não pesos públicos. Watermark visível N/D; sem garantia de ausência. Design Arena nº1 em duas tabelas referência-vídeo segundo fornecedor; Elo independente não coletado.",
+      "technicalFacts": [
+        {
+          "key": "maxDuration",
+          "value": 20,
+          "unit": "s",
+          "source": "bflDec31",
+          "scope": "saída",
+          "evidence": "vendor"
+        },
+        {
+          "key": "discountPercent",
+          "value": 25,
+          "unit": "%",
+          "source": "bflDec31",
+          "scope": "até 06/01/2027",
+          "evidence": "vendor"
+        },
+        {
+          "key": "maxReferences",
+          "value": 8,
+          "unit": "referências",
+          "source": "flux31Video",
+          "scope": "mistura de imagem/vídeo/áudio",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "flux-3-1-video-fast",
+      "name": "FLUX 3.1 Video Fast",
+      "provider": "Black Forest Labs",
+      "category": "video",
+      "released": "2026-12-09",
+      "status": "released",
+      "openWeights": false,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [
+        "HD",
+        "FHD",
+        "QHD (2K)",
+        "UHD (4K)"
+      ],
+      "formats": [],
+      "capabilities": [
+        "text-to-video",
+        "image-to-video",
+        "reference-to-video",
+        "video editing",
+        "audio sincronizado"
+      ],
+      "prices": [
+        {
+          "amount": 0.1,
+          "unit": "USD/s vídeo",
+          "source": "bflDec31",
+          "variant": "Texto/imagem HD (tarifa-base)",
+          "surface": "API"
+        },
+        {
+          "amount": 0.2,
+          "unit": "USD/s vídeo",
+          "source": "bflDec31",
+          "variant": "Texto/imagem FHD (tarifa-base)",
+          "surface": "API"
+        },
+        {
+          "amount": 0.26,
+          "unit": "USD/s vídeo",
+          "source": "bflDec31",
+          "variant": "Texto/imagem QHD (tarifa-base)",
+          "surface": "API"
+        },
+        {
+          "amount": 0.39,
+          "unit": "USD/s vídeo",
+          "source": "bflDec31",
+          "variant": "Texto/imagem UHD (tarifa-base)",
+          "surface": "API"
+        },
+        {
+          "amount": 0.11,
+          "unit": "USD/s vídeo",
+          "source": "bflDec31",
+          "variant": "Referência HD (tarifa-base)",
+          "surface": "API"
+        },
+        {
+          "amount": 0.21,
+          "unit": "USD/s vídeo",
+          "source": "bflDec31",
+          "variant": "Referência FHD (tarifa-base)",
+          "surface": "API"
+        },
+        {
+          "amount": 0.28,
+          "unit": "USD/s vídeo",
+          "source": "bflDec31",
+          "variant": "Referência QHD (tarifa-base)",
+          "surface": "API"
+        },
+        {
+          "amount": 0.42,
+          "unit": "USD/s vídeo",
+          "source": "bflDec31",
+          "variant": "Referência UHD (tarifa-base)",
+          "surface": "API"
+        }
+      ],
+      "profiles": [],
+      "sourceIds": [
+        "flux31Video",
+        "bflDec31"
+      ],
+      "notes": "Promoção 25% até 06/01/2027, preços-base na tabela; duração até 20 s, áudio incluído; até oito referências de imagem/vídeo/áudio conforme anúncio. Cobrança arredondada ao segundo de saída; referências não cobradas. Peso licenciado a empresas, não pesos públicos. Watermark visível N/D; sem garantia de ausência. Design Arena nº1 em duas tabelas referência-vídeo segundo fornecedor; Elo independente não coletado.",
+      "technicalFacts": [
+        {
+          "key": "maxDuration",
+          "value": 20,
+          "unit": "s",
+          "source": "bflDec31",
+          "scope": "saída",
+          "evidence": "vendor"
+        },
+        {
+          "key": "discountPercent",
+          "value": 25,
+          "unit": "%",
+          "source": "bflDec31",
+          "scope": "até 06/01/2027",
+          "evidence": "vendor"
+        },
+        {
+          "key": "maxReferences",
+          "value": 8,
+          "unit": "referências",
+          "source": "flux31Video",
+          "scope": "mistura de imagem/vídeo/áudio",
+          "evidence": "vendor"
+        }
+      ]
     }
   ],
   "cohorts": [
