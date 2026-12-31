@@ -6,12 +6,12 @@ const d=require('../data/release-catalog-2026.js');
 const v=require('../data/release-catalog-view.js');
 const nov=require('../data/november-2026-view.js');
 const historical=require('../data.js').AI_MODELS_DATA;
-assert.equal(d.records.length,113);
-assert.equal(v.currentModels.length,122);
+assert.equal(d.records.length,116);
+assert.equal(v.currentModels.length,125);
 assert.equal(new Set(v.currentModels.map(m=>m.id)).size,v.currentModels.length);
 for(const m of d.records){
   for(const s of m.sourceIds)assert.ok(d.sources[s],m.id+': '+s);
-  for(const [k,e] of Object.entries(m.efforts)){assert.ok(d.efforts.includes(k));assert.equal(e.benchmarkVersion,d.benchmarkVersion);assert.ok(d.sources[e.source]);}
+  for(const [k,e] of Object.entries(m.efforts)){assert.ok(d.efforts.includes(k));assert.ok([d.benchmarkVersion,'5.1.1'].includes(e.benchmarkVersion));assert.ok(d.sources[e.source]);}
   if(m.pricing)assert.ok(d.sources[m.pricing.source]);
   if(m.predecessor)assert.ok(v.hasModel(m.predecessor)||historical[m.predecessor],m.predecessor);
 }
@@ -50,7 +50,7 @@ assert.equal(v.getModel('gemini-4-hydrogen').api.longDecodeTokens,1048576);
 assert.ok(v.detailHtml('gemini-4-hydrogen').includes('https://aistudio.google.com/docs/models/gemini-4-hydrogen'));
 const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
 for(const id of ['view-releases','view-go-current','view-release-detail','releaseCatalogContainer','goCurrentContainer','releaseDetailContainer'])assert.ok(html.includes('id="'+id+'"'),id);
-assert.equal(d.date,'2026-12-12');
+assert.equal(d.date,'2026-12-30');
 assert.equal(d.previousDate,'2026-11-29');
 assert.equal(v.getModel('gemini-4-argon').lifecycle.effectiveDate,'2026-12-15');
 assert.equal(v.getModel('gemini-4-argon').lifecycle.replacement,'gemini-4-carbon');
@@ -83,7 +83,7 @@ assert.equal(v.getModel('gemini-4-carbon').released,'2026-11-10');
 assert.equal(v.getModel('gemini-4-carbon').maxOutputTokens,65536);
 assert.equal(v.getModel('claude-fable-5-2').maxOutputTokens,128000);
 assert.equal(new Set(d.console.offers.map(o=>o.apiId)).size,d.console.offers.length);
-assert.equal(d.console.offers.length,77);
+assert.equal(d.console.offers.length,80);
 for(const o of d.console.offers){assert.ok(d.sources[o.price.source]);assert.ok(o.endpoint.startsWith('https://opencode.ai/inference/'));if(o.price.longContext)assert.ok(o.price.longContext.threshold>0);}
 assert.equal(d.console.offers.find(o=>o.apiId==='gpt-6.2-sol').price.longContext.output,15);
 assert.ok(v.detailHtml('gemini-4-carbon').includes('Long decode'));
@@ -91,7 +91,7 @@ assert.equal(v.weightEstimate('qwen4-35b-a3b').rows[0].totalGB,28.5);
 assert.equal(v.weightEstimate('qwen4-35b-a3b').rows[0].mainGB,17.5);
 assert.equal(v.weightEstimate('minimax-m4'),null);
 assert.ok(v.detailHtml('qwen4-35b-a3b').includes('não é VRAM mínima'));
-assert.equal(d.revision,'2026-12-12.1');
+assert.equal(d.revision,'2026-12-30.1');
 assert.equal(v.getModel('gemma-4-e4b').parameters.totalBillions,8);
 assert.equal(v.getModel('gemma-4-e4b').parameters.activeBillions,null);
 assert.equal(v.getModel('gemma-4-e4b').license,'Apache-2.0');
@@ -134,3 +134,8 @@ assert.equal(nov.compare('intelligence','max',[astra63.id])[0].value,64);
 assert.ok(v.detailHtml(astra63.id).includes('Persistent (modo separado)'));
 assert.ok(v.detailHtml(astra63.id).includes('https://developers.openai.com/api/docs/models/gpt-6.3-astra'));
 console.log('GPT-6.3 Astra: preços, modos, origem das métricas e disponibilidade verificados.');
+
+for(const id of ['claude-opus-5-6','claude-sonnet-5-6','gemini-helium']){const m=v.getModel(id);assert.equal(m.openWeights,false);assert.equal(Object.keys(m.efforts).length,5);assert.ok(Object.values(m.efforts).every(e=>e.benchmarkVersion==='5.1.1'));assert.ok(d.console.offers.some(o=>o.modelId===id));assert.ok(v.detailHtml(id).includes('5.1.1'));}
+assert.equal(v.getModel('gemini-helium').efforts.minimal.intelligence,21);
+assert.equal(v.getModel('claude-opus-5-6').extraBenchmarks.find(b=>b.benchmark==='BenchCAD 2.1 (with tools)').value,91.4);
+assert.equal(d.researchCohorts.find(c=>c.id==='aa-511-dec30').rows.length,15);

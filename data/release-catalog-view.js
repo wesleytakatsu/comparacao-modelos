@@ -270,12 +270,12 @@
     const activePrice = p?.next?.effectiveFrom<=d.date ? {...p,...p.next} : p;
     const matchingOffers = d.go.offers.filter(offer => offer.modelId === id);
     const effortNames = {
-      none: 'Sem raciocínio', low: 'Low', medium: 'Medium', high: 'High',
+      none: 'Sem raciocínio', minimal: 'Minimal', low: 'Low', medium: 'Medium', high: 'High',
       xhigh: 'XHigh', max: 'Max', persistent: 'Persistent (modo separado)', reported: 'Publicado (sem equivalência)'
     };
     const effortRows = d.efforts.filter(e => m.efforts?.[e]).map(e => {
       const run = m.efforts[e];
-      return [effortNames[e], run.intelligence, run.costUsd, run.minutes, run.terminal, run.frontier, run.automation,
+      return [effortNames[e]+' · AA '+(run.benchmarkVersion??d.benchmarkVersion), run.intelligence, run.costUsd, run.minutes, run.terminal, run.frontier, run.automation,
         link(src(run.source ?? 'prior:' + m.source)+(run.codingSource?' · '+src(run.codingSource,'Testes de código'):'')), run.observedAt??(d.sources[run.source]?.date??prior.date), run.codingStatus === 'provisional' ? 'Código provisório' : null];
     });
     const detailTables = prior.tables.map(t => ({ ...t, rows: t.rows.filter(row => row[0] === id) }))

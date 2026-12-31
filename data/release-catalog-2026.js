@@ -1,10 +1,11 @@
 'use strict';
-// Inventário revisado 12/12/2026. Histórico preservado no Git.
+// Inventário revisado 30/12/2026. Histórico preservado no Git.
 const RELEASE_CATALOG_2026 = {
-  "date": "2026-12-12",
+  "date": "2026-12-30",
   "benchmarkVersion": "5.0.2",
   "efforts": [
     "none",
+    "minimal",
     "low",
     "medium",
     "high",
@@ -579,9 +580,2949 @@ const RELEASE_CATALOG_2026 = {
       "url": "https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-luna",
       "kind": "independent",
       "date": "2026-12-12"
+    },
+    "claude56Launch": {
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "kind": "official",
+      "date": "2026-12-30"
+    },
+    "opus56Api": {
+      "url": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+      "kind": "official",
+      "date": "2026-12-30"
+    },
+    "sonnet56Api": {
+      "url": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+      "kind": "official",
+      "date": "2026-12-30"
+    },
+    "claude56Price": {
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "kind": "official",
+      "date": "2026-12-30"
+    },
+    "claude56Effort": {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "kind": "official",
+      "date": "2026-12-30"
+    },
+    "heliumLaunch": {
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "kind": "official",
+      "date": "2026-12-30"
+    },
+    "heliumCard": {
+      "url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "kind": "official",
+      "date": "2026-12-30"
+    },
+    "heliumApi": {
+      "url": "https://docs.cloud.google.com/gemini/platform/models/gemini/helium",
+      "kind": "official",
+      "date": "2026-12-30"
+    },
+    "heliumGuide": {
+      "url": "https://docs.cloud.google.com/gemini/platform/models/guides/gemini-helium",
+      "kind": "official",
+      "date": "2026-12-30"
+    },
+    "opus56AA": {
+      "url": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-gemini-helium",
+      "kind": "independent",
+      "date": "2026-12-30"
+    },
+    "sonnet56AA": {
+      "url": "https://artificialanalysis.ai/models/comparisons/claude-sonnet-5-6-vs-gemini-helium",
+      "kind": "independent",
+      "date": "2026-12-30"
+    },
+    "heliumAA": {
+      "url": "https://artificialanalysis.ai/models/gemini-helium",
+      "kind": "independent",
+      "date": "2026-12-30"
+    },
+    "consoleDec30": {
+      "url": "https://opencode.ai/docs/console/models/",
+      "kind": "official",
+      "date": "2026-12-30"
     }
   },
   "records": [
+    {
+      "id": "gemini-helium",
+      "name": "Gemini Helium",
+      "family": "Gemini",
+      "provider": "Google",
+      "released": "2026-12-18",
+      "apiReleased": "2026-12-18",
+      "contextTokens": 1048576,
+      "maxOutputTokens": 65536,
+      "api": {
+        "id": "gemini-helium",
+        "source": "heliumApi",
+        "contextTokens": 1048576,
+        "maxOutputTokens": 65536,
+        "input": [
+          "text",
+          "image",
+          "audio",
+          "video",
+          "document"
+        ],
+        "output": [
+          "text"
+        ],
+        "longDecodeTokens": 1048576
+      },
+      "apiId": "gemini-helium",
+      "modalities": [
+        "text",
+        "image",
+        "audio",
+        "video",
+        "document"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "openWeights": false,
+      "license": "Proprietária",
+      "weightAvailability": "Pesos e parâmetros não publicados",
+      "knowledgeCutoff": "2026-03",
+      "defaultEffort": "high",
+      "supportedEfforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "contextUnified": true,
+      "longDecodeTokens": 1048576,
+      "status": "released",
+      "sourceIds": [
+        "heliumApi",
+        "opus56AA",
+        "heliumLaunch",
+        "consoleDec30",
+        "heliumGuide",
+        "heliumCard",
+        "heliumAA"
+      ],
+      "predecessor": "gemini-4-hydrogen",
+      "notes": "Contexto unificado entrada+saída; 65.536 por segmento, long decode até 1.048.576 menos entrada. HIGH padrão; MINIMAL só API, não Antigravity. thinking_budget rejeitado; sampling fixo. Cache implícito a partir de 4096 tokens, desconto 95%. Regiões global/us. Entrada de áudio/vídeo/documentos; saída texto, não mídia/mesh. Demo 3D interativa não mede geometria Blender. Colab via API.",
+      "pricing": {
+        "input": 1.5,
+        "output": 7.5,
+        "cacheRead": 0.075,
+        "source": "heliumLaunch",
+        "unit": "USD/1M tokens",
+        "effectiveFrom": "2026-12-18"
+      },
+      "efforts": {
+        "xhigh": {
+          "effort": "xhigh",
+          "intelligence": 55,
+          "costUsd": 3.78,
+          "minutes": 12.8,
+          "benchmarkVersion": "5.1.1",
+          "source": "opus56AA",
+          "observedAt": "2026-12-30",
+          "terminal": 62.1,
+          "frontier": 40.2,
+          "automation": 85.2,
+          "codingSource": "opus56AA"
+        },
+        "high": {
+          "effort": "high",
+          "intelligence": 50,
+          "costUsd": 2.25,
+          "minutes": 7.7,
+          "benchmarkVersion": "5.1.1",
+          "source": "opus56AA",
+          "observedAt": "2026-12-30",
+          "terminal": 58.6,
+          "frontier": 37.1,
+          "automation": 80.5,
+          "codingSource": "opus56AA"
+        },
+        "medium": {
+          "effort": "medium",
+          "intelligence": 40,
+          "costUsd": 0.91,
+          "minutes": 3.5,
+          "benchmarkVersion": "5.1.1",
+          "source": "opus56AA",
+          "observedAt": "2026-12-30",
+          "terminal": 39.4,
+          "frontier": 23.8,
+          "automation": 69.8,
+          "codingSource": "opus56AA"
+        },
+        "low": {
+          "effort": "low",
+          "intelligence": 25,
+          "costUsd": 0.27,
+          "minutes": 1.2,
+          "benchmarkVersion": "5.1.1",
+          "source": "opus56AA",
+          "observedAt": "2026-12-30",
+          "terminal": 9.6,
+          "frontier": 9.6,
+          "automation": 60.7,
+          "codingSource": "opus56AA"
+        },
+        "minimal": {
+          "effort": "minimal",
+          "intelligence": 21,
+          "costUsd": 0.18,
+          "minutes": 0.9,
+          "benchmarkVersion": "5.1.1",
+          "source": "opus56AA",
+          "observedAt": "2026-12-30",
+          "terminal": 7.1,
+          "frontier": 6.1,
+          "automation": 57.6,
+          "codingSource": "opus56AA"
+        }
+      },
+      "extraBenchmarks": [
+        {
+          "benchmark": "Finance & Accounting Index",
+          "value": 64,
+          "unit": "points",
+          "effort": "xhigh",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Finance & Accounting Index",
+          "value": 60,
+          "unit": "points",
+          "effort": "high",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Finance & Accounting Index",
+          "value": 55,
+          "unit": "points",
+          "effort": "medium",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Finance & Accounting Index",
+          "value": 47,
+          "unit": "points",
+          "effort": "low",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Finance & Accounting Index",
+          "value": 41,
+          "unit": "points",
+          "effort": "minimal",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Strategy & Ops Index",
+          "value": 66,
+          "unit": "points",
+          "effort": "xhigh",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Strategy & Ops Index",
+          "value": 62,
+          "unit": "points",
+          "effort": "high",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Strategy & Ops Index",
+          "value": 56,
+          "unit": "points",
+          "effort": "medium",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Strategy & Ops Index",
+          "value": 47,
+          "unit": "points",
+          "effort": "low",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Strategy & Ops Index",
+          "value": 42,
+          "unit": "points",
+          "effort": "minimal",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Legal Index",
+          "value": 63,
+          "unit": "points",
+          "effort": "xhigh",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Legal Index",
+          "value": 60,
+          "unit": "points",
+          "effort": "high",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Legal Index",
+          "value": 55,
+          "unit": "points",
+          "effort": "medium",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Legal Index",
+          "value": 45,
+          "unit": "points",
+          "effort": "low",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Legal Index",
+          "value": 38,
+          "unit": "points",
+          "effort": "minimal",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Healthcare & Medical Index",
+          "value": 59,
+          "unit": "points",
+          "effort": "xhigh",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA-Briefcase v1.1",
+          "value": 1752,
+          "unit": "Elo",
+          "effort": "xhigh",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA-Briefcase v1.1",
+          "value": 1654,
+          "unit": "Elo",
+          "effort": "high",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA-Briefcase v1.1",
+          "value": 1516,
+          "unit": "Elo",
+          "effort": "medium",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA-Briefcase v1.1",
+          "value": 1198,
+          "unit": "Elo",
+          "effort": "low",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA-Briefcase v1.1",
+          "value": 1132,
+          "unit": "Elo",
+          "effort": "minimal",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AutomationBench-AA v1.5",
+          "value": 85.2,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AutomationBench-AA v1.5",
+          "value": 80.5,
+          "unit": "percent",
+          "effort": "high",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AutomationBench-AA v1.5",
+          "value": 69.8,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AutomationBench-AA v1.5",
+          "value": 60.7,
+          "unit": "percent",
+          "effort": "low",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AutomationBench-AA v1.5",
+          "value": 57.6,
+          "unit": "percent",
+          "effort": "minimal",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 62.1,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 58.6,
+          "unit": "percent",
+          "effort": "high",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 39.4,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 9.6,
+          "unit": "percent",
+          "effort": "low",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 7.1,
+          "unit": "percent",
+          "effort": "minimal",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierCode-AA 2.0",
+          "value": 40.2,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierCode-AA 2.0",
+          "value": 37.1,
+          "unit": "percent",
+          "effort": "high",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierCode-AA 2.0",
+          "value": 23.8,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierCode-AA 2.0",
+          "value": 9.6,
+          "unit": "percent",
+          "effort": "low",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierCode-AA 2.0",
+          "value": 6.1,
+          "unit": "percent",
+          "effort": "minimal",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "GDP.pdf v1.1",
+          "value": 37.4,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "GDP.pdf v1.1",
+          "value": 36.4,
+          "unit": "percent",
+          "effort": "high",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "GDP.pdf v1.1",
+          "value": 42,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "GDP.pdf v1.1",
+          "value": 38,
+          "unit": "percent",
+          "effort": "low",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "GDP.pdf v1.1",
+          "value": 32.6,
+          "unit": "percent",
+          "effort": "minimal",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 64.7,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 57.1,
+          "unit": "percent",
+          "effort": "high",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 45,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 33.7,
+          "unit": "percent",
+          "effort": "low",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 27.1,
+          "unit": "percent",
+          "effort": "minimal",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierPhysics",
+          "value": 20.1,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierPhysics",
+          "value": 11.3,
+          "unit": "percent",
+          "effort": "high",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierPhysics",
+          "value": 6.7,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierPhysics",
+          "value": 1.8,
+          "unit": "percent",
+          "effort": "low",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierPhysics",
+          "value": 1,
+          "unit": "percent",
+          "effort": "minimal",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 62.4,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 51.4,
+          "unit": "percent",
+          "effort": "high",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 31.4,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 2.4,
+          "unit": "percent",
+          "effort": "low",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 1.9,
+          "unit": "percent",
+          "effort": "minimal",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA primeiro token da resposta",
+          "value": 32.64,
+          "unit": "s",
+          "effort": "xhigh",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA primeiro token da resposta",
+          "value": 15.24,
+          "unit": "s",
+          "effort": "high",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA primeiro token da resposta",
+          "value": 7.17,
+          "unit": "s",
+          "effort": "medium",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA primeiro token da resposta",
+          "value": 3.46,
+          "unit": "s",
+          "effort": "low",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA primeiro token da resposta",
+          "value": 3.03,
+          "unit": "s",
+          "effort": "minimal",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA tempo end-to-end (single request)",
+          "value": 93.72,
+          "unit": "s",
+          "effort": "xhigh",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA tempo end-to-end (single request)",
+          "value": 53.12,
+          "unit": "s",
+          "effort": "high",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA tempo end-to-end (single request)",
+          "value": 26.92,
+          "unit": "s",
+          "effort": "medium",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA tempo end-to-end (single request)",
+          "value": 15.93,
+          "unit": "s",
+          "effort": "low",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA tempo end-to-end (single request)",
+          "value": 13.31,
+          "unit": "s",
+          "effort": "minimal",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA tokens de saída por tarefa",
+          "value": 166000,
+          "unit": "tokens",
+          "effort": "xhigh",
+          "source": "heliumAA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA tokens de saída por tarefa",
+          "value": 96400,
+          "unit": "tokens",
+          "effort": "high",
+          "source": "heliumAA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA tokens de saída por tarefa",
+          "value": 44300,
+          "unit": "tokens",
+          "effort": "medium",
+          "source": "heliumAA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA tokens de saída por tarefa",
+          "value": 13900,
+          "unit": "tokens",
+          "effort": "low",
+          "source": "heliumAA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA tokens de saída por tarefa",
+          "value": 10800,
+          "unit": "tokens",
+          "effort": "minimal",
+          "source": "heliumAA",
+          "nature": "independent",
+          "configuration": "API Google, snapshot AA v5.1.1",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA Intelligence Index v5.1",
+          "value": 55,
+          "unit": "points",
+          "effort": "reported",
+          "source": "heliumCard",
+          "nature": "vendor",
+          "configuration": "Model card dezembro; harness e esforço conforme fonte.",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "SWE-sweep mini-SWE",
+          "value": 9.1,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "heliumCard",
+          "nature": "vendor",
+          "configuration": "Model card dezembro; harness e esforço conforme fonte.",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "SWE-sweep Antigravity CLI",
+          "value": 18.9,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "heliumCard",
+          "nature": "vendor",
+          "configuration": "Model card dezembro; harness e esforço conforme fonte.",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1 cheating adjusted",
+          "value": 60,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "heliumCard",
+          "nature": "vendor",
+          "configuration": "Model card dezembro; harness e esforço conforme fonte.",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Agents' Last Exam v1.1 ALE Claw",
+          "value": 74.3,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "heliumCard",
+          "nature": "vendor",
+          "configuration": "Model card dezembro; harness e esforço conforme fonte.",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AutomationBench v1.5 Pass^5",
+          "value": 52,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "heliumCard",
+          "nature": "vendor",
+          "configuration": "Model card dezembro; harness e esforço conforme fonte.",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "MKA Climb WSR",
+          "value": 53.8,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "heliumCard",
+          "nature": "vendor",
+          "configuration": "Model card dezembro; harness e esforço conforme fonte.",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Video-MME-v2 group score",
+          "value": 64.6,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "heliumCard",
+          "nature": "vendor",
+          "configuration": "Model card dezembro; harness e esforço conforme fonte.",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "GraphWalks 256k–1M BFS F1",
+          "value": 86.8,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "heliumCard",
+          "nature": "vendor",
+          "configuration": "Model card dezembro; harness e esforço conforme fonte.",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench Science 0.1 native harness",
+          "value": 61,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "heliumCard",
+          "nature": "vendor",
+          "configuration": "Model card dezembro; harness e esforço conforme fonte.",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 64.7,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "heliumCard",
+          "nature": "vendor",
+          "configuration": "Model card dezembro; harness e esforço conforme fonte.",
+          "observedAt": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "id": "claude-sonnet-5-6",
+      "name": "Claude Sonnet 5.6",
+      "family": "Claude",
+      "provider": "Anthropic",
+      "released": "2026-12-21",
+      "apiReleased": "2026-12-21",
+      "contextTokens": 1000000,
+      "maxOutputTokens": 128000,
+      "api": {
+        "id": "claude-sonnet-5-6",
+        "source": "sonnet56Api",
+        "contextTokens": 1000000,
+        "maxOutputTokens": 128000,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "apiId": "claude-sonnet-5-6",
+      "modalities": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "openWeights": false,
+      "license": "Proprietária",
+      "weightAvailability": "Pesos e parâmetros não publicados",
+      "knowledgeCutoff": "2026-10",
+      "defaultEffort": "medium",
+      "supportedEfforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "earliestRetirement": "2027-12-21",
+      "status": "released",
+      "sourceIds": [
+        "sonnet56Api",
+        "sonnet56AA",
+        "claude56Launch",
+        "consoleDec30",
+        "claude56Price",
+        "claude56Effort"
+      ],
+      "predecessor": "claude-sonnet-5-5",
+      "notes": "Thinking adaptativo sempre ativo; padrão medium (antes high em 5.5). Novo padrão no Claude Free; fornecedor relata +10% custo no Claude Code em defaults, Low pode reduzir. CAD via ferramentas; não gera mesh nativamente. AA Default Fallback. Colab via API.",
+      "pricing": {
+        "input": 2,
+        "output": 10,
+        "cacheRead": 0.1,
+        "cacheWrite5m": 2.5,
+        "cacheWrite1h": 4,
+        "batchMultiplier": 0.5,
+        "source": "claude56Price",
+        "unit": "USD/1M tokens",
+        "effectiveFrom": "2026-12-21"
+      },
+      "efforts": {
+        "max": {
+          "effort": "max",
+          "intelligence": 59,
+          "costUsd": 7.96,
+          "minutes": 22.3,
+          "benchmarkVersion": "5.1.1",
+          "source": "sonnet56AA",
+          "observedAt": "2026-12-30",
+          "terminal": 62.6,
+          "frontier": 48.9,
+          "automation": 83.4,
+          "codingSource": "sonnet56AA"
+        },
+        "xhigh": {
+          "effort": "xhigh",
+          "intelligence": 57,
+          "costUsd": 2.84,
+          "minutes": 10.5,
+          "benchmarkVersion": "5.1.1",
+          "source": "sonnet56AA",
+          "observedAt": "2026-12-30",
+          "terminal": 61.6,
+          "frontier": 51.1,
+          "automation": 80,
+          "codingSource": "sonnet56AA"
+        },
+        "high": {
+          "effort": "high",
+          "intelligence": 54,
+          "costUsd": 1.42,
+          "minutes": 6,
+          "benchmarkVersion": "5.1.1",
+          "source": "sonnet56AA",
+          "observedAt": "2026-12-30",
+          "terminal": 57.1,
+          "frontier": 52.4,
+          "automation": 79,
+          "codingSource": "sonnet56AA"
+        },
+        "medium": {
+          "effort": "medium",
+          "intelligence": 49,
+          "costUsd": 0.74,
+          "minutes": 3.4,
+          "benchmarkVersion": "5.1.1",
+          "source": "sonnet56AA",
+          "observedAt": "2026-12-30",
+          "terminal": 52,
+          "frontier": 48.2,
+          "automation": 74.1,
+          "codingSource": "sonnet56AA"
+        },
+        "low": {
+          "effort": "low",
+          "intelligence": 46,
+          "costUsd": 0.56,
+          "minutes": 2.7,
+          "benchmarkVersion": "5.1.1",
+          "source": "sonnet56AA",
+          "observedAt": "2026-12-30",
+          "terminal": 46,
+          "frontier": 44.6,
+          "automation": 73.6,
+          "codingSource": "sonnet56AA"
+        }
+      },
+      "extraBenchmarks": [
+        {
+          "benchmark": "Finance & Accounting Index",
+          "value": 67,
+          "unit": "points",
+          "effort": "max",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Finance & Accounting Index",
+          "value": 65,
+          "unit": "points",
+          "effort": "xhigh",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Finance & Accounting Index",
+          "value": 63,
+          "unit": "points",
+          "effort": "high",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Finance & Accounting Index",
+          "value": 59,
+          "unit": "points",
+          "effort": "medium",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Finance & Accounting Index",
+          "value": 58,
+          "unit": "points",
+          "effort": "low",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Strategy & Ops Index",
+          "value": 68,
+          "unit": "points",
+          "effort": "max",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Strategy & Ops Index",
+          "value": 66,
+          "unit": "points",
+          "effort": "xhigh",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Strategy & Ops Index",
+          "value": 65,
+          "unit": "points",
+          "effort": "high",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Strategy & Ops Index",
+          "value": 61,
+          "unit": "points",
+          "effort": "medium",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Strategy & Ops Index",
+          "value": 60,
+          "unit": "points",
+          "effort": "low",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Legal Index",
+          "value": 64,
+          "unit": "points",
+          "effort": "max",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Legal Index",
+          "value": 62,
+          "unit": "points",
+          "effort": "xhigh",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Legal Index",
+          "value": 60,
+          "unit": "points",
+          "effort": "high",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Legal Index",
+          "value": 57,
+          "unit": "points",
+          "effort": "medium",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Legal Index",
+          "value": 56,
+          "unit": "points",
+          "effort": "low",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Healthcare & Medical Index",
+          "value": 63,
+          "unit": "points",
+          "effort": "max",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA-Briefcase v1.1",
+          "value": 1732,
+          "unit": "Elo",
+          "effort": "max",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA-Briefcase v1.1",
+          "value": 1665,
+          "unit": "Elo",
+          "effort": "xhigh",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA-Briefcase v1.1",
+          "value": 1604,
+          "unit": "Elo",
+          "effort": "high",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA-Briefcase v1.1",
+          "value": 1495,
+          "unit": "Elo",
+          "effort": "medium",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA-Briefcase v1.1",
+          "value": 1426,
+          "unit": "Elo",
+          "effort": "low",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AutomationBench-AA v1.5",
+          "value": 83.4,
+          "unit": "percent",
+          "effort": "max",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AutomationBench-AA v1.5",
+          "value": 80,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AutomationBench-AA v1.5",
+          "value": 79,
+          "unit": "percent",
+          "effort": "high",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AutomationBench-AA v1.5",
+          "value": 74.1,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AutomationBench-AA v1.5",
+          "value": 73.6,
+          "unit": "percent",
+          "effort": "low",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 62.6,
+          "unit": "percent",
+          "effort": "max",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 61.6,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 57.1,
+          "unit": "percent",
+          "effort": "high",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 52,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 46,
+          "unit": "percent",
+          "effort": "low",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierCode-AA 2.0",
+          "value": 48.9,
+          "unit": "percent",
+          "effort": "max",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierCode-AA 2.0",
+          "value": 51.1,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierCode-AA 2.0",
+          "value": 52.4,
+          "unit": "percent",
+          "effort": "high",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierCode-AA 2.0",
+          "value": 48.2,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierCode-AA 2.0",
+          "value": 44.6,
+          "unit": "percent",
+          "effort": "low",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "GDP.pdf v1.1",
+          "value": 39.2,
+          "unit": "percent",
+          "effort": "max",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "GDP.pdf v1.1",
+          "value": 40.2,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "GDP.pdf v1.1",
+          "value": 38.8,
+          "unit": "percent",
+          "effort": "high",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "GDP.pdf v1.1",
+          "value": 40.2,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "GDP.pdf v1.1",
+          "value": 39.6,
+          "unit": "percent",
+          "effort": "low",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 65.7,
+          "unit": "percent",
+          "effort": "max",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 63.9,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 60.5,
+          "unit": "percent",
+          "effort": "high",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 53.8,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 51,
+          "unit": "percent",
+          "effort": "low",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierPhysics",
+          "value": 27,
+          "unit": "percent",
+          "effort": "max",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierPhysics",
+          "value": 24.6,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierPhysics",
+          "value": 20.7,
+          "unit": "percent",
+          "effort": "high",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierPhysics",
+          "value": 17.2,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierPhysics",
+          "value": 13.9,
+          "unit": "percent",
+          "effort": "low",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 71,
+          "unit": "percent",
+          "effort": "max",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 65.2,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 55.2,
+          "unit": "percent",
+          "effort": "high",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 43.3,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 38.1,
+          "unit": "percent",
+          "effort": "low",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA primeiro token da resposta",
+          "value": 132.9,
+          "unit": "s",
+          "effort": "max",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA primeiro token da resposta",
+          "value": 38.09,
+          "unit": "s",
+          "effort": "xhigh",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA primeiro token da resposta",
+          "value": 19.5,
+          "unit": "s",
+          "effort": "high",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA primeiro token da resposta",
+          "value": 8.93,
+          "unit": "s",
+          "effort": "medium",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA primeiro token da resposta",
+          "value": 7.45,
+          "unit": "s",
+          "effort": "low",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA tempo end-to-end (single request)",
+          "value": 280.53,
+          "unit": "s",
+          "effort": "max",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA tempo end-to-end (single request)",
+          "value": 94.9,
+          "unit": "s",
+          "effort": "xhigh",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA tempo end-to-end (single request)",
+          "value": 56.64,
+          "unit": "s",
+          "effort": "high",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA tempo end-to-end (single request)",
+          "value": 33.24,
+          "unit": "s",
+          "effort": "medium",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA tempo end-to-end (single request)",
+          "value": 30.25,
+          "unit": "s",
+          "effort": "low",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA tokens de saída por tarefa",
+          "value": 223000,
+          "unit": "tokens",
+          "effort": "max",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA tokens de saída por tarefa",
+          "value": 100000,
+          "unit": "tokens",
+          "effort": "xhigh",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA tokens de saída por tarefa",
+          "value": 56700,
+          "unit": "tokens",
+          "effort": "high",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA tokens de saída por tarefa",
+          "value": 32100,
+          "unit": "tokens",
+          "effort": "medium",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA tokens de saída por tarefa",
+          "value": 24600,
+          "unit": "tokens",
+          "effort": "low",
+          "source": "sonnet56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierCode 2.0 Main",
+          "value": 52.1,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "claude56Launch",
+          "nature": "vendor",
+          "configuration": "Tabela de lançamento, maior esforço publicado salvo indicação; não fundir com AA independente.",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 67.9,
+          "unit": "percent",
+          "effort": "max",
+          "source": "claude56Launch",
+          "nature": "vendor",
+          "configuration": "Tabela de lançamento, maior esforço publicado salvo indicação; não fundir com AA independente.",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 74.9,
+          "unit": "percent",
+          "effort": "max",
+          "source": "claude56Launch",
+          "nature": "vendor",
+          "configuration": "Tabela de lançamento, maior esforço publicado salvo indicação; não fundir com AA independente.",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Harvey LAB 2.0",
+          "value": 2109,
+          "unit": "Elo",
+          "effort": "max",
+          "source": "claude56Launch",
+          "nature": "vendor",
+          "configuration": "Tabela de lançamento, maior esforço publicado salvo indicação; não fundir com AA independente.",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA Intelligence Index v5.1",
+          "value": 59,
+          "unit": "points",
+          "effort": "max",
+          "source": "claude56Launch",
+          "nature": "vendor",
+          "configuration": "Tabela de lançamento, maior esforço publicado salvo indicação; não fundir com AA independente.",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AutomationBench 1.5",
+          "value": 50,
+          "unit": "percent",
+          "effort": "max",
+          "source": "claude56Launch",
+          "nature": "vendor",
+          "configuration": "Tabela de lançamento, maior esforço publicado salvo indicação; não fundir com AA independente.",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "HealthBench Professional (AA raw)",
+          "value": 76.1,
+          "unit": "percent",
+          "effort": "max",
+          "source": "claude56Launch",
+          "nature": "vendor",
+          "configuration": "Tabela de lançamento, maior esforço publicado salvo indicação; não fundir com AA independente.",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "BenchCAD 2.1 (with tools)",
+          "value": 82,
+          "unit": "percent",
+          "effort": "max",
+          "source": "claude56Launch",
+          "nature": "vendor",
+          "configuration": "Tabela de lançamento, maior esforço publicado salvo indicação; não fundir com AA independente.",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "RoboDojo Sim",
+          "value": 59.6,
+          "unit": "percent",
+          "effort": "max",
+          "source": "claude56Launch",
+          "nature": "vendor",
+          "configuration": "Tabela de lançamento, maior esforço publicado salvo indicação; não fundir com AA independente.",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "CVE Rediscovery (safeguards off)",
+          "value": 85.6,
+          "unit": "percent",
+          "effort": "max",
+          "source": "claude56Launch",
+          "nature": "vendor",
+          "configuration": "Tabela de lançamento, maior esforço publicado salvo indicação; não fundir com AA independente.",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Computational materials science",
+          "value": 45.5,
+          "unit": "points",
+          "effort": "max",
+          "source": "claude56Launch",
+          "nature": "vendor",
+          "configuration": "Tabela de lançamento, maior esforço publicado salvo indicação; não fundir com AA independente.",
+          "observedAt": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "id": "claude-opus-5-6",
+      "name": "Claude Opus 5.6",
+      "family": "Claude",
+      "provider": "Anthropic",
+      "released": "2026-12-21",
+      "apiReleased": "2026-12-21",
+      "contextTokens": 1000000,
+      "maxOutputTokens": 128000,
+      "api": {
+        "id": "claude-opus-5-6",
+        "source": "opus56Api",
+        "contextTokens": 1000000,
+        "maxOutputTokens": 128000,
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "apiId": "claude-opus-5-6",
+      "modalities": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "openWeights": false,
+      "license": "Proprietária",
+      "weightAvailability": "Pesos e parâmetros não publicados",
+      "knowledgeCutoff": "2026-10",
+      "defaultEffort": "medium",
+      "supportedEfforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "earliestRetirement": "2027-12-21",
+      "status": "released",
+      "sourceIds": [
+        "opus56Api",
+        "opus56AA",
+        "claude56Launch",
+        "consoleDec30",
+        "claude56Price",
+        "claude56Effort"
+      ],
+      "predecessor": "claude-opus-5-5",
+      "notes": "Thinking adaptativo sempre ativo; padrão medium. Claude 3D Builds e BenchCAD mostram capacidade CAD via ferramentas; não é gerador nativo de mesh. Fast Google Cloud anunciado até 2,5×, $8/$40; não assumir todos endpoints. Fallback AA pode alterar modelo efetivo em solicitações restritas. Colab apenas API.",
+      "pricing": {
+        "input": 4,
+        "output": 20,
+        "cacheRead": 0.2,
+        "cacheWrite5m": 5,
+        "cacheWrite1h": 8,
+        "batchMultiplier": 0.5,
+        "source": "claude56Price",
+        "unit": "USD/1M tokens",
+        "effectiveFrom": "2026-12-21"
+      },
+      "efforts": {
+        "max": {
+          "effort": "max",
+          "intelligence": 65,
+          "costUsd": 11.54,
+          "minutes": 27,
+          "benchmarkVersion": "5.1.1",
+          "source": "opus56AA",
+          "observedAt": "2026-12-30",
+          "terminal": 73.7,
+          "frontier": 50.9,
+          "automation": 91.8,
+          "codingSource": "opus56AA"
+        },
+        "xhigh": {
+          "effort": "xhigh",
+          "intelligence": 62,
+          "costUsd": 3.48,
+          "minutes": 9.6,
+          "benchmarkVersion": "5.1.1",
+          "source": "opus56AA",
+          "observedAt": "2026-12-30",
+          "terminal": 68.7,
+          "frontier": 53.2,
+          "automation": 85.7,
+          "codingSource": "opus56AA"
+        },
+        "high": {
+          "effort": "high",
+          "intelligence": 61,
+          "costUsd": 2.2,
+          "minutes": 6.3,
+          "benchmarkVersion": "5.1.1",
+          "source": "opus56AA",
+          "observedAt": "2026-12-30",
+          "terminal": 67.7,
+          "frontier": 53.2,
+          "automation": 83.7,
+          "codingSource": "opus56AA"
+        },
+        "medium": {
+          "effort": "medium",
+          "intelligence": 59,
+          "costUsd": 1.62,
+          "minutes": 4.8,
+          "benchmarkVersion": "5.1.1",
+          "source": "opus56AA",
+          "observedAt": "2026-12-30",
+          "terminal": 66.2,
+          "frontier": 52.9,
+          "automation": 82.1,
+          "codingSource": "opus56AA"
+        },
+        "low": {
+          "effort": "low",
+          "intelligence": 59,
+          "costUsd": 1.44,
+          "minutes": 4.4,
+          "benchmarkVersion": "5.1.1",
+          "source": "opus56AA",
+          "observedAt": "2026-12-30",
+          "terminal": 64.6,
+          "frontier": 54.3,
+          "automation": 79.4,
+          "codingSource": "opus56AA"
+        }
+      },
+      "extraBenchmarks": [
+        {
+          "benchmark": "Finance & Accounting Index",
+          "value": 70,
+          "unit": "points",
+          "effort": "max",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Finance & Accounting Index",
+          "value": 69,
+          "unit": "points",
+          "effort": "xhigh",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Finance & Accounting Index",
+          "value": 68,
+          "unit": "points",
+          "effort": "high",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Finance & Accounting Index",
+          "value": 66,
+          "unit": "points",
+          "effort": "medium",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Finance & Accounting Index",
+          "value": 64,
+          "unit": "points",
+          "effort": "low",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Strategy & Ops Index",
+          "value": 74,
+          "unit": "points",
+          "effort": "max",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Strategy & Ops Index",
+          "value": 70,
+          "unit": "points",
+          "effort": "xhigh",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Strategy & Ops Index",
+          "value": 69,
+          "unit": "points",
+          "effort": "high",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Strategy & Ops Index",
+          "value": 68,
+          "unit": "points",
+          "effort": "medium",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Strategy & Ops Index",
+          "value": 66,
+          "unit": "points",
+          "effort": "low",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Legal Index",
+          "value": 69,
+          "unit": "points",
+          "effort": "max",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Legal Index",
+          "value": 68,
+          "unit": "points",
+          "effort": "xhigh",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Legal Index",
+          "value": 67,
+          "unit": "points",
+          "effort": "high",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Legal Index",
+          "value": 66,
+          "unit": "points",
+          "effort": "medium",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Legal Index",
+          "value": 65,
+          "unit": "points",
+          "effort": "low",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Healthcare & Medical Index",
+          "value": 70,
+          "unit": "points",
+          "effort": "max",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA-Briefcase v1.1",
+          "value": 1756,
+          "unit": "Elo",
+          "effort": "max",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA-Briefcase v1.1",
+          "value": 1699,
+          "unit": "Elo",
+          "effort": "xhigh",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA-Briefcase v1.1",
+          "value": 1677,
+          "unit": "Elo",
+          "effort": "high",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA-Briefcase v1.1",
+          "value": 1645,
+          "unit": "Elo",
+          "effort": "medium",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA-Briefcase v1.1",
+          "value": 1614,
+          "unit": "Elo",
+          "effort": "low",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AutomationBench-AA v1.5",
+          "value": 91.8,
+          "unit": "percent",
+          "effort": "max",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AutomationBench-AA v1.5",
+          "value": 85.7,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AutomationBench-AA v1.5",
+          "value": 83.7,
+          "unit": "percent",
+          "effort": "high",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AutomationBench-AA v1.5",
+          "value": 82.1,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AutomationBench-AA v1.5",
+          "value": 79.4,
+          "unit": "percent",
+          "effort": "low",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 73.7,
+          "unit": "percent",
+          "effort": "max",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 68.7,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 67.7,
+          "unit": "percent",
+          "effort": "high",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 66.2,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 64.6,
+          "unit": "percent",
+          "effort": "low",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierCode-AA 2.0",
+          "value": 50.9,
+          "unit": "percent",
+          "effort": "max",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierCode-AA 2.0",
+          "value": 53.2,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierCode-AA 2.0",
+          "value": 53.2,
+          "unit": "percent",
+          "effort": "high",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierCode-AA 2.0",
+          "value": 52.9,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierCode-AA 2.0",
+          "value": 54.3,
+          "unit": "percent",
+          "effort": "low",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "GDP.pdf v1.1",
+          "value": 42,
+          "unit": "percent",
+          "effort": "max",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "GDP.pdf v1.1",
+          "value": 41.8,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "GDP.pdf v1.1",
+          "value": 42.2,
+          "unit": "percent",
+          "effort": "high",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "GDP.pdf v1.1",
+          "value": 41,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "GDP.pdf v1.1",
+          "value": 42,
+          "unit": "percent",
+          "effort": "low",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 75.9,
+          "unit": "percent",
+          "effort": "max",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 74.8,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 73.4,
+          "unit": "percent",
+          "effort": "high",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 70.9,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 68.6,
+          "unit": "percent",
+          "effort": "low",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierPhysics",
+          "value": 34.4,
+          "unit": "percent",
+          "effort": "max",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierPhysics",
+          "value": 25.3,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierPhysics",
+          "value": 24.4,
+          "unit": "percent",
+          "effort": "high",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierPhysics",
+          "value": 25,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierPhysics",
+          "value": 23.3,
+          "unit": "percent",
+          "effort": "low",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 80,
+          "unit": "percent",
+          "effort": "max",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 73.3,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 71.9,
+          "unit": "percent",
+          "effort": "high",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 62.4,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 65.7,
+          "unit": "percent",
+          "effort": "low",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA primeiro token da resposta",
+          "value": 165.43,
+          "unit": "s",
+          "effort": "max",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA primeiro token da resposta",
+          "value": 27.65,
+          "unit": "s",
+          "effort": "xhigh",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA primeiro token da resposta",
+          "value": 15.62,
+          "unit": "s",
+          "effort": "high",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA primeiro token da resposta",
+          "value": 11.53,
+          "unit": "s",
+          "effort": "medium",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA primeiro token da resposta",
+          "value": 10.28,
+          "unit": "s",
+          "effort": "low",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA tempo end-to-end (single request)",
+          "value": 311.53,
+          "unit": "s",
+          "effort": "max",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA tempo end-to-end (single request)",
+          "value": 86.94,
+          "unit": "s",
+          "effort": "xhigh",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA tempo end-to-end (single request)",
+          "value": 70.24,
+          "unit": "s",
+          "effort": "high",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA tempo end-to-end (single request)",
+          "value": 54.58,
+          "unit": "s",
+          "effort": "medium",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA tempo end-to-end (single request)",
+          "value": 55.33,
+          "unit": "s",
+          "effort": "low",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA tokens de saída por tarefa",
+          "value": 200000,
+          "unit": "tokens",
+          "effort": "max",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA tokens de saída por tarefa",
+          "value": 68200,
+          "unit": "tokens",
+          "effort": "xhigh",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA tokens de saída por tarefa",
+          "value": 44800,
+          "unit": "tokens",
+          "effort": "high",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA tokens de saída por tarefa",
+          "value": 34400,
+          "unit": "tokens",
+          "effort": "medium",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA tokens de saída por tarefa",
+          "value": 30900,
+          "unit": "tokens",
+          "effort": "low",
+          "source": "opus56AA",
+          "nature": "independent",
+          "configuration": "API Anthropic, AA v5.1.1 Default Fallback",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "FrontierCode 2.0 Main",
+          "value": 57.6,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "claude56Launch",
+          "nature": "vendor",
+          "configuration": "Tabela de lançamento, maior esforço publicado salvo indicação; não fundir com AA independente.",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 73,
+          "unit": "percent",
+          "effort": "max",
+          "source": "claude56Launch",
+          "nature": "vendor",
+          "configuration": "Tabela de lançamento, maior esforço publicado salvo indicação; não fundir com AA independente.",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 79.3,
+          "unit": "percent",
+          "effort": "max",
+          "source": "claude56Launch",
+          "nature": "vendor",
+          "configuration": "Tabela de lançamento, maior esforço publicado salvo indicação; não fundir com AA independente.",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Harvey LAB 2.0",
+          "value": 2219,
+          "unit": "Elo",
+          "effort": "max",
+          "source": "claude56Launch",
+          "nature": "vendor",
+          "configuration": "Tabela de lançamento, maior esforço publicado salvo indicação; não fundir com AA independente.",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AA Intelligence Index v5.1",
+          "value": 65,
+          "unit": "points",
+          "effort": "max",
+          "source": "claude56Launch",
+          "nature": "vendor",
+          "configuration": "Tabela de lançamento, maior esforço publicado salvo indicação; não fundir com AA independente.",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "AutomationBench 1.5",
+          "value": 63,
+          "unit": "percent",
+          "effort": "max",
+          "source": "claude56Launch",
+          "nature": "vendor",
+          "configuration": "Tabela de lançamento, maior esforço publicado salvo indicação; não fundir com AA independente.",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "HealthBench Professional (AA raw)",
+          "value": 76.7,
+          "unit": "percent",
+          "effort": "max",
+          "source": "claude56Launch",
+          "nature": "vendor",
+          "configuration": "Tabela de lançamento, maior esforço publicado salvo indicação; não fundir com AA independente.",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "BenchCAD 2.1 (with tools)",
+          "value": 91.4,
+          "unit": "percent",
+          "effort": "max",
+          "source": "claude56Launch",
+          "nature": "vendor",
+          "configuration": "Tabela de lançamento, maior esforço publicado salvo indicação; não fundir com AA independente.",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "RoboDojo Sim",
+          "value": 82.2,
+          "unit": "percent",
+          "effort": "max",
+          "source": "claude56Launch",
+          "nature": "vendor",
+          "configuration": "Tabela de lançamento, maior esforço publicado salvo indicação; não fundir com AA independente.",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "CVE Rediscovery (safeguards off)",
+          "value": 91.2,
+          "unit": "percent",
+          "effort": "max",
+          "source": "claude56Launch",
+          "nature": "vendor",
+          "configuration": "Tabela de lançamento, maior esforço publicado salvo indicação; não fundir com AA independente.",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Computational materials science",
+          "value": 56.6,
+          "unit": "points",
+          "effort": "max",
+          "source": "claude56Launch",
+          "nature": "vendor",
+          "configuration": "Tabela de lançamento, maior esforço publicado salvo indicação; não fundir com AA independente.",
+          "observedAt": "2026-12-30"
+        }
+      ]
+    },
     {
       "id": "gpt-6-3-astra",
       "name": "GPT-6.3 Astra",
@@ -10464,6 +13405,16 @@ const RELEASE_CATALOG_2026 = {
   },
   "pricingNotes": [
     [
+      "Claude Opus/Sonnet 5.6",
+      "US$4/20 e $2/10; cache read $0,20/$0,10; gravação 5min $5/$2,50 e 1h $8/$4; Batch metade.",
+      "claude56Price"
+    ],
+    [
+      "Gemini Helium",
+      "US$1,50/7,50; cache read $0,075; contexto unificado, cache implícito; cotas por superfície não inferidas.",
+      "heliumGuide"
+    ],
+    [
       "GPT-6.3 Astra",
       "Standard até 272K: $8/$0,40/$40; acima: $16/$0,80/$60 em toda requisição; cache writes 30min/12h $10/$20 ou $20/$40. Batch 0,5×; Fast 2×; Ultrafast não suportado.",
       "apiAstra63"
@@ -10520,6 +13471,11 @@ const RELEASE_CATALOG_2026 = {
     ]
   ],
   "watch": [
+    [
+      "Claude 5.6 / Gemini Helium",
+      "Sem parâmetros, quantizações, testes Blender próprios, franquia Go ou VRAM local confirmados. BenchCAD e demonstração WebGL não substituem campanha geométrica.",
+      "claude56Launch"
+    ],
     [
       "GPT-6.3 Astra",
       "Persistent: custo/tempo AA ainda N/D; validar multimodalidade por superfície, benchmarks de áudio/vídeo e campanhas práticas próprias. Sem pressupor Go ou pesos disponíveis.",
@@ -10704,7 +13660,8 @@ const RELEASE_CATALOG_2026 = {
     "Revisão complementar 11/12: registros AA com data de consulta por execução, resultados agregados sem esforço explícito como reported. Custo arredondado $0,00 tratado como desconhecido; preço observado de API não equivale à tarifa oficial. Console PAYG não implica disponibilidade Go.",
     "As ofertas de assinatura atuais são notas de escopo por plano, não inferência de acesso individual. GLM-5.4 preço direto confirmado; MiniMax M4 preço de gateway continua provisório. Preços legados Z.ai revalidados separadamente. Não inferir que remoção na API direta significa retirada de Console.",
     "Revisão .3: resultados de model cards marcados vendor, por checkpoint e harness; tabelas de calendário, decisão e Office independentes com suas próprias unidades. Nenhuma pontuação de inteligência foi inferida desses testes. Campo performance legado AA desativado 10/12; preserve v3 e janela de observação.",
-    "GPT-6.3 Astra: AA Terminal-Bench 4.1 Max 66,2% (snapshot 12/12) difere dos 67,3% da tabela de lançamento. Science Max 82,9% AA vs 78,9% lançamento; preservar coortes e configurações. Persistent é protocolo de execução, não valor reasoning.effort."
+    "GPT-6.3 Astra: AA Terminal-Bench 4.1 Max 66,2% (snapshot 12/12) difere dos 67,3% da tabela de lançamento. Science Max 82,9% AA vs 78,9% lançamento; preservar coortes e configurações. Persistent é protocolo de execução, não valor reasoning.effort.",
+    "Snapshot 30/12: novas configurações AA v5.1.1 são coorte separada; benchmarkVersion global 5.0.2 preservado para registros históricos. Minimal não significa raciocínio desligado. Claude AA usa Default Fallback. FrontierCode Main de lançamento ≠ FrontierCode-AA."
   ],
   "previousDate": "2026-11-29",
   "lifecycle": [
@@ -10926,9 +13883,57 @@ const RELEASE_CATALOG_2026 = {
     ]
   ],
   "console": {
-    "date": "2026-12-11",
+    "date": "2026-12-30",
     "source": "consoleDec",
     "offers": [
+      {
+        "modelId": "gemini-helium",
+        "name": "Gemini Helium",
+        "apiId": "gemini-helium",
+        "endpoint": "https://opencode.ai/inference/google/v1beta/models/gemini-helium",
+        "price": {
+          "input": 1.5,
+          "output": 7.5,
+          "cacheRead": 0.075,
+          "cacheWrite": null,
+          "source": "consoleDec30",
+          "unit": "USD/1M tokens"
+        },
+        "notes": "Conferido 30/12; Console pago, não pressupõe Go.",
+        "status": "listed"
+      },
+      {
+        "modelId": "claude-sonnet-5-6",
+        "name": "Claude Sonnet 5.6",
+        "apiId": "claude-sonnet-5-6",
+        "endpoint": "https://opencode.ai/inference/anthropic/v1/messages",
+        "price": {
+          "input": 2,
+          "output": 10,
+          "cacheRead": 0.1,
+          "cacheWrite": 2.5,
+          "source": "consoleDec30",
+          "unit": "USD/1M tokens"
+        },
+        "notes": "Conferido 30/12; Console pago, não pressupõe Go.",
+        "status": "listed"
+      },
+      {
+        "modelId": "claude-opus-5-6",
+        "name": "Claude Opus 5.6",
+        "apiId": "claude-opus-5-6",
+        "endpoint": "https://opencode.ai/inference/anthropic/v1/messages",
+        "price": {
+          "input": 4,
+          "output": 20,
+          "cacheRead": 0.2,
+          "cacheWrite": 5,
+          "source": "consoleDec30",
+          "unit": "USD/1M tokens"
+        },
+        "notes": "Conferido 30/12; Console pago, não pressupõe Go.",
+        "status": "listed"
+      },
       {
         "modelId": "gpt-6-3-astra",
         "name": "GPT 6.3 Astra",
@@ -12344,7 +15349,7 @@ const RELEASE_CATALOG_2026 = {
       }
     ]
   },
-  "revision": "2026-12-12.1",
+  "revision": "2026-12-30.1",
   "modelMetadata": {
     "gpt-6-2-sol": {
       "knowledgeCutoff": "2026-06-01",
@@ -12530,6 +15535,20 @@ const RELEASE_CATALOG_2026 = {
     }
   },
   "subscriptionUpdates": [
+    [
+      "Anthropic",
+      "Free / planos Claude elegíveis",
+      "Claude app / Claude Duet",
+      "Sonnet 5.6 padrão Free; Opus e Sonnet 5.6 em rollout Duet; cotas não inferidas.",
+      "claude56Launch"
+    ],
+    [
+      "Google",
+      "Gemini app todos; Google AI Pro / Ultra",
+      "Gemini / AI Mode / Workspace",
+      "Helium em rollout; AI Mode e recursos Workspace selecionados para Pro/Ultra. Antigravity e AI Studio disponíveis; Minimal só API.",
+      "heliumLaunch"
+    ],
     [
       "OpenAI",
       "Plus / Pro / Business / Enterprise / Edu elegíveis",
@@ -13330,6 +16349,1753 @@ const RELEASE_CATALOG_2026 = {
           "reported",
           45.7,
           5.24
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "aa-511-dec30",
+      "title": "AA Intelligence Index v5.1.1 — 30/12",
+      "version": "5.1.1",
+      "source": "opus56AA",
+      "publishedAt": "2026-12-30",
+      "unit": "pontos",
+      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          65,
+          11.54
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "xhigh",
+          62,
+          3.48
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "high",
+          61,
+          2.2
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "medium",
+          59,
+          1.62
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "low",
+          59,
+          1.44
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          59,
+          7.96
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "xhigh",
+          57,
+          2.84
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "high",
+          54,
+          1.42
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "medium",
+          49,
+          0.74
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "low",
+          46,
+          0.56
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          55,
+          3.78
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "high",
+          50,
+          2.25
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "medium",
+          40,
+          0.91
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "low",
+          25,
+          0.27
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "minimal",
+          21,
+          0.18
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "direct"
+    },
+    {
+      "id": "aa-511-dec30-0",
+      "title": "Finance & Accounting Index — 30/12",
+      "version": "5.1.1",
+      "source": "opus56AA",
+      "publishedAt": "2026-12-30",
+      "unit": "points",
+      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          70,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "xhigh",
+          69,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "high",
+          68,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "medium",
+          66,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "low",
+          64,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          67,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "xhigh",
+          65,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "high",
+          63,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "medium",
+          59,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "low",
+          58,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          64,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "high",
+          60,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "medium",
+          55,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "low",
+          47,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "minimal",
+          41,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "direct"
+    },
+    {
+      "id": "aa-511-dec30-1",
+      "title": "Strategy & Ops Index — 30/12",
+      "version": "5.1.1",
+      "source": "opus56AA",
+      "publishedAt": "2026-12-30",
+      "unit": "points",
+      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          74,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "xhigh",
+          70,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "high",
+          69,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "medium",
+          68,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "low",
+          66,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          68,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "xhigh",
+          66,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "high",
+          65,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "medium",
+          61,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "low",
+          60,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          66,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "high",
+          62,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "medium",
+          56,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "low",
+          47,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "minimal",
+          42,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "direct"
+    },
+    {
+      "id": "aa-511-dec30-2",
+      "title": "Legal Index — 30/12",
+      "version": "5.1.1",
+      "source": "opus56AA",
+      "publishedAt": "2026-12-30",
+      "unit": "points",
+      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          69,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "xhigh",
+          68,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "high",
+          67,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "medium",
+          66,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "low",
+          65,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          64,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "xhigh",
+          62,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "high",
+          60,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "medium",
+          57,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "low",
+          56,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          63,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "high",
+          60,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "medium",
+          55,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "low",
+          45,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "minimal",
+          38,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "direct"
+    },
+    {
+      "id": "aa-511-dec30-3",
+      "title": "Healthcare & Medical Index — 30/12",
+      "version": "5.1.1",
+      "source": "opus56AA",
+      "publishedAt": "2026-12-30",
+      "unit": "points",
+      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          70,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          63,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          59,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "direct"
+    },
+    {
+      "id": "aa-511-dec30-4",
+      "title": "AA-Briefcase v1.1 — 30/12",
+      "version": "5.1.1",
+      "source": "opus56AA",
+      "publishedAt": "2026-12-30",
+      "unit": "Elo",
+      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          1756,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "xhigh",
+          1699,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "high",
+          1677,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "medium",
+          1645,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "low",
+          1614,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          1732,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "xhigh",
+          1665,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "high",
+          1604,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "medium",
+          1495,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "low",
+          1426,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          1752,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "high",
+          1654,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "medium",
+          1516,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "low",
+          1198,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "minimal",
+          1132,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "direct"
+    },
+    {
+      "id": "aa-511-dec30-5",
+      "title": "AutomationBench-AA v1.5 — 30/12",
+      "version": "5.1.1",
+      "source": "opus56AA",
+      "publishedAt": "2026-12-30",
+      "unit": "percent",
+      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          91.8,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "xhigh",
+          85.7,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "high",
+          83.7,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "medium",
+          82.1,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "low",
+          79.4,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          83.4,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "xhigh",
+          80,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "high",
+          79,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "medium",
+          74.1,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "low",
+          73.6,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          85.2,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "high",
+          80.5,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "medium",
+          69.8,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "low",
+          60.7,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "minimal",
+          57.6,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "direct"
+    },
+    {
+      "id": "aa-511-dec30-6",
+      "title": "Terminal-Bench 4.1 — 30/12",
+      "version": "5.1.1",
+      "source": "opus56AA",
+      "publishedAt": "2026-12-30",
+      "unit": "percent",
+      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          73.7,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "xhigh",
+          68.7,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "high",
+          67.7,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "medium",
+          66.2,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "low",
+          64.6,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          62.6,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "xhigh",
+          61.6,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "high",
+          57.1,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "medium",
+          52,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "low",
+          46,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          62.1,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "high",
+          58.6,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "medium",
+          39.4,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "low",
+          9.6,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "minimal",
+          7.1,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "direct"
+    },
+    {
+      "id": "aa-511-dec30-7",
+      "title": "FrontierCode-AA 2.0 — 30/12",
+      "version": "5.1.1",
+      "source": "opus56AA",
+      "publishedAt": "2026-12-30",
+      "unit": "percent",
+      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          50.9,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "xhigh",
+          53.2,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "high",
+          53.2,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "medium",
+          52.9,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "low",
+          54.3,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          48.9,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "xhigh",
+          51.1,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "high",
+          52.4,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "medium",
+          48.2,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "low",
+          44.6,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          40.2,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "high",
+          37.1,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "medium",
+          23.8,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "low",
+          9.6,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "minimal",
+          6.1,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "direct"
+    },
+    {
+      "id": "aa-511-dec30-8",
+      "title": "GDP.pdf v1.1 — 30/12",
+      "version": "5.1.1",
+      "source": "opus56AA",
+      "publishedAt": "2026-12-30",
+      "unit": "percent",
+      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          42,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "xhigh",
+          41.8,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "high",
+          42.2,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "medium",
+          41,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "low",
+          42,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          39.2,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "xhigh",
+          40.2,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "high",
+          38.8,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "medium",
+          40.2,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "low",
+          39.6,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          37.4,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "high",
+          36.4,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "medium",
+          42,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "low",
+          38,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "minimal",
+          32.6,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "direct"
+    },
+    {
+      "id": "aa-511-dec30-9",
+      "title": "HLE-Diamond — 30/12",
+      "version": "5.1.1",
+      "source": "opus56AA",
+      "publishedAt": "2026-12-30",
+      "unit": "percent",
+      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          75.9,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "xhigh",
+          74.8,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "high",
+          73.4,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "medium",
+          70.9,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "low",
+          68.6,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          65.7,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "xhigh",
+          63.9,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "high",
+          60.5,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "medium",
+          53.8,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "low",
+          51,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          64.7,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "high",
+          57.1,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "medium",
+          45,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "low",
+          33.7,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "minimal",
+          27.1,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "direct"
+    },
+    {
+      "id": "aa-511-dec30-10",
+      "title": "FrontierPhysics — 30/12",
+      "version": "5.1.1",
+      "source": "opus56AA",
+      "publishedAt": "2026-12-30",
+      "unit": "percent",
+      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          34.4,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "xhigh",
+          25.3,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "high",
+          24.4,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "medium",
+          25,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "low",
+          23.3,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          27,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "xhigh",
+          24.6,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "high",
+          20.7,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "medium",
+          17.2,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "low",
+          13.9,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          20.1,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "high",
+          11.3,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "medium",
+          6.7,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "low",
+          1.8,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "minimal",
+          1,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "direct"
+    },
+    {
+      "id": "aa-511-dec30-11",
+      "title": "Terminal-Bench-Science 0.1 — 30/12",
+      "version": "5.1.1",
+      "source": "opus56AA",
+      "publishedAt": "2026-12-30",
+      "unit": "percent",
+      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          80,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "xhigh",
+          73.3,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "high",
+          71.9,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "medium",
+          62.4,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "low",
+          65.7,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          71,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "xhigh",
+          65.2,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "high",
+          55.2,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "medium",
+          43.3,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "low",
+          38.1,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          62.4,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "high",
+          51.4,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "medium",
+          31.4,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "low",
+          2.4,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "minimal",
+          1.9,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "direct"
+    },
+    {
+      "id": "claude56-launch-0",
+      "title": "FrontierCode 2.0 Main — Claude 5.6 lançamento",
+      "version": "2026-12-21",
+      "source": "claude56Launch",
+      "publishedAt": "2026-12-30",
+      "unit": "%",
+      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "xhigh",
+          57.6,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "xhigh",
+          52.1,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "claude56-launch-1",
+      "title": "Terminal-Bench 4.1 — Claude 5.6 lançamento",
+      "version": "2026-12-21",
+      "source": "claude56Launch",
+      "publishedAt": "2026-12-30",
+      "unit": "%",
+      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          73,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          67.9,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "claude56-launch-2",
+      "title": "Terminal-Bench-Science 0.1 — Claude 5.6 lançamento",
+      "version": "2026-12-21",
+      "source": "claude56Launch",
+      "publishedAt": "2026-12-30",
+      "unit": "%",
+      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          79.3,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          74.9,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "claude56-launch-3",
+      "title": "Harvey LAB 2.0 — Claude 5.6 lançamento",
+      "version": "2026-12-21",
+      "source": "claude56Launch",
+      "publishedAt": "2026-12-30",
+      "unit": "Elo",
+      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          2219,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          2109,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "claude56-launch-4",
+      "title": "AA Intelligence Index v5.1 — Claude 5.6 lançamento",
+      "version": "2026-12-21",
+      "source": "claude56Launch",
+      "publishedAt": "2026-12-30",
+      "unit": "pontos",
+      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          65,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          59,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "claude56-launch-5",
+      "title": "AutomationBench 1.5 — Claude 5.6 lançamento",
+      "version": "2026-12-21",
+      "source": "claude56Launch",
+      "publishedAt": "2026-12-30",
+      "unit": "%",
+      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          63,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          50,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "claude56-launch-6",
+      "title": "HealthBench Professional (AA raw) — Claude 5.6 lançamento",
+      "version": "2026-12-21",
+      "source": "claude56Launch",
+      "publishedAt": "2026-12-30",
+      "unit": "%",
+      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          76.7,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          76.1,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "claude56-launch-7",
+      "title": "BenchCAD 2.1 (with tools) — Claude 5.6 lançamento",
+      "version": "2026-12-21",
+      "source": "claude56Launch",
+      "publishedAt": "2026-12-30",
+      "unit": "%",
+      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          91.4,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          82,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "claude56-launch-8",
+      "title": "RoboDojo Sim — Claude 5.6 lançamento",
+      "version": "2026-12-21",
+      "source": "claude56Launch",
+      "publishedAt": "2026-12-30",
+      "unit": "%",
+      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          82.2,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          59.6,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "claude56-launch-9",
+      "title": "CVE Rediscovery (safeguards off) — Claude 5.6 lançamento",
+      "version": "2026-12-21",
+      "source": "claude56Launch",
+      "publishedAt": "2026-12-30",
+      "unit": "%",
+      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          91.2,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          85.6,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "claude56-launch-10",
+      "title": "Computational materials science — Claude 5.6 lançamento",
+      "version": "2026-12-21",
+      "source": "claude56Launch",
+      "publishedAt": "2026-12-30",
+      "unit": "pontos",
+      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          56.6,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          45.5,
+          null
         ]
       ],
       "costUnit": "USD/tarefa",
