@@ -1,7 +1,7 @@
 'use strict';
 // Inventário revisado 15/12/2026. Histórico preservado no Git.
 const RELEASE_CATALOG_2026 = {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "benchmarkVersion": "5.0.2",
   "efforts": [
     "none",
@@ -915,9 +915,3083 @@ const RELEASE_CATALOG_2026 = {
       "url": "https://openrouter.ai/compare/anthropic/claude-opus-5.6/google/gemini-helium",
       "kind": "official",
       "date": "2026-12-31"
+    },
+    "kimi32Doc": {
+      "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "kimi32List": {
+      "url": "https://platform.kimi.ai/docs/models",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "kimi32AA": {
+      "url": "https://artificialanalysis.ai/models/comparisons/kimi-k3-2-flash-vs-gpt-oss-120b",
+      "kind": "independent",
+      "date": "2026-12-31"
+    },
+    "kimi32ApiDate": {
+      "url": "https://runtimewire.com/article/moonshot-kimi-k3-2-flash-api",
+      "kind": "secondary",
+      "date": "2026-12-31"
+    },
+    "mistral5Doc": {
+      "url": "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "mistral5AA": {
+      "url": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano",
+      "kind": "independent",
+      "date": "2026-12-31"
+    },
+    "mistral5Launch": {
+      "url": "https://mistral.ai/news/mistral-5/",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "muse15Card": {
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "muse15INT4": {
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-INT4",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "muse15GGUF": {
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "muse15Launch": {
+      "url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "muse15AA": {
+      "url": "https://artificialanalysis.ai/models/muse-glimmer-1-5",
+      "kind": "independent",
+      "date": "2026-12-31"
+    },
+    "ling33Card": {
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "hy41Card": {
+      "url": "https://huggingface.co/tencent/Hy4.1-flash",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "sav15AA": {
+      "url": "https://artificialanalysis.ai/models/subq-savant-1-5",
+      "kind": "independent",
+      "date": "2026-12-31"
+    },
+    "sav15Article": {
+      "url": "https://artificialanalysis.ai/articles/subq-savant-1-5",
+      "kind": "independent",
+      "date": "2026-12-31"
+    },
+    "glm54Weights": {
+      "url": "https://huggingface.co/zai-org/GLM-5.4",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "glm54WeightsDate": {
+      "url": "https://rits.shanghai.nyu.edu/ai/z-ai-releases-glm-5-4-weights-for-its-754b-loop-transformer/",
+      "kind": "secondary",
+      "date": "2026-12-31"
+    },
+    "intellect4Card": {
+      "url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "llada3Card": {
+      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "aaReleasesDec31": {
+      "url": "https://artificialanalysis.ai/models/releases",
+      "kind": "independent",
+      "date": "2026-12-31"
+    },
+    "goDec31": {
+      "url": "https://opencode.ai/console/go?for=teams",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "goDocsDec31": {
+      "url": "https://opencode.ai/docs/console/go/",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "consoleDec31": {
+      "url": "https://opencode.ai/docs/console/models/",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "aa51LaunchDec18": {
+      "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1",
+      "kind": "independent",
+      "date": "2026-12-31"
+    },
+    "releaseWatchDec31": {
+      "url": "https://hotrank.ai/ai-model-releases",
+      "kind": "secondary",
+      "date": "2026-12-31"
+    },
+    "doryCard": {
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "doryGGUF": {
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "doryNVFP4": {
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "cascade3Card": {
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "hydraCard": {
+      "url": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "hydraLegal": {
+      "url": "https://www.vals.ai/benchmarks/legal_research",
+      "kind": "independent",
+      "date": "2026-12-31"
+    },
+    "hydraFinance": {
+      "url": "https://www.vals.ai/benchmarks/fabv2-1",
+      "kind": "independent",
+      "date": "2026-12-31"
+    },
+    "minicpm55Card": {
+      "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "minicpm55Repo": {
+      "url": "https://github.com/OpenBMB/MiniCPM-o",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "deepRSI": {
+      "url": "https://artificialanalysis.ai/evaluations/deeprsi",
+      "kind": "independent",
+      "date": "2026-12-31"
+    },
+    "deepRSIArticle": {
+      "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1",
+      "kind": "independent",
+      "date": "2026-12-31"
+    },
+    "live12Api": {
+      "url": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+      "kind": "official",
+      "date": "2026-12-31"
     }
   },
   "records": [
+    {
+      "id": "nemotron-labs-dory-2-0-4b",
+      "name": "Nemotron-Labs Dory 2.0 4B",
+      "provider": "NVIDIA",
+      "family": "Nemotron",
+      "released": "2026-12-22",
+      "contextTokens": 262144,
+      "maxOutputTokens": null,
+      "modalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "openWeights": true,
+      "license": "OpenMDW-1.1",
+      "status": "released",
+      "sourceIds": [
+        "doryCard",
+        "doryGGUF",
+        "doryNVFP4"
+      ],
+      "predecessor": null,
+      "notes": "Inglês; loops ajustáveis (não equivalem a esforço AA). NVIDIA recomenda K=2; K=4 nem sempre melhora. Cache last_loop conserva memória KV de um loop. Pesos BF16 teóricos 8 GB; 4-bit teóricos 2 GB sem overhead. Colab T4/L4 apenas candidato com contexto curto e runtime compatível; não medido. NVFP4 não pressupõe suporte nativo Turing. Sem benchmark de malha/Blender direto.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": [
+        {
+          "benchmark": "GDPval",
+          "value": 651,
+          "unit": "elo",
+          "effort": "K=1",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "GDPval",
+          "value": 878,
+          "unit": "elo",
+          "effort": "K=2",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "GDPval",
+          "value": 941,
+          "unit": "elo",
+          "effort": "K=3",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "GDPval",
+          "value": 943,
+          "unit": "elo",
+          "effort": "K=4",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "τ³-Banking",
+          "value": 10.7,
+          "unit": "percent",
+          "effort": "K=1",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "τ³-Banking",
+          "value": 18.4,
+          "unit": "percent",
+          "effort": "K=2",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "τ³-Banking",
+          "value": 20,
+          "unit": "percent",
+          "effort": "K=3",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "τ³-Banking",
+          "value": 19.7,
+          "unit": "percent",
+          "effort": "K=4",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Terminal-Bench 2.1",
+          "value": 14.5,
+          "unit": "percent",
+          "effort": "K=1",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Terminal-Bench 2.1",
+          "value": 25.8,
+          "unit": "percent",
+          "effort": "K=2",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Terminal-Bench 2.1",
+          "value": 30.8,
+          "unit": "percent",
+          "effort": "K=3",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Terminal-Bench 2.1",
+          "value": 30.1,
+          "unit": "percent",
+          "effort": "K=4",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "HLE",
+          "value": 8.5,
+          "unit": "percent",
+          "effort": "K=1",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "HLE",
+          "value": 13.7,
+          "unit": "percent",
+          "effort": "K=2",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "HLE",
+          "value": 15.7,
+          "unit": "percent",
+          "effort": "K=3",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "HLE",
+          "value": 15.8,
+          "unit": "percent",
+          "effort": "K=4",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "GPQA",
+          "value": 65.7,
+          "unit": "percent",
+          "effort": "K=1",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "GPQA",
+          "value": 72.5,
+          "unit": "percent",
+          "effort": "K=2",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "GPQA",
+          "value": 74.6,
+          "unit": "percent",
+          "effort": "K=3",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "GPQA",
+          "value": 75.6,
+          "unit": "percent",
+          "effort": "K=4",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AIME25",
+          "value": 74.8,
+          "unit": "percent",
+          "effort": "K=1",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AIME25",
+          "value": 91.4,
+          "unit": "percent",
+          "effort": "K=2",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AIME25",
+          "value": 93.2,
+          "unit": "percent",
+          "effort": "K=3",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AIME25",
+          "value": 94.6,
+          "unit": "percent",
+          "effort": "K=4",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AIME26",
+          "value": 72.8,
+          "unit": "percent",
+          "effort": "K=1",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AIME26",
+          "value": 89.6,
+          "unit": "percent",
+          "effort": "K=2",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AIME26",
+          "value": 91.4,
+          "unit": "percent",
+          "effort": "K=3",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AIME26",
+          "value": 93.4,
+          "unit": "percent",
+          "effort": "K=4",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "IMO-AnswerBench",
+          "value": 59.2,
+          "unit": "percent",
+          "effort": "K=1",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "IMO-AnswerBench",
+          "value": 76.6,
+          "unit": "percent",
+          "effort": "K=2",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "IMO-AnswerBench",
+          "value": 81.4,
+          "unit": "percent",
+          "effort": "K=3",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "IMO-AnswerBench",
+          "value": 82.8,
+          "unit": "percent",
+          "effort": "K=4",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "SciCode",
+          "value": 20.3,
+          "unit": "percent",
+          "effort": "K=1",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "SciCode",
+          "value": 32.4,
+          "unit": "percent",
+          "effort": "K=2",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "SciCode",
+          "value": 35.2,
+          "unit": "percent",
+          "effort": "K=3",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "SciCode",
+          "value": 35.2,
+          "unit": "percent",
+          "effort": "K=4",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "LiveCodeBench v6",
+          "value": 57.8,
+          "unit": "percent",
+          "effort": "K=1",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "LiveCodeBench v6",
+          "value": 72.8,
+          "unit": "percent",
+          "effort": "K=2",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "LiveCodeBench v6",
+          "value": 76,
+          "unit": "percent",
+          "effort": "K=3",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "LiveCodeBench v6",
+          "value": 77.4,
+          "unit": "percent",
+          "effort": "K=4",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "SWE-bench Verified",
+          "value": 47.1,
+          "unit": "percent",
+          "effort": "K=1",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "SWE-bench Verified",
+          "value": 61.5,
+          "unit": "percent",
+          "effort": "K=2",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "SWE-bench Verified",
+          "value": 64.1,
+          "unit": "percent",
+          "effort": "K=3",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "SWE-bench Verified",
+          "value": 65.5,
+          "unit": "percent",
+          "effort": "K=4",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "IFBench",
+          "value": 67,
+          "unit": "percent",
+          "effort": "K=1",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "IFBench",
+          "value": 72.7,
+          "unit": "percent",
+          "effort": "K=2",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "IFBench",
+          "value": 75.3,
+          "unit": "percent",
+          "effort": "K=3",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "IFBench",
+          "value": 76,
+          "unit": "percent",
+          "effort": "K=4",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AA-LCR",
+          "value": 57,
+          "unit": "percent",
+          "effort": "K=1",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AA-LCR",
+          "value": 69.2,
+          "unit": "percent",
+          "effort": "K=2",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AA-LCR",
+          "value": 72.2,
+          "unit": "percent",
+          "effort": "K=3",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AA-LCR",
+          "value": 73,
+          "unit": "percent",
+          "effort": "K=4",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Redução média de tokens de saída vs K=1",
+          "value": 34,
+          "unit": "percent",
+          "effort": "K=2",
+          "source": "doryCard",
+          "configuration": "Média dos 13 benchmarks; não mede velocidade absoluta.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Redução média de tokens de saída vs K=1",
+          "value": 42,
+          "unit": "percent",
+          "effort": "K=3",
+          "source": "doryCard",
+          "configuration": "Média dos 13 benchmarks; não mede velocidade absoluta.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Redução média de tokens de saída vs K=1",
+          "value": 44,
+          "unit": "percent",
+          "effort": "K=4",
+          "source": "doryCard",
+          "configuration": "Média dos 13 benchmarks; não mede velocidade absoluta.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        }
+      ],
+      "parameters": {
+        "totalBillions": 4,
+        "activeBillions": 4
+      },
+      "architecture": "Híbrido Gated DeltaProduct + atenção; bloco recorrente 24 camadas, entrada e saída 14 cada; K=1–4",
+      "modelCard": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "quantization": "BF16, GGUF BF16, NVFP4",
+      "localRuntimes": [
+        "vLLM (branch específica)",
+        "llama.cpp (revisão específica)"
+      ],
+      "technicalSections": [
+        {
+          "title": "Raciocínio recorrente e Colab",
+          "rows": [
+            [
+              "K=1–4",
+              "Mesmo checkpoint; K=2 é ponto inicial recomendado. K=4 pode elevar acurácia com menos tokens mas maior computação por token.",
+              "doryCard"
+            ],
+            [
+              "Memória KV",
+              "last_loop reutiliza cache; cache separado cresce 2,5× em K=4 vs K=1.",
+              "doryCard"
+            ],
+            [
+              "GGUF",
+              "BF16 oficial, quantização adicional depende do artefato. Compilar llama.cpp conforme card; revisão c7a2009584dce855eb7dece379010e89f1ceb521.",
+              "doryGGUF"
+            ],
+            [
+              "CUDA / Colab",
+              "Começar com contexto 4096, batch 1, verificar nvidia-smi e --list-devices; reduzir GPU layers em caso de OOM. Guia Linux/CUDA no card; não executado no Colab.",
+              "doryCard"
+            ],
+            [
+              "Configuração do loop",
+              "--override-kv dory2.num_loops=int:2,dory2.recurrent_kv_cache_mode=str:per_loop ; medir também last_loop.",
+              "doryGGUF"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nemotron-labs-cascade-3-30b-a3b",
+      "name": "Nemotron-Labs Cascade 3 30B-A3B",
+      "provider": "NVIDIA",
+      "family": "Nemotron",
+      "released": "2026-12-18",
+      "contextTokens": 1048576,
+      "maxOutputTokens": null,
+      "modalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "openWeights": true,
+      "license": "OpenMDW-1.1",
+      "status": "released",
+      "sourceIds": [
+        "cascade3Card"
+      ],
+      "predecessor": null,
+      "notes": "Cascade RL + MOPD; base Nemotron 3 Nano. Thinking padrão e instruct (enable_thinking=false). Treino incluiu criação 3D, mas sem score direto Blender no card. 4-bit teórico 15,79 GB antes do overhead; T4 não é alvo seguro. L4/A100 com quantização compatível e contexto reduzido são candidatos, não testes. Sem API direta/preço confirmado.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": [
+        {
+          "benchmark": "SWE-bench Verified",
+          "value": 75.7,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "SWE Multilingual",
+          "value": 73.1,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "SWE Pro V1",
+          "value": 59.4,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "SWE Pro V2",
+          "value": 95.3,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "SWE Pro V2 Hard",
+          "value": 79.2,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "DeepSWE v1.1",
+          "value": 55.4,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "FrontierCode-AA 2.0",
+          "value": 15.7,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Terminal-Bench 2.1",
+          "value": 85.3,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.0",
+          "value": 19.1,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 18.5,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "NL2Repo",
+          "value": 55.6,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "BrowseComp",
+          "value": 70.5,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Tau3",
+          "value": 72.9,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AIME26",
+          "value": 93.8,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "LiveCodeBench v6",
+          "value": 84.2,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "GPQA-Diamond",
+          "value": 84.8,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "HLE sem ferramentas",
+          "value": 15.4,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        }
+      ],
+      "parameters": {
+        "totalBillions": 31.577937344,
+        "activeBillions": 3
+      },
+      "architecture": "NemotronH, 52 camadas (23 Mamba, 23 MoE, 6 atenção), 128 experts + 1 compartilhado; 6 roteados/token",
+      "modelCard": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "localRuntimes": [
+        "Transformers",
+        "vLLM",
+        "SGLang"
+      ],
+      "technicalSections": [
+        {
+          "title": "Inferência e harness",
+          "rows": [
+            [
+              "Prompt",
+              "apply_chat_template(..., enable_thinking=True/False); modos não correspondem a AA.",
+              "cascade3Card"
+            ],
+            [
+              "Servidor",
+              "vllm serve nvidia/Nemotron-Labs-Cascade-3-30B-A3B; revisar dependências e VRAM.",
+              "cascade3Card"
+            ],
+            [
+              "SWE",
+              "mini-swe-agent 2.1.0; temp 1.0, top_p 0.95.",
+              "cascade3Card"
+            ],
+            [
+              "Terminal",
+              "mini-swe-agent 2.4.6 / Claude Code 2.1.332; protocolo distinto de AA.",
+              "cascade3Card"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hydra-1-flash",
+      "name": "Hydra 1 Flash",
+      "provider": "Perplexity",
+      "family": "Hydra",
+      "released": "2026-12-16",
+      "contextTokens": null,
+      "maxOutputTokens": null,
+      "modalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "openWeights": true,
+      "license": "MIT",
+      "status": "released",
+      "sourceIds": [
+        "hydraCard",
+        "hydraLegal",
+        "hydraFinance"
+      ],
+      "predecessor": "glm-5-3-flash",
+      "notes": "Modelo de pesquisa e recuperação web. 321B totais, ativos N/D. Não cabe no Colab GPU única padrão. Resultados de Vals reproduzidos no card; custo por tarefa não é preço de API. K mede quantidade de agentes, não loops nem nível de esforço.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": [
+        {
+          "benchmark": "Legal Research Bench v2",
+          "value": 55.77,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "hydraLegal",
+          "configuration": "Vals AI, K=1, reproduzido no model card.",
+          "nature": "independent",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Finance Agent v2.1",
+          "value": 63.52,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "hydraFinance",
+          "configuration": "Vals AI, K=1, reproduzido no model card.",
+          "nature": "independent",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "WANDR mean reward",
+          "value": 65.5,
+          "unit": "percent",
+          "effort": "high",
+          "source": "hydraCard",
+          "configuration": "K=1 agentes",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "WANDR latência modelada",
+          "value": 97,
+          "unit": "min",
+          "effort": "high",
+          "source": "hydraCard",
+          "configuration": "K=1 agentes",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "WANDR mean reward",
+          "value": 80.6,
+          "unit": "percent",
+          "effort": "high",
+          "source": "hydraCard",
+          "configuration": "K=4 agentes",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "WANDR latência modelada",
+          "value": 69.3,
+          "unit": "min",
+          "effort": "high",
+          "source": "hydraCard",
+          "configuration": "K=4 agentes",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        }
+      ],
+      "parameters": {
+        "totalBillions": 321
+      },
+      "architecture": "MoE GLM-5.3-Flash; 8 de 288 experts ativos; RL assíncrono multiagente",
+      "modelCard": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+      "quantization": "FP8-GPTQ",
+      "localRuntimes": [
+        "vLLM",
+        "SGLang",
+        "Hydra CLI"
+      ],
+      "supportedEfforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "technicalSections": [
+        {
+          "title": "Orquestração de pesquisa",
+          "rows": [
+            [
+              "K=1 vs K=4",
+              "WANDR high: 65,5% → 80,6%; latência modelada 97 → 69,3 min.",
+              "hydraCard"
+            ],
+            [
+              "Harness",
+              "CLI Rust + engine OpenAI-compatible; limitar shell, rede e permissões. Não executar comandos de terceiros sem revisão.",
+              "hydraCard"
+            ],
+            [
+              "Preço",
+              "Tarifa direta não confirmada; Vals reporta custo por tarefa.",
+              "hydraCard"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minicpm-o-5-5",
+      "name": "MiniCPM-o 5.5",
+      "provider": "OpenBMB",
+      "family": "MiniCPM",
+      "released": "2026-12-29",
+      "contextTokens": null,
+      "maxOutputTokens": null,
+      "modalities": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "outputModalities": [
+        "text",
+        "audio"
+      ],
+      "openWeights": true,
+      "license": "Apache-2.0",
+      "status": "released",
+      "sourceIds": [
+        "minicpm55Card",
+        "minicpm55Repo"
+      ],
+      "predecessor": null,
+      "notes": "API anunciada em 23/12, pesos publicados 29/12. Conversa e ferramentas simultâneas; DSpark opcional VL não suporta duplex. O fabricante reporta 7,58 GiB e P95 0,88s no M4 iPad com otimizações LES/quantização; não transpor para CUDA/Colab. 4-bit bruto 17,5 GB antes de encoders/KV. Sem preço direto ou benchmark Blender publicado.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": [
+        {
+          "benchmark": "Omni-StreamingEval",
+          "value": 76.6,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "minicpm55Card",
+          "configuration": "Comparação do fabricante para duplex, não WER/TTS.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "FDB v1.5",
+          "value": 86.4,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "minicpm55Card",
+          "configuration": "Comparação do fabricante para duplex, não WER/TTS.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "FDB v3",
+          "value": 60,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "minicpm55Card",
+          "configuration": "Comparação do fabricante para duplex, não WER/TTS.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        }
+      ],
+      "parameters": {
+        "totalBillions": 35,
+        "activeBillions": 3
+      },
+      "architecture": "MoE 35B-A3B, OmniAgent-Flow full-duplex TDM, LES 2.0",
+      "modelCard": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+      "quantization": "BF16, GGUF, GPTQ, AWQ, INT4",
+      "localRuntimes": [
+        "Transformers",
+        "vLLM-Omni",
+        "SGLang-Omni",
+        "llama.cpp-omni"
+      ],
+      "apiReleased": "2026-12-23",
+      "technicalSections": [
+        {
+          "title": "Voz, vídeo e hardware",
+          "rows": [
+            [
+              "Duplex",
+              "Entrada áudio/vídeo contínua, saída de fala/texto, tool calling simultâneo.",
+              "minicpm55Card"
+            ],
+            [
+              "Formatos",
+              "BF16, GGUF, GPTQ, AWQ, INT4; DSpark VL opcional não funciona em duplex.",
+              "minicpm55Card"
+            ],
+            [
+              "On-device",
+              "LES 2.0: memória 42,4 → 7,58 GiB; latência P95 2,28 → 0,88 s. M4 iPad, não Colab.",
+              "minicpm55Card"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kimi-k3-2-flash",
+      "name": "Kimi K3.2 Flash",
+      "provider": "Moonshot AI",
+      "family": "Kimi",
+      "released": "2026-12-22",
+      "contextTokens": 1000000,
+      "maxOutputTokens": null,
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "openWeights": false,
+      "license": "Proprietária",
+      "status": "released",
+      "sourceIds": [
+        "kimi32Doc",
+        "kimi32List",
+        "kimi32AA",
+        "kimi32ApiDate",
+        "goDec31"
+      ],
+      "predecessor": "kimi-k3-1-pro",
+      "notes": "Flash proprietário (não confundir com K3.1 Pro aberto). Contexto 1M; imagem/vídeo na API oficial, texto na saída. Sempre raciocina, cinco níveis. API requer saldo, recarga mínima US$1. Go listado 31/12. Colab via API; sem pesos/VRAM local. Não há nota Blender direta.",
+      "pricing": {
+        "input": 0.3,
+        "cacheRead": 0.006,
+        "output": 1.2,
+        "source": "kimi32Doc",
+        "unit": "USD/1M tokens",
+        "effectiveFrom": "2026-12-28",
+        "cacheWrite5m": 0.3
+      },
+      "efforts": {
+        "max": {
+          "effort": "max",
+          "intelligence": 44,
+          "costUsd": 1.13,
+          "minutes": 33.2,
+          "benchmarkVersion": "5.1.1",
+          "source": "kimi32AA",
+          "observedAt": "2026-12-31",
+          "automation": 75.7
+        },
+        "xhigh": {
+          "effort": "xhigh",
+          "intelligence": 41,
+          "costUsd": 0.67,
+          "minutes": 19,
+          "benchmarkVersion": "5.1.1",
+          "source": "kimi32AA",
+          "observedAt": "2026-12-31",
+          "automation": 76.4
+        },
+        "high": {
+          "effort": "high",
+          "intelligence": 39,
+          "costUsd": 0.55,
+          "minutes": 15.5,
+          "benchmarkVersion": "5.1.1",
+          "source": "kimi32AA",
+          "observedAt": "2026-12-31",
+          "automation": 74.8
+        },
+        "medium": {
+          "effort": "medium",
+          "intelligence": 33,
+          "costUsd": 0.4,
+          "minutes": 12.2,
+          "benchmarkVersion": "5.1.1",
+          "source": "kimi32AA",
+          "observedAt": "2026-12-31",
+          "automation": 71.8
+        },
+        "low": {
+          "effort": "low",
+          "intelligence": 28,
+          "costUsd": 0.24,
+          "minutes": 7.4,
+          "benchmarkVersion": "5.1.1",
+          "source": "kimi32AA",
+          "observedAt": "2026-12-31",
+          "automation": 65.7
+        }
+      },
+      "extraBenchmarks": [
+        {
+          "benchmark": "Finance & Accounting Index",
+          "value": 53,
+          "unit": "points",
+          "effort": "max",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Strategy & Ops Index",
+          "value": 59,
+          "unit": "points",
+          "effort": "max",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Legal Index",
+          "value": 48,
+          "unit": "points",
+          "effort": "max",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AutomationBench-AA v1.5",
+          "value": 75.7,
+          "unit": "percent",
+          "effort": "max",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 37.6,
+          "unit": "percent",
+          "effort": "max",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AA TTFA",
+          "value": 41.67,
+          "unit": "s",
+          "effort": "max",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AA end-to-end single request",
+          "value": 126.09,
+          "unit": "s",
+          "effort": "max",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Finance & Accounting Index",
+          "value": 49,
+          "unit": "points",
+          "effort": "xhigh",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Strategy & Ops Index",
+          "value": 56,
+          "unit": "points",
+          "effort": "xhigh",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Legal Index",
+          "value": 44,
+          "unit": "points",
+          "effort": "xhigh",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AutomationBench-AA v1.5",
+          "value": 76.4,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 33.3,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AA TTFA",
+          "value": 17.59,
+          "unit": "s",
+          "effort": "xhigh",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AA end-to-end single request",
+          "value": 61.9,
+          "unit": "s",
+          "effort": "xhigh",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Finance & Accounting Index",
+          "value": 46,
+          "unit": "points",
+          "effort": "high",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Strategy & Ops Index",
+          "value": 55,
+          "unit": "points",
+          "effort": "high",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Legal Index",
+          "value": 43,
+          "unit": "points",
+          "effort": "high",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AutomationBench-AA v1.5",
+          "value": 74.8,
+          "unit": "percent",
+          "effort": "high",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 38.6,
+          "unit": "percent",
+          "effort": "high",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AA TTFA",
+          "value": 9.95,
+          "unit": "s",
+          "effort": "high",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AA end-to-end single request",
+          "value": 43.25,
+          "unit": "s",
+          "effort": "high",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Finance & Accounting Index",
+          "value": 42,
+          "unit": "points",
+          "effort": "medium",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Strategy & Ops Index",
+          "value": 53,
+          "unit": "points",
+          "effort": "medium",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Legal Index",
+          "value": 38,
+          "unit": "points",
+          "effort": "medium",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AutomationBench-AA v1.5",
+          "value": 71.8,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 25.7,
+          "unit": "percent",
+          "effort": "medium",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AA TTFA",
+          "value": 4.26,
+          "unit": "s",
+          "effort": "medium",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AA end-to-end single request",
+          "value": 26.82,
+          "unit": "s",
+          "effort": "medium",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Finance & Accounting Index",
+          "value": 38,
+          "unit": "points",
+          "effort": "low",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Strategy & Ops Index",
+          "value": 50,
+          "unit": "points",
+          "effort": "low",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Legal Index",
+          "value": 35,
+          "unit": "points",
+          "effort": "low",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AutomationBench-AA v1.5",
+          "value": 65.7,
+          "unit": "percent",
+          "effort": "low",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 23.3,
+          "unit": "percent",
+          "effort": "low",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AA TTFA",
+          "value": 2.57,
+          "unit": "s",
+          "effort": "low",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AA end-to-end single request",
+          "value": 22.07,
+          "unit": "s",
+          "effort": "low",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1; mesma consulta 31/12.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Healthcare & Medical Index",
+          "value": 48,
+          "unit": "points",
+          "effort": "max",
+          "source": "kimi32AA",
+          "nature": "independent",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "APEX-Agents",
+          "value": 76.2,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "kimi32Doc",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AutomationBench-AA (anúncio)",
+          "value": 76,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "kimi32Doc",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "GDP.pdf v1.1",
+          "value": 49,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "kimi32Doc",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "SWE-sweep",
+          "value": 13.8,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "kimi32Doc",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Kimi Coding Bench 3.3b",
+          "value": 74,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "kimi32Doc",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Kimi Finance Bench-Research",
+          "value": 61.7,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "kimi32Doc",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "GPQA-Diamond",
+          "value": 93.2,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "kimi32Doc",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "MMMU-Pro",
+          "value": 83.9,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "kimi32Doc",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "OSWorld v2.1",
+          "value": 82.1,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "kimi32Doc",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        }
+      ],
+      "apiId": "kimi-k3.2-flash",
+      "apiReleased": "2026-12-28",
+      "defaultEffort": "max",
+      "supportedEfforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "technicalSections": [
+        {
+          "title": "API e uso",
+          "rows": [
+            [
+              "Endpoint",
+              "https://api.moonshot.ai/v1 (OpenAI SDK)",
+              "kimi32Doc"
+            ],
+            [
+              "Cache",
+              "Preço lido US$0,006/M; TTL 5 min ou 1 h; conferir preço de escrita por TTL.",
+              "kimi32Doc"
+            ],
+            [
+              "Acesso",
+              "API desde 28/12, Kimi Work/Code e Go; sem pressupor franquia de conta.",
+              "kimi32ApiDate"
+            ],
+            [
+              "Limitações",
+              "Em agentes, impor limites de diretório e permissões de ferramentas; não presumir modelagem 3D.",
+              "kimi32Doc"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mistral-5-flash",
+      "name": "Mistral 5 Flash",
+      "provider": "Mistral",
+      "family": "Mistral 5",
+      "released": "2026-12-17",
+      "contextTokens": 1000000,
+      "maxOutputTokens": 256000,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "openWeights": true,
+      "license": "Mistral Ecosystem Open Weight License",
+      "status": "preview",
+      "sourceIds": [
+        "mistral5Doc",
+        "mistral5AA",
+        "mistral5Launch"
+      ],
+      "predecessor": null,
+      "notes": "Public Preview API e pesos. Function calling, structured outputs, batch e conectores. Licença específica (não assumir Apache/MIT). Colab GPU única: não viável em pesos completos; 4-bit teórico 211 GB antes de KV/overhead. Sem teste Blender direto.",
+      "pricing": {
+        "input": 0.21,
+        "cacheRead": 0.025,
+        "output": 0.6,
+        "source": "mistral5Doc",
+        "unit": "USD/1M tokens",
+        "effectiveFrom": "2026-12-17"
+      },
+      "efforts": {
+        "max": {
+          "effort": "max",
+          "intelligence": 37,
+          "costUsd": 0.97,
+          "minutes": 13,
+          "benchmarkVersion": "5.1.1",
+          "source": "mistral5AA",
+          "observedAt": "2026-12-31"
+        }
+      },
+      "extraBenchmarks": [
+        {
+          "benchmark": "Finance & Accounting Index",
+          "value": 50,
+          "unit": "points",
+          "effort": "max",
+          "source": "mistral5AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Strategy & Ops Index",
+          "value": 57,
+          "unit": "points",
+          "effort": "max",
+          "source": "mistral5AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Legal Index",
+          "value": 46,
+          "unit": "points",
+          "effort": "max",
+          "source": "mistral5AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AA TTFA",
+          "value": 51.19,
+          "unit": "s",
+          "effort": "max",
+          "source": "mistral5AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AA end-to-end single request",
+          "value": 105.96,
+          "unit": "s",
+          "effort": "max",
+          "source": "mistral5AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Healthcare & Medical Index",
+          "value": 45,
+          "unit": "points",
+          "effort": "max",
+          "source": "mistral5AA",
+          "nature": "independent",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        }
+      ],
+      "architecture": "MoE, pré-treino conjunto NVIDIA/Mistral",
+      "parameters": {
+        "totalBillions": 422,
+        "activeBillions": 24.1
+      },
+      "apiId": "mistral-5-0-flash",
+      "apiReleased": "2026-12-17",
+      "technicalSections": [
+        {
+          "title": "API / hardware",
+          "rows": [
+            [
+              "Aliases",
+              "mistral-5-flash / mistral-5-0-flash",
+              "mistral5Doc"
+            ],
+            [
+              "Pesos",
+              "Disponíveis em Hugging Face; licença Mistral Ecosystem Open Weight License.",
+              "mistral5Doc"
+            ],
+            [
+              "Contexto e ferramentas",
+              "1M contexto, 256K saída, visão, tools, batch.",
+              "mistral5Doc"
+            ],
+            [
+              "Hardware",
+              "Nano: fornecedor indica uma GPU Hopper (configuração específica); não inferir suporte T4/L4. Flash requer infraestrutura maior.",
+              "mistral5Launch"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mistral-5-nano",
+      "name": "Mistral 5 Nano",
+      "provider": "Mistral",
+      "family": "Mistral 5",
+      "released": "2026-12-17",
+      "contextTokens": 1000000,
+      "maxOutputTokens": 256000,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "openWeights": true,
+      "license": "Mistral Ecosystem Open Weight License",
+      "status": "preview",
+      "sourceIds": [
+        "mistral5Doc",
+        "mistral5AA",
+        "mistral5Launch"
+      ],
+      "predecessor": null,
+      "notes": "Public Preview API e pesos. Function calling, structured outputs, batch e conectores. Licença específica (não assumir Apache/MIT). Colab GPU única: não viável em pesos completos; 4-bit teórico 47.5 GB antes de KV/overhead. Sem teste Blender direto.",
+      "pricing": {
+        "input": 0.105,
+        "cacheRead": 0.0125,
+        "output": 0.3,
+        "source": "mistral5Doc",
+        "unit": "USD/1M tokens",
+        "effectiveFrom": "2026-12-17"
+      },
+      "efforts": {
+        "max": {
+          "effort": "max",
+          "intelligence": 34,
+          "costUsd": 0.57,
+          "minutes": 8,
+          "benchmarkVersion": "5.1.1",
+          "source": "mistral5AA",
+          "observedAt": "2026-12-31"
+        }
+      },
+      "extraBenchmarks": [
+        {
+          "benchmark": "Finance & Accounting Index",
+          "value": 49,
+          "unit": "points",
+          "effort": "max",
+          "source": "mistral5AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Strategy & Ops Index",
+          "value": 53,
+          "unit": "points",
+          "effort": "max",
+          "source": "mistral5AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Legal Index",
+          "value": 41,
+          "unit": "points",
+          "effort": "max",
+          "source": "mistral5AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AA TTFA",
+          "value": 29.35,
+          "unit": "s",
+          "effort": "max",
+          "source": "mistral5AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AA end-to-end single request",
+          "value": 56.71,
+          "unit": "s",
+          "effort": "max",
+          "source": "mistral5AA",
+          "nature": "independent",
+          "configuration": "AA v5.1.1",
+          "observedAt": "2026-12-31"
+        }
+      ],
+      "architecture": "MoE, pré-treino conjunto NVIDIA/Mistral",
+      "parameters": {
+        "totalBillions": 95,
+        "activeBillions": 6.7
+      },
+      "apiId": "mistral-5-0-nano",
+      "apiReleased": "2026-12-17",
+      "technicalSections": [
+        {
+          "title": "API / hardware",
+          "rows": [
+            [
+              "Aliases",
+              "mistral-5-nano / mistral-5-0-nano",
+              "mistral5Doc"
+            ],
+            [
+              "Pesos",
+              "Disponíveis em Hugging Face; licença Mistral Ecosystem Open Weight License.",
+              "mistral5Doc"
+            ],
+            [
+              "Contexto e ferramentas",
+              "1M contexto, 256K saída, visão, tools, batch.",
+              "mistral5Doc"
+            ],
+            [
+              "Hardware",
+              "Nano: fornecedor indica uma GPU Hopper (configuração específica); não inferir suporte T4/L4. Flash requer infraestrutura maior.",
+              "mistral5Launch"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "muse-glimmer-1-5",
+      "name": "Muse Glimmer 1.5",
+      "provider": "Meta",
+      "family": "Muse",
+      "released": "2026-12-18",
+      "contextTokens": 1000000,
+      "maxOutputTokens": null,
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "openWeights": true,
+      "license": "Apache-2.0",
+      "status": "released",
+      "sourceIds": [
+        "muse15Card",
+        "muse15INT4",
+        "muse15GGUF",
+        "muse15Launch",
+        "muse15AA"
+      ],
+      "predecessor": "muse-glimmer",
+      "notes": "Prioridade local. 29,6B incluindo encoder; 1M+ contexto; sem API Meta no lançamento. Preço terceiros não é tarifa direta. INT4/NVFP4 e drafter DFlash2; 4-bit bruto ~14,8 GB, T4 16 GB marginal e não verificada; L4 24 GB/A100 com contexto reduzido são candidatos, não garantias. Sem avaliação Blender específica.",
+      "pricing": null,
+      "efforts": {
+        "xhigh": {
+          "effort": "xhigh",
+          "intelligence": 31,
+          "costUsd": null,
+          "minutes": 6.3,
+          "benchmarkVersion": "5.1.1",
+          "source": "muse15AA",
+          "observedAt": "2026-12-31",
+          "terminal": 34.8,
+          "frontier": 26.2
+        }
+      },
+      "extraBenchmarks": [
+        {
+          "benchmark": "AA Intelligence Index v5.0.2 (model card)",
+          "value": 34,
+          "unit": "points",
+          "effort": "xhigh",
+          "source": "muse15Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AA-Briefcase v1.1",
+          "value": 1547,
+          "unit": "elo",
+          "effort": "xhigh",
+          "source": "muse15Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "GDP.pdf",
+          "value": 26.8,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "muse15Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AutomationBench",
+          "value": 65,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "muse15Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 18.1,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "muse15Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "ALE v1.1",
+          "value": 39.7,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "muse15Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "DeepSearchQA",
+          "value": 90.7,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "muse15Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "DeepSWE 1.1 mini_swe_agent_v2",
+          "value": 74.1,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "muse15Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "FrontierCode-AA 2.0",
+          "value": 26.2,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "muse15Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 34.9,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "muse15Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "OSWorld v2.1",
+          "value": 32.1,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "muse15Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "ScreenSpot Pro original",
+          "value": 72.6,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "muse15Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "ScreenSpot Pro Python",
+          "value": 83.9,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "muse15Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Chartography original",
+          "value": 29.8,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "muse15Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Chartography Python",
+          "value": 78,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "muse15Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "VideoMME v2",
+          "value": 66,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "muse15Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "MMMU Pro",
+          "value": 80,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "muse15Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Omnilingual GAIA en",
+          "value": 84,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "muse15Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Omnilingual GAIA non-en",
+          "value": 73,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "muse15Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "HLE Diamond",
+          "value": 24.7,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "muse15Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "MLCR",
+          "value": 23.3,
+          "unit": "percent",
+          "effort": "xhigh",
+          "source": "muse15Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Preço entrada mediana terceiros",
+          "value": 0.3,
+          "unit": "USD/M",
+          "effort": "xhigh",
+          "source": "muse15AA",
+          "nature": "independent",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Preço saída mediana terceiros",
+          "value": 1.2,
+          "unit": "USD/M",
+          "effort": "xhigh",
+          "source": "muse15AA",
+          "nature": "independent",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        }
+      ],
+      "parameters": {
+        "totalBillions": 29.6,
+        "activeBillions": 29.6
+      },
+      "architecture": "Transformer denso 52 camadas; GQA 32/2; encoder visual 1,8B incluído",
+      "modelCard": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "localRuntimes": [
+        "muse-inference",
+        "llama.cpp (GGUF)"
+      ],
+      "quantization": "BF16, INT4, NVFP4, GGUF",
+      "supportedEfforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "defaultEffort": "xhigh",
+      "knowledgeCutoff": "2026-02-28",
+      "technicalSections": [
+        {
+          "title": "Quantização e inferência local",
+          "rows": [
+            [
+              "INT4",
+              "W4A8; grupo 256; KV global INT4; perda média reportada 2,0%.",
+              "muse15Card"
+            ],
+            [
+              "NVFP4",
+              "Blackwell; KV global NVFP4; perda média 1,3%.",
+              "muse15Card"
+            ],
+            [
+              "DFlash2",
+              "Drafter opcional 2,8B; acrescenta memória.",
+              "muse15Card"
+            ],
+            [
+              "GGUF",
+              "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF",
+              "muse15GGUF"
+            ],
+            [
+              "Como iniciar",
+              "uv pip install muse-inference; muse-inference pull glimmer_1_5; muse-inference serve. Validar runtime/GPU/contexto antes de executar.",
+              "muse15Card"
+            ],
+            [
+              "Colab",
+              "Não testado; pesos não equivalem a VRAM, encoder, KV e buffers adicionais.",
+              "muse15Card"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ling-3-3-flash",
+      "name": "Ling 3.3 Flash",
+      "provider": "InclusionAI",
+      "family": "Ling",
+      "released": "2026-12-26",
+      "contextTokens": 1000000,
+      "maxOutputTokens": null,
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "openWeights": true,
+      "license": "MIT",
+      "status": "released",
+      "sourceIds": [
+        "ling33Card",
+        "aaReleasesDec31"
+      ],
+      "predecessor": "ling-3-2-flash",
+      "notes": "1M multimodal; SGLang referência 8× H200/B200 ou 4× GB300; não cabe em Colab padrão. DSpark drafter opcional. Preço direto não confirmado.",
+      "pricing": null,
+      "efforts": {
+        "reported": {
+          "effort": "reported",
+          "intelligence": 41,
+          "costUsd": 4.58,
+          "minutes": null,
+          "benchmarkVersion": "5.1.1",
+          "source": "aaReleasesDec31",
+          "observedAt": "2026-12-31"
+        }
+      },
+      "extraBenchmarks": [
+        {
+          "benchmark": "GDP.pdf all-pass",
+          "value": 38,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "ling33Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AA-Omniscience hallucination rate",
+          "value": 20.8,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "ling33Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AA-Omniscience accuracy",
+          "value": 34,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "ling33Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        }
+      ],
+      "parameters": {
+        "totalBillions": 560,
+        "activeBillions": 25
+      },
+      "architecture": "Hybrid-linear MoE, 72 camadas, 63 KDA + 9 CSA",
+      "modelCard": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+      "localRuntimes": [
+        "SGLang"
+      ],
+      "technicalSections": [
+        {
+          "title": "Hardware",
+          "rows": [
+            [
+              "Receita oficial",
+              "8× H200/B200 TP8 ou 4× GB300 TP4; SGLang.",
+              "ling33Card"
+            ],
+            [
+              "Configuração",
+              "Contêiner lmsysorg/sglang:ling-3.3-flash; guia oficial no model card.",
+              "ling33Card"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hy4-1-flash",
+      "name": "Hy4.1 Flash",
+      "provider": "Tencent",
+      "family": "Hy",
+      "released": "2026-12-24",
+      "contextTokens": 1048576,
+      "maxOutputTokens": null,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "openWeights": true,
+      "license": "Tencent Hy License",
+      "status": "released",
+      "sourceIds": [
+        "hy41Card",
+        "goDec31"
+      ],
+      "predecessor": "hy4-flash",
+      "notes": "Pesos abertos BF16/INT4; parâmetros totais incluem Engram e módulos. Ativos de texto 11,3B + visão 0,43B; drafter 0,85B. 4-bit bruto ~110 GB antes de overhead, não cabe em Colab padrão. Go listado em 31/12. Sem pontuação AA/Blender confirmada nesta coleta.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": [],
+      "parameters": {
+        "totalBillions": 220,
+        "activeBillions": 12
+      },
+      "architecture": "MoE + Engram (63,5B) + visão + DFly2.1; 42 camadas",
+      "modelCard": "https://huggingface.co/tencent/Hy4.1-flash",
+      "quantization": "INT4 oficial, GGUF",
+      "localRuntimes": [
+        "Transformers",
+        "vLLM",
+        "SGLang"
+      ]
+    },
+    {
+      "id": "subq-savant-1-5",
+      "name": "SubQ Savant 1.5",
+      "provider": "Subquadratic",
+      "family": "SubQ",
+      "released": "2026-12",
+      "contextTokens": 4000000,
+      "maxOutputTokens": null,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "openWeights": false,
+      "license": "Proprietária",
+      "status": "released",
+      "sourceIds": [
+        "sav15AA",
+        "sav15Article",
+        "goDec31",
+        "consoleDec31"
+      ],
+      "predecessor": "subq-savant-1-4",
+      "notes": "Contexto 4M; foco em agentes de código; AA 5.1.1 38, artigo anterior 37 na v5.1. Console e Go em regiões limitadas; 30 dias de retenção Go, sem treino; conteúdo sinalizado pode ficar mais tempo. Sem pesos ou teste Blender direto.",
+      "pricing": {
+        "input": 0.1,
+        "cacheRead": 0.01,
+        "output": 0.5,
+        "source": "sav15AA",
+        "unit": "USD/1M tokens",
+        "effectiveFrom": "2026-12-31"
+      },
+      "efforts": {
+        "reported": {
+          "effort": "reported",
+          "intelligence": 38,
+          "costUsd": 0.92,
+          "minutes": null,
+          "benchmarkVersion": "5.1.1",
+          "source": "sav15AA",
+          "observedAt": "2026-12-31"
+        }
+      },
+      "extraBenchmarks": [
+        {
+          "benchmark": "Coding Agent Index v2.1",
+          "value": 51,
+          "unit": "points",
+          "effort": "max",
+          "source": "sav15Article",
+          "nature": "independent",
+          "configuration": "Artigo de lançamento; harness de agente separado do Intelligence Index.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AA Intelligence Index v5.1",
+          "value": 37,
+          "unit": "points",
+          "effort": "max",
+          "source": "sav15Article",
+          "nature": "independent",
+          "configuration": "Snapshot v5.1.",
+          "observedAt": "2026-12-31"
+        }
+      ],
+      "apiId": "subq-savant-1.5"
+    },
+    {
+      "id": "intellect-4",
+      "name": "INTELLECT-4",
+      "provider": "Prime Intellect",
+      "family": "INTELLECT",
+      "released": "2026-12-18",
+      "contextTokens": 1000000,
+      "maxOutputTokens": null,
+      "modalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "openWeights": true,
+      "license": "MIT",
+      "status": "released",
+      "sourceIds": [
+        "intellect4Card",
+        "releaseWatchDec31"
+      ],
+      "predecessor": null,
+      "notes": "RLM treinado para kernel Python persistente, compactação de contexto e subagentes; Prime Agent recomendado. Avaliação nativa, outros modelos em harnesses diferentes. API Prime Inference; tarifa não confirmada. Peso 4-bit teórico 142 GB, não Colab padrão.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": [
+        {
+          "benchmark": "DeepSWE 1.1",
+          "value": 58,
+          "unit": "percent",
+          "effort": "max",
+          "source": "intellect4Card",
+          "nature": "vendor",
+          "configuration": "Prime Agent/RLM nativo; variantes PI auditadas; GDP.pdf via extração textual.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "SWE-sweep",
+          "value": 2.35,
+          "unit": "percent",
+          "effort": "max",
+          "source": "intellect4Card",
+          "nature": "vendor",
+          "configuration": "Prime Agent/RLM nativo; variantes PI auditadas; GDP.pdf via extração textual.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "ProgramBench almost resolved",
+          "value": 16.5,
+          "unit": "percent",
+          "effort": "max",
+          "source": "intellect4Card",
+          "nature": "vendor",
+          "configuration": "Prime Agent/RLM nativo; variantes PI auditadas; GDP.pdf via extração textual.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Terminal-Bench 2.1",
+          "value": 81,
+          "unit": "percent",
+          "effort": "max",
+          "source": "intellect4Card",
+          "nature": "vendor",
+          "configuration": "Prime Agent/RLM nativo; variantes PI auditadas; GDP.pdf via extração textual.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AutomationBench v1.0.6",
+          "value": 74.5,
+          "unit": "percent",
+          "effort": "max",
+          "source": "intellect4Card",
+          "nature": "vendor",
+          "configuration": "Prime Agent/RLM nativo; variantes PI auditadas; GDP.pdf via extração textual.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "PI-AutomationBench",
+          "value": 89.5,
+          "unit": "percent",
+          "effort": "max",
+          "source": "intellect4Card",
+          "nature": "vendor",
+          "configuration": "Prime Agent/RLM nativo; variantes PI auditadas; GDP.pdf via extração textual.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "EnterpriseOps-Gym",
+          "value": 45,
+          "unit": "percent",
+          "effort": "max",
+          "source": "intellect4Card",
+          "nature": "vendor",
+          "configuration": "Prime Agent/RLM nativo; variantes PI auditadas; GDP.pdf via extração textual.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "APEX-Agents 1.1 pass@1",
+          "value": 64.3,
+          "unit": "percent",
+          "effort": "max",
+          "source": "intellect4Card",
+          "nature": "vendor",
+          "configuration": "Prime Agent/RLM nativo; variantes PI auditadas; GDP.pdf via extração textual.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "GDP.pdf 1.0",
+          "value": 16.3,
+          "unit": "percent",
+          "effort": "max",
+          "source": "intellect4Card",
+          "nature": "vendor",
+          "configuration": "Prime Agent/RLM nativo; variantes PI auditadas; GDP.pdf via extração textual.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "PI-OfficeQA v2",
+          "value": 76.3,
+          "unit": "percent",
+          "effort": "max",
+          "source": "intellect4Card",
+          "nature": "vendor",
+          "configuration": "Prime Agent/RLM nativo; variantes PI auditadas; GDP.pdf via extração textual.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "HLE-Diamond text only",
+          "value": 68.3,
+          "unit": "percent",
+          "effort": "max",
+          "source": "intellect4Card",
+          "nature": "vendor",
+          "configuration": "Prime Agent/RLM nativo; variantes PI auditadas; GDP.pdf via extração textual.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "GameDevBench",
+          "value": 58.1,
+          "unit": "percent",
+          "effort": "max",
+          "source": "intellect4Card",
+          "nature": "vendor",
+          "configuration": "Prime Agent/RLM nativo; variantes PI auditadas; GDP.pdf via extração textual.",
+          "observedAt": "2026-12-31"
+        }
+      ],
+      "parameters": {
+        "totalBillions": 284,
+        "activeBillions": 13
+      },
+      "architecture": "DeepSeek-V4-Flash MoE, recursive LM",
+      "modelCard": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+      "apiId": "PrimeIntellect/INTELLECT-4",
+      "supportedEfforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "quantization": "MXFP8/BF16"
+    },
+    {
+      "id": "llada3-0-air-preview",
+      "name": "LLaDA 3.0 Air Preview",
+      "provider": "InclusionAI",
+      "family": "LLaDA",
+      "released": "2026-12-30",
+      "contextTokens": 1048576,
+      "maxOutputTokens": null,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "openWeights": true,
+      "license": null,
+      "status": "preview",
+      "sourceIds": [
+        "llada3Card",
+        "releaseWatchDec31"
+      ],
+      "predecessor": null,
+      "notes": "Self-Spec combina difusão e verificação autoregressiva, sem drafter externo. Base 124B/5,5B, número exato do checkpoint N/D; >100B. Contexto 1M com YaRN 4×; não Colab GPU única padrão. Licença conferir no repositório.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": [
+        {
+          "benchmark": "LiveCodeBench v6",
+          "value": 79.52,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "llada3Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "GPQA Diamond",
+          "value": 86.11,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "llada3Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AIME 2026",
+          "value": 93.33,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "llada3Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "OlympiadBench",
+          "value": 87.41,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "llada3Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Multi-IF",
+          "value": 81.32,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "llada3Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "HLE text only",
+          "value": 27.34,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "llada3Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AA-LCR 1.1",
+          "value": 78.4,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "llada3Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "SciCode",
+          "value": 50.35,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "llada3Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Terminal-Bench 2.1",
+          "value": 73.03,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "llada3Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "SWE-bench Pro",
+          "value": 51.98,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "llada3Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "TAU3-Banking",
+          "value": 47.84,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "llada3Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AutomationBench v1.0.6",
+          "value": 68.76,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "llada3Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "BrowseComp",
+          "value": 82.57,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "llada3Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "BFCL v4",
+          "value": 71.81,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "llada3Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "MMMU-Pro Vision",
+          "value": 75.66,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "llada3Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "MMSearch",
+          "value": 79.33,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "llada3Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "CharXiv-RQ",
+          "value": 83.6,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "llada3Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "OmniDocBench 1.5",
+          "value": 90.82,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "llada3Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "GDPval-AA v2.1",
+          "value": 1496.9,
+          "unit": "elo",
+          "effort": "reported",
+          "source": "llada3Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Speedup general E2E",
+          "value": 3.27,
+          "unit": "x",
+          "effort": "reported",
+          "source": "llada3Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Speedup agentic per step E2E",
+          "value": 2.44,
+          "unit": "x",
+          "effort": "reported",
+          "source": "llada3Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Speedup visão E2E",
+          "value": 2.58,
+          "unit": "x",
+          "effort": "reported",
+          "source": "llada3Card",
+          "nature": "vendor",
+          "configuration": "Configuração publicada; não equiparar a outras versões/harnesses.",
+          "observedAt": "2026-12-31"
+        }
+      ],
+      "modelCard": "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview",
+      "architecture": "MoE híbrido AR + block diffusion, base Ling-3.2-Air 124B-A5.5B",
+      "localRuntimes": [
+        "SGLang"
+      ]
+    },
     {
       "id": "claude-sonnet-5-6",
       "name": "Claude Sonnet 5.6",
@@ -2268,7 +5342,9 @@ const RELEASE_CATALOG_2026 = {
         "claude56SystemText",
         "opus56Changes",
         "opus56Migration",
-        "openrouter56"
+        "openrouter56",
+        "deepRSI",
+        "deepRSIArticle"
       ],
       "predecessor": "claude-opus-5-5",
       "notes": "Thinking adaptativo sempre ativo; padrão medium. Claude 3D Builds e BenchCAD mostram capacidade CAD via ferramentas; não é gerador nativo de mesh. Fast Google Cloud anunciado até 2,5×, $8/$40; não assumir todos endpoints. Fallback AA pode alterar modelo efetivo em solicitações restritas. Colab apenas API. Consulte seções estruturadas para migração, plataformas, CAD e regressões.",
@@ -3364,6 +6440,26 @@ const RELEASE_CATALOG_2026 = {
           "configuration": "Cognition; Opus $1,28/tarefa, Sonnet $0,48; sem fallback.",
           "source": "claude56System",
           "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "DeepRSI v1.1",
+          "value": 1987,
+          "unit": "elo",
+          "effort": "max",
+          "source": "deepRSI",
+          "configuration": "Stirrup; 13 tarefas, 48h ou 3500 turns; Elo base 1000; penalização de violação de regras.",
+          "nature": "independent",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "DeepRSI v1.1 custo por tarefa",
+          "value": 150,
+          "unit": "USD",
+          "effort": "max",
+          "source": "deepRSI",
+          "configuration": "Tokens somente, GPU separada; custos da notícia arredondados exceto Opus 5.5.",
+          "nature": "independent",
           "observedAt": "2026-12-31"
         }
       ],
@@ -5007,7 +8103,9 @@ const RELEASE_CATALOG_2026 = {
         "astra63Enterprise",
         "astra63Compare",
         "astra63ValsDec15",
-        "astraValsEffort"
+        "astraValsEffort",
+        "deepRSI",
+        "deepRSIArticle"
       ],
       "predecessor": "gpt-6-2-astra",
       "notes": "Áudio nativo na Responses API; vídeo analisado via ferramenta Video Understanding (não endpoint de geração). Saída nativa texto; imagens/artefatos por ferramentas. Persistent em Codex/Responses API, não enviar reasoning.effort=persistent. Fast 2× tarifa, sem Ultrafast. OpenAI relata 25% maior velocidade de serving e 3× franquia em Plus/Pro/Business. Work e Codex elegíveis; 6 Pro no Chat não deve ser renomeado. Pesos fechados: Colab somente via API. Avaliações de lançamento e AA independente preservadas separadamente.",
@@ -6639,6 +9737,26 @@ const RELEASE_CATALOG_2026 = {
           "nature": "independent",
           "configuration": "Astra 17.1; melhor anterior 27.9; valores arredondados.",
           "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "DeepRSI v1.1",
+          "value": 1794,
+          "unit": "elo",
+          "effort": "max",
+          "source": "deepRSI",
+          "configuration": "Stirrup; 13 tarefas, 48h ou 3500 turns; Elo base 1000; penalização de violação de regras.",
+          "nature": "independent",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "DeepRSI v1.1 custo por tarefa",
+          "value": 790,
+          "unit": "USD",
+          "effort": "max",
+          "source": "deepRSI",
+          "configuration": "Tokens somente, GPU separada; custos da notícia arredondados exceto Opus 5.5.",
+          "nature": "independent",
+          "observedAt": "2026-12-31"
         }
       ],
       "capabilities": {
@@ -6818,7 +9936,9 @@ const RELEASE_CATALOG_2026 = {
         "aaAnthropic",
         "claude",
         "claudeRelease",
-        "claudeSpecsDec"
+        "claudeSpecsDec",
+        "deepRSI",
+        "deepRSIArticle"
       ],
       "predecessor": "claude-fable-5-1",
       "notes": "AA com fallback padrão; Fast custa o dobro da entrada/saída.",
@@ -6888,7 +10008,28 @@ const RELEASE_CATALOG_2026 = {
           "automation": null
         }
       },
-      "extraBenchmarks": [],
+      "extraBenchmarks": [
+        {
+          "benchmark": "DeepRSI v1.1",
+          "value": 1690,
+          "unit": "elo",
+          "effort": "max",
+          "source": "deepRSI",
+          "configuration": "Stirrup; 13 tarefas, 48h ou 3500 turns; Elo base 1000; penalização de violação de regras.",
+          "nature": "independent",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "DeepRSI v1.1 custo por tarefa",
+          "value": 213,
+          "unit": "USD",
+          "effort": "max",
+          "source": "deepRSI",
+          "configuration": "Tokens somente, GPU separada; custos da notícia arredondados exceto Opus 5.5.",
+          "nature": "independent",
+          "observedAt": "2026-12-31"
+        }
+      ],
       "outputModalities": [
         "text"
       ],
@@ -8342,7 +11483,8 @@ const RELEASE_CATALOG_2026 = {
       "status": "released",
       "sourceIds": [
         "aa",
-        "aaRank"
+        "aaRank",
+        "deepRSI"
       ],
       "predecessor": "muse-wonder",
       "notes": "Score disponível; custo e tempo não divulgados.",
@@ -8360,7 +11502,18 @@ const RELEASE_CATALOG_2026 = {
           "automation": null
         }
       },
-      "extraBenchmarks": []
+      "extraBenchmarks": [
+        {
+          "benchmark": "DeepRSI v1.1 tokens saída por tarefa",
+          "value": 7110000,
+          "unit": "tokens",
+          "effort": "max",
+          "source": "deepRSI",
+          "configuration": "Métrica auxiliar da mesma avaliação; Elo não extraído; não inferir qualidade pelo custo.",
+          "nature": "independent",
+          "observedAt": "2026-12-31"
+        }
+      ]
     },
     {
       "id": "muse-spark-open",
@@ -9514,7 +12667,7 @@ const RELEASE_CATALOG_2026 = {
         "video",
         "document"
       ],
-      "openWeights": null,
+      "openWeights": true,
       "status": "released",
       "sourceIds": [
         "reuters",
@@ -9523,10 +12676,12 @@ const RELEASE_CATALOG_2026 = {
         "decPrice",
         "aaGLM54",
         "zaiGLM54",
-        "zaiPricesDec"
+        "zaiPricesDec",
+        "glm54Weights",
+        "glm54WeightsDate"
       ],
       "predecessor": "glm-5-3",
-      "notes": "Coding Plan desde 23/11; API desde 02/12; preço confirmado na documentação. Arquitetura oficial 750B, 28 camadas repetidas duas vezes. Pesos não confirmados; AA classifica como proprietário. GLM Coding Plan: 1,5x franquia semanal em relação ao GLM-5.3 nos planos semanais.",
+      "notes": "Coding Plan desde 23/11; API desde 02/12; preço confirmado na documentação. Arquitetura oficial 750B, 28 camadas repetidas duas vezes. Pesos publicados em 23/12 no Hugging Face; card lista 754B (anúncio arredondava 750B), FP8/BF16/F32. Licença personalizada; prestadores MaaS acima de US$1 bi/12 meses sujeitos a revisão de segurança. 4-bit bruto ~377 GB; não Colab padrão. GLM Coding Plan: 1,5x franquia semanal em relação ao GLM-5.3 nos planos semanais.",
       "pricing": {
         "input": 1.4,
         "cacheRead": 0.26,
@@ -9729,7 +12884,7 @@ const RELEASE_CATALOG_2026 = {
         }
       ],
       "parameters": {
-        "totalBillions": 750,
+        "totalBillions": 754,
         "activeBillions": null
       },
       "apiId": "glm-5.4",
@@ -9739,7 +12894,10 @@ const RELEASE_CATALOG_2026 = {
       "outputModalities": [
         "text"
       ],
-      "recommendedEffort": "max"
+      "recommendedEffort": "max",
+      "license": "GLM-5.4 License (personalizada)",
+      "modelCard": "https://huggingface.co/zai-org/GLM-5.4",
+      "weightAvailability": "Pesos publicados 23/12/2026"
     },
     {
       "id": "glm-5-3-flashx",
@@ -10718,7 +13876,8 @@ const RELEASE_CATALOG_2026 = {
         "decPrice",
         "goDec",
         "aaM4",
-        "minimaxGatewayDec"
+        "minimaxGatewayDec",
+        "deepRSI"
       ],
       "predecessor": "minimax-m3-1-flash",
       "notes": "API proprietária segundo AA; pesos anunciados mas download público não confirmado. Preços observados na avaliação AA, ainda não confirmados em tabela oficial do fabricante.",
@@ -10914,6 +14073,26 @@ const RELEASE_CATALOG_2026 = {
           "source": "aaM4",
           "effort": "max",
           "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "DeepRSI v1.1 custo por tarefa",
+          "value": 13.87,
+          "unit": "USD",
+          "effort": "max",
+          "source": "deepRSI",
+          "configuration": "Métrica auxiliar da mesma avaliação; Elo não extraído; não inferir qualidade pelo custo.",
+          "nature": "independent",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "DeepRSI v1.1 tokens saída por tarefa",
+          "value": 9230000,
+          "unit": "tokens",
+          "effort": "max",
+          "source": "deepRSI",
+          "configuration": "Métrica auxiliar da mesma avaliação; Elo não extraído; não inferir qualidade pelo custo.",
+          "nature": "independent",
+          "observedAt": "2026-12-31"
         }
       ],
       "parameters": {
@@ -13859,7 +17038,8 @@ const RELEASE_CATALOG_2026 = {
         "deepseek1214Vals",
         "goDec15",
         "consoleDec15",
-        "deepseekVllm1214"
+        "deepseekVllm1214",
+        "deepRSI"
       ],
       "predecessor": "deepseek-v4-1-flash-1017",
       "apiId": "deepseek-flash",
@@ -14241,6 +17421,26 @@ const RELEASE_CATALOG_2026 = {
           "nature": "vendor",
           "configuration": "65 problemas privados",
           "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "DeepRSI v1.1 custo por tarefa",
+          "value": 3.5,
+          "unit": "USD",
+          "effort": "max",
+          "source": "deepRSI",
+          "configuration": "Métrica auxiliar da mesma avaliação; Elo não extraído; não inferir qualidade pelo custo.",
+          "nature": "independent",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "DeepRSI v1.1 tokens saída por tarefa",
+          "value": 7720000,
+          "unit": "tokens",
+          "effort": "max",
+          "source": "deepRSI",
+          "configuration": "Métrica auxiliar da mesma avaliação; Elo não extraído; não inferir qualidade pelo custo.",
+          "nature": "independent",
+          "observedAt": "2026-12-31"
         }
       ],
       "capabilities": {
@@ -15074,6 +18274,51 @@ const RELEASE_CATALOG_2026 = {
       "source": "aaDecision21",
       "pricing": null,
       "notes": "76 pontos Decision Index v2.1."
+    },
+    {
+      "id": "jev-1-16",
+      "name": "Jev 1.16",
+      "provider": "System One",
+      "type": "decision",
+      "source": "consoleDec31",
+      "pricing": null,
+      "notes": "US$0,021/M entrada (50% off até 31/12), padrão US$0,042/M; saída gratuita."
+    },
+    {
+      "id": "jev-1-14",
+      "name": "Jev 1.14",
+      "provider": "System One",
+      "type": "decision",
+      "source": "consoleDec31",
+      "pricing": null,
+      "notes": "US$0,042/M entrada; saída gratuita."
+    },
+    {
+      "id": "gemini-decision-1",
+      "name": "Gemini Decision 1",
+      "provider": "Google",
+      "type": "decision",
+      "source": "consoleDec31",
+      "pricing": null,
+      "notes": "US$0,10/M entrada; saída gratuita."
+    },
+    {
+      "id": "gpt-6-luna-decision",
+      "name": "GPT 6 Luna Decision",
+      "provider": "OpenAI",
+      "type": "decision",
+      "source": "consoleDec31",
+      "pricing": null,
+      "notes": "Até 272K: entrada US$0,10/M, cache 0,01, escrita 0,125; acima: 0,20/0,02/0,25; saída grátis."
+    },
+    {
+      "id": "gpt-live-1-2",
+      "name": "GPT-Live 1.2",
+      "provider": "OpenAI",
+      "type": "audio",
+      "source": "live12Api",
+      "pricing": null,
+      "notes": "API Live: US$0,05/min áudio ativo, US$0,07/min vídeo ativo, US$0,02/min standby; ferramentas/backend cobrados à parte. Texto/áudio entrada e saída, vídeo entrada."
     }
   ],
   "go": {
@@ -16137,9 +19382,9 @@ const RELEASE_CATALOG_2026 = {
         }
       },
       {
-        "id": "go:hy4-flash",
-        "modelId": "hy4-flash",
-        "name": "Hy4 Flash",
+        "id": "go:hy4-1-flash",
+        "modelId": "hy4-1-flash",
+        "name": "Hy4.1 Flash",
         "apiId": null,
         "access": "subscription",
         "allowance": {
@@ -16155,22 +19400,22 @@ const RELEASE_CATALOG_2026 = {
           "input": null,
           "cacheRead": null,
           "output": null,
-          "source": "goDec",
+          "source": "goDec31",
           "unit": "USD/1M tokens",
           "status": "unverified",
           "scope": "Go — tarifa individual não confirmada"
         },
-        "source": "goDec",
-        "notes": "Temporário; oferta Free não é garantia de acesso permanente. Franquias Go/Plus observadas 11/12; Teams = Go + US$ 5 por membro (regra oficial).",
+        "source": "goDec31",
+        "notes": "Coleta pública 31/12; Teams pela regra Go+US$5 anterior; acesso autenticado e tarifa unitária Go não verificados. ",
         "availability": "listed",
         "endpoint": null,
         "privacy": {
           "retentionDays": 0,
           "zdr": true,
           "training": null,
-          "source": "goDocsDec"
+          "source": "goDocsDec31"
         },
-        "allowanceSource": "goDocsDec"
+        "allowanceSource": "goDec31"
       },
       {
         "id": "go:beam-free",
@@ -16247,74 +19492,256 @@ const RELEASE_CATALOG_2026 = {
         }
       },
       {
-        "id": "go:subq-savant-1-4-free",
+        "id": "go:subq-savant-1-4",
         "modelId": "subq-savant-1-4",
-        "name": "SubQ Savant 1.4 Free",
+        "name": "SubQ Savant 1.4",
         "apiId": null,
-        "access": "temporary-free",
+        "access": "subscription",
         "allowance": {
-          "go": null,
-          "plus": null,
-          "teams": null
+          "go": 60,
+          "plus": 240,
+          "teams": 65
         },
         "requests5h": {
-          "go": null,
-          "plus": null
+          "go": 14000,
+          "plus": 56100
         },
         "price": {
-          "input": 0,
-          "cacheRead": 0,
-          "output": 0,
-          "source": "goDocsDec",
+          "input": null,
+          "cacheRead": null,
+          "output": null,
+          "source": "goDec31",
           "unit": "USD/1M tokens",
-          "scope": "Go temporário",
-          "status": "official"
+          "status": "unverified",
+          "scope": "Go — tarifa individual não confirmada"
         },
-        "source": "goDocsDec",
-        "notes": "Retenção/revisão antiabuso possíveis; sem ZDR.",
-        "availability": "listed",
-        "endpoint": null,
-        "privacy": {
-          "retentionDays": null,
-          "zdr": false,
-          "training": false,
-          "source": "goDocsDec"
-        }
-      },
-      {
-        "id": "go:muse-ember-1-1-free",
-        "modelId": "muse-ember-1-1",
-        "name": "Muse Ember 1.1 Free",
-        "apiId": null,
-        "access": "temporary-free",
-        "allowance": {
-          "go": null,
-          "plus": null,
-          "teams": null
-        },
-        "requests5h": {
-          "go": null,
-          "plus": null
-        },
-        "price": {
-          "input": 0,
-          "cacheRead": 0,
-          "output": 0,
-          "source": "goDocsDec15",
-          "unit": "USD/1M tokens",
-          "scope": "Go temporário",
-          "status": "official"
-        },
-        "source": "goDec15",
-        "notes": "Listado na tabela comercial em 15/12; oferta temporária e regiões autorizadas pela Meta. Sem treinamento, retenção 30 dias; acesso autenticado não verificado. Gratuidade Go não implica mesma data final da API direta.",
+        "source": "goDec31",
+        "notes": "Coleta pública 31/12; Teams pela regra Go+US$5 anterior; acesso autenticado e tarifa unitária Go não verificados. Regiões limitadas; substitui oferta promocional anterior.",
         "availability": "listed",
         "endpoint": null,
         "privacy": {
           "retentionDays": 30,
           "zdr": false,
           "training": false,
-          "source": "goDocsDec15"
-        }
+          "source": "goDocsDec31"
+        },
+        "allowanceSource": "goDec31"
+      },
+      {
+        "id": "go:muse-ember-1-1",
+        "modelId": "muse-ember-1-1",
+        "name": "Muse Ember 1.1",
+        "apiId": null,
+        "access": "subscription",
+        "allowance": {
+          "go": 60,
+          "plus": 240,
+          "teams": 65
+        },
+        "requests5h": {
+          "go": 41200,
+          "plus": 165000
+        },
+        "price": {
+          "input": null,
+          "cacheRead": null,
+          "output": null,
+          "source": "goDec31",
+          "unit": "USD/1M tokens",
+          "status": "unverified",
+          "scope": "Go — tarifa individual não confirmada"
+        },
+        "source": "goDec31",
+        "notes": "Coleta pública 31/12; Teams pela regra Go+US$5 anterior; acesso autenticado e tarifa unitária Go não verificados. Regiões limitadas; não confundir promoção Console Free com Go atual.",
+        "availability": "listed",
+        "endpoint": null,
+        "privacy": {
+          "retentionDays": 30,
+          "zdr": false,
+          "training": false,
+          "source": "goDocsDec31"
+        },
+        "allowanceSource": "goDec31"
+      },
+      {
+        "id": "go:kimi-k3-2-flash",
+        "modelId": "kimi-k3-2-flash",
+        "name": "Kimi K3.2 Flash",
+        "apiId": null,
+        "access": "subscription",
+        "allowance": {
+          "go": 15,
+          "plus": 60,
+          "teams": 20
+        },
+        "requests5h": {
+          "go": 2650,
+          "plus": 10600
+        },
+        "price": {
+          "input": null,
+          "cacheRead": null,
+          "output": null,
+          "source": "goDec31",
+          "unit": "USD/1M tokens",
+          "status": "unverified",
+          "scope": "Go — tarifa individual não confirmada"
+        },
+        "source": "goDec31",
+        "notes": "Coleta pública 31/12; Teams pela regra Go+US$5 anterior; acesso autenticado e tarifa unitária Go não verificados. ",
+        "availability": "listed",
+        "endpoint": null,
+        "privacy": {
+          "retentionDays": 0,
+          "zdr": true,
+          "training": null,
+          "source": "goDocsDec31"
+        },
+        "allowanceSource": "goDec31"
+      },
+      {
+        "id": "go:subq-savant-1-5",
+        "modelId": "subq-savant-1-5",
+        "name": "SubQ Savant 1.5",
+        "apiId": null,
+        "access": "subscription",
+        "allowance": {
+          "go": 60,
+          "plus": 240,
+          "teams": 65
+        },
+        "requests5h": {
+          "go": 14000,
+          "plus": 56100
+        },
+        "price": {
+          "input": null,
+          "cacheRead": null,
+          "output": null,
+          "source": "goDec31",
+          "unit": "USD/1M tokens",
+          "status": "unverified",
+          "scope": "Go — tarifa individual não confirmada"
+        },
+        "source": "goDec31",
+        "notes": "Coleta pública 31/12; Teams pela regra Go+US$5 anterior; acesso autenticado e tarifa unitária Go não verificados. Regiões limitadas.",
+        "availability": "listed",
+        "endpoint": null,
+        "privacy": {
+          "retentionDays": 30,
+          "zdr": false,
+          "training": false,
+          "source": "goDocsDec31"
+        },
+        "allowanceSource": "goDec31"
+      },
+      {
+        "id": "go:deepseek-v4-1-flash-1214-fast",
+        "modelId": "deepseek-v4-1-flash-1214",
+        "name": "DeepSeek V4.1 Flash 1214 Fast",
+        "apiId": null,
+        "access": "subscription",
+        "allowance": {
+          "go": 20,
+          "plus": 80,
+          "teams": 25
+        },
+        "requests5h": {
+          "go": 4300,
+          "plus": 17200
+        },
+        "price": {
+          "input": null,
+          "cacheRead": null,
+          "output": null,
+          "source": "goDec31",
+          "unit": "USD/1M tokens",
+          "status": "unverified",
+          "scope": "Go — tarifa individual não confirmada"
+        },
+        "source": "goDec31",
+        "notes": "Coleta pública 31/12; Teams pela regra Go+US$5 anterior; acesso autenticado e tarifa unitária Go não verificados. SKU Fast; não atribuir velocidade/benchmark sem medição específica; ZDR mensal até 31/12.",
+        "availability": "listed",
+        "endpoint": null,
+        "privacy": {
+          "retentionDays": 0,
+          "zdr": true,
+          "training": null,
+          "source": "goDocsDec31"
+        },
+        "allowanceSource": "goDec31"
+      },
+      {
+        "id": "go:glm-5-3-fast",
+        "modelId": "glm-5-3",
+        "name": "GLM-5.3 Fast",
+        "apiId": null,
+        "access": "subscription",
+        "allowance": {
+          "go": 20,
+          "plus": 80,
+          "teams": 25
+        },
+        "requests5h": {
+          "go": 105,
+          "plus": 418
+        },
+        "price": {
+          "input": null,
+          "cacheRead": null,
+          "output": null,
+          "source": "goDec31",
+          "unit": "USD/1M tokens",
+          "status": "unverified",
+          "scope": "Go — tarifa individual não confirmada"
+        },
+        "source": "goDec31",
+        "notes": "Coleta pública 31/12; Teams pela regra Go+US$5 anterior; acesso autenticado e tarifa unitária Go não verificados. Variante de serviço, não modelo distinto.",
+        "availability": "listed",
+        "endpoint": null,
+        "privacy": {
+          "retentionDays": 0,
+          "zdr": true,
+          "training": null,
+          "source": "goDocsDec31"
+        },
+        "allowanceSource": "goDec31"
+      },
+      {
+        "id": "go:kimi-k3-1-pro-fast",
+        "modelId": "kimi-k3-1-pro",
+        "name": "Kimi K3.1 Pro Fast",
+        "apiId": null,
+        "access": "subscription",
+        "allowance": {
+          "go": 20,
+          "plus": 80,
+          "teams": 25
+        },
+        "requests5h": {
+          "go": 117,
+          "plus": 468
+        },
+        "price": {
+          "input": null,
+          "cacheRead": null,
+          "output": null,
+          "source": "goDec31",
+          "unit": "USD/1M tokens",
+          "status": "unverified",
+          "scope": "Go — tarifa individual não confirmada"
+        },
+        "source": "goDec31",
+        "notes": "Coleta pública 31/12; Teams pela regra Go+US$5 anterior; acesso autenticado e tarifa unitária Go não verificados. Variante de serviço, não modelo distinto.",
+        "availability": "listed",
+        "endpoint": null,
+        "privacy": {
+          "retentionDays": 0,
+          "zdr": true,
+          "training": null,
+          "source": "goDocsDec31"
+        },
+        "allowanceSource": "goDec31"
       }
     ],
     "utility": [
@@ -16458,9 +19885,11 @@ const RELEASE_CATALOG_2026 = {
       "goDec",
       "goDocsDec",
       "goDec15",
-      "goDocsDec15"
+      "goDocsDec15",
+      "goDec31",
+      "goDocsDec31"
     ],
-    "note": "Franquias por modelo e janela compartilhadas. Teams = Go + US$ 5 por membro, desde 1 membro. Go/Plus: termos 1, 3, 6 e 12 meses; renovação Pix no Brasil conforme termo. Preços por token secundários de novembro não revalidados; IDs Go autenticados ausentes permanecem N/D. Ofertas Free temporárias e divergências não entram na projeção. Teams não cobre service accounts. Go/Plus cobrem o assinante e chaves do workspace conforme regras oficiais.",
+    "note": "Franquias por modelo e janela compartilhadas. Teams = Go + US$ 5 por membro, desde 1 membro. Go/Plus: termos 1, 3, 6 e 12 meses; renovação Pix no Brasil conforme termo. Preços por token secundários de novembro não revalidados; IDs Go autenticados ausentes permanecem N/D. Ofertas Free temporárias e divergências não entram na projeção. Teams não cobre service accounts. Go/Plus cobrem o assinante e chaves do workspace conforme regras oficiais. Coleta 31/12: tabela comercial de 34 modelos, 29 visíveis na página; registros antigos não revalidados permanecem com fonte/data anteriores. Kimi K3.2, Savant 1.5 e Hy4.1 confirmados; Muse/Savant 1.4 agora com franquias pagas.",
     "api": "https://opencode.ai/inference/go/v1/models",
     "usage": "https://opencode.ai/inference/go/v1/usage",
     "removedOrUnlisted": [
@@ -16656,7 +20085,8 @@ const RELEASE_CATALOG_2026 = {
       "Gemini Helium",
       "US$1,50/7,50; cache read $0,075; contexto unificado, cache implícito; cotas por superfície não inferidas.",
       "heliumCloudGuideDec30"
-    ]
+    ],
+    "31/12: preços diretos Kimi K3.2, Mistral 5 e Savant 1.5; Go é diferente de Console; promoções/rotas Fast temporárias, sem inferir preço Go pelo PAYG."
   ],
   "watch": [
     [
@@ -16713,6 +20143,11 @@ const RELEASE_CATALOG_2026 = {
       "Claude 5.6 / Gemini Helium",
       "Sem parâmetros, quantizações, testes Blender próprios, franquia Go ou VRAM local confirmados. BenchCAD e demonstração WebGL não substituem campanha geométrica.",
       "claude56Launch"
+    ],
+    [
+      "Outros lançamentos de dezembro",
+      "Triagem pendente: Xing4.1-flash, Agent-Venus, Sage-NCP, Laser Blue e outros. Dory, Cascade, Hydra, MiniCPM-o, GPT-Live, Qwen Image/Audio e MAGI auditados nesta revisão; Lyria 4 já cadastrado em mídia.",
+      "releaseWatchDec31"
     ]
   ],
   "familyAudit": [
@@ -16852,7 +20287,9 @@ const RELEASE_CATALOG_2026 = {
     "18/12: AA v5.1 em coorte separada; benchmarkVersion do snapshot histórico de esforços permanece 5.0.2. Helium não recebe nota v5.0.2. Valores comunitários não entram no ranking.",
     "Snapshot 30/12: novas configurações AA v5.1.1 são coorte separada; benchmarkVersion global 5.0.2 preservado para registros históricos. Minimal não significa raciocínio desligado. Claude AA usa Default Fallback. FrontierCode Main de lançamento ≠ FrontierCode-AA.",
     "Revisão 31/12: System Card, Google Model Card e dossiês técnicos adicionais; comparador separa versões AA, sem equiparar resultados de harnesses diferentes. Dados anteriores preservados.",
-    "Integração PR #12/#13: Helium único, snapshots de 18/12 e 30/12 preservados; tarifas Batch/Flex/Priority e Go/Console por data. Coortes Blender mantidas integralmente. Repetições de fontes/harnesses são observações distintas, não novas execuções."
+    "Integração PR #12/#13: Helium único, snapshots de 18/12 e 30/12 preservados; tarifas Batch/Flex/Priority e Go/Console por data. Coortes Blender mantidas integralmente. Repetições de fontes/harnesses são observações distintas, não novas execuções.",
+    "31/12: AA v5.1.1 expandido; comparação usa coorte datada, não sobrescreve 5.0.2. Custo de Kimi varia entre capturas AA; valores de uma única tabela mantidos. Model card com harness distinto não vira benchmark AA. Preços terceiros não são tarifa direta.",
+    "Revisão complementar 31/12: Dory K=1–4 e Hydra K agentes são configurações distintas de AA; tabelas de loops/equipe descritivas. DeepRSI Elo e custo de tokens separado de AA e GPU; subconjunto acessível, não leaderboard completo."
   ],
   "previousDate": "2026-11-29",
   "lifecycle": [
@@ -17082,7 +20519,7 @@ const RELEASE_CATALOG_2026 = {
     ]
   ],
   "console": {
-    "date": "2026-12-11",
+    "date": "2026-12-31",
     "source": "consoleDec",
     "offers": [
       {
@@ -17125,19 +20562,19 @@ const RELEASE_CATALOG_2026 = {
         "status": "listed"
       },
       {
-        "modelId": "deepseek-v4-1-flash-1017",
-        "name": "DeepSeek V4.1 Flash Ultra Fast",
+        "modelId": "deepseek-v4-1-flash-1214",
+        "name": "DeepSeek V4.1 Flash 1214 Ultra Fast",
         "apiId": "deepseek-v4.1-flash-ultra-fast",
         "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
         "price": {
           "input": 1.2,
           "cacheRead": 0.024,
           "output": 4.8,
-          "source": "consoleDec",
-          "unit": "USD/1M tokens",
-          "cacheWrite": null
+          "cacheWrite": null,
+          "source": "consoleDec31",
+          "unit": "USD/1M tokens"
         },
-        "notes": "temporária; revisão de backend não confirmada em 15/12, não atribuir resultados 1214.",
+        "notes": "Coleta 31/12; Temporário; revisão 1214 explicitada na documentação; não atribuir benchmarks da rota normal.",
         "status": "listed"
       },
       {
@@ -18483,6 +21920,150 @@ const RELEASE_CATALOG_2026 = {
         },
         "notes": "Conferido 30/12; Console pago, não pressupõe Go.",
         "status": "listed"
+      },
+      {
+        "modelId": "deepseek-v4-1-flash-1214",
+        "name": "DeepSeek V4.1 Flash 1214 Fast",
+        "apiId": "deepseek-v4.1-flash-fast",
+        "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
+        "price": {
+          "input": 0.6,
+          "cacheRead": 0.012,
+          "output": 2.4,
+          "cacheWrite": null,
+          "source": "consoleDec31",
+          "unit": "USD/1M tokens"
+        },
+        "notes": "Coleta 31/12; Temporário; rota distinta.",
+        "status": "listed"
+      },
+      {
+        "modelId": "glm-5-3",
+        "name": "GLM 5.3 Fast",
+        "apiId": "glm-5.3-fast",
+        "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
+        "price": {
+          "input": 2.8,
+          "cacheRead": 0.52,
+          "output": 8.8,
+          "cacheWrite": null,
+          "source": "consoleDec31",
+          "unit": "USD/1M tokens"
+        },
+        "notes": "Coleta 31/12; Temporário.",
+        "status": "listed"
+      },
+      {
+        "modelId": "kimi-k3-1-pro",
+        "name": "Kimi K3.1 Pro Fast",
+        "apiId": "kimi-k3.1-pro-fast",
+        "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
+        "price": {
+          "input": 4,
+          "cacheRead": 0.4,
+          "output": 20,
+          "cacheWrite": 4,
+          "source": "consoleDec31",
+          "unit": "USD/1M tokens"
+        },
+        "notes": "Coleta 31/12; Temporário.",
+        "status": "listed"
+      },
+      {
+        "modelId": "subq-savant-1-5",
+        "name": "SubQ Savant 1.5",
+        "apiId": "subq-savant-1.5",
+        "endpoint": "https://opencode.ai/inference/openai/v1/responses",
+        "price": {
+          "input": 0.1,
+          "cacheRead": 0.01,
+          "output": 0.5,
+          "cacheWrite": null,
+          "source": "consoleDec31",
+          "unit": "USD/1M tokens"
+        },
+        "notes": "Coleta 31/12; ",
+        "status": "listed"
+      },
+      {
+        "modelId": "subq-savant-1-4",
+        "name": "SubQ Savant 1.4",
+        "apiId": "subq-savant-1.4",
+        "endpoint": "https://opencode.ai/inference/openai/v1/responses",
+        "price": {
+          "input": 0.1,
+          "cacheRead": 0.01,
+          "output": 0.5,
+          "cacheWrite": null,
+          "source": "consoleDec31",
+          "unit": "USD/1M tokens"
+        },
+        "notes": "Coleta 31/12; ",
+        "status": "listed"
+      },
+      {
+        "modelId": "deepseek-v4-1-flash-1214",
+        "name": "DeepSeek V4.1 Flash 1214 Free",
+        "apiId": "deepseek-v4.1-flash-free",
+        "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
+        "price": {
+          "input": 0,
+          "cacheRead": 0,
+          "output": 0,
+          "cacheWrite": null,
+          "source": "consoleDec31",
+          "unit": "USD/1M tokens"
+        },
+        "notes": "Coleta 31/12; Temporário, ZDR e sem treino conforme Console.",
+        "status": "listed"
+      },
+      {
+        "modelId": "hy4-1-flash",
+        "name": "Hy4.1 Flash Free",
+        "apiId": "hy4-flash-free",
+        "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
+        "price": {
+          "input": 0,
+          "cacheRead": 0,
+          "output": 0,
+          "cacheWrite": null,
+          "source": "consoleDec31",
+          "unit": "USD/1M tokens"
+        },
+        "notes": "Coleta 31/12; Temporário, não confundir Go.",
+        "status": "listed"
+      },
+      {
+        "modelId": "flint-1-1",
+        "name": "Flint 1.1 Free",
+        "apiId": "flint-v1.1-free",
+        "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
+        "price": {
+          "input": 0,
+          "cacheRead": 0,
+          "output": 0,
+          "cacheWrite": null,
+          "source": "consoleDec31",
+          "unit": "USD/1M tokens"
+        },
+        "notes": "Coleta 31/12; Temporário.",
+        "status": "listed"
+      },
+      {
+        "modelId": "mimo-v2-6-flash",
+        "name": "MiMo-V2.6-Flash Free",
+        "apiId": "mimo-v2.6-flash-free",
+        "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
+        "price": {
+          "input": 0,
+          "cacheRead": 0,
+          "output": 0,
+          "cacheWrite": null,
+          "source": "consoleDec31",
+          "unit": "USD/1M tokens"
+        },
+        "notes": "Coleta 31/12; Temporário; feedback.",
+        "status": "listed"
       }
     ],
     "free": [
@@ -18548,7 +22129,7 @@ const RELEASE_CATALOG_2026 = {
       }
     ]
   },
-  "revision": "2026-12-31.2",
+  "revision": "2026-12-31.4",
   "modelMetadata": {
     "gpt-6-2-sol": {
       "knowledgeCutoff": "2026-06-01",
@@ -28893,6 +32474,2633 @@ const RELEASE_CATALOG_2026 = {
           "Claude Sonnet 5.5",
           "reported",
           53.3,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "aa-511-dec31-new",
+      "title": "AA v5.1.1 — expansão 31/12",
+      "version": "5.1.1",
+      "source": "aaReleasesDec31",
+      "publishedAt": "2026-12-31",
+      "unit": "pontos",
+      "note": "Snapshot 31/12; configurações preservadas; não mesclar versões ou harnesses.",
+      "nature": "direct",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "geral",
+        "custo-tarefa",
+        "tempo-tarefa",
+        "valor-medium",
+        "valor-high",
+        "produtividade-tempo"
+      ],
+      "rows": [
+        [
+          "kimi-k3-2-flash",
+          "Kimi K3.2 Flash",
+          "max",
+          44,
+          1.13,
+          33.2
+        ],
+        [
+          "kimi-k3-2-flash",
+          "Kimi K3.2 Flash",
+          "xhigh",
+          41,
+          0.67,
+          19
+        ],
+        [
+          "kimi-k3-2-flash",
+          "Kimi K3.2 Flash",
+          "high",
+          39,
+          0.55,
+          15.5
+        ],
+        [
+          "kimi-k3-2-flash",
+          "Kimi K3.2 Flash",
+          "medium",
+          33,
+          0.4,
+          12.2
+        ],
+        [
+          "kimi-k3-2-flash",
+          "Kimi K3.2 Flash",
+          "low",
+          28,
+          0.24,
+          7.4
+        ],
+        [
+          "mistral-5-flash",
+          "Mistral 5 Flash",
+          "max",
+          37,
+          0.97,
+          13
+        ],
+        [
+          "mistral-5-nano",
+          "Mistral 5 Nano",
+          "max",
+          34,
+          0.57,
+          8
+        ],
+        [
+          "muse-glimmer-1-5",
+          "Muse Glimmer 1.5",
+          "xhigh",
+          31,
+          null,
+          6.3
+        ],
+        [
+          "ling-3-3-flash",
+          "Ling 3.3 Flash",
+          "reported",
+          41,
+          4.58,
+          null
+        ],
+        [
+          "subq-savant-1-5",
+          "SubQ Savant 1.5",
+          "reported",
+          38,
+          0.92,
+          null
+        ]
+      ],
+      "rowSources": {
+        "kimi-k3-2-flash": "kimi32AA",
+        "mistral-5-flash": "mistral5AA",
+        "mistral-5-nano": "mistral5AA",
+        "muse-glimmer-1-5": "muse15AA",
+        "ling-3-3-flash": "aaReleasesDec31",
+        "subq-savant-1-5": "sav15AA"
+      }
+    },
+    {
+      "id": "aa-dec31-sub-0",
+      "title": "Finance & Accounting Index — AA 31/12",
+      "version": "5.1.1",
+      "source": "kimi32AA",
+      "publishedAt": "2026-12-31",
+      "unit": "pontos",
+      "note": "Snapshot 31/12; configurações preservadas; não mesclar versões ou harnesses.",
+      "nature": "direct",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "trabalho"
+      ],
+      "rows": [
+        [
+          "kimi-k3-2-flash",
+          "Kimi K3.2 Flash",
+          "max",
+          53,
+          null
+        ],
+        [
+          "kimi-k3-2-flash",
+          "Kimi K3.2 Flash",
+          "xhigh",
+          49,
+          null
+        ],
+        [
+          "kimi-k3-2-flash",
+          "Kimi K3.2 Flash",
+          "high",
+          46,
+          null
+        ],
+        [
+          "kimi-k3-2-flash",
+          "Kimi K3.2 Flash",
+          "medium",
+          42,
+          null
+        ],
+        [
+          "kimi-k3-2-flash",
+          "Kimi K3.2 Flash",
+          "low",
+          38,
+          null
+        ],
+        [
+          "mistral-5-flash",
+          "Mistral 5 Flash",
+          "max",
+          50,
+          null
+        ],
+        [
+          "mistral-5-nano",
+          "Mistral 5 Nano",
+          "max",
+          49,
+          null
+        ]
+      ],
+      "rowSources": {
+        "kimi-k3-2-flash": "kimi32AA",
+        "mistral-5-flash": "mistral5AA",
+        "mistral-5-nano": "mistral5AA"
+      }
+    },
+    {
+      "id": "aa-dec31-sub-1",
+      "title": "Strategy & Ops Index — AA 31/12",
+      "version": "5.1.1",
+      "source": "kimi32AA",
+      "publishedAt": "2026-12-31",
+      "unit": "pontos",
+      "note": "Snapshot 31/12; configurações preservadas; não mesclar versões ou harnesses.",
+      "nature": "direct",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "trabalho"
+      ],
+      "rows": [
+        [
+          "kimi-k3-2-flash",
+          "Kimi K3.2 Flash",
+          "max",
+          59,
+          null
+        ],
+        [
+          "kimi-k3-2-flash",
+          "Kimi K3.2 Flash",
+          "xhigh",
+          56,
+          null
+        ],
+        [
+          "kimi-k3-2-flash",
+          "Kimi K3.2 Flash",
+          "high",
+          55,
+          null
+        ],
+        [
+          "kimi-k3-2-flash",
+          "Kimi K3.2 Flash",
+          "medium",
+          53,
+          null
+        ],
+        [
+          "kimi-k3-2-flash",
+          "Kimi K3.2 Flash",
+          "low",
+          50,
+          null
+        ],
+        [
+          "mistral-5-flash",
+          "Mistral 5 Flash",
+          "max",
+          57,
+          null
+        ],
+        [
+          "mistral-5-nano",
+          "Mistral 5 Nano",
+          "max",
+          53,
+          null
+        ]
+      ],
+      "rowSources": {
+        "kimi-k3-2-flash": "kimi32AA",
+        "mistral-5-flash": "mistral5AA",
+        "mistral-5-nano": "mistral5AA"
+      }
+    },
+    {
+      "id": "aa-dec31-sub-2",
+      "title": "Legal Index — AA 31/12",
+      "version": "5.1.1",
+      "source": "kimi32AA",
+      "publishedAt": "2026-12-31",
+      "unit": "pontos",
+      "note": "Snapshot 31/12; configurações preservadas; não mesclar versões ou harnesses.",
+      "nature": "direct",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "trabalho"
+      ],
+      "rows": [
+        [
+          "kimi-k3-2-flash",
+          "Kimi K3.2 Flash",
+          "max",
+          48,
+          null
+        ],
+        [
+          "kimi-k3-2-flash",
+          "Kimi K3.2 Flash",
+          "xhigh",
+          44,
+          null
+        ],
+        [
+          "kimi-k3-2-flash",
+          "Kimi K3.2 Flash",
+          "high",
+          43,
+          null
+        ],
+        [
+          "kimi-k3-2-flash",
+          "Kimi K3.2 Flash",
+          "medium",
+          38,
+          null
+        ],
+        [
+          "kimi-k3-2-flash",
+          "Kimi K3.2 Flash",
+          "low",
+          35,
+          null
+        ],
+        [
+          "mistral-5-flash",
+          "Mistral 5 Flash",
+          "max",
+          46,
+          null
+        ],
+        [
+          "mistral-5-nano",
+          "Mistral 5 Nano",
+          "max",
+          41,
+          null
+        ]
+      ],
+      "rowSources": {
+        "kimi-k3-2-flash": "kimi32AA",
+        "mistral-5-flash": "mistral5AA",
+        "mistral-5-nano": "mistral5AA"
+      }
+    },
+    {
+      "id": "aa-dec31-sub-3",
+      "title": "AutomationBench-AA v1.5 — AA 31/12",
+      "version": "5.1.1",
+      "source": "kimi32AA",
+      "publishedAt": "2026-12-31",
+      "unit": "%",
+      "note": "Snapshot 31/12; configurações preservadas; não mesclar versões ou harnesses.",
+      "nature": "direct",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "automacao"
+      ],
+      "rows": [
+        [
+          "kimi-k3-2-flash",
+          "Kimi K3.2 Flash",
+          "max",
+          75.7,
+          null
+        ],
+        [
+          "kimi-k3-2-flash",
+          "Kimi K3.2 Flash",
+          "xhigh",
+          76.4,
+          null
+        ],
+        [
+          "kimi-k3-2-flash",
+          "Kimi K3.2 Flash",
+          "high",
+          74.8,
+          null
+        ],
+        [
+          "kimi-k3-2-flash",
+          "Kimi K3.2 Flash",
+          "medium",
+          71.8,
+          null
+        ],
+        [
+          "kimi-k3-2-flash",
+          "Kimi K3.2 Flash",
+          "low",
+          65.7,
+          null
+        ]
+      ],
+      "rowSources": {
+        "kimi-k3-2-flash": "kimi32AA",
+        "mistral-5-flash": "mistral5AA",
+        "mistral-5-nano": "mistral5AA"
+      }
+    },
+    {
+      "id": "aa-dec31-sub-4",
+      "title": "Terminal-Bench-Science 0.1 — AA 31/12",
+      "version": "5.1.1",
+      "source": "kimi32AA",
+      "publishedAt": "2026-12-31",
+      "unit": "%",
+      "note": "Snapshot 31/12; configurações preservadas; não mesclar versões ou harnesses.",
+      "nature": "direct",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "ciencia"
+      ],
+      "rows": [
+        [
+          "kimi-k3-2-flash",
+          "Kimi K3.2 Flash",
+          "max",
+          37.6,
+          null
+        ],
+        [
+          "kimi-k3-2-flash",
+          "Kimi K3.2 Flash",
+          "xhigh",
+          33.3,
+          null
+        ],
+        [
+          "kimi-k3-2-flash",
+          "Kimi K3.2 Flash",
+          "high",
+          38.6,
+          null
+        ],
+        [
+          "kimi-k3-2-flash",
+          "Kimi K3.2 Flash",
+          "medium",
+          25.7,
+          null
+        ],
+        [
+          "kimi-k3-2-flash",
+          "Kimi K3.2 Flash",
+          "low",
+          23.3,
+          null
+        ]
+      ],
+      "rowSources": {
+        "kimi-k3-2-flash": "kimi32AA",
+        "mistral-5-flash": "mistral5AA",
+        "mistral-5-nano": "mistral5AA"
+      }
+    },
+    {
+      "id": "release-dec31-0",
+      "title": "DeepSWE 1.1 mini_swe_agent_v2 — Muse Glimmer 1.5",
+      "version": "snapshot 31/12",
+      "source": "muse15Card",
+      "publishedAt": "2026-12-31",
+      "unit": "percent",
+      "note": "Configuração publicada; não equiparar a outras versões/harnesses.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "repositorios"
+      ],
+      "rows": [
+        [
+          "muse-glimmer-1-5",
+          "Muse Glimmer 1.5",
+          "xhigh",
+          74.1,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "release-dec31-1",
+      "title": "OSWorld v2.1 — Muse Glimmer 1.5",
+      "version": "snapshot 31/12",
+      "source": "muse15Card",
+      "publishedAt": "2026-12-31",
+      "unit": "percent",
+      "note": "Configuração publicada; não equiparar a outras versões/harnesses.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "ferramentas"
+      ],
+      "rows": [
+        [
+          "muse-glimmer-1-5",
+          "Muse Glimmer 1.5",
+          "xhigh",
+          32.1,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "release-dec31-2",
+      "title": "VideoMME v2 — Muse Glimmer 1.5",
+      "version": "snapshot 31/12",
+      "source": "muse15Card",
+      "publishedAt": "2026-12-31",
+      "unit": "percent",
+      "note": "Configuração publicada; não equiparar a outras versões/harnesses.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "video"
+      ],
+      "rows": [
+        [
+          "muse-glimmer-1-5",
+          "Muse Glimmer 1.5",
+          "xhigh",
+          66,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "release-dec31-3",
+      "title": "APEX-Agents 1.1 pass@1 — INTELLECT-4",
+      "version": "snapshot 31/12",
+      "source": "intellect4Card",
+      "publishedAt": "2026-12-31",
+      "unit": "percent",
+      "note": "Prime Agent/RLM nativo; variantes PI auditadas; GDP.pdf via extração textual.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "agentica"
+      ],
+      "rows": [
+        [
+          "intellect-4",
+          "INTELLECT-4",
+          "max",
+          64.3,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "release-dec31-4",
+      "title": "GameDevBench — INTELLECT-4",
+      "version": "snapshot 31/12",
+      "source": "intellect4Card",
+      "publishedAt": "2026-12-31",
+      "unit": "percent",
+      "note": "Prime Agent/RLM nativo; variantes PI auditadas; GDP.pdf via extração textual.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "agentica"
+      ],
+      "rows": [
+        [
+          "intellect-4",
+          "INTELLECT-4",
+          "max",
+          58.1,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "release-dec31-5",
+      "title": "SWE-bench Pro — LLaDA 3.0 Air Preview",
+      "version": "snapshot 31/12",
+      "source": "llada3Card",
+      "publishedAt": "2026-12-31",
+      "unit": "percent",
+      "note": "Configuração publicada; não equiparar a outras versões/harnesses.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "repositorios"
+      ],
+      "rows": [
+        [
+          "llada3-0-air-preview",
+          "LLaDA 3.0 Air Preview",
+          "reported",
+          51.98,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "release-dec31-6",
+      "title": "OmniDocBench 1.5 — LLaDA 3.0 Air Preview",
+      "version": "snapshot 31/12",
+      "source": "llada3Card",
+      "publishedAt": "2026-12-31",
+      "unit": "percent",
+      "note": "Configuração publicada; não equiparar a outras versões/harnesses.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "extracao"
+      ],
+      "rows": [
+        [
+          "llada3-0-air-preview",
+          "LLaDA 3.0 Air Preview",
+          "reported",
+          90.82,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "release-dec31-7",
+      "title": "Coding Agent Index v2.1 — SubQ Savant 1.5",
+      "version": "snapshot 31/12",
+      "source": "sav15Article",
+      "publishedAt": "2026-12-31",
+      "unit": "points",
+      "note": "Artigo de lançamento; harness de agente separado do Intelligence Index.",
+      "nature": "direct",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "agentica"
+      ],
+      "rows": [
+        [
+          "subq-savant-1-5",
+          "SubQ Savant 1.5",
+          "max",
+          51,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "dory-loop-0",
+      "title": "GDPval — Dory 2.0 por loops",
+      "version": "2026-12-22",
+      "source": "doryCard",
+      "publishedAt": "2026-12-22",
+      "unit": "Elo",
+      "note": "Tabela NVIDIA, uma execução por configuração. Loops não são esforços AA e não entram no ranking agregado. Alguns pares não têm ID canônico.",
+      "nature": "descriptive",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=1",
+          651,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=2",
+          878,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=3",
+          941,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=4",
+          943,
+          null
+        ],
+        [
+          "qwen3-5-4b",
+          "Qwen3.5 4B",
+          "reported",
+          424,
+          null
+        ],
+        [
+          "qwen3-5-9b",
+          "Qwen3.5 9B",
+          "reported",
+          546,
+          null
+        ],
+        [
+          "gemma-4-12b",
+          "Gemma4 12B",
+          "reported",
+          657,
+          null
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "Gemma4 26B-A4B",
+          "reported",
+          752,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          987,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "dory-loop-1",
+      "title": "τ³-Banking — Dory 2.0 por loops",
+      "version": "2026-12-22",
+      "source": "doryCard",
+      "publishedAt": "2026-12-22",
+      "unit": "%",
+      "note": "Tabela NVIDIA, uma execução por configuração. Loops não são esforços AA e não entram no ranking agregado. Alguns pares não têm ID canônico.",
+      "nature": "descriptive",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=1",
+          10.7,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=2",
+          18.4,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=3",
+          20,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=4",
+          19.7,
+          null
+        ],
+        [
+          "qwen3-5-4b",
+          "Qwen3.5 4B",
+          "reported",
+          5,
+          null
+        ],
+        [
+          "qwen3-5-9b",
+          "Qwen3.5 9B",
+          "reported",
+          7.2,
+          null
+        ],
+        [
+          "gemma-4-12b",
+          "Gemma4 12B",
+          "reported",
+          8.6,
+          null
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "Gemma4 26B-A4B",
+          "reported",
+          13.7,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          9.5,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "dory-loop-2",
+      "title": "Terminal-Bench 2.1 — Dory 2.0 por loops",
+      "version": "2026-12-22",
+      "source": "doryCard",
+      "publishedAt": "2026-12-22",
+      "unit": "%",
+      "note": "Tabela NVIDIA, uma execução por configuração. Loops não são esforços AA e não entram no ranking agregado. Alguns pares não têm ID canônico.",
+      "nature": "descriptive",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=1",
+          14.5,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=2",
+          25.8,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=3",
+          30.8,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=4",
+          30.1,
+          null
+        ],
+        [
+          "qwen3-5-4b",
+          "Qwen3.5 4B",
+          "reported",
+          14.9,
+          null
+        ],
+        [
+          "qwen3-5-9b",
+          "Qwen3.5 9B",
+          "reported",
+          24.2,
+          null
+        ],
+        [
+          "gemma-4-12b",
+          "Gemma4 12B",
+          "reported",
+          24.6,
+          null
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "Gemma4 26B-A4B",
+          "reported",
+          35.1,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          43.4,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "dory-loop-3",
+      "title": "HLE — Dory 2.0 por loops",
+      "version": "2026-12-22",
+      "source": "doryCard",
+      "publishedAt": "2026-12-22",
+      "unit": "%",
+      "note": "Tabela NVIDIA, uma execução por configuração. Loops não são esforços AA e não entram no ranking agregado. Alguns pares não têm ID canônico.",
+      "nature": "descriptive",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=1",
+          8.5,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=2",
+          13.7,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=3",
+          15.7,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=4",
+          15.8,
+          null
+        ],
+        [
+          "qwen3-5-4b",
+          "Qwen3.5 4B",
+          "reported",
+          11.3,
+          null
+        ],
+        [
+          "qwen3-5-9b",
+          "Qwen3.5 9B",
+          "reported",
+          15.4,
+          null
+        ],
+        [
+          "gemma-4-12b",
+          "Gemma4 12B",
+          "reported",
+          13.7,
+          null
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "Gemma4 26B-A4B",
+          "reported",
+          17.8,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          19.2,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "dory-loop-4",
+      "title": "GPQA — Dory 2.0 por loops",
+      "version": "2026-12-22",
+      "source": "doryCard",
+      "publishedAt": "2026-12-22",
+      "unit": "%",
+      "note": "Tabela NVIDIA, uma execução por configuração. Loops não são esforços AA e não entram no ranking agregado. Alguns pares não têm ID canônico.",
+      "nature": "descriptive",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=1",
+          65.7,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=2",
+          72.5,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=3",
+          74.6,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=4",
+          75.6,
+          null
+        ],
+        [
+          "qwen3-5-4b",
+          "Qwen3.5 4B",
+          "reported",
+          77.7,
+          null
+        ],
+        [
+          "qwen3-5-9b",
+          "Qwen3.5 9B",
+          "reported",
+          80.9,
+          null
+        ],
+        [
+          "gemma-4-12b",
+          "Gemma4 12B",
+          "reported",
+          73.4,
+          null
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "Gemma4 26B-A4B",
+          "reported",
+          80.4,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          85.4,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "dory-loop-5",
+      "title": "AIME25 — Dory 2.0 por loops",
+      "version": "2026-12-22",
+      "source": "doryCard",
+      "publishedAt": "2026-12-22",
+      "unit": "%",
+      "note": "Tabela NVIDIA, uma execução por configuração. Loops não são esforços AA e não entram no ranking agregado. Alguns pares não têm ID canônico.",
+      "nature": "descriptive",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=1",
+          74.8,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=2",
+          91.4,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=3",
+          93.2,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=4",
+          94.6,
+          null
+        ],
+        [
+          "qwen3-5-4b",
+          "Qwen3.5 4B",
+          "reported",
+          78.3,
+          null
+        ],
+        [
+          "qwen3-5-9b",
+          "Qwen3.5 9B",
+          "reported",
+          86.4,
+          null
+        ],
+        [
+          "gemma-4-12b",
+          "Gemma4 12B",
+          "reported",
+          80.7,
+          null
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "Gemma4 26B-A4B",
+          "reported",
+          88.5,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          92,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "dory-loop-6",
+      "title": "AIME26 — Dory 2.0 por loops",
+      "version": "2026-12-22",
+      "source": "doryCard",
+      "publishedAt": "2026-12-22",
+      "unit": "%",
+      "note": "Tabela NVIDIA, uma execução por configuração. Loops não são esforços AA e não entram no ranking agregado. Alguns pares não têm ID canônico.",
+      "nature": "descriptive",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=1",
+          72.8,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=2",
+          89.6,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=3",
+          91.4,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=4",
+          93.4,
+          null
+        ],
+        [
+          "qwen3-5-4b",
+          "Qwen3.5 4B",
+          "reported",
+          80.9,
+          null
+        ],
+        [
+          "qwen3-5-9b",
+          "Qwen3.5 9B",
+          "reported",
+          86.5,
+          null
+        ],
+        [
+          "gemma-4-12b",
+          "Gemma4 12B",
+          "reported",
+          82.3,
+          null
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "Gemma4 26B-A4B",
+          "reported",
+          87,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          92.1,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "dory-loop-7",
+      "title": "IMO-AnswerBench — Dory 2.0 por loops",
+      "version": "2026-12-22",
+      "source": "doryCard",
+      "publishedAt": "2026-12-22",
+      "unit": "%",
+      "note": "Tabela NVIDIA, uma execução por configuração. Loops não são esforços AA e não entram no ranking agregado. Alguns pares não têm ID canônico.",
+      "nature": "descriptive",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=1",
+          59.2,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=2",
+          76.6,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=3",
+          81.4,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=4",
+          82.8,
+          null
+        ],
+        [
+          "qwen3-5-4b",
+          "Qwen3.5 4B",
+          "reported",
+          65.5,
+          null
+        ],
+        [
+          "qwen3-5-9b",
+          "Qwen3.5 9B",
+          "reported",
+          70.7,
+          null
+        ],
+        [
+          "gemma-4-12b",
+          "Gemma4 12B",
+          "reported",
+          65.6,
+          null
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "Gemma4 26B-A4B",
+          "reported",
+          76,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          80.4,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "dory-loop-8",
+      "title": "SciCode — Dory 2.0 por loops",
+      "version": "2026-12-22",
+      "source": "doryCard",
+      "publishedAt": "2026-12-22",
+      "unit": "%",
+      "note": "Tabela NVIDIA, uma execução por configuração. Loops não são esforços AA e não entram no ranking agregado. Alguns pares não têm ID canônico.",
+      "nature": "descriptive",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=1",
+          20.3,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=2",
+          32.4,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=3",
+          35.2,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=4",
+          35.2,
+          null
+        ],
+        [
+          "qwen3-5-4b",
+          "Qwen3.5 4B",
+          "reported",
+          25.8,
+          null
+        ],
+        [
+          "qwen3-5-9b",
+          "Qwen3.5 9B",
+          "reported",
+          28.2,
+          null
+        ],
+        [
+          "gemma-4-12b",
+          "Gemma4 12B",
+          "reported",
+          37.9,
+          null
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "Gemma4 26B-A4B",
+          "reported",
+          40.3,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          37.2,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "dory-loop-9",
+      "title": "LiveCodeBench v6 — Dory 2.0 por loops",
+      "version": "2026-12-22",
+      "source": "doryCard",
+      "publishedAt": "2026-12-22",
+      "unit": "%",
+      "note": "Tabela NVIDIA, uma execução por configuração. Loops não são esforços AA e não entram no ranking agregado. Alguns pares não têm ID canônico.",
+      "nature": "descriptive",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=1",
+          57.8,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=2",
+          72.8,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=3",
+          76,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=4",
+          77.4,
+          null
+        ],
+        [
+          "qwen3-5-4b",
+          "Qwen3.5 4B",
+          "reported",
+          56.7,
+          null
+        ],
+        [
+          "qwen3-5-9b",
+          "Qwen3.5 9B",
+          "reported",
+          66.5,
+          null
+        ],
+        [
+          "gemma-4-12b",
+          "Gemma4 12B",
+          "reported",
+          76.2,
+          null
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "Gemma4 26B-A4B",
+          "reported",
+          79.9,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          79.3,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "dory-loop-10",
+      "title": "SWE-bench Verified — Dory 2.0 por loops",
+      "version": "2026-12-22",
+      "source": "doryCard",
+      "publishedAt": "2026-12-22",
+      "unit": "%",
+      "note": "Tabela NVIDIA, uma execução por configuração. Loops não são esforços AA e não entram no ranking agregado. Alguns pares não têm ID canônico.",
+      "nature": "descriptive",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=1",
+          47.1,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=2",
+          61.5,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=3",
+          64.1,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=4",
+          65.5,
+          null
+        ],
+        [
+          "qwen3-5-4b",
+          "Qwen3.5 4B",
+          "reported",
+          54.7,
+          null
+        ],
+        [
+          "qwen3-5-9b",
+          "Qwen3.5 9B",
+          "reported",
+          61,
+          null
+        ],
+        [
+          "gemma-4-12b",
+          "Gemma4 12B",
+          "reported",
+          47.3,
+          null
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "Gemma4 26B-A4B",
+          "reported",
+          57.5,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          69.9,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "dory-loop-11",
+      "title": "IFBench — Dory 2.0 por loops",
+      "version": "2026-12-22",
+      "source": "doryCard",
+      "publishedAt": "2026-12-22",
+      "unit": "%",
+      "note": "Tabela NVIDIA, uma execução por configuração. Loops não são esforços AA e não entram no ranking agregado. Alguns pares não têm ID canônico.",
+      "nature": "descriptive",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=1",
+          67,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=2",
+          72.7,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=3",
+          75.3,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=4",
+          76,
+          null
+        ],
+        [
+          "qwen3-5-4b",
+          "Qwen3.5 4B",
+          "reported",
+          53.8,
+          null
+        ],
+        [
+          "qwen3-5-9b",
+          "Qwen3.5 9B",
+          "reported",
+          58.9,
+          null
+        ],
+        [
+          "gemma-4-12b",
+          "Gemma4 12B",
+          "reported",
+          73.4,
+          null
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "Gemma4 26B-A4B",
+          "reported",
+          77.9,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          57.4,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "dory-loop-12",
+      "title": "AA-LCR — Dory 2.0 por loops",
+      "version": "2026-12-22",
+      "source": "doryCard",
+      "publishedAt": "2026-12-22",
+      "unit": "%",
+      "note": "Tabela NVIDIA, uma execução por configuração. Loops não são esforços AA e não entram no ranking agregado. Alguns pares não têm ID canônico.",
+      "nature": "descriptive",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=1",
+          57,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=2",
+          69.2,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=3",
+          72.2,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=4",
+          73,
+          null
+        ],
+        [
+          "qwen3-5-4b",
+          "Qwen3.5 4B",
+          "reported",
+          64.7,
+          null
+        ],
+        [
+          "qwen3-5-9b",
+          "Qwen3.5 9B",
+          "reported",
+          68.4,
+          null
+        ],
+        [
+          "gemma-4-12b",
+          "Gemma4 12B",
+          "reported",
+          58.9,
+          null
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "Gemma4 26B-A4B",
+          "reported",
+          64.6,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          68.5,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-0",
+      "title": "SWE-bench Verified — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "repositorios"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          75.7,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          73.4,
+          null
+        ],
+        [
+          "muse-glimmer",
+          "Muse Glimmer 30B (1.0)",
+          "reported",
+          76,
+          null
+        ],
+        [
+          "inkling-2-mini",
+          "Inkling2 Mini 26B-A5B (loop)",
+          "reported",
+          79.2,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-1",
+      "title": "SWE Multilingual — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "repositorios"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          73.1,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          67.2,
+          null
+        ],
+        [
+          "muse-glimmer",
+          "Muse Glimmer 30B (1.0)",
+          "reported",
+          66.9,
+          null
+        ],
+        [
+          "inkling-2-mini",
+          "Inkling2 Mini 26B-A5B (loop)",
+          "reported",
+          73.7,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-2",
+      "title": "SWE Pro V1 — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "repositorios"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          59.4,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          49.5,
+          null
+        ],
+        [
+          "qwen3-8-27b",
+          "Qwen3.8 27B",
+          "reported",
+          61.7,
+          null
+        ],
+        [
+          "muse-glimmer",
+          "Muse Glimmer 30B (1.0)",
+          "reported",
+          51.2,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-3",
+      "title": "SWE Pro V2 — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "repositorios"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          95.3,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-4",
+      "title": "SWE Pro V2 Hard — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "repositorios"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          79.2,
+          null
+        ],
+        [
+          "inkling-2-mini",
+          "Inkling2 Mini 26B-A5B (loop)",
+          "reported",
+          77.9,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-5",
+      "title": "DeepSWE v1.1 — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "repositorios"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          55.4,
+          null
+        ],
+        [
+          "qwen3-8-27b",
+          "Qwen3.8 27B",
+          "reported",
+          42.2,
+          null
+        ],
+        [
+          "inkling-2-mini",
+          "Inkling2 Mini 26B-A5B (loop)",
+          "reported",
+          48.2,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4 35B-A3B",
+          "reported",
+          61.8,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-6",
+      "title": "FrontierCode-AA 2.0 — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "avancada"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          15.7,
+          null
+        ],
+        [
+          "qwen3-8-27b",
+          "Qwen3.8 27B",
+          "reported",
+          14.9,
+          null
+        ],
+        [
+          "inkling-2-mini",
+          "Inkling2 Mini 26B-A5B (loop)",
+          "reported",
+          15.1,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4 35B-A3B",
+          "reported",
+          16.1,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-7",
+      "title": "Terminal-Bench 2.1 — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "terminal-code"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          85.3,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          44.9,
+          null
+        ],
+        [
+          "qwen3-8-27b",
+          "Qwen3.8 27B",
+          "reported",
+          73,
+          null
+        ],
+        [
+          "muse-glimmer",
+          "Muse Glimmer 30B (1.0)",
+          "reported",
+          51.7,
+          null
+        ],
+        [
+          "inkling-2-mini",
+          "Inkling2 Mini 26B-A5B (loop)",
+          "reported",
+          71.6,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4 35B-A3B",
+          "reported",
+          85.7,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-8",
+      "title": "Terminal-Bench 4.0 — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "terminal-code"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          19.1,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          0,
+          null
+        ],
+        [
+          "qwen3-8-27b",
+          "Qwen3.8 27B",
+          "reported",
+          3.3,
+          null
+        ],
+        [
+          "inkling-2-mini",
+          "Inkling2 Mini 26B-A5B (loop)",
+          "reported",
+          5.6,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4 35B-A3B",
+          "reported",
+          19.9,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-9",
+      "title": "Terminal-Bench 4.1 — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "terminal-code"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          18.5,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          0,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4 35B-A3B",
+          "reported",
+          21.2,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-10",
+      "title": "NL2Repo — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "repositorios"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          55.6,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          29.4,
+          null
+        ],
+        [
+          "qwen3-8-27b",
+          "Qwen3.8 27B",
+          "reported",
+          42.3,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4 35B-A3B",
+          "reported",
+          51.7,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-11",
+      "title": "BrowseComp — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "agentica"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          70.5,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          66,
+          null
+        ],
+        [
+          "qwen3-8-27b",
+          "Qwen3.8 27B",
+          "reported",
+          70.5,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-12",
+      "title": "Tau3 — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "agentica"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          72.9,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          67.2,
+          null
+        ],
+        [
+          "qwen3-8-27b",
+          "Qwen3.8 27B",
+          "reported",
+          75.5,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-13",
+      "title": "AIME26 — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "ciencia"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          93.8,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          92.7,
+          null
+        ],
+        [
+          "muse-glimmer",
+          "Muse Glimmer 30B (1.0)",
+          "reported",
+          94.7,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-14",
+      "title": "LiveCodeBench v6 — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "avancada"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          84.2,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          80.4,
+          null
+        ],
+        [
+          "qwen3-8-27b",
+          "Qwen3.8 27B",
+          "reported",
+          90.3,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-15",
+      "title": "GPQA-Diamond — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "ciencia"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          84.8,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          86,
+          null
+        ],
+        [
+          "qwen3-8-27b",
+          "Qwen3.8 27B",
+          "reported",
+          89.2,
+          null
+        ],
+        [
+          "muse-glimmer",
+          "Muse Glimmer 30B (1.0)",
+          "reported",
+          83.5,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-16",
+      "title": "HLE sem ferramentas — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "ciencia"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          15.4,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          21.4,
+          null
+        ],
+        [
+          "qwen3-8-27b",
+          "Qwen3.8 27B",
+          "reported",
+          30,
+          null
+        ],
+        [
+          "muse-glimmer",
+          "Muse Glimmer 30B (1.0)",
+          "reported",
+          22,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "hydra-vals-0",
+      "title": "Legal Research Bench v2 — Hydra K=1",
+      "version": "2026-12-16",
+      "source": "hydraLegal",
+      "publishedAt": "2026-12-16",
+      "unit": "%",
+      "note": "Avaliação Vals reproduzida no card Hydra; custos por tarefa e ferramentas da avaliação, não tarifa unitária.",
+      "nature": "direct",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "trabalho"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "hydra-1-flash",
+          "Hydra 1 Flash",
+          "reported",
+          55.77,
+          0.09
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          47.6,
+          0.23
+        ]
+      ]
+    },
+    {
+      "id": "hydra-vals-1",
+      "title": "Finance Agent v2.1 — Hydra K=1",
+      "version": "2026-12-16",
+      "source": "hydraFinance",
+      "publishedAt": "2026-12-16",
+      "unit": "%",
+      "note": "Avaliação Vals reproduzida no card Hydra; custos por tarefa e ferramentas da avaliação, não tarifa unitária.",
+      "nature": "direct",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "trabalho"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "hydra-1-flash",
+          "Hydra 1 Flash",
+          "reported",
+          63.52,
+          0.06
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          60.59,
+          0.07
+        ]
+      ]
+    },
+    {
+      "id": "hydra-wandr",
+      "title": "WANDR — escala da equipe Hydra",
+      "version": "2026-12-16",
+      "source": "hydraCard",
+      "publishedAt": "2026-12-16",
+      "unit": "%",
+      "note": "K indica agentes simultâneos; latências modeladas, não teste de velocidade API.",
+      "nature": "descriptive",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "hydra-1-flash",
+          "Hydra 1 Flash",
+          "high · K=1",
+          65.5,
+          null
+        ],
+        [
+          "hydra-1-flash",
+          "Hydra 1 Flash",
+          "high · K=4",
+          80.6,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "minicpm55-duplex-0",
+      "title": "Omni-StreamingEval — full duplex",
+      "version": "2026-12-29",
+      "source": "minicpm55Card",
+      "publishedAt": "2026-12-29",
+      "unit": "%",
+      "note": "Avaliação do fabricante; modelos de voz externos permanecem identificados no catálogo de mídia, não ranking LLM geral.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "minicpm-o-5-5",
+          "MiniCPM-o 5.5",
+          "reported",
+          76.6,
+          null
+        ],
+        [
+          "doubao-seed-realtime-1-0",
+          "Doubao Seed Realtime 1.0",
+          "reported",
+          61.5,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "minicpm55-duplex-1",
+      "title": "FDB v1.5 — full duplex",
+      "version": "2026-12-29",
+      "source": "minicpm55Card",
+      "publishedAt": "2026-12-29",
+      "unit": "%",
+      "note": "Avaliação do fabricante; modelos de voz externos permanecem identificados no catálogo de mídia, não ranking LLM geral.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "minicpm-o-5-5",
+          "MiniCPM-o 5.5",
+          "reported",
+          86.4,
+          null
+        ],
+        [
+          "gpt-live-1",
+          "GPT-Live 1",
+          "reported",
+          80.1,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "minicpm55-duplex-2",
+      "title": "FDB v3 — full duplex",
+      "version": "2026-12-29",
+      "source": "minicpm55Card",
+      "publishedAt": "2026-12-29",
+      "unit": "%",
+      "note": "Avaliação do fabricante; modelos de voz externos permanecem identificados no catálogo de mídia, não ranking LLM geral.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "minicpm-o-5-5",
+          "MiniCPM-o 5.5",
+          "reported",
+          60,
+          null
+        ],
+        [
+          "gemini-4-live",
+          "Gemini 4 Live",
+          "reported",
+          59,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "deeprsi-11-elo",
+      "title": "DeepRSI v1.1 — pesquisa ML de até 48 h",
+      "version": "1.1",
+      "source": "deepRSI",
+      "publishedAt": "2026-12-31",
+      "unit": "Elo",
+      "note": "4 scores textualmente acessíveis de 11 modelos; 13 tarefas, Stirrup, 48h/3500 turns; GPU H200/B200 em 10 tarefas, custo de GPU não incluído. Elo base 1000, reward hacking penalizado.",
+      "nature": "direct",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "ciencia",
+        "agentica",
+        "trabalho"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          1987,
+          150
+        ],
+        [
+          "gpt-6-3-astra",
+          "GPT-6.3 Astra",
+          "max",
+          1794,
+          790
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "max",
+          1694,
+          114.44
+        ],
+        [
+          "claude-fable-5-2",
+          "Claude Fable 5.2",
+          "max",
+          1690,
+          213
+        ]
+      ]
+    },
+    {
+      "id": "deeprsi-11-cost",
+      "title": "DeepRSI v1.1 — custo médio em tokens",
+      "version": "1.1",
+      "source": "deepRSI",
+      "publishedAt": "2026-12-31",
+      "unit": "USD/tarefa",
+      "note": "Menor custo não implica melhor qualidade; custo GPU excluído; não é custo do Intelligence Index.",
+      "nature": "descriptive",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "asc",
+      "rows": [
+        [
+          "deepseek-v4-1-flash-1214",
+          "DeepSeek V4.1 Flash 1214",
+          "max",
+          3.5,
+          null
+        ],
+        [
+          "minimax-m4",
+          "MiniMax M4",
+          "max",
+          13.87,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "max",
+          114.44,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          150,
+          null
+        ],
+        [
+          "claude-fable-5-2",
+          "Claude Fable 5.2",
+          "max",
+          213,
+          null
+        ],
+        [
+          "gpt-6-3-astra",
+          "GPT-6.3 Astra",
+          "max",
+          790,
           null
         ]
       ]
