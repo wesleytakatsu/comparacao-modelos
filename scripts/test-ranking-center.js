@@ -107,7 +107,9 @@ assert.equal(comparisons.options.find(item => item.row.effort === 'high').qualit
 
 assert.equal(center.apiTariffs('muse-ember-1-1','2026-12-11').find(item=>item.id==='standard').rates.input,0);
 assert.equal(center.apiTariffs('muse-ember-1-1','2026-12-16').find(item=>item.id==='standard').rates.input,.07);
-assert.equal(center.apiTariffs('minimax-m4').length,0);
+assert.equal(center.apiTariffs('minimax-m4').find(item=>item.id==='standard').rates.input,.8);
+assert.equal(center.apiTariffs('qwen4-35b-a3b').find(item=>item.id==='standard').rates.input,.06);
+assert.ok(center.categories.get('cad-parametrico').cohorts.includes('kimi-card-cad-with'));
 assert.equal(center.apiTariffs('glm-5-4').find(item=>item.id==='standard').rates.input,1.4);
 assert.equal(center.apiTariffs('kimi-k3-1-pro').find(item=>item.id==='highspeed').rates.output,20);
 assert.equal(center.apiTariffs('qwen4-max').find(item=>item.id==='global').rates.output,4.24);

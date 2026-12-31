@@ -91,7 +91,7 @@ assert.equal(v.weightEstimate('qwen4-35b-a3b').rows[0].totalGB,28.5);
 assert.equal(v.weightEstimate('qwen4-35b-a3b').rows[0].mainGB,17.5);
 assert.equal(v.weightEstimate('minimax-m4'),null);
 assert.ok(v.detailHtml('qwen4-35b-a3b').includes('não é VRAM mínima'));
-assert.equal(d.revision,'2026-12-31.4');
+assert.equal(d.revision,'2026-12-31.5');
 assert.equal(v.getModel('gemma-4-e4b').parameters.totalBillions,8);
 assert.equal(v.getModel('gemma-4-e4b').parameters.activeBillions,null);
 assert.equal(v.getModel('gemma-4-e4b').license,'Apache-2.0');
@@ -209,7 +209,7 @@ assert.equal(nov.compare('intelligence','high',['claude-opus-5-6'])[0].value,nul
 assert.ok(v.detailHtml('gemini-helium').includes('Multimodalidade e limites de arquivos'));
 assert.ok(v.detailHtml('claude-opus-5-6').includes('Golden Gate Bridge'));
 
-assert.equal(d.researchCohorts.length,227);
+assert.equal(d.researchCohorts.length,229);
 assert.equal(d.records.filter(m=>m.id==='gemini-helium').length,1);
 assert.ok(helium.extraBenchmarks.some(b=>b.benchmark==='Parking Bench 3D — redução de tempo'));
 assert.equal(helium.pricing.batch.output,3.75);
@@ -237,3 +237,18 @@ assert.equal(v.getModel('minicpm-o-5-5').outputModalities.includes('audio'),true
 assert.equal(d.researchCohorts.filter(c=>c.id.startsWith('dory-loop-')).length,13);
 assert.equal(d.researchCohorts.find(c=>c.id==='deeprsi-11-elo').rows[0][3],1987);
 console.log('Complemento 31/12: Dory, Cascade, Hydra, MiniCPM-o, DeepRSI OK');
+
+assert.equal(v.tariffSnapshot(v.getModel('muse-ember-1-1')).active.input,.07);
+assert.equal(v.tariffSnapshot(v.getModel('muse-ember-1-1'),'2026-12-11').active.input,0);
+assert.equal(v.getModel('minimax-m4').pricing.input,.8);
+assert.equal(v.getModel('qwen4-35b-a3b').pricing.input,.06);
+assert.equal(v.getModel('minicpm5-2b').contextTokens,131072);
+for(const m of v.currentModels){
+  const html=v.detailHtml(m.id);
+  assert.ok(html.includes('Cobertura do dossiê'),m.id);
+  assert.ok(v.dossierCoverage(m.id).length>=18,m.id);
+  assert.ok(v.dossierSources(m).length,m.id);
+  assert.ok(!html.includes('undefined %'),m.id);
+}
+for(const m of d.records)for(const s of m.technicalSections??[])for(const row of s.rows??[])assert.ok(d.sources[row[2]],m.id+': '+row[2]);
+console.log('Dossiês de lançamentos: '+v.currentModels.length+' renderizados e auditados.');

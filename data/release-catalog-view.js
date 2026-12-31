@@ -27,7 +27,8 @@
   const esc=v=>String(v??'N/D').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmt=v=>v==null?'N/D':typeof v==='number'?v.toLocaleString('pt-BR',{maximumFractionDigits:5}):String(v);
   const usd=v=>v==null?'N/D':'US$ '+fmt(v);
-  const src=(id,label=id)=>{const s=id?.startsWith('prior:')?{url:prior.sources[id.slice(6)],kind:'Snapshot anterior'}:d.sources[id];return s?.url?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>':'Fonte pendente';};
+  const sourceInfo=id=>id?.startsWith('prior:')?{url:prior.sources[id.slice(6)],kind:'Snapshot anterior',date:prior.date}:d.sources[id];
+  const src=(id,label=id)=>{const s=sourceInfo(id);return s?.url?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>':'Fonte pendente';};
   const modelLink=(id,label)=>'<a href="#model/'+encodeURIComponent(id)+'">'+esc(label??byId.get(id)?.name??id)+'</a>';
   const section=(title,body)=>'<section class="content-box nov-section"><h3>'+esc(title)+'</h3>'+body+'</section>';
   const table=(cols,rows)=>'<div class="table-responsive"><table class="data-table nov-table"><thead><tr>'+cols.map(v=>'<th scope="col">'+esc(v)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map((v,i)=>'<'+(i?'td':'th scope="row"')+'>'+(v&&typeof v==='object'&&'html'in v?v.html:esc(fmt(v)))+'</'+(i?'td':'th')+'>').join('')+'</tr>').join('')+'</tbody></table></div>';
@@ -72,7 +73,9 @@
   const consoleTable=(list=consoleOffers)=>table(['Modelo','API ID','Endpoint','Entrada / cache / saída / gravação (USD/M)','Contexto longo (USD/M)','Condição','Fonte'],list.map(o=>[byId.has(o.modelId)||historical.some(m=>m.id===o.modelId)?link(modelLink(o.modelId,o.name)):o.name,o.apiId,o.endpoint,[o.price?.input,o.price?.cacheRead,o.price?.output,o.price?.cacheWrite].map(fmt).join(' / '),o.price?.longContext?'Acima de '+fmt(o.price.longContext.threshold)+' tokens: '+[o.price.longContext.input,o.price.longContext.cacheRead,o.price.longContext.output,o.price.longContext.cacheWrite].map(fmt).join(' / '):null,o.notes,link(src(o.price?.source))]));
   const billingTable=()=>table(['Plano','Meses','Total USD','USD/mês'],d.go.plans.flatMap(p=>(p.billingTerms??[]).map(t=>[p.name,t.months,usd(t.totalUsd),usd(t.monthlyUsd)])))+'<p>'+esc(d.go.billingNote)+' '+src(d.go.billingSource)+'</p>';
   const subscriptionTable=()=>table(['Provedor','Plano','Superfície','Regra atual','Fonte'],(d.subscriptionUpdates??[]).map(([provider,plan,surface,rule,source])=>[provider,plan,surface,rule,link(src(source))]));
-  const researchTable=(id=null,group=null)=>(d.researchCohorts??[]).filter(c=>(!group||(group==='blender'?c.id.startsWith('blender-'):!c.id.startsWith('blender-')))&&(!id||c.rows.some(r=>r[0]===id))).map(c=>{const rows=c.rows.filter(r=>!id||r[0]===id);return disclosure(c.title,'<p>'+esc(c.note)+' '+src(c.source)+'</p>'+table(['Modelo','Configuração','Resultado ('+c.unit+')',c.costUnit,'Fonte'],rows.map(([key,name,effort,score,cost])=>[byId.has(key)||historical.some(m=>m.id===key)?link(modelLink(key,name)):name,effort,score,cost==null?null:usd(cost),link(src(c.rowSources?.[key]??c.source))])));}).join('');
+  const researchTable=(id=null,group=null)=>(d.researchCohorts??[]).filter(c=>(!group||(group==='blender'?c.id.startsWith('blender-'):!c.id.startsWith('blender-')))&&(!id||c.rows.some(r=>r[0]===id))).map(c=>{
+    const rows=c.rows.filter(r=>!id||r[0]===id),hasTime=rows.some(r=>r.length>5);
+    return disclosure(c.title,'<p>'+esc(c.note)+' · Versão: '+esc(c.version)+' · Data informada: '+esc(c.publishedAt)+' · Evidência: '+esc(c.nature??sourceInfo(c.source)?.kind)+' '+src(c.source)+'</p>'+table(['Modelo','Configuração','Resultado ('+c.unit+')',c.costUnit??'Custo',...(hasTime?['Min/tarefa']:[]),'Fonte'],rows.map(([key,name,effort,score,cost,time])=>[byId.has(key)||historical.some(m=>m.id===key)?link(modelLink(key,name)):name,effort,score,cost==null?null:usd(cost),...(hasTime?[time]:[]),link(src(c.rowSources?.[key]??c.source))])));}).join('');
   const sourcesTable=()=>table(['Fonte','Tipo','Data da coleta'],Object.entries(d.sources).map(([id,s])=>[link(src(id)),s.kind,s.date]));
   function catalogCard(m) {
     const isCurrent = byId.has(m.id);
@@ -264,12 +267,46 @@
     const main=p.totalBillions, extra=(p.ngramEmbeddingBillions??0)+(p.mtpBillions??0)+(p.engramBillions??0);
     return {main,extra,rows:[4,8,16].map(bits=>({bits,mainGB:main*bits/8,totalGB:(main+extra)*bits/8}))};
   }
+  // Audit coverage, not a quality score. Absence must not be rendered as zero or unsupported.
+  const present=x=>x!=null&&x!==''&&(!Array.isArray(x)||x.length>0);
+  function dossierCoverage(id){
+    const m=byId.get(id);if(!m)return null;
+    const cohorts=(d.researchCohorts??[]).filter(c=>c.rows.some(r=>r[0]===id));
+    const price=tariffSnapshot(m);
+    const fields=[['Lançamento',present(m.released)],['Contexto',present(m.contextTokens)],['Saída máxima',present(m.maxOutputTokens)],['Modalidades de entrada',modelInputs(m).length>0],['Modalidades de saída',present(m.outputModalities)||present(m.api?.output)],['Corte de conhecimento',present(m.knowledgeCutoff)],['Disponibilidade dos pesos',m.openWeights!=null],['Licença dos pesos',present(m.license),m.openWeights===false?'Não aplicável a pesos fechados':null],['Parâmetros totais',Number.isFinite(m.parameters?.totalBillions)],['Arquitetura',present(m.architecture??m.architectureType)],['ID API / repositório',present(m.apiId??m.api?.id??m.modelCard)],['Tarifa direta documentada',!!price.active&&price.active.status!=='provisional'&&[price.active.input,price.active.output].some(Number.isFinite)],['Níveis de esforço da API',present(m.supportedEfforts)],['Benchmark AA',hasMeasurement(m)],['Benchmarks especializados',!!m.extraBenchmarks?.some(b=>Number.isFinite(b.value??b.score))||cohorts.length>0],['Artefato de pesos',present(m.modelCard),m.openWeights===false?'Não aplicável a pesos fechados':null],['Runtimes locais',present(m.localRuntimes),m.openWeights===false?'Não aplicável a pesos fechados':null],['Receita de hardware medida/documentada',present(m.hardwareProfiles),m.openWeights===false?'Não aplicável a pesos fechados':null],['Seções técnicas específicas',present(m.technicalSections)]];
+    return fields.map(([field,yes,na])=>({field,status:yes?'Registrado':na??'N/D — pesquisar'}));
+  }
+  function tariffSnapshot(m,asOf=d.date){
+    const overlay=d.legacyTariffUpdates?.[m.id];
+    const original=m.pricing;
+    const base=overlay?.effectiveFrom&&overlay.effectiveFrom<=asOf?overlay:original;
+    if(!base||base.effectiveFrom&&base.effectiveFrom>asOf)return {base,active:null,original};
+    const next=base.next?.effectiveFrom&&base.next.effectiveFrom<=asOf?base.next:null;
+    const expired=!next&&base.validThrough&&base.validThrough<asOf;
+    return {base,active:expired?null:next?{...base,...next,validThrough:next.validThrough??null}:base,original,nextActive:!!next,expired:!!expired};
+  }
+  function dossierSources(m){
+    const ids=new Set(m.sourceIds??[]);
+    const add=id=>{if(id)ids.add(id);};
+    const addAny=id=>add(id&&(sourceInfo(id)?.url?id:sourceInfo('prior:'+id)?.url?'prior:'+id:id));
+    addAny(m.api?.source);addAny(m.pricing?.source);addAny(d.legacyTariffUpdates?.[m.id]?.source);
+    for(const e of Object.values(m.efforts??{})){addAny(e?.source);addAny(e?.codingSource);}
+    for(const b of m.extraBenchmarks??[])addAny(b.source);
+    for(const v of m.pricingVariants??[])addAny(v.source);
+    for(const h of m.hardwareProfiles??[])addAny(h.source);
+    for(const s of m.technicalSections??[])for(const row of s.rows??[])addAny(row[2]);
+    for(const c of d.researchCohorts??[])if(c.rows.some(r=>r[0]===m.id)){addAny(c.source);addAny(c.rowSources?.[m.id]);}
+    for(const o of d.go.offers.filter(o=>o.modelId===m.id)){addAny(o.source);addAny(o.price?.source);addAny(o.allowanceSource);}
+    for(const o of consoleOffers.filter(o=>o.modelId===m.id))addAny(o.price?.source);
+    return [...ids].map(id=>({id,...sourceInfo(id)}));
+  }
   function detailHtml(id){
     const m = byId.get(id);
     if (!m) return '<p>Modelo não encontrado.</p>';
     const weights=weightEstimate(id);
-    const p = m.pricing;
-    const activePrice = p?.next?.effectiveFrom<=d.date ? {...p,...p.next} : p;
+    const snapshot=tariffSnapshot(m);
+    const p=snapshot.base;
+    const activePrice=snapshot.active;
     const matchingOffers = d.go.offers.filter(offer => offer.modelId === id);
     const effortNames = {
       none: 'Sem raciocínio', minimal: 'Minimal', low: 'Low', medium: 'Medium', high: 'High',
@@ -291,7 +328,7 @@
       ['USD/tarefa High', m.efforts?.high?.costUsd == null ? null : usd(m.efforts.high.costUsd)]
     ];
     const summary = measuredSummary.some(([, value]) => value != null) ? measuredSummary : [
-      ['AA '+(['reported','max','xhigh','low','none'].find(e=>Number.isFinite(score(m,e)))??'sem equivalência'), ['reported','max','xhigh','low','none'].map(e=>score(m,e)).find(Number.isFinite)], ['Contexto', m.contextTokens],
+      ['AA '+(['reported','max','xhigh','low','minimal','none'].find(e=>Number.isFinite(score(m,e)))??'sem equivalência')+' · '+(m.efforts?.[['reported','max','xhigh','low','minimal','none'].find(e=>Number.isFinite(score(m,e)))]?.benchmarkVersion??d.benchmarkVersion), ['reported','max','xhigh','low','minimal','none'].map(e=>score(m,e)).find(Number.isFinite)], ['Contexto', m.contextTokens],
       ['Entrada / 1M tokens', activePrice?.input == null || p?.status==='provisional' ? null : usd(activePrice.input)],
       ['Modalidades de entrada', formatModalities(modelInputs(m))]
     ];
@@ -300,18 +337,26 @@
       cacheWrite5m: 'Gravação de cache (5 min)', cacheWrite30m: 'Gravação de cache (30 min)',
       cacheWrite1h: 'Gravação de cache (1 h)', cacheWrite12h: 'Gravação de cache (12 h)'
     };
-    const priceBody = p ? table(['Tarifa da API', 'USD por milhão de tokens'],
-      Object.entries(priceLabels).map(([key, label]) => [label, p[key] == null ? null : usd(p[key])])
-        .filter(([label, value], i) => i < 3 || value != null)) +
-      (p.longContext ? '<p>Acima de '+fmt(p.longContext.threshold)+' tokens de entrada: tarifa aplicada a toda a requisição.</p>'+table(['Tarifa de contexto longo','USD/M'],Object.entries(priceLabels).filter(([k])=>p.longContext[k]!=null).map(([k,label])=>[label,usd(p.longContext[k])])) : '')+
-      (p.batchMultiplier&&!p.fastMultiplier?'<p>Batch: '+fmt(p.batchMultiplier)+'× entrada/saída Standard; cache conforme fonte.</p>':'')+
-      (p.fastMultiplier?'<p>Fast: '+fmt(p.fastMultiplier)+'× Standard. Batch: '+fmt(p.batchMultiplier)+'× Standard, mesma faixa de contexto.</p>':'')+
-      (['batch','flex','priority','fastApi','fast'].some(k=>p[k])?table(['Modalidade API','Entrada USD/M','Cache lido USD/M','Saída USD/M'],['batch','flex','priority','fastApi','fast'].filter(k=>p[k]).map(k=>[k,usd(p[k].input),usd(p[k].cacheRead),usd(p[k].output)])):'')+
-      (p.freeTier?'<p>Free Tier: '+esc(p.freeTierNote??'Sujeito a limites da plataforma.')+'</p>':'')+
-      (p.status==='provisional'?'<p>Tarifa provisória, fora da projeção econômica.</p>':'')+(p.next?.effectiveFrom<=d.date?'<p>Tarifa inicial histórica; a tarifa seguinte já está vigente na data do catálogo.</p>':'')+(p.surface ? '<p>Acesso: ' + esc(p.surface) + '.</p>' : '') +
-      (p.validThrough ? '<p>Tarifa válida até ' + esc(p.validThrough) + '.</p>' : '') +
-      '<p>' + src(p.source ?? 'prior:' + m.source) + '</p>' :
-      '<p>Tarifa de API direta indisponível nesta coleta.</p>';
+    const priceRows=p=>Object.entries(priceLabels).map(([key,label])=>[label,p?.[key]==null?null:usd(p[key])]).filter(([,v],i)=>i<3||v!=null);
+    const basePrice=activePrice??p;
+    const priceBody = p ? '<p>'+esc(activePrice?(p.status==='provisional'?'Referência provisória — não confirmada como tarifa direta.':'Tarifa na data do catálogo: '+d.date):'Tarifa histórica/sem vigência confirmada na data do catálogo.')+'</p>'+
+      table(['Tarifa da API','USD por milhão de tokens'],priceRows(basePrice))+
+      (basePrice.longContext ? '<p>Acima de '+fmt(basePrice.longContext.threshold)+' tokens de entrada: tarifa aplicada a toda a requisição.</p>'+table(['Tarifa de contexto longo','USD/M'],priceRows(basePrice.longContext)) : '')+
+      (basePrice.batchMultiplier&&!basePrice.fastMultiplier?'<p>Batch: '+fmt(basePrice.batchMultiplier)+'× entrada/saída Standard; cache conforme fonte.</p>':'')+
+      (basePrice.fastMultiplier?'<p>Fast: '+fmt(basePrice.fastMultiplier)+'× Standard.'+(basePrice.batchMultiplier?' Batch: '+fmt(basePrice.batchMultiplier)+'× Standard, mesma faixa de contexto.':'')+'</p>':'')+
+      (['batch','flex','priority','fastApi','fast','offPeak'].some(k=>basePrice[k]&&typeof basePrice[k]==='object')?table(['Modalidade API','Entrada USD/M','Cache lido USD/M','Saída USD/M'],['batch','flex','priority','fastApi','fast','offPeak'].filter(k=>basePrice[k]&&typeof basePrice[k]==='object').map(k=>[k==='offPeak'?'Off-peak':k,usd(basePrice[k].input),usd(basePrice[k].cacheRead),usd(basePrice[k].output)])):'')+
+      (basePrice.freeTier?'<p>Free Tier: '+esc(basePrice.freeTierNote??'Sujeito a limites da plataforma.')+'</p>':'')+
+      (p.status==='provisional'?'<p>Tarifa provisória, fora da projeção econômica.</p>':'')+
+      (basePrice.surface?'<p>Acesso: '+esc(basePrice.surface)+'.</p>':'')+
+      '<p>Vigência inicial: '+esc(basePrice.effectiveFrom)+' · Coleta da fonte: '+esc(sourceInfo(basePrice.source??p.source)?.date)+' '+src(basePrice.source??p.source??'prior:'+m.source)+'</p>'+
+      (snapshot.nextActive?'<h4>Tarifa anterior (histórico; não usar como preço atual)</h4>'+table(['Tarifa inicial histórica','USD/M'],priceRows(p))+'<p>Válida até '+esc(p.validThroughInstant??p.validThrough)+'.</p>':'')+
+      (snapshot.expired?'<p>Válida até '+esc(p.validThroughInstant??p.validThrough)+'; preço atual N/D.</p>':'')+
+      (snapshot.original&&snapshot.original!==p?'<h4>Snapshot anterior à atualização</h4>'+table(['Tarifa histórica','USD/M'],priceRows(snapshot.original)):''):
+      '<p>Tarifa de API direta indisponível nesta coleta. Não significa gratuita.</p>';
+    const relatedPlans=(d.subscriptionUpdates??[]).filter(row=>{
+      const n=searchText(row.slice(1,4).join(' '));return [m.name,m.apiId].filter(x=>typeof x==='string'&&x.length>4).some(x=>n.includes(searchText(x)));
+    });
+    const coverage=dossierCoverage(id),sourceRows=dossierSources(m);
     return '<nav class="workbench-actions workbench-detail-links" aria-label="Ações do dossiê">' +
       linkTo('#releases', 'Voltar para modelos') +
       linkTo(comparisonPath('#november-2026', [id]), 'Comparar este modelo', 'workbench-button workbench-button-primary') +
@@ -320,7 +365,8 @@
       esc([providerName(m), m.family, modelStatus(m)].filter(Boolean).join(' · ')) + '</p></div>' +
       '<section class="workbench-panel" aria-label="Resumo do modelo">' + valueGrid(summary) +
       observations.map(note => '<p class="workbench-meta">' + esc(note) + '</p>').join('') +
-      '<p class="workbench-meta">Dados de ' + esc(d.date) + ' · N/D = dado indisponível.</p></section>' +
+      '<p class="workbench-meta">Catálogo de ' + esc(d.date) + ' · Cada fonte tem sua própria data; não significa revalidação de todos os dados. N/D = dado indisponível.</p></section>' +
+      disclosure('Cobertura do dossiê e lacunas', '<p>Checklist de cobertura documental, não nota de qualidade. Campos N/D não são inferidos.</p>'+table(['Campo','Situação'],coverage.map(x=>[x.field,x.status])))+
       '<div data-model-task-evidence></div>' +
       disclosure('Desempenho por esforço', effortRows.length
         ? '<p>Índice, custo e tempo do AA na versão indicada em cada linha. Não comparar versões distintas como ranking único.</p>' +
@@ -328,7 +374,7 @@
         : '<p>Sem execução comparável registrada para este modelo.</p>') +
       disclosure('Especificações e capacidades', table(['Campo','Valor'], [
         ['ID no catálogo', m.id], ['Lançamento',m.released], ['Contexto aproximado (tokens)',m.contextTokens],
-        ['Saída máxima no modo padrão (tokens)',m.maxOutputTokens], ['Modalidades de entrada',formatModalities(modelInputs(m))],
+        ['Saída máxima documentada (tokens)',m.maxOutputTokens], ['Modalidades de entrada',formatModalities(modelInputs(m))],
         ...(m.api ? [
           ['ID na API do provedor', m.api.id], ['Modalidades de saída', formatModalities(m.api.output)],
           ...(m.api.maxInputTokens ? [['Entrada máxima (tokens)', m.api.maxInputTokens]] : []),
@@ -339,13 +385,15 @@
         ['Pesos abertos',m.openWeights == null ? null : m.openWeights ? 'Sim' : 'Não'],
         ['Disponibilidade dos pesos',m.weightAvailability], ['Licença',m.license], ['ID de API / repositório',m.apiId], ['Runtimes locais',m.localRuntimes?.join(', ')], ['Corte de conhecimento',m.knowledgeCutoff], ['Níveis de esforço suportados pela API',m.supportedEfforts?.join(', ')], ['Entrada máxima (tokens)',m.maxInputTokens], ['API disponível desde',m.apiReleased], ['Esforço recomendado',m.recommendedEffort], ['Esforço padrão',m.defaultEffort], ['Retirada não antes de',m.earliestRetirement], ['Contexto unificado',m.contextUnified?'Sim':null], ['Long decode (dentro do contexto total)',m.longDecodeTokens], ['Modalidades de saída',formatModalities(m.outputModalities)],
         ['Ciclo de vida',m.lifecycle ? m.lifecycle.action+' em '+m.lifecycle.effectiveDate+' → '+m.lifecycle.replacement : null],
-        ['Artefato dos pesos',m.modelCard?link('<a href="'+esc(m.modelCard)+'" target="_blank" rel="noopener noreferrer">Model card ↗</a>'):null], ['Quantização',m.quantization], ['Alias de',m.canonicalId?link(modelLink(m.canonicalId)):null], ['Arquitetura',m.architecture??m.architectureType], ['Parâmetros',m.parameters ? JSON.stringify(m.parameters) : null],
+        ['Artefato dos pesos',m.modelCard?link('<a href="'+esc(m.modelCard)+'" target="_blank" rel="noopener noreferrer">Model card ↗</a>'):null], ['Quantização',m.quantization], ['Alias de',m.canonicalId?link(modelLink(m.canonicalId)):null], ['Arquitetura',m.architecture??m.architectureType], ['Parâmetros totais (bilhões)',m.parameters?.totalBillions], ['Parâmetros ativos (bilhões)',m.parameters?.activeBillions], ['Parâmetros efetivos (bilhões; não MoE ativo)',m.parameters?.effectiveBillions],
         ['Predecessor',m.predecessor ? link(modelLink(m.predecessor)) : null],
         ['Esforço recomendado no snapshot',m.recommended], ['Harness sugerido no snapshot',m.harness]
       ])) +
+      (m.parameters?disclosure('Arquitetura e componentes — detalhes de parâmetros',table(['Componente / métrica','Valor'],Object.entries(m.parameters).map(([k,v])=>[k,v]))):'')+
+      disclosure('Execução local e Google Colab', '<p>'+esc(m.openWeights===false?'Pesos fechados: somente acesso remoto onde disponível.':m.openWeights!==true?'Disponibilidade dos pesos não confirmada; não pressupor execução local.':m.hardwareProfiles?.length?'Há receita de hardware documentada; verificar arquitetura, precisão, número de GPUs e contexto.':'Pesos públicos não são prova de compatibilidade com Colab; sem medição específica de VRAM.')+'</p><p><a href="#colab?model='+encodeURIComponent(id)+'">Consultar matriz de GPUs e guias Colab ↗</a></p>')+
       (m.technicalSections??[]).map(s=>disclosure(s.title,table(['Campo','Detalhes','Fonte'],s.rows.map(([k,value,source])=>[k,value,link(src(source))])))).join('')+
-      (m.capabilities?.tools?disclosure('Ferramentas e limites da API',table(['Recurso','Disponibilidade'],[['Streaming',m.capabilities.streaming?'Sim':'Não'],['Function calling',m.capabilities.functionCalling?'Sim':'Não'],['Structured outputs',m.capabilities.structuredOutputs?'Sim':'Não'],['Fine-tuning',m.capabilities.fineTuning?'Sim':'Não'],['Fast',m.capabilities.fast?'Sim':'Não'],['Ultrafast',m.capabilities.ultrafast?'Sim':'Não'],['Persistent',m.persistentMode?'Sim — modo separado do esforço fixo':'Não'],['Ferramentas',m.capabilities.tools.join(', ')]])+table(['Tier','RPM','TPM'],m.capabilities.rateLimits??[])):'')+
-      (m.hardwareProfiles?.length?disclosure('Receitas de hardware documentadas pelo fabricante', '<p>Configurações específicas da variante; não representam requisitos universais.</p>'+table(['Contexto','Sequências concorrentes','GPU (GB)','Receita (GB)','KV cache','Draft tokens','Fonte'],m.hardwareProfiles.map(p=>[p.contextTokens,p.concurrency,p.gpuMemoryGb,p.recipeGb,p.kvCache,p.draftTokens,link(src(p.source))]))):'')+
+      (m.capabilities?.tools?disclosure('Ferramentas e limites da API',table(['Recurso','Disponibilidade'],[['Streaming',m.capabilities.streaming==null?null:m.capabilities.streaming?'Sim':'Não'],['Function calling',m.capabilities.functionCalling==null?null:m.capabilities.functionCalling?'Sim':'Não'],['Structured outputs',m.capabilities.structuredOutputs==null?null:m.capabilities.structuredOutputs?'Sim':'Não'],['Fine-tuning',m.capabilities.fineTuning==null?null:m.capabilities.fineTuning?'Sim':'Não'],['Fast',m.capabilities.fast==null?null:m.capabilities.fast?'Sim':'Não'],['Ultrafast',m.capabilities.ultrafast==null?null:m.capabilities.ultrafast?'Sim':'Não'],['Persistent',m.persistentMode==null?null:m.persistentMode?'Sim — modo separado do esforço fixo':'Não'],['Ferramentas',m.capabilities.tools.join(', ')]])+table(['Tier','RPM','TPM'],m.capabilities.rateLimits??[])):'')+
+      (m.hardwareProfiles?.length?disclosure('Receitas de hardware documentadas pelo fabricante', '<p>Configurações específicas da variante; não representam requisitos universais.</p>'+table(['Contexto','Sequências concorrentes','GPU (GB)','Quantidade GPUs','Receita (GB)','KV cache','Draft tokens','Notas / velocidade','Fonte'],m.hardwareProfiles.map(p=>[p.contextTokens,p.concurrency,p.gpuMemoryGb,p.gpuCount,p.recipeGb,p.kvCache,p.draftTokens,[p.notes,p.speed].filter(Boolean).join(' · ')||null,link(src(p.source))]))):'')+
       (weights ? disclosure('Estimativa de armazenamento dos pesos', '<p>Estimativa teórica em GB decimais; não é VRAM mínima. Usa parâmetros totais, não apenas ativos. Exclui KV cache, metadados de quantização, buffers e overhead. Componentes adicionais podem usar precisão diferente ou ser opcionais.</p>'+table(['Bits por peso','Pesos principais (GB)','Incluindo componentes adicionais declarados (GB)'],weights.rows.map(r=>[r.bits,r.mainGB,r.totalGB]))) : '') +
       disclosure('Tarifas de API e variantes', priceBody +
         ((m.pricingVariants??[]).length?table(['Variante','API ID','Entrada','Cache','Saída','Gravação 5m','Gravação 1h','Fonte'],m.pricingVariants.map(x=>[x.label,x.apiId,usd(x.input),usd(x.cacheRead),usd(x.output),usd(x.cacheWrite5m),usd(x.cacheWrite1h),link(src(x.source))])):'')+
@@ -354,9 +402,9 @@
         (p?.next ? table(['Mudança de tarifa','Valor'],Object.entries(p.next).map(([key,value]) =>
           [priceLabels[key] ?? key, priceLabels[key] && typeof value === 'number' ? usd(value) : value])) : '')) +
       disclosure('Visão, 3D, agentes e outros benchmarks',
-        (extra.length ? table(['Benchmark','Resultado','Esforço','Natureza / configuração','Fonte'], extra.map(b =>
-          [b.benchmark ?? b.name, (b.value ?? b.score) + ' ' + (b.unit === 'percent' ? '%' : (b.unit ?? '')),
-            effortNames[b.effort] ?? b.effort, [b.nature==='vendor'?'Fabricante':b.nature==='independent'?'Independente':b.nature==='secondary'?'Compilação secundária':null,b.configuration].filter(Boolean).join(' · ')||null, link(src(b.source))])) : '') +
+        (extra.length ? table(['Benchmark','Resultado','Esforço','Natureza / configuração','Coleta','Fonte'], extra.map(b =>
+          [b.benchmark ?? b.name, Number.isFinite(b.value??b.score)?fmt(b.value??b.score)+' '+(b.unit==='percent'?'%':b.unit??''):null,
+            effortNames[b.effort] ?? b.effort, [b.nature==='vendor'?'Fabricante':b.nature==='independent'?'Independente':b.nature==='secondary'?'Compilação secundária':null,b.configuration].filter(Boolean).join(' · ')||null, b.observedAt??sourceInfo(b.source)?.date, link(src(b.source))])) : '') +
         detailTables.map(t => section(t.title, '<p>' + esc(t.status === 'verified' ? 'Verificado. ' : 'Provisório. ') +
           esc(t.note) + ' ' + src(t.source ? 'prior:' + t.source : null) + '</p>' +
           table(t.columns.slice(1),t.rows.map(row => row.slice(1))))).join('') +
@@ -365,7 +413,8 @@
       disclosure('Acesso pelo OpenCode Go', (matchingOffers.length ? offersTable(matchingOffers,'go','monthly') :
         '<p>Sem oferta confirmada pelo ID nesta coleta.</p>') + '<p><a href="#go-current">Consultar ofertas e simulador Go</a></p>') +
       disclosure('OpenCode Console / Zen', consoleOffers.some(o=>o.modelId===id)?consoleTable(consoleOffers.filter(o=>o.modelId===id)):'<p>Sem oferta PAYG verificada nesta atualização.</p>') +
-      disclosure('Fontes e lacunas', '<p>' + m.sourceIds.map(id => src(id)).join(' · ') + '</p><p>N/D indica que a coleta não fornece o valor. Os dados especializados preservam o status e as limitações da fonte.</p>');
+      disclosure('Planos e assinaturas — citações específicas', (relatedPlans.length?table(['Provedor','Plano','Superfície','Condições','Fonte'],relatedPlans.map(row=>[...row.slice(0,4),link(src(row[4]))])):'<p>Nenhum registro de plano cita explicitamente este modelo. Não inferir inclusão ou franquia pelo provedor.</p>')+'<p><a href="#plans">Consultar planos e assinaturas ↗</a></p>')+
+      disclosure('Fontes e lacunas', table(['Fonte','Tipo de evidência','Data da fonte / coleta'],sourceRows.map(x=>[link(src(x.id)),x.kind,x.date]))+'<p>N/D indica que a coleta não fornece o valor. Os dados especializados preservam status e limitações da fonte; data de fonte não equivale a data de execução.</p>');
   }
   function renderDetail(id) {
     const el = document.getElementById('releaseDetailContainer');
@@ -385,6 +434,6 @@
     else body='<p><a href="#releases">Catálogo atualizado de lançamentos ↗</a> · <a href="#november-2026">Comparativo AA por versão ↗</a> · <a href="#go-current">Ofertas Go atuais ↗</a>. Avaliações antigas continuam versionadas.</p>';
     el.innerHTML=section('Atualização de '+d.date,body);el.dataset.rendered='true';
   }
-  const api={currentModels,hasModel:id=>byId.has(id),getModel:id=>byId.get(id),filterModels,filterOffers,allowanceUsage,weightEstimate,researchTable,detailHtml,renderCatalog,renderGo,renderDetail,renderPreview};
+  const api={currentModels,hasModel:id=>byId.has(id),getModel:id=>byId.get(id),filterModels,filterOffers,allowanceUsage,weightEstimate,researchTable,dossierCoverage,tariffSnapshot,dossierSources,detailHtml,renderCatalog,renderGo,renderDetail,renderPreview};
   if(node)module.exports=api;else root.ReleaseCatalogView=api;
 })(typeof window!=='undefined'?window:globalThis);

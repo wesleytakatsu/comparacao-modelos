@@ -154,3 +154,11 @@ assert.equal(v.colabRows({gpu:'t4',query:'MAGI-2',fit:true}).length,0);
 assert.equal(v.rank('3d-hyworld3-5')[0].modelId,'hy-world-3');
 assert.equal(v.rank('3d-hyworld3-5')[0].score,3.07);
 console.log('Complemento de mídia: tarifas Qwen/Live, ZONOS3 e mundos 3D OK');
+
+for(const m of d.models){
+  const h=v.modelDetail(m);
+  assert.ok(h.includes('Cobertura do dossiê'),m.id);
+  assert.ok(v.dossierCoverage(m).length>0,m.id);
+  assert.ok(h.includes('#colab?model='),m.id);
+}
+console.log('Dossiês multimodais: '+d.models.length+' renderizados e auditados.');
