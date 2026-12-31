@@ -1045,9 +1045,1151 @@ const RELEASE_CATALOG_2026 = {
       "url": "https://hotrank.ai/ai-model-releases",
       "kind": "secondary",
       "date": "2026-12-31"
+    },
+    "doryCard": {
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "doryGGUF": {
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "doryNVFP4": {
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "cascade3Card": {
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "hydraCard": {
+      "url": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "hydraLegal": {
+      "url": "https://www.vals.ai/benchmarks/legal_research",
+      "kind": "independent",
+      "date": "2026-12-31"
+    },
+    "hydraFinance": {
+      "url": "https://www.vals.ai/benchmarks/fabv2-1",
+      "kind": "independent",
+      "date": "2026-12-31"
+    },
+    "minicpm55Card": {
+      "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "minicpm55Repo": {
+      "url": "https://github.com/OpenBMB/MiniCPM-o",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "deepRSI": {
+      "url": "https://artificialanalysis.ai/evaluations/deeprsi",
+      "kind": "independent",
+      "date": "2026-12-31"
+    },
+    "deepRSIArticle": {
+      "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1",
+      "kind": "independent",
+      "date": "2026-12-31"
+    },
+    "live12Api": {
+      "url": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+      "kind": "official",
+      "date": "2026-12-31"
     }
   },
   "records": [
+    {
+      "id": "nemotron-labs-dory-2-0-4b",
+      "name": "Nemotron-Labs Dory 2.0 4B",
+      "provider": "NVIDIA",
+      "family": "Nemotron",
+      "released": "2026-12-22",
+      "contextTokens": 262144,
+      "maxOutputTokens": null,
+      "modalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "openWeights": true,
+      "license": "OpenMDW-1.1",
+      "status": "released",
+      "sourceIds": [
+        "doryCard",
+        "doryGGUF",
+        "doryNVFP4"
+      ],
+      "predecessor": null,
+      "notes": "Inglês; loops ajustáveis (não equivalem a esforço AA). NVIDIA recomenda K=2; K=4 nem sempre melhora. Cache last_loop conserva memória KV de um loop. Pesos BF16 teóricos 8 GB; 4-bit teóricos 2 GB sem overhead. Colab T4/L4 apenas candidato com contexto curto e runtime compatível; não medido. NVFP4 não pressupõe suporte nativo Turing. Sem benchmark de malha/Blender direto.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": [
+        {
+          "benchmark": "GDPval",
+          "value": 651,
+          "unit": "elo",
+          "effort": "K=1",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "GDPval",
+          "value": 878,
+          "unit": "elo",
+          "effort": "K=2",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "GDPval",
+          "value": 941,
+          "unit": "elo",
+          "effort": "K=3",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "GDPval",
+          "value": 943,
+          "unit": "elo",
+          "effort": "K=4",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "τ³-Banking",
+          "value": 10.7,
+          "unit": "percent",
+          "effort": "K=1",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "τ³-Banking",
+          "value": 18.4,
+          "unit": "percent",
+          "effort": "K=2",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "τ³-Banking",
+          "value": 20,
+          "unit": "percent",
+          "effort": "K=3",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "τ³-Banking",
+          "value": 19.7,
+          "unit": "percent",
+          "effort": "K=4",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Terminal-Bench 2.1",
+          "value": 14.5,
+          "unit": "percent",
+          "effort": "K=1",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Terminal-Bench 2.1",
+          "value": 25.8,
+          "unit": "percent",
+          "effort": "K=2",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Terminal-Bench 2.1",
+          "value": 30.8,
+          "unit": "percent",
+          "effort": "K=3",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Terminal-Bench 2.1",
+          "value": 30.1,
+          "unit": "percent",
+          "effort": "K=4",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "HLE",
+          "value": 8.5,
+          "unit": "percent",
+          "effort": "K=1",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "HLE",
+          "value": 13.7,
+          "unit": "percent",
+          "effort": "K=2",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "HLE",
+          "value": 15.7,
+          "unit": "percent",
+          "effort": "K=3",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "HLE",
+          "value": 15.8,
+          "unit": "percent",
+          "effort": "K=4",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "GPQA",
+          "value": 65.7,
+          "unit": "percent",
+          "effort": "K=1",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "GPQA",
+          "value": 72.5,
+          "unit": "percent",
+          "effort": "K=2",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "GPQA",
+          "value": 74.6,
+          "unit": "percent",
+          "effort": "K=3",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "GPQA",
+          "value": 75.6,
+          "unit": "percent",
+          "effort": "K=4",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AIME25",
+          "value": 74.8,
+          "unit": "percent",
+          "effort": "K=1",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AIME25",
+          "value": 91.4,
+          "unit": "percent",
+          "effort": "K=2",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AIME25",
+          "value": 93.2,
+          "unit": "percent",
+          "effort": "K=3",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AIME25",
+          "value": 94.6,
+          "unit": "percent",
+          "effort": "K=4",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AIME26",
+          "value": 72.8,
+          "unit": "percent",
+          "effort": "K=1",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AIME26",
+          "value": 89.6,
+          "unit": "percent",
+          "effort": "K=2",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AIME26",
+          "value": 91.4,
+          "unit": "percent",
+          "effort": "K=3",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AIME26",
+          "value": 93.4,
+          "unit": "percent",
+          "effort": "K=4",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "IMO-AnswerBench",
+          "value": 59.2,
+          "unit": "percent",
+          "effort": "K=1",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "IMO-AnswerBench",
+          "value": 76.6,
+          "unit": "percent",
+          "effort": "K=2",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "IMO-AnswerBench",
+          "value": 81.4,
+          "unit": "percent",
+          "effort": "K=3",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "IMO-AnswerBench",
+          "value": 82.8,
+          "unit": "percent",
+          "effort": "K=4",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "SciCode",
+          "value": 20.3,
+          "unit": "percent",
+          "effort": "K=1",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "SciCode",
+          "value": 32.4,
+          "unit": "percent",
+          "effort": "K=2",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "SciCode",
+          "value": 35.2,
+          "unit": "percent",
+          "effort": "K=3",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "SciCode",
+          "value": 35.2,
+          "unit": "percent",
+          "effort": "K=4",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "LiveCodeBench v6",
+          "value": 57.8,
+          "unit": "percent",
+          "effort": "K=1",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "LiveCodeBench v6",
+          "value": 72.8,
+          "unit": "percent",
+          "effort": "K=2",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "LiveCodeBench v6",
+          "value": 76,
+          "unit": "percent",
+          "effort": "K=3",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "LiveCodeBench v6",
+          "value": 77.4,
+          "unit": "percent",
+          "effort": "K=4",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "SWE-bench Verified",
+          "value": 47.1,
+          "unit": "percent",
+          "effort": "K=1",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "SWE-bench Verified",
+          "value": 61.5,
+          "unit": "percent",
+          "effort": "K=2",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "SWE-bench Verified",
+          "value": 64.1,
+          "unit": "percent",
+          "effort": "K=3",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "SWE-bench Verified",
+          "value": 65.5,
+          "unit": "percent",
+          "effort": "K=4",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "IFBench",
+          "value": 67,
+          "unit": "percent",
+          "effort": "K=1",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "IFBench",
+          "value": 72.7,
+          "unit": "percent",
+          "effort": "K=2",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "IFBench",
+          "value": 75.3,
+          "unit": "percent",
+          "effort": "K=3",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "IFBench",
+          "value": 76,
+          "unit": "percent",
+          "effort": "K=4",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AA-LCR",
+          "value": 57,
+          "unit": "percent",
+          "effort": "K=1",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AA-LCR",
+          "value": 69.2,
+          "unit": "percent",
+          "effort": "K=2",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AA-LCR",
+          "value": 72.2,
+          "unit": "percent",
+          "effort": "K=3",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AA-LCR",
+          "value": 73,
+          "unit": "percent",
+          "effort": "K=4",
+          "source": "doryCard",
+          "configuration": "NeMo Gym/Evaluator; 1 execução por configuração; K não é nível de esforço API.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Redução média de tokens de saída vs K=1",
+          "value": 34,
+          "unit": "percent",
+          "effort": "K=2",
+          "source": "doryCard",
+          "configuration": "Média dos 13 benchmarks; não mede velocidade absoluta.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Redução média de tokens de saída vs K=1",
+          "value": 42,
+          "unit": "percent",
+          "effort": "K=3",
+          "source": "doryCard",
+          "configuration": "Média dos 13 benchmarks; não mede velocidade absoluta.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Redução média de tokens de saída vs K=1",
+          "value": 44,
+          "unit": "percent",
+          "effort": "K=4",
+          "source": "doryCard",
+          "configuration": "Média dos 13 benchmarks; não mede velocidade absoluta.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        }
+      ],
+      "parameters": {
+        "totalBillions": 4,
+        "activeBillions": 4
+      },
+      "architecture": "Híbrido Gated DeltaProduct + atenção; bloco recorrente 24 camadas, entrada e saída 14 cada; K=1–4",
+      "modelCard": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "quantization": "BF16, GGUF BF16, NVFP4",
+      "localRuntimes": [
+        "vLLM (branch específica)",
+        "llama.cpp (revisão específica)"
+      ],
+      "technicalSections": [
+        {
+          "title": "Raciocínio recorrente e Colab",
+          "rows": [
+            [
+              "K=1–4",
+              "Mesmo checkpoint; K=2 é ponto inicial recomendado. K=4 pode elevar acurácia com menos tokens mas maior computação por token.",
+              "doryCard"
+            ],
+            [
+              "Memória KV",
+              "last_loop reutiliza cache; cache separado cresce 2,5× em K=4 vs K=1.",
+              "doryCard"
+            ],
+            [
+              "GGUF",
+              "BF16 oficial, quantização adicional depende do artefato. Compilar llama.cpp conforme card; revisão c7a2009584dce855eb7dece379010e89f1ceb521.",
+              "doryGGUF"
+            ],
+            [
+              "CUDA / Colab",
+              "Começar com contexto 4096, batch 1, verificar nvidia-smi e --list-devices; reduzir GPU layers em caso de OOM. Guia Linux/CUDA no card; não executado no Colab.",
+              "doryCard"
+            ],
+            [
+              "Configuração do loop",
+              "--override-kv dory2.num_loops=int:2,dory2.recurrent_kv_cache_mode=str:per_loop ; medir também last_loop.",
+              "doryGGUF"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nemotron-labs-cascade-3-30b-a3b",
+      "name": "Nemotron-Labs Cascade 3 30B-A3B",
+      "provider": "NVIDIA",
+      "family": "Nemotron",
+      "released": "2026-12-18",
+      "contextTokens": 1048576,
+      "maxOutputTokens": null,
+      "modalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "openWeights": true,
+      "license": "OpenMDW-1.1",
+      "status": "released",
+      "sourceIds": [
+        "cascade3Card"
+      ],
+      "predecessor": null,
+      "notes": "Cascade RL + MOPD; base Nemotron 3 Nano. Thinking padrão e instruct (enable_thinking=false). Treino incluiu criação 3D, mas sem score direto Blender no card. 4-bit teórico 15,79 GB antes do overhead; T4 não é alvo seguro. L4/A100 com quantização compatível e contexto reduzido são candidatos, não testes. Sem API direta/preço confirmado.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": [
+        {
+          "benchmark": "SWE-bench Verified",
+          "value": 75.7,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "SWE Multilingual",
+          "value": 73.1,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "SWE Pro V1",
+          "value": 59.4,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "SWE Pro V2",
+          "value": 95.3,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "SWE Pro V2 Hard",
+          "value": 79.2,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "DeepSWE v1.1",
+          "value": 55.4,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "FrontierCode-AA 2.0",
+          "value": 15.7,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Terminal-Bench 2.1",
+          "value": 85.3,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.0",
+          "value": 19.1,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 18.5,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "NL2Repo",
+          "value": 55.6,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "BrowseComp",
+          "value": 70.5,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Tau3",
+          "value": 72.9,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AIME26",
+          "value": 93.8,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "LiveCodeBench v6",
+          "value": 84.2,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "GPQA-Diamond",
+          "value": 84.8,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "HLE sem ferramentas",
+          "value": 15.4,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "cascade3Card",
+          "configuration": "Tabela do fabricante, harness publicado; não mesclar com AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        }
+      ],
+      "parameters": {
+        "totalBillions": 31.577937344,
+        "activeBillions": 3
+      },
+      "architecture": "NemotronH, 52 camadas (23 Mamba, 23 MoE, 6 atenção), 128 experts + 1 compartilhado; 6 roteados/token",
+      "modelCard": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "localRuntimes": [
+        "Transformers",
+        "vLLM",
+        "SGLang"
+      ],
+      "technicalSections": [
+        {
+          "title": "Inferência e harness",
+          "rows": [
+            [
+              "Prompt",
+              "apply_chat_template(..., enable_thinking=True/False); modos não correspondem a AA.",
+              "cascade3Card"
+            ],
+            [
+              "Servidor",
+              "vllm serve nvidia/Nemotron-Labs-Cascade-3-30B-A3B; revisar dependências e VRAM.",
+              "cascade3Card"
+            ],
+            [
+              "SWE",
+              "mini-swe-agent 2.1.0; temp 1.0, top_p 0.95.",
+              "cascade3Card"
+            ],
+            [
+              "Terminal",
+              "mini-swe-agent 2.4.6 / Claude Code 2.1.332; protocolo distinto de AA.",
+              "cascade3Card"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hydra-1-flash",
+      "name": "Hydra 1 Flash",
+      "provider": "Perplexity",
+      "family": "Hydra",
+      "released": "2026-12-16",
+      "contextTokens": null,
+      "maxOutputTokens": null,
+      "modalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "openWeights": true,
+      "license": "MIT",
+      "status": "released",
+      "sourceIds": [
+        "hydraCard",
+        "hydraLegal",
+        "hydraFinance"
+      ],
+      "predecessor": "glm-5-3-flash",
+      "notes": "Modelo de pesquisa e recuperação web. 321B totais, ativos N/D. Não cabe no Colab GPU única padrão. Resultados de Vals reproduzidos no card; custo por tarefa não é preço de API. K mede quantidade de agentes, não loops nem nível de esforço.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": [
+        {
+          "benchmark": "Legal Research Bench v2",
+          "value": 55.77,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "hydraLegal",
+          "configuration": "Vals AI, K=1, reproduzido no model card.",
+          "nature": "independent",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Finance Agent v2.1",
+          "value": 63.52,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "hydraFinance",
+          "configuration": "Vals AI, K=1, reproduzido no model card.",
+          "nature": "independent",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "WANDR mean reward",
+          "value": 65.5,
+          "unit": "percent",
+          "effort": "high",
+          "source": "hydraCard",
+          "configuration": "K=1 agentes",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "WANDR latência modelada",
+          "value": 97,
+          "unit": "min",
+          "effort": "high",
+          "source": "hydraCard",
+          "configuration": "K=1 agentes",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "WANDR mean reward",
+          "value": 80.6,
+          "unit": "percent",
+          "effort": "high",
+          "source": "hydraCard",
+          "configuration": "K=4 agentes",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "WANDR latência modelada",
+          "value": 69.3,
+          "unit": "min",
+          "effort": "high",
+          "source": "hydraCard",
+          "configuration": "K=4 agentes",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        }
+      ],
+      "parameters": {
+        "totalBillions": 321
+      },
+      "architecture": "MoE GLM-5.3-Flash; 8 de 288 experts ativos; RL assíncrono multiagente",
+      "modelCard": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+      "quantization": "FP8-GPTQ",
+      "localRuntimes": [
+        "vLLM",
+        "SGLang",
+        "Hydra CLI"
+      ],
+      "supportedEfforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "technicalSections": [
+        {
+          "title": "Orquestração de pesquisa",
+          "rows": [
+            [
+              "K=1 vs K=4",
+              "WANDR high: 65,5% → 80,6%; latência modelada 97 → 69,3 min.",
+              "hydraCard"
+            ],
+            [
+              "Harness",
+              "CLI Rust + engine OpenAI-compatible; limitar shell, rede e permissões. Não executar comandos de terceiros sem revisão.",
+              "hydraCard"
+            ],
+            [
+              "Preço",
+              "Tarifa direta não confirmada; Vals reporta custo por tarefa.",
+              "hydraCard"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minicpm-o-5-5",
+      "name": "MiniCPM-o 5.5",
+      "provider": "OpenBMB",
+      "family": "MiniCPM",
+      "released": "2026-12-29",
+      "contextTokens": null,
+      "maxOutputTokens": null,
+      "modalities": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "outputModalities": [
+        "text",
+        "audio"
+      ],
+      "openWeights": true,
+      "license": "Apache-2.0",
+      "status": "released",
+      "sourceIds": [
+        "minicpm55Card",
+        "minicpm55Repo"
+      ],
+      "predecessor": null,
+      "notes": "API anunciada em 23/12, pesos publicados 29/12. Conversa e ferramentas simultâneas; DSpark opcional VL não suporta duplex. O fabricante reporta 7,58 GiB e P95 0,88s no M4 iPad com otimizações LES/quantização; não transpor para CUDA/Colab. 4-bit bruto 17,5 GB antes de encoders/KV. Sem preço direto ou benchmark Blender publicado.",
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": [
+        {
+          "benchmark": "Omni-StreamingEval",
+          "value": 76.6,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "minicpm55Card",
+          "configuration": "Comparação do fabricante para duplex, não WER/TTS.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "FDB v1.5",
+          "value": 86.4,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "minicpm55Card",
+          "configuration": "Comparação do fabricante para duplex, não WER/TTS.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "FDB v3",
+          "value": 60,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "minicpm55Card",
+          "configuration": "Comparação do fabricante para duplex, não WER/TTS.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        }
+      ],
+      "parameters": {
+        "totalBillions": 35,
+        "activeBillions": 3
+      },
+      "architecture": "MoE 35B-A3B, OmniAgent-Flow full-duplex TDM, LES 2.0",
+      "modelCard": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+      "quantization": "BF16, GGUF, GPTQ, AWQ, INT4",
+      "localRuntimes": [
+        "Transformers",
+        "vLLM-Omni",
+        "SGLang-Omni",
+        "llama.cpp-omni"
+      ],
+      "apiReleased": "2026-12-23",
+      "technicalSections": [
+        {
+          "title": "Voz, vídeo e hardware",
+          "rows": [
+            [
+              "Duplex",
+              "Entrada áudio/vídeo contínua, saída de fala/texto, tool calling simultâneo.",
+              "minicpm55Card"
+            ],
+            [
+              "Formatos",
+              "BF16, GGUF, GPTQ, AWQ, INT4; DSpark VL opcional não funciona em duplex.",
+              "minicpm55Card"
+            ],
+            [
+              "On-device",
+              "LES 2.0: memória 42,4 → 7,58 GiB; latência P95 2,28 → 0,88 s. M4 iPad, não Colab.",
+              "minicpm55Card"
+            ]
+          ]
+        }
+      ]
+    },
     {
       "id": "kimi-k3-2-flash",
       "name": "Kimi K3.2 Flash",
@@ -4200,7 +5342,9 @@ const RELEASE_CATALOG_2026 = {
         "claude56SystemText",
         "opus56Changes",
         "opus56Migration",
-        "openrouter56"
+        "openrouter56",
+        "deepRSI",
+        "deepRSIArticle"
       ],
       "predecessor": "claude-opus-5-5",
       "notes": "Thinking adaptativo sempre ativo; padrão medium. Claude 3D Builds e BenchCAD mostram capacidade CAD via ferramentas; não é gerador nativo de mesh. Fast Google Cloud anunciado até 2,5×, $8/$40; não assumir todos endpoints. Fallback AA pode alterar modelo efetivo em solicitações restritas. Colab apenas API. Consulte seções estruturadas para migração, plataformas, CAD e regressões.",
@@ -5296,6 +6440,26 @@ const RELEASE_CATALOG_2026 = {
           "configuration": "Cognition; Opus $1,28/tarefa, Sonnet $0,48; sem fallback.",
           "source": "claude56System",
           "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "DeepRSI v1.1",
+          "value": 1987,
+          "unit": "elo",
+          "effort": "max",
+          "source": "deepRSI",
+          "configuration": "Stirrup; 13 tarefas, 48h ou 3500 turns; Elo base 1000; penalização de violação de regras.",
+          "nature": "independent",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "DeepRSI v1.1 custo por tarefa",
+          "value": 150,
+          "unit": "USD",
+          "effort": "max",
+          "source": "deepRSI",
+          "configuration": "Tokens somente, GPU separada; custos da notícia arredondados exceto Opus 5.5.",
+          "nature": "independent",
           "observedAt": "2026-12-31"
         }
       ],
@@ -6939,7 +8103,9 @@ const RELEASE_CATALOG_2026 = {
         "astra63Enterprise",
         "astra63Compare",
         "astra63ValsDec15",
-        "astraValsEffort"
+        "astraValsEffort",
+        "deepRSI",
+        "deepRSIArticle"
       ],
       "predecessor": "gpt-6-2-astra",
       "notes": "Áudio nativo na Responses API; vídeo analisado via ferramenta Video Understanding (não endpoint de geração). Saída nativa texto; imagens/artefatos por ferramentas. Persistent em Codex/Responses API, não enviar reasoning.effort=persistent. Fast 2× tarifa, sem Ultrafast. OpenAI relata 25% maior velocidade de serving e 3× franquia em Plus/Pro/Business. Work e Codex elegíveis; 6 Pro no Chat não deve ser renomeado. Pesos fechados: Colab somente via API. Avaliações de lançamento e AA independente preservadas separadamente.",
@@ -8571,6 +9737,26 @@ const RELEASE_CATALOG_2026 = {
           "nature": "independent",
           "configuration": "Astra 17.1; melhor anterior 27.9; valores arredondados.",
           "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "DeepRSI v1.1",
+          "value": 1794,
+          "unit": "elo",
+          "effort": "max",
+          "source": "deepRSI",
+          "configuration": "Stirrup; 13 tarefas, 48h ou 3500 turns; Elo base 1000; penalização de violação de regras.",
+          "nature": "independent",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "DeepRSI v1.1 custo por tarefa",
+          "value": 790,
+          "unit": "USD",
+          "effort": "max",
+          "source": "deepRSI",
+          "configuration": "Tokens somente, GPU separada; custos da notícia arredondados exceto Opus 5.5.",
+          "nature": "independent",
+          "observedAt": "2026-12-31"
         }
       ],
       "capabilities": {
@@ -8750,7 +9936,9 @@ const RELEASE_CATALOG_2026 = {
         "aaAnthropic",
         "claude",
         "claudeRelease",
-        "claudeSpecsDec"
+        "claudeSpecsDec",
+        "deepRSI",
+        "deepRSIArticle"
       ],
       "predecessor": "claude-fable-5-1",
       "notes": "AA com fallback padrão; Fast custa o dobro da entrada/saída.",
@@ -8820,7 +10008,28 @@ const RELEASE_CATALOG_2026 = {
           "automation": null
         }
       },
-      "extraBenchmarks": [],
+      "extraBenchmarks": [
+        {
+          "benchmark": "DeepRSI v1.1",
+          "value": 1690,
+          "unit": "elo",
+          "effort": "max",
+          "source": "deepRSI",
+          "configuration": "Stirrup; 13 tarefas, 48h ou 3500 turns; Elo base 1000; penalização de violação de regras.",
+          "nature": "independent",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "DeepRSI v1.1 custo por tarefa",
+          "value": 213,
+          "unit": "USD",
+          "effort": "max",
+          "source": "deepRSI",
+          "configuration": "Tokens somente, GPU separada; custos da notícia arredondados exceto Opus 5.5.",
+          "nature": "independent",
+          "observedAt": "2026-12-31"
+        }
+      ],
       "outputModalities": [
         "text"
       ],
@@ -10274,7 +11483,8 @@ const RELEASE_CATALOG_2026 = {
       "status": "released",
       "sourceIds": [
         "aa",
-        "aaRank"
+        "aaRank",
+        "deepRSI"
       ],
       "predecessor": "muse-wonder",
       "notes": "Score disponível; custo e tempo não divulgados.",
@@ -10292,7 +11502,18 @@ const RELEASE_CATALOG_2026 = {
           "automation": null
         }
       },
-      "extraBenchmarks": []
+      "extraBenchmarks": [
+        {
+          "benchmark": "DeepRSI v1.1 tokens saída por tarefa",
+          "value": 7110000,
+          "unit": "tokens",
+          "effort": "max",
+          "source": "deepRSI",
+          "configuration": "Métrica auxiliar da mesma avaliação; Elo não extraído; não inferir qualidade pelo custo.",
+          "nature": "independent",
+          "observedAt": "2026-12-31"
+        }
+      ]
     },
     {
       "id": "muse-spark-open",
@@ -12655,7 +13876,8 @@ const RELEASE_CATALOG_2026 = {
         "decPrice",
         "goDec",
         "aaM4",
-        "minimaxGatewayDec"
+        "minimaxGatewayDec",
+        "deepRSI"
       ],
       "predecessor": "minimax-m3-1-flash",
       "notes": "API proprietária segundo AA; pesos anunciados mas download público não confirmado. Preços observados na avaliação AA, ainda não confirmados em tabela oficial do fabricante.",
@@ -12851,6 +14073,26 @@ const RELEASE_CATALOG_2026 = {
           "source": "aaM4",
           "effort": "max",
           "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "DeepRSI v1.1 custo por tarefa",
+          "value": 13.87,
+          "unit": "USD",
+          "effort": "max",
+          "source": "deepRSI",
+          "configuration": "Métrica auxiliar da mesma avaliação; Elo não extraído; não inferir qualidade pelo custo.",
+          "nature": "independent",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "DeepRSI v1.1 tokens saída por tarefa",
+          "value": 9230000,
+          "unit": "tokens",
+          "effort": "max",
+          "source": "deepRSI",
+          "configuration": "Métrica auxiliar da mesma avaliação; Elo não extraído; não inferir qualidade pelo custo.",
+          "nature": "independent",
+          "observedAt": "2026-12-31"
         }
       ],
       "parameters": {
@@ -15796,7 +17038,8 @@ const RELEASE_CATALOG_2026 = {
         "deepseek1214Vals",
         "goDec15",
         "consoleDec15",
-        "deepseekVllm1214"
+        "deepseekVllm1214",
+        "deepRSI"
       ],
       "predecessor": "deepseek-v4-1-flash-1017",
       "apiId": "deepseek-flash",
@@ -16178,6 +17421,26 @@ const RELEASE_CATALOG_2026 = {
           "nature": "vendor",
           "configuration": "65 problemas privados",
           "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "DeepRSI v1.1 custo por tarefa",
+          "value": 3.5,
+          "unit": "USD",
+          "effort": "max",
+          "source": "deepRSI",
+          "configuration": "Métrica auxiliar da mesma avaliação; Elo não extraído; não inferir qualidade pelo custo.",
+          "nature": "independent",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "DeepRSI v1.1 tokens saída por tarefa",
+          "value": 7720000,
+          "unit": "tokens",
+          "effort": "max",
+          "source": "deepRSI",
+          "configuration": "Métrica auxiliar da mesma avaliação; Elo não extraído; não inferir qualidade pelo custo.",
+          "nature": "independent",
+          "observedAt": "2026-12-31"
         }
       ],
       "capabilities": {
@@ -17047,6 +18310,15 @@ const RELEASE_CATALOG_2026 = {
       "source": "consoleDec31",
       "pricing": null,
       "notes": "Até 272K: entrada US$0,10/M, cache 0,01, escrita 0,125; acima: 0,20/0,02/0,25; saída grátis."
+    },
+    {
+      "id": "gpt-live-1-2",
+      "name": "GPT-Live 1.2",
+      "provider": "OpenAI",
+      "type": "audio",
+      "source": "live12Api",
+      "pricing": null,
+      "notes": "API Live: US$0,05/min áudio ativo, US$0,07/min vídeo ativo, US$0,02/min standby; ferramentas/backend cobrados à parte. Texto/áudio entrada e saída, vídeo entrada."
     }
   ],
   "go": {
@@ -18874,7 +20146,7 @@ const RELEASE_CATALOG_2026 = {
     ],
     [
       "Outros lançamentos de dezembro",
-      "Triagem pendente: Nemotron-Labs Cascade-3/Dory2.0, Xing4.1-flash, Hydra 1 Flash, MiniCPM-o 5.5, Agent-Venus, Sage-NCP, Laser Blue, GPT-Live-1.2, Qwen-Image-3.5/Qwen-Audio-4, MAGI-2, Hy World 3 e Lyria 4. Não atribuir dados sem fonte por modelo.",
+      "Triagem pendente: Xing4.1-flash, Agent-Venus, Sage-NCP, Laser Blue e outros. Dory, Cascade, Hydra, MiniCPM-o, GPT-Live, Qwen Image/Audio e MAGI auditados nesta revisão; Lyria 4 já cadastrado em mídia.",
       "releaseWatchDec31"
     ]
   ],
@@ -19016,7 +20288,8 @@ const RELEASE_CATALOG_2026 = {
     "Snapshot 30/12: novas configurações AA v5.1.1 são coorte separada; benchmarkVersion global 5.0.2 preservado para registros históricos. Minimal não significa raciocínio desligado. Claude AA usa Default Fallback. FrontierCode Main de lançamento ≠ FrontierCode-AA.",
     "Revisão 31/12: System Card, Google Model Card e dossiês técnicos adicionais; comparador separa versões AA, sem equiparar resultados de harnesses diferentes. Dados anteriores preservados.",
     "Integração PR #12/#13: Helium único, snapshots de 18/12 e 30/12 preservados; tarifas Batch/Flex/Priority e Go/Console por data. Coortes Blender mantidas integralmente. Repetições de fontes/harnesses são observações distintas, não novas execuções.",
-    "31/12: AA v5.1.1 expandido; comparação usa coorte datada, não sobrescreve 5.0.2. Custo de Kimi varia entre capturas AA; valores de uma única tabela mantidos. Model card com harness distinto não vira benchmark AA. Preços terceiros não são tarifa direta."
+    "31/12: AA v5.1.1 expandido; comparação usa coorte datada, não sobrescreve 5.0.2. Custo de Kimi varia entre capturas AA; valores de uma única tabela mantidos. Model card com harness distinto não vira benchmark AA. Preços terceiros não são tarifa direta.",
+    "Revisão complementar 31/12: Dory K=1–4 e Hydra K agentes são configurações distintas de AA; tabelas de loops/equipe descritivas. DeepRSI Elo e custo de tokens separado de AA e GPU; subconjunto acessível, não leaderboard completo."
   ],
   "previousDate": "2026-11-29",
   "lifecycle": [
@@ -20856,7 +22129,7 @@ const RELEASE_CATALOG_2026 = {
       }
     ]
   },
-  "revision": "2026-12-31.3",
+  "revision": "2026-12-31.4",
   "modelMetadata": {
     "gpt-6-2-sol": {
       "knowledgeCutoff": "2026-06-01",
@@ -31816,6 +33089,2018 @@ const RELEASE_CATALOG_2026 = {
           "SubQ Savant 1.5",
           "max",
           51,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "dory-loop-0",
+      "title": "GDPval — Dory 2.0 por loops",
+      "version": "2026-12-22",
+      "source": "doryCard",
+      "publishedAt": "2026-12-22",
+      "unit": "Elo",
+      "note": "Tabela NVIDIA, uma execução por configuração. Loops não são esforços AA e não entram no ranking agregado. Alguns pares não têm ID canônico.",
+      "nature": "descriptive",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=1",
+          651,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=2",
+          878,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=3",
+          941,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=4",
+          943,
+          null
+        ],
+        [
+          "qwen3-5-4b",
+          "Qwen3.5 4B",
+          "reported",
+          424,
+          null
+        ],
+        [
+          "qwen3-5-9b",
+          "Qwen3.5 9B",
+          "reported",
+          546,
+          null
+        ],
+        [
+          "gemma-4-12b",
+          "Gemma4 12B",
+          "reported",
+          657,
+          null
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "Gemma4 26B-A4B",
+          "reported",
+          752,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          987,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "dory-loop-1",
+      "title": "τ³-Banking — Dory 2.0 por loops",
+      "version": "2026-12-22",
+      "source": "doryCard",
+      "publishedAt": "2026-12-22",
+      "unit": "%",
+      "note": "Tabela NVIDIA, uma execução por configuração. Loops não são esforços AA e não entram no ranking agregado. Alguns pares não têm ID canônico.",
+      "nature": "descriptive",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=1",
+          10.7,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=2",
+          18.4,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=3",
+          20,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=4",
+          19.7,
+          null
+        ],
+        [
+          "qwen3-5-4b",
+          "Qwen3.5 4B",
+          "reported",
+          5,
+          null
+        ],
+        [
+          "qwen3-5-9b",
+          "Qwen3.5 9B",
+          "reported",
+          7.2,
+          null
+        ],
+        [
+          "gemma-4-12b",
+          "Gemma4 12B",
+          "reported",
+          8.6,
+          null
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "Gemma4 26B-A4B",
+          "reported",
+          13.7,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          9.5,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "dory-loop-2",
+      "title": "Terminal-Bench 2.1 — Dory 2.0 por loops",
+      "version": "2026-12-22",
+      "source": "doryCard",
+      "publishedAt": "2026-12-22",
+      "unit": "%",
+      "note": "Tabela NVIDIA, uma execução por configuração. Loops não são esforços AA e não entram no ranking agregado. Alguns pares não têm ID canônico.",
+      "nature": "descriptive",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=1",
+          14.5,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=2",
+          25.8,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=3",
+          30.8,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=4",
+          30.1,
+          null
+        ],
+        [
+          "qwen3-5-4b",
+          "Qwen3.5 4B",
+          "reported",
+          14.9,
+          null
+        ],
+        [
+          "qwen3-5-9b",
+          "Qwen3.5 9B",
+          "reported",
+          24.2,
+          null
+        ],
+        [
+          "gemma-4-12b",
+          "Gemma4 12B",
+          "reported",
+          24.6,
+          null
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "Gemma4 26B-A4B",
+          "reported",
+          35.1,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          43.4,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "dory-loop-3",
+      "title": "HLE — Dory 2.0 por loops",
+      "version": "2026-12-22",
+      "source": "doryCard",
+      "publishedAt": "2026-12-22",
+      "unit": "%",
+      "note": "Tabela NVIDIA, uma execução por configuração. Loops não são esforços AA e não entram no ranking agregado. Alguns pares não têm ID canônico.",
+      "nature": "descriptive",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=1",
+          8.5,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=2",
+          13.7,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=3",
+          15.7,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=4",
+          15.8,
+          null
+        ],
+        [
+          "qwen3-5-4b",
+          "Qwen3.5 4B",
+          "reported",
+          11.3,
+          null
+        ],
+        [
+          "qwen3-5-9b",
+          "Qwen3.5 9B",
+          "reported",
+          15.4,
+          null
+        ],
+        [
+          "gemma-4-12b",
+          "Gemma4 12B",
+          "reported",
+          13.7,
+          null
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "Gemma4 26B-A4B",
+          "reported",
+          17.8,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          19.2,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "dory-loop-4",
+      "title": "GPQA — Dory 2.0 por loops",
+      "version": "2026-12-22",
+      "source": "doryCard",
+      "publishedAt": "2026-12-22",
+      "unit": "%",
+      "note": "Tabela NVIDIA, uma execução por configuração. Loops não são esforços AA e não entram no ranking agregado. Alguns pares não têm ID canônico.",
+      "nature": "descriptive",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=1",
+          65.7,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=2",
+          72.5,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=3",
+          74.6,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=4",
+          75.6,
+          null
+        ],
+        [
+          "qwen3-5-4b",
+          "Qwen3.5 4B",
+          "reported",
+          77.7,
+          null
+        ],
+        [
+          "qwen3-5-9b",
+          "Qwen3.5 9B",
+          "reported",
+          80.9,
+          null
+        ],
+        [
+          "gemma-4-12b",
+          "Gemma4 12B",
+          "reported",
+          73.4,
+          null
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "Gemma4 26B-A4B",
+          "reported",
+          80.4,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          85.4,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "dory-loop-5",
+      "title": "AIME25 — Dory 2.0 por loops",
+      "version": "2026-12-22",
+      "source": "doryCard",
+      "publishedAt": "2026-12-22",
+      "unit": "%",
+      "note": "Tabela NVIDIA, uma execução por configuração. Loops não são esforços AA e não entram no ranking agregado. Alguns pares não têm ID canônico.",
+      "nature": "descriptive",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=1",
+          74.8,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=2",
+          91.4,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=3",
+          93.2,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=4",
+          94.6,
+          null
+        ],
+        [
+          "qwen3-5-4b",
+          "Qwen3.5 4B",
+          "reported",
+          78.3,
+          null
+        ],
+        [
+          "qwen3-5-9b",
+          "Qwen3.5 9B",
+          "reported",
+          86.4,
+          null
+        ],
+        [
+          "gemma-4-12b",
+          "Gemma4 12B",
+          "reported",
+          80.7,
+          null
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "Gemma4 26B-A4B",
+          "reported",
+          88.5,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          92,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "dory-loop-6",
+      "title": "AIME26 — Dory 2.0 por loops",
+      "version": "2026-12-22",
+      "source": "doryCard",
+      "publishedAt": "2026-12-22",
+      "unit": "%",
+      "note": "Tabela NVIDIA, uma execução por configuração. Loops não são esforços AA e não entram no ranking agregado. Alguns pares não têm ID canônico.",
+      "nature": "descriptive",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=1",
+          72.8,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=2",
+          89.6,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=3",
+          91.4,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=4",
+          93.4,
+          null
+        ],
+        [
+          "qwen3-5-4b",
+          "Qwen3.5 4B",
+          "reported",
+          80.9,
+          null
+        ],
+        [
+          "qwen3-5-9b",
+          "Qwen3.5 9B",
+          "reported",
+          86.5,
+          null
+        ],
+        [
+          "gemma-4-12b",
+          "Gemma4 12B",
+          "reported",
+          82.3,
+          null
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "Gemma4 26B-A4B",
+          "reported",
+          87,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          92.1,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "dory-loop-7",
+      "title": "IMO-AnswerBench — Dory 2.0 por loops",
+      "version": "2026-12-22",
+      "source": "doryCard",
+      "publishedAt": "2026-12-22",
+      "unit": "%",
+      "note": "Tabela NVIDIA, uma execução por configuração. Loops não são esforços AA e não entram no ranking agregado. Alguns pares não têm ID canônico.",
+      "nature": "descriptive",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=1",
+          59.2,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=2",
+          76.6,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=3",
+          81.4,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=4",
+          82.8,
+          null
+        ],
+        [
+          "qwen3-5-4b",
+          "Qwen3.5 4B",
+          "reported",
+          65.5,
+          null
+        ],
+        [
+          "qwen3-5-9b",
+          "Qwen3.5 9B",
+          "reported",
+          70.7,
+          null
+        ],
+        [
+          "gemma-4-12b",
+          "Gemma4 12B",
+          "reported",
+          65.6,
+          null
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "Gemma4 26B-A4B",
+          "reported",
+          76,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          80.4,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "dory-loop-8",
+      "title": "SciCode — Dory 2.0 por loops",
+      "version": "2026-12-22",
+      "source": "doryCard",
+      "publishedAt": "2026-12-22",
+      "unit": "%",
+      "note": "Tabela NVIDIA, uma execução por configuração. Loops não são esforços AA e não entram no ranking agregado. Alguns pares não têm ID canônico.",
+      "nature": "descriptive",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=1",
+          20.3,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=2",
+          32.4,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=3",
+          35.2,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=4",
+          35.2,
+          null
+        ],
+        [
+          "qwen3-5-4b",
+          "Qwen3.5 4B",
+          "reported",
+          25.8,
+          null
+        ],
+        [
+          "qwen3-5-9b",
+          "Qwen3.5 9B",
+          "reported",
+          28.2,
+          null
+        ],
+        [
+          "gemma-4-12b",
+          "Gemma4 12B",
+          "reported",
+          37.9,
+          null
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "Gemma4 26B-A4B",
+          "reported",
+          40.3,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          37.2,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "dory-loop-9",
+      "title": "LiveCodeBench v6 — Dory 2.0 por loops",
+      "version": "2026-12-22",
+      "source": "doryCard",
+      "publishedAt": "2026-12-22",
+      "unit": "%",
+      "note": "Tabela NVIDIA, uma execução por configuração. Loops não são esforços AA e não entram no ranking agregado. Alguns pares não têm ID canônico.",
+      "nature": "descriptive",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=1",
+          57.8,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=2",
+          72.8,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=3",
+          76,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=4",
+          77.4,
+          null
+        ],
+        [
+          "qwen3-5-4b",
+          "Qwen3.5 4B",
+          "reported",
+          56.7,
+          null
+        ],
+        [
+          "qwen3-5-9b",
+          "Qwen3.5 9B",
+          "reported",
+          66.5,
+          null
+        ],
+        [
+          "gemma-4-12b",
+          "Gemma4 12B",
+          "reported",
+          76.2,
+          null
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "Gemma4 26B-A4B",
+          "reported",
+          79.9,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          79.3,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "dory-loop-10",
+      "title": "SWE-bench Verified — Dory 2.0 por loops",
+      "version": "2026-12-22",
+      "source": "doryCard",
+      "publishedAt": "2026-12-22",
+      "unit": "%",
+      "note": "Tabela NVIDIA, uma execução por configuração. Loops não são esforços AA e não entram no ranking agregado. Alguns pares não têm ID canônico.",
+      "nature": "descriptive",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=1",
+          47.1,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=2",
+          61.5,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=3",
+          64.1,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=4",
+          65.5,
+          null
+        ],
+        [
+          "qwen3-5-4b",
+          "Qwen3.5 4B",
+          "reported",
+          54.7,
+          null
+        ],
+        [
+          "qwen3-5-9b",
+          "Qwen3.5 9B",
+          "reported",
+          61,
+          null
+        ],
+        [
+          "gemma-4-12b",
+          "Gemma4 12B",
+          "reported",
+          47.3,
+          null
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "Gemma4 26B-A4B",
+          "reported",
+          57.5,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          69.9,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "dory-loop-11",
+      "title": "IFBench — Dory 2.0 por loops",
+      "version": "2026-12-22",
+      "source": "doryCard",
+      "publishedAt": "2026-12-22",
+      "unit": "%",
+      "note": "Tabela NVIDIA, uma execução por configuração. Loops não são esforços AA e não entram no ranking agregado. Alguns pares não têm ID canônico.",
+      "nature": "descriptive",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=1",
+          67,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=2",
+          72.7,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=3",
+          75.3,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=4",
+          76,
+          null
+        ],
+        [
+          "qwen3-5-4b",
+          "Qwen3.5 4B",
+          "reported",
+          53.8,
+          null
+        ],
+        [
+          "qwen3-5-9b",
+          "Qwen3.5 9B",
+          "reported",
+          58.9,
+          null
+        ],
+        [
+          "gemma-4-12b",
+          "Gemma4 12B",
+          "reported",
+          73.4,
+          null
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "Gemma4 26B-A4B",
+          "reported",
+          77.9,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          57.4,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "dory-loop-12",
+      "title": "AA-LCR — Dory 2.0 por loops",
+      "version": "2026-12-22",
+      "source": "doryCard",
+      "publishedAt": "2026-12-22",
+      "unit": "%",
+      "note": "Tabela NVIDIA, uma execução por configuração. Loops não são esforços AA e não entram no ranking agregado. Alguns pares não têm ID canônico.",
+      "nature": "descriptive",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=1",
+          57,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=2",
+          69.2,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=3",
+          72.2,
+          null
+        ],
+        [
+          "nemotron-labs-dory-2-0-4b",
+          "Nemotron-Labs Dory 2.0 4B",
+          "K=4",
+          73,
+          null
+        ],
+        [
+          "qwen3-5-4b",
+          "Qwen3.5 4B",
+          "reported",
+          64.7,
+          null
+        ],
+        [
+          "qwen3-5-9b",
+          "Qwen3.5 9B",
+          "reported",
+          68.4,
+          null
+        ],
+        [
+          "gemma-4-12b",
+          "Gemma4 12B",
+          "reported",
+          58.9,
+          null
+        ],
+        [
+          "gemma-4-26b-a4b",
+          "Gemma4 26B-A4B",
+          "reported",
+          64.6,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          68.5,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-0",
+      "title": "SWE-bench Verified — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "repositorios"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          75.7,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          73.4,
+          null
+        ],
+        [
+          "muse-glimmer",
+          "Muse Glimmer 30B (1.0)",
+          "reported",
+          76,
+          null
+        ],
+        [
+          "inkling-2-mini",
+          "Inkling2 Mini 26B-A5B (loop)",
+          "reported",
+          79.2,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-1",
+      "title": "SWE Multilingual — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "repositorios"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          73.1,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          67.2,
+          null
+        ],
+        [
+          "muse-glimmer",
+          "Muse Glimmer 30B (1.0)",
+          "reported",
+          66.9,
+          null
+        ],
+        [
+          "inkling-2-mini",
+          "Inkling2 Mini 26B-A5B (loop)",
+          "reported",
+          73.7,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-2",
+      "title": "SWE Pro V1 — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "repositorios"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          59.4,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          49.5,
+          null
+        ],
+        [
+          "qwen3-8-27b",
+          "Qwen3.8 27B",
+          "reported",
+          61.7,
+          null
+        ],
+        [
+          "muse-glimmer",
+          "Muse Glimmer 30B (1.0)",
+          "reported",
+          51.2,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-3",
+      "title": "SWE Pro V2 — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "repositorios"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          95.3,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-4",
+      "title": "SWE Pro V2 Hard — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "repositorios"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          79.2,
+          null
+        ],
+        [
+          "inkling-2-mini",
+          "Inkling2 Mini 26B-A5B (loop)",
+          "reported",
+          77.9,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-5",
+      "title": "DeepSWE v1.1 — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "repositorios"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          55.4,
+          null
+        ],
+        [
+          "qwen3-8-27b",
+          "Qwen3.8 27B",
+          "reported",
+          42.2,
+          null
+        ],
+        [
+          "inkling-2-mini",
+          "Inkling2 Mini 26B-A5B (loop)",
+          "reported",
+          48.2,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4 35B-A3B",
+          "reported",
+          61.8,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-6",
+      "title": "FrontierCode-AA 2.0 — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "avancada"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          15.7,
+          null
+        ],
+        [
+          "qwen3-8-27b",
+          "Qwen3.8 27B",
+          "reported",
+          14.9,
+          null
+        ],
+        [
+          "inkling-2-mini",
+          "Inkling2 Mini 26B-A5B (loop)",
+          "reported",
+          15.1,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4 35B-A3B",
+          "reported",
+          16.1,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-7",
+      "title": "Terminal-Bench 2.1 — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "terminal-code"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          85.3,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          44.9,
+          null
+        ],
+        [
+          "qwen3-8-27b",
+          "Qwen3.8 27B",
+          "reported",
+          73,
+          null
+        ],
+        [
+          "muse-glimmer",
+          "Muse Glimmer 30B (1.0)",
+          "reported",
+          51.7,
+          null
+        ],
+        [
+          "inkling-2-mini",
+          "Inkling2 Mini 26B-A5B (loop)",
+          "reported",
+          71.6,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4 35B-A3B",
+          "reported",
+          85.7,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-8",
+      "title": "Terminal-Bench 4.0 — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "terminal-code"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          19.1,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          0,
+          null
+        ],
+        [
+          "qwen3-8-27b",
+          "Qwen3.8 27B",
+          "reported",
+          3.3,
+          null
+        ],
+        [
+          "inkling-2-mini",
+          "Inkling2 Mini 26B-A5B (loop)",
+          "reported",
+          5.6,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4 35B-A3B",
+          "reported",
+          19.9,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-9",
+      "title": "Terminal-Bench 4.1 — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "terminal-code"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          18.5,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          0,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4 35B-A3B",
+          "reported",
+          21.2,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-10",
+      "title": "NL2Repo — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "repositorios"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          55.6,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          29.4,
+          null
+        ],
+        [
+          "qwen3-8-27b",
+          "Qwen3.8 27B",
+          "reported",
+          42.3,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4 35B-A3B",
+          "reported",
+          51.7,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-11",
+      "title": "BrowseComp — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "agentica"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          70.5,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          66,
+          null
+        ],
+        [
+          "qwen3-8-27b",
+          "Qwen3.8 27B",
+          "reported",
+          70.5,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-12",
+      "title": "Tau3 — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "agentica"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          72.9,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          67.2,
+          null
+        ],
+        [
+          "qwen3-8-27b",
+          "Qwen3.8 27B",
+          "reported",
+          75.5,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-13",
+      "title": "AIME26 — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "ciencia"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          93.8,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          92.7,
+          null
+        ],
+        [
+          "muse-glimmer",
+          "Muse Glimmer 30B (1.0)",
+          "reported",
+          94.7,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-14",
+      "title": "LiveCodeBench v6 — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "avancada"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          84.2,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          80.4,
+          null
+        ],
+        [
+          "qwen3-8-27b",
+          "Qwen3.8 27B",
+          "reported",
+          90.3,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-15",
+      "title": "GPQA-Diamond — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "ciencia"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          84.8,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          86,
+          null
+        ],
+        [
+          "qwen3-8-27b",
+          "Qwen3.8 27B",
+          "reported",
+          89.2,
+          null
+        ],
+        [
+          "muse-glimmer",
+          "Muse Glimmer 30B (1.0)",
+          "reported",
+          83.5,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "cascade3-16",
+      "title": "HLE sem ferramentas — NVIDIA Cascade 3",
+      "version": "2026-12-18",
+      "source": "cascade3Card",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Tabela NVIDIA; Muse Glimmer 1.0, não 1.5. Comparadores podem vir de relatórios oficiais; harnesses não necessariamente idênticos. Sem atribuição de nota Blender.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "ciencia"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "nemotron-labs-cascade-3-30b-a3b",
+          "Nemotron-Labs Cascade 3 30B-A3B",
+          "reported",
+          15.4,
+          null
+        ],
+        [
+          "qwen3-6-35b-a3b",
+          "Qwen3.6 35B-A3B",
+          "reported",
+          21.4,
+          null
+        ],
+        [
+          "qwen3-8-27b",
+          "Qwen3.8 27B",
+          "reported",
+          30,
+          null
+        ],
+        [
+          "muse-glimmer",
+          "Muse Glimmer 30B (1.0)",
+          "reported",
+          22,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "hydra-vals-0",
+      "title": "Legal Research Bench v2 — Hydra K=1",
+      "version": "2026-12-16",
+      "source": "hydraLegal",
+      "publishedAt": "2026-12-16",
+      "unit": "%",
+      "note": "Avaliação Vals reproduzida no card Hydra; custos por tarefa e ferramentas da avaliação, não tarifa unitária.",
+      "nature": "direct",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "trabalho"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "hydra-1-flash",
+          "Hydra 1 Flash",
+          "reported",
+          55.77,
+          0.09
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          47.6,
+          0.23
+        ]
+      ]
+    },
+    {
+      "id": "hydra-vals-1",
+      "title": "Finance Agent v2.1 — Hydra K=1",
+      "version": "2026-12-16",
+      "source": "hydraFinance",
+      "publishedAt": "2026-12-16",
+      "unit": "%",
+      "note": "Avaliação Vals reproduzida no card Hydra; custos por tarefa e ferramentas da avaliação, não tarifa unitária.",
+      "nature": "direct",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "trabalho"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "hydra-1-flash",
+          "Hydra 1 Flash",
+          "reported",
+          63.52,
+          0.06
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          60.59,
+          0.07
+        ]
+      ]
+    },
+    {
+      "id": "hydra-wandr",
+      "title": "WANDR — escala da equipe Hydra",
+      "version": "2026-12-16",
+      "source": "hydraCard",
+      "publishedAt": "2026-12-16",
+      "unit": "%",
+      "note": "K indica agentes simultâneos; latências modeladas, não teste de velocidade API.",
+      "nature": "descriptive",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "hydra-1-flash",
+          "Hydra 1 Flash",
+          "high · K=1",
+          65.5,
+          null
+        ],
+        [
+          "hydra-1-flash",
+          "Hydra 1 Flash",
+          "high · K=4",
+          80.6,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "minicpm55-duplex-0",
+      "title": "Omni-StreamingEval — full duplex",
+      "version": "2026-12-29",
+      "source": "minicpm55Card",
+      "publishedAt": "2026-12-29",
+      "unit": "%",
+      "note": "Avaliação do fabricante; modelos de voz externos permanecem identificados no catálogo de mídia, não ranking LLM geral.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "minicpm-o-5-5",
+          "MiniCPM-o 5.5",
+          "reported",
+          76.6,
+          null
+        ],
+        [
+          "doubao-seed-realtime-1-0",
+          "Doubao Seed Realtime 1.0",
+          "reported",
+          61.5,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "minicpm55-duplex-1",
+      "title": "FDB v1.5 — full duplex",
+      "version": "2026-12-29",
+      "source": "minicpm55Card",
+      "publishedAt": "2026-12-29",
+      "unit": "%",
+      "note": "Avaliação do fabricante; modelos de voz externos permanecem identificados no catálogo de mídia, não ranking LLM geral.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "minicpm-o-5-5",
+          "MiniCPM-o 5.5",
+          "reported",
+          86.4,
+          null
+        ],
+        [
+          "gpt-live-1",
+          "GPT-Live 1",
+          "reported",
+          80.1,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "minicpm55-duplex-2",
+      "title": "FDB v3 — full duplex",
+      "version": "2026-12-29",
+      "source": "minicpm55Card",
+      "publishedAt": "2026-12-29",
+      "unit": "%",
+      "note": "Avaliação do fabricante; modelos de voz externos permanecem identificados no catálogo de mídia, não ranking LLM geral.",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "desc",
+      "rows": [
+        [
+          "minicpm-o-5-5",
+          "MiniCPM-o 5.5",
+          "reported",
+          60,
+          null
+        ],
+        [
+          "gemini-4-live",
+          "Gemini 4 Live",
+          "reported",
+          59,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "deeprsi-11-elo",
+      "title": "DeepRSI v1.1 — pesquisa ML de até 48 h",
+      "version": "1.1",
+      "source": "deepRSI",
+      "publishedAt": "2026-12-31",
+      "unit": "Elo",
+      "note": "4 scores textualmente acessíveis de 11 modelos; 13 tarefas, Stirrup, 48h/3500 turns; GPU H200/B200 em 10 tarefas, custo de GPU não incluído. Elo base 1000, reward hacking penalizado.",
+      "nature": "direct",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "ciencia",
+        "agentica",
+        "trabalho"
+      ],
+      "direction": "desc",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          1987,
+          150
+        ],
+        [
+          "gpt-6-3-astra",
+          "GPT-6.3 Astra",
+          "max",
+          1794,
+          790
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "max",
+          1694,
+          114.44
+        ],
+        [
+          "claude-fable-5-2",
+          "Claude Fable 5.2",
+          "max",
+          1690,
+          213
+        ]
+      ]
+    },
+    {
+      "id": "deeprsi-11-cost",
+      "title": "DeepRSI v1.1 — custo médio em tokens",
+      "version": "1.1",
+      "source": "deepRSI",
+      "publishedAt": "2026-12-31",
+      "unit": "USD/tarefa",
+      "note": "Menor custo não implica melhor qualidade; custo GPU excluído; não é custo do Intelligence Index.",
+      "nature": "descriptive",
+      "costUnit": "USD/tarefa",
+      "targets": [],
+      "direction": "asc",
+      "rows": [
+        [
+          "deepseek-v4-1-flash-1214",
+          "DeepSeek V4.1 Flash 1214",
+          "max",
+          3.5,
+          null
+        ],
+        [
+          "minimax-m4",
+          "MiniMax M4",
+          "max",
+          13.87,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "max",
+          114.44,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          150,
+          null
+        ],
+        [
+          "claude-fable-5-2",
+          "Claude Fable 5.2",
+          "max",
+          213,
+          null
+        ],
+        [
+          "gpt-6-3-astra",
+          "GPT-6.3 Astra",
+          "max",
+          790,
           null
         ]
       ]

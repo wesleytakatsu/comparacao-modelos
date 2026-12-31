@@ -233,3 +233,8 @@ assert.equal(center.allCohorts.get('claude56-system-0').rows.find(r=>r.modelId==
 assert.equal(center.allCohorts.get('aa-511-dec31-new').rows.length,10);
 assert.equal(center.allCohorts.get('aa-511-dec31-new').version,'5.1.1');
 assert.ok(center.categories.get('geral').cohorts.includes('aa-511-dec31-new'));
+
+assert.equal(center.allCohorts.get('deeprsi-11-elo').rows.find(r=>r.modelId==='claude-opus-5-6').score,1987);
+assert.ok(center.categories.get('ciencia').cohorts.includes('deeprsi-11-elo'));
+assert.ok(!center.categories.get('geral').cohorts.includes('dory-loop-0'));
+assert.ok(!center.categories.get('blender-producao').cohorts.some(id=>id.startsWith('cascade3-')));

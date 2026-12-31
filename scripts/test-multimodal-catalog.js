@@ -58,7 +58,7 @@ assert.equal(v.colabRows({gpu:'t4',query:'TRELLIS.2',fit:true}).length,0);
 assert.ok(v.colabRows({gpu:'l4',query:'TRELLIS.2'}).some(x=>x.result==='No limite de memória'));
 assert.ok(v.modelDetail(d.models.find(m=>m.id==='trellis-2-4b')).includes('geometrySeconds'));
 assert.equal(v.completeness()['3d'].counts.models.before,16);
-assert.equal(v.completeness()['3d'].counts.models.count,47);
+assert.equal(v.completeness()['3d'].counts.models.count,51);
 assert.equal(v.creditScenario({monthlyUsd:20,credits:1000,creditsPerOutput:30,outputs:10}).totalUsd,20);
 assert.equal(v.creditScenario({monthlyUsd:20,credits:1000,creditsPerOutput:30,outputs:100}).totalUsd,null);
 assert.equal(v.creditScenario({monthlyUsd:20,credits:1000,creditsPerOutput:30,outputs:100,extraCreditUsd:.01}).totalUsd,40);
@@ -114,8 +114,8 @@ assert.ok(fs.readFileSync(path.join(__dirname,'../app.js'),'utf8').includes('ren
 console.log('Tutoriais Colab: '+tutorials.length+' receitas, '+new Set(tutorials.map(t=>t.modelId)).size+' modelos, '+new Set(tutorials.filter(t=>t.notebook).map(t=>t.notebook)).size+' notebooks, filtros e referências OK');
 
 const threeD=d.cohorts.filter(c=>c.category==='3d');
-assert.equal(threeD.length,34);
-assert.equal(threeD.reduce((n,c)=>n+c.rows.length,0),255);
+assert.equal(threeD.length,40);
+assert.equal(threeD.reduce((n,c)=>n+c.rows.length,0),279);
 assert.equal(new Set(d.cohorts.map(c=>c.id)).size,d.cohorts.length);
 for(const c of threeD){
   assert.ok(c.scope&&['independent','vendor','official'].includes(d.sources[c.source].kind),c.id);
@@ -141,5 +141,16 @@ assert.equal(meshNb.nbformat,4);
 assert.ok(meshNb.cells.filter(c=>c.cell_type==='code').every(c=>c.execution_count===null&&c.outputs.length===0));
 console.log('3D: '+threeD.length+' coortes, '+threeD.reduce((n,c)=>n+c.rows.length,0)+' resultados e avaliador de malhas OK');
 
-assert.equal(d.models.length,227);
+assert.equal(d.models.length,239);
 console.log('Atualização multimodal 31/12: catálogo expandido.');
+
+const newModels=new Map(d.models.map(m=>[m.id,m]));
+assert.equal(newModels.get('qwen-image-3-5').prices.find(p=>p.variant==='saída 1K Singapore').amount,.012);
+assert.equal(newModels.get('qwen-audio-4-asr').prices[0].amount,.00003);
+assert.equal(newModels.get('gpt-live-1-2').prices[1].amount,.07);
+assert.equal(newModels.get('zonos3-mini').languages.length,43);
+assert.ok(v.filterTutorials({gpu:'t4',modelId:'zonos3-mini'}).length);
+assert.equal(v.colabRows({gpu:'t4',query:'MAGI-2',fit:true}).length,0);
+assert.equal(v.rank('3d-hyworld3-5')[0].modelId,'hy-world-3');
+assert.equal(v.rank('3d-hyworld3-5')[0].score,3.07);
+console.log('Complemento de mídia: tarifas Qwen/Live, ZONOS3 e mundos 3D OK');

@@ -2,7 +2,7 @@
 // Catálogo de modalidades e hardware; medições não equivalem ao índice LLM.
 const MULTIMODAL_CATALOG_2026 = {
   "date": "2026-12-31",
-  "revision": "2026-12-31.1",
+  "revision": "2026-12-31.2",
   "categories": {
     "image": "Imagens",
     "video": "Vídeo",
@@ -655,6 +655,61 @@ const MULTIMODAL_CATALOG_2026 = {
     },
     "bflDec31": {
       "url": "https://bfl.ai/pricing?category=flux+3+video",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "qwenDec31Models": {
+      "url": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "qwenDec31Price": {
+      "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing/",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "live12": {
+      "url": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "live12Price": {
+      "url": "https://developers.openai.com/api/docs/pricing",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "magi2Card": {
+      "url": "https://huggingface.co/sand-ai/MAGI-2",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "magi2License": {
+      "url": "https://huggingface.co/sand-ai/MAGI-2/blob/main/LICENSE",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "hyWorld3": {
+      "url": "https://3d-models.hunyuan.tencent.com/world/world3_0/v1/embed.html?lang=en",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "hyWorld3Paper": {
+      "url": "https://arxiv.org/abs/2612.34622",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "zonosSmall": {
+      "url": "https://huggingface.co/Zyphra/ZONOS3-Small",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "zonosMini": {
+      "url": "https://huggingface.co/Zyphra/ZONOS3-Mini",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "zonosMiniDocs": {
+      "url": "https://huggingface.co/docs/transformers/main/model_doc/zonos3_mini",
       "kind": "official",
       "date": "2026-12-31"
     }
@@ -2378,14 +2433,19 @@ const MULTIMODAL_CATALOG_2026 = {
       "category": "video",
       "status": "released",
       "openWeights": true,
-      "license": null,
+      "license": "MAGI Model Community License v1.0 (não comercial; autorização escrita para uso comercial)",
       "languages": [],
       "languageCount": null,
-      "resolutions": [],
+      "resolutions": [
+        "540p",
+        "720p"
+      ],
       "formats": [],
       "capabilities": [
         "text-to-video",
-        "image-to-video"
+        "image-to-video",
+        "reference-to-video",
+        "audio sincronizado"
       ],
       "prices": [
         {
@@ -2396,12 +2456,69 @@ const MULTIMODAL_CATALOG_2026 = {
           "surface": "Referência AA"
         }
       ],
-      "profiles": [],
+      "profiles": [
+        {
+          "vramGb": 240,
+          "source": "magi2Card",
+          "quality": "540p/720p, BF16, 16 passos",
+          "evidence": "vendor",
+          "precision": "BF16",
+          "speed": null,
+          "runtime": "torchrun 8 GPUs",
+          "gpuCount": 8,
+          "notes": "8 × ~240 GB, pico ~195 GB/GPU; multi-GPU FP8/NVFP4/offload 80 GB+ via vLLM-Omni. Não receita Colab."
+        }
+      ],
       "sourceIds": [
-        "aaVideo"
+        "aaVideo",
+        "magi2Card",
+        "magi2License"
       ],
       "released": "2026-11",
-      "notes": " Requisitos de execução não verificados; não presumir compatibilidade Colab."
+      "notes": " Requisitos de execução não verificados; não presumir compatibilidade Colab. Pesos publicados em dezembro, 482B/27B ativos; 965 GB BF16 transformer, componentes externos; 25/12,5 fps, áudio estéreo 44,1 kHz. Uso comercial inclusive avaliação interna empresarial exige autorização escrita. Preço AA antigo é histórico.",
+      "parametersBillions": 482,
+      "technicalFacts": [
+        {
+          "key": "activeParameters",
+          "value": 27,
+          "unit": "B",
+          "source": "magi2Card",
+          "scope": "por token",
+          "evidence": "vendor"
+        },
+        {
+          "key": "transformerDisk",
+          "value": 965,
+          "unit": "GB",
+          "source": "magi2Card",
+          "scope": "BF16",
+          "evidence": "vendor"
+        },
+        {
+          "key": "gpuCount",
+          "value": 8,
+          "unit": "GPUs",
+          "source": "magi2Card",
+          "scope": "receita BF16",
+          "evidence": "vendor"
+        },
+        {
+          "key": "peakGpuMemory",
+          "value": 195,
+          "unit": "GB",
+          "source": "magi2Card",
+          "scope": "por GPU",
+          "evidence": "vendor"
+        },
+        {
+          "key": "denoisingSteps",
+          "value": 16,
+          "unit": "passos",
+          "source": "magi2Card",
+          "scope": "sem CFG",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "flux-3-max-video",
@@ -10965,6 +11082,743 @@ const MULTIMODAL_CATALOG_2026 = {
           "evidence": "vendor"
         }
       ]
+    },
+    {
+      "id": "qwen-image-3-5",
+      "name": "Qwen-Image 3.5",
+      "provider": "Alibaba",
+      "category": "image",
+      "released": "2026-12-30",
+      "status": "released",
+      "openWeights": false,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [
+        "1K",
+        "2K"
+      ],
+      "formats": [
+        "RGBA"
+      ],
+      "capabilities": [
+        "text-to-image",
+        "image-to-image",
+        "image editing",
+        "transparent background"
+      ],
+      "prices": [
+        {
+          "amount": 0.008,
+          "unit": "USD/imagem",
+          "source": "qwenDec31Price",
+          "variant": "entrada Singapore",
+          "surface": "API"
+        },
+        {
+          "amount": 0.012,
+          "unit": "USD/imagem",
+          "source": "qwenDec31Price",
+          "variant": "saída 1K Singapore",
+          "surface": "API"
+        },
+        {
+          "amount": 0.024,
+          "unit": "USD/imagem",
+          "source": "qwenDec31Price",
+          "variant": "saída 2K Singapore",
+          "surface": "API"
+        },
+        {
+          "amount": 0.007067,
+          "unit": "USD/imagem",
+          "source": "qwenDec31Price",
+          "variant": "entrada Global/Beijing",
+          "surface": "API"
+        },
+        {
+          "amount": 0.011307,
+          "unit": "USD/imagem",
+          "source": "qwenDec31Price",
+          "variant": "saída 1K Global/Beijing",
+          "surface": "API"
+        },
+        {
+          "amount": 0.022613,
+          "unit": "USD/imagem",
+          "source": "qwenDec31Price",
+          "variant": "saída 2K Global/Beijing",
+          "surface": "API"
+        }
+      ],
+      "profiles": [],
+      "sourceIds": [
+        "qwenDec31Models",
+        "qwenDec31Price"
+      ],
+      "notes": "Entrada e saída cobradas separadamente. Global também HK, Frankfurt, Virginia e Tokyo. Singapore International: 10 imagens iniciais (entrada + saída), validade 90 dias sujeita a elegibilidade. RGBA nativo, edição iterativa. Sem Elo independente ou confirmação de marca d'água.",
+      "technicalFacts": [
+        {
+          "key": "freeQuota",
+          "value": 10,
+          "unit": "imagens",
+          "source": "qwenDec31Price",
+          "scope": "Singapore, entrada + saída, 90 dias",
+          "evidence": "vendor"
+        },
+        {
+          "key": "transparency",
+          "value": "RGBA",
+          "unit": null,
+          "source": "qwenDec31Models",
+          "scope": "saída nativa",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "qwen-audio-4-asr",
+      "name": "Qwen Audio 4 ASR",
+      "provider": "Alibaba",
+      "category": "transcription",
+      "released": "2026-12-30",
+      "status": "released",
+      "openWeights": false,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "speech-to-text",
+        "diarização",
+        "hotwords"
+      ],
+      "prices": [
+        {
+          "amount": 0.00003,
+          "unit": "USD/s áudio entrada",
+          "source": "qwenDec31Price",
+          "variant": "Singapore",
+          "surface": "API"
+        },
+        {
+          "amount": 0.000028,
+          "unit": "USD/s áudio entrada",
+          "source": "qwenDec31Price",
+          "variant": "Beijing",
+          "surface": "API"
+        },
+        {
+          "amount": 0.00003,
+          "unit": "USD/s áudio entrada",
+          "source": "qwenDec31Price",
+          "variant": "Frankfurt EU",
+          "surface": "API"
+        }
+      ],
+      "profiles": [],
+      "sourceIds": [
+        "qwenDec31Models",
+        "qwenDec31Price"
+      ],
+      "notes": "Cobra toda duração inclusive silêncio; saída grátis; cota 36.000 s Singapore. Cotas sujeitas a elegibilidade e prazo de 90 dias.",
+      "technicalFacts": []
+    },
+    {
+      "id": "qwen-audio-4-asr-streaming",
+      "name": "Qwen Audio 4 ASR Streaming",
+      "provider": "Alibaba",
+      "category": "transcription",
+      "released": "2026-12-30",
+      "status": "released",
+      "openWeights": false,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "speech-to-text",
+        "streaming",
+        "diarização opcional"
+      ],
+      "prices": [
+        {
+          "amount": 0.00005,
+          "unit": "USD/s áudio entrada",
+          "source": "qwenDec31Price",
+          "variant": "Singapore",
+          "surface": "API"
+        },
+        {
+          "amount": 0.000035,
+          "unit": "USD/s áudio entrada",
+          "source": "qwenDec31Price",
+          "variant": "Beijing",
+          "surface": "API"
+        }
+      ],
+      "profiles": [],
+      "sourceIds": [
+        "qwenDec31Models",
+        "qwenDec31Price"
+      ],
+      "notes": "Cobra até última frase detectada, silêncio inicial e pausas incluídos, final excluído; cota 36.000 s Singapore. Cotas sujeitas a elegibilidade e prazo de 90 dias.",
+      "technicalFacts": []
+    },
+    {
+      "id": "qwen-audio-4-tts",
+      "name": "Qwen Audio 4 TTS",
+      "provider": "Alibaba",
+      "category": "speech",
+      "released": "2026-12-30",
+      "status": "released",
+      "openWeights": false,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "text-to-speech",
+        "voice cloning"
+      ],
+      "prices": [
+        {
+          "amount": 0.2,
+          "unit": "USD/10000 caracteres",
+          "source": "qwenDec31Price",
+          "variant": "Singapore",
+          "surface": "API"
+        },
+        {
+          "amount": 0.197866,
+          "unit": "USD/10000 caracteres",
+          "source": "qwenDec31Price",
+          "variant": "Beijing",
+          "surface": "API"
+        }
+      ],
+      "profiles": [],
+      "sourceIds": [
+        "qwenDec31Models",
+        "qwenDec31Price"
+      ],
+      "notes": "Cota inicial 10.000 caracteres Singapore; idiomas individuais N/D. Cotas sujeitas a elegibilidade e prazo de 90 dias.",
+      "technicalFacts": []
+    },
+    {
+      "id": "qwen-audio-4-live",
+      "name": "Qwen Audio 4 Live",
+      "provider": "Alibaba",
+      "category": "speech",
+      "released": "2026-12-30",
+      "status": "released",
+      "openWeights": false,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "speech-to-speech",
+        "full duplex",
+        "streaming"
+      ],
+      "prices": [
+        {
+          "amount": 0.00065,
+          "unit": "USD/s sessão",
+          "source": "qwenDec31Price",
+          "variant": "ativa Singapore",
+          "surface": "API"
+        },
+        {
+          "amount": 0.000325,
+          "unit": "USD/s sessão",
+          "source": "qwenDec31Price",
+          "variant": "standby Singapore",
+          "surface": "API"
+        },
+        {
+          "amount": 0.000424,
+          "unit": "USD/s sessão",
+          "source": "qwenDec31Price",
+          "variant": "ativa Beijing",
+          "surface": "API"
+        },
+        {
+          "amount": 0.000212,
+          "unit": "USD/s sessão",
+          "source": "qwenDec31Price",
+          "variant": "standby Beijing",
+          "surface": "API"
+        }
+      ],
+      "profiles": [],
+      "sourceIds": [
+        "qwenDec31Models",
+        "qwenDec31Price"
+      ],
+      "notes": "Standby exige session.paused, silêncio não pausa faturamento. Backend Responses cobrado separadamente. Cota 36.000 s Singapore. Cotas sujeitas a elegibilidade e prazo de 90 dias.",
+      "technicalFacts": []
+    },
+    {
+      "id": "gpt-live-1-2",
+      "name": "GPT-Live 1.2",
+      "provider": "OpenAI",
+      "category": "speech",
+      "released": "2026-12-18",
+      "status": "released",
+      "openWeights": false,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "speech-to-speech",
+        "live video input",
+        "streaming",
+        "function calling"
+      ],
+      "prices": [
+        {
+          "amount": 0.05,
+          "unit": "USD/min sessão",
+          "source": "live12",
+          "variant": "ativa áudio",
+          "surface": "API"
+        },
+        {
+          "amount": 0.07,
+          "unit": "USD/min sessão",
+          "source": "live12",
+          "variant": "ativa vídeo",
+          "surface": "API"
+        },
+        {
+          "amount": 0.02,
+          "unit": "USD/min sessão",
+          "source": "live12",
+          "variant": "standby",
+          "surface": "API"
+        }
+      ],
+      "profiles": [],
+      "sourceIds": [
+        "live12",
+        "live12Price"
+      ],
+      "notes": "API v1/live/sessions. Texto e áudio entrada/saída, vídeo apenas entrada. Backend e ferramentas cobrados separadamente; não TTS por caracteres. Quip é superfície distinta.",
+      "technicalFacts": []
+    },
+    {
+      "id": "zonos3-mini",
+      "name": "ZONOS3-Mini",
+      "provider": "Zyphra",
+      "category": "speech",
+      "released": "2026-11",
+      "status": "released",
+      "openWeights": true,
+      "license": "Apache-2.0",
+      "languages": [
+        "en",
+        "fr",
+        "es",
+        "de",
+        "it",
+        "pt",
+        "nl",
+        "el",
+        "sv",
+        "da",
+        "no",
+        "fi",
+        "pl",
+        "cs",
+        "sk",
+        "hu",
+        "ro",
+        "bg",
+        "ru",
+        "uk",
+        "tr",
+        "ar",
+        "he",
+        "ka",
+        "zh",
+        "ja",
+        "ko",
+        "vi",
+        "id",
+        "ms",
+        "th",
+        "tl",
+        "hi",
+        "bn",
+        "ta",
+        "te",
+        "mr",
+        "gu",
+        "kn",
+        "ml",
+        "pa",
+        "or",
+        "ur"
+      ],
+      "languageCount": 43,
+      "resolutions": [],
+      "formats": [
+        "WAV",
+        "PCM"
+      ],
+      "capabilities": [
+        "text-to-speech",
+        "voice cloning",
+        "voice design",
+        "streaming"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 6,
+          "source": "zonosMini",
+          "quality": "TTS batch 1; texto curto",
+          "evidence": "estimate",
+          "precision": "FP16/BF16 conforme GPU",
+          "speed": null,
+          "runtime": "Transformers / GGML / WebGPU",
+          "notes": "Estimativa, não medição; verificar runtime/dtype."
+        }
+      ],
+      "sourceIds": [
+        "zonosMini",
+        "zonosMiniDocs"
+      ],
+      "notes": "886M total/100M ativos; português genérico não equivale a pt-BR. Codec 44,1 kHz; 27 vozes. WebGPU, CPU, CUDA conforme runtime.",
+      "technicalFacts": [
+        {
+          "key": "activeParameters",
+          "value": 0.1,
+          "unit": "B",
+          "source": "zonosMiniDocs",
+          "scope": "por token",
+          "evidence": "vendor"
+        },
+        {
+          "key": "presetVoices",
+          "value": 27,
+          "unit": "vozes",
+          "source": "zonosMini",
+          "scope": "checkpoint",
+          "evidence": "vendor"
+        },
+        {
+          "key": "sampleRate",
+          "value": 44100,
+          "unit": "Hz",
+          "source": "zonosMini",
+          "scope": "codec",
+          "evidence": "vendor"
+        }
+      ],
+      "parametersBillions": 0.886
+    },
+    {
+      "id": "zonos3-small",
+      "name": "ZONOS3-Small",
+      "provider": "Zyphra",
+      "category": "speech",
+      "released": "2026-12-22",
+      "status": "released",
+      "openWeights": true,
+      "license": "Apache-2.0",
+      "languages": [
+        "en",
+        "zh",
+        "pt"
+      ],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [
+        "WAV",
+        "PCM"
+      ],
+      "capabilities": [
+        "text-to-speech",
+        "voice cloning",
+        "speech-to-text",
+        "translation",
+        "audio understanding",
+        "sound generation"
+      ],
+      "prices": [],
+      "profiles": [
+        {
+          "vramGb": 73,
+          "source": "zonosSmall",
+          "quality": "Q8",
+          "evidence": "vendor",
+          "precision": "Q8",
+          "speed": null,
+          "runtime": "zonos3-serve",
+          "gpuCount": 1,
+          "testedGpuIds": [
+            "h100-80"
+          ],
+          "notes": "73 GiB, H100 sm_90a, driver 570+, Python 3.12+; P95 primeiro áudio 70ms em 1 stream."
+        },
+        {
+          "vramGb": 40,
+          "source": "zonosSmall",
+          "quality": "NVFP4",
+          "evidence": "vendor",
+          "precision": "NVFP4",
+          "speed": null,
+          "runtime": "zonos3-serve",
+          "gpuCount": 1,
+          "testedGpuIds": [
+            "h100-80"
+          ],
+          "notes": "40 GiB em H100; não extrapolar A100."
+        },
+        {
+          "vramGb": 140,
+          "source": "zonosSmall",
+          "quality": "BF16",
+          "evidence": "vendor",
+          "precision": "BF16",
+          "speed": null,
+          "runtime": "zonos3-serve",
+          "gpuCount": 2,
+          "testedGpuIds": [
+            "h100-80"
+          ],
+          "notes": "2 H100 80 GB, fora single GPU."
+        }
+      ],
+      "sourceIds": [
+        "zonosSmall"
+      ],
+      "notes": "61B total/3,9B ativos; 100+ idiomas fala e 195 alvos de tradução, lista parcial; referência até 240 s. API anunciada, preço N/D. Não confundir WER de fala gerada com ASR.",
+      "technicalFacts": [
+        {
+          "key": "activeParameters",
+          "value": 3.9,
+          "unit": "B",
+          "source": "zonosSmall",
+          "scope": "por token",
+          "evidence": "vendor"
+        },
+        {
+          "key": "speechLanguagesMin",
+          "value": 100,
+          "unit": "idiomas",
+          "source": "zonosSmall",
+          "scope": "100+",
+          "evidence": "vendor"
+        },
+        {
+          "key": "translationTargets",
+          "value": 195,
+          "unit": "idiomas",
+          "source": "zonosSmall",
+          "scope": "tradução",
+          "evidence": "vendor"
+        },
+        {
+          "key": "referenceMax",
+          "value": 240,
+          "unit": "s",
+          "source": "zonosSmall",
+          "scope": "referências combinadas",
+          "evidence": "vendor"
+        },
+        {
+          "key": "ASR mean ER",
+          "value": 4.07,
+          "unit": "%",
+          "source": "zonosSmall",
+          "scope": "8 idiomas Open ASR",
+          "evidence": "vendor"
+        },
+        {
+          "key": "ASR long-form English WER",
+          "value": 10.27,
+          "unit": "%",
+          "source": "zonosSmall",
+          "scope": "Open ASR 18/12",
+          "evidence": "vendor"
+        },
+        {
+          "key": "MMAU",
+          "value": 74.9,
+          "unit": "%",
+          "source": "zonosSmall",
+          "scope": "standalone",
+          "evidence": "vendor"
+        },
+        {
+          "key": "MMAR",
+          "value": 64,
+          "unit": "%",
+          "source": "zonosSmall",
+          "scope": "standalone",
+          "evidence": "vendor"
+        },
+        {
+          "key": "Big Bench Audio",
+          "value": 79.4,
+          "unit": "%",
+          "source": "zonosSmall",
+          "scope": "standalone",
+          "evidence": "vendor"
+        },
+        {
+          "key": "MMSU",
+          "value": 63.9,
+          "unit": "%",
+          "source": "zonosSmall",
+          "scope": "standalone",
+          "evidence": "vendor"
+        },
+        {
+          "key": "MMAU-Pro",
+          "value": 55.3,
+          "unit": "%",
+          "source": "zonosSmall",
+          "scope": "standalone",
+          "evidence": "vendor"
+        }
+      ],
+      "parametersBillions": 61,
+      "languagesPartial": true
+    },
+    {
+      "id": "hy-world-3",
+      "name": "Hy World 3",
+      "provider": "Tencent",
+      "category": "3d",
+      "released": "2026-12-21",
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [
+        "Panorama 8K"
+      ],
+      "formats": [
+        "3D Gaussian Splatting (3DGS)",
+        "nuvem de pontos",
+        "mapa de profundidade"
+      ],
+      "capabilities": [
+        "text-to-3d world",
+        "image-to-3d world",
+        "scene reconstruction",
+        "agent-assisted editing",
+        "asset replacement"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "hyWorld3",
+        "hyWorld3Paper"
+      ],
+      "notes": "Generator + Reconstructor + Composer. 8K panorâmico, não resolução geométrica. Integra assets Hy3D, sem inferir exportação mesh da cena. Pesos/API/tarifas N/D.",
+      "technicalFacts": [
+        {
+          "key": "panoramaResolution",
+          "value": "8K",
+          "unit": null,
+          "source": "hyWorld3",
+          "scope": "panorama",
+          "evidence": "vendor"
+        },
+        {
+          "key": "worldModelModules",
+          "value": 3,
+          "unit": "módulos",
+          "source": "hyWorld3",
+          "scope": "geração, reconstrução, composição",
+          "evidence": "vendor"
+        }
+      ]
+    },
+    {
+      "id": "hy-world-2-1",
+      "name": "Hy World 2.1",
+      "provider": "Tencent",
+      "category": "3d",
+      "released": null,
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "3d world generation"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "hyWorld3"
+      ],
+      "notes": "Baseline da tabela Tencent; API, pesos e metadados primários não revalidados. Não é gerador de malha de objeto.",
+      "technicalFacts": []
+    },
+    {
+      "id": "marble-1-1-plus",
+      "name": "Marble 1.1 Plus",
+      "provider": "World Labs",
+      "category": "3d",
+      "released": null,
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "3d world generation"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "hyWorld3"
+      ],
+      "notes": "Baseline da tabela Tencent; API, pesos e metadados primários não revalidados. Não é gerador de malha de objeto.",
+      "technicalFacts": []
+    },
+    {
+      "id": "lyra-2-0-world",
+      "name": "Lyra 2.0",
+      "provider": "NVIDIA",
+      "category": "3d",
+      "released": null,
+      "status": "released",
+      "openWeights": null,
+      "license": null,
+      "languages": [],
+      "languageCount": null,
+      "resolutions": [],
+      "formats": [],
+      "capabilities": [
+        "3d world generation"
+      ],
+      "prices": [],
+      "profiles": [],
+      "sourceIds": [
+        "hyWorld3"
+      ],
+      "notes": "Baseline da tabela Tencent; API, pesos e metadados primários não revalidados. Não é gerador de malha de objeto.",
+      "technicalFacts": []
     }
   ],
   "cohorts": [
@@ -14074,6 +14928,339 @@ const MULTIMODAL_CATALOG_2026 = {
           "config": "Tabela 2, 100 imagens sintéticas; preferência ~40 participantes; teste autores TRELLIS.2; -N = normal map."
         }
       ]
+    },
+    {
+      "id": "zonos3-tts-0",
+      "name": "ZTTS2 Clean 35 idiomas WER",
+      "category": "speech",
+      "source": "zonosSmall",
+      "date": "2026-12-31",
+      "unit": "%",
+      "direction": "asc",
+      "priceUnit": null,
+      "scope": "Avaliação TTS Zyphra, WER da fala sintetizada, não ASR independente.",
+      "rows": [
+        {
+          "modelId": "zonos3-small",
+          "score": 4.84,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Avaliação TTS Zyphra, WER da fala sintetizada, não ASR independente."
+        }
+      ]
+    },
+    {
+      "id": "zonos3-tts-1",
+      "name": "ZTTS2 Clean EN/ZH WER",
+      "category": "speech",
+      "source": "zonosSmall",
+      "date": "2026-12-31",
+      "unit": "%",
+      "direction": "asc",
+      "priceUnit": null,
+      "scope": "Avaliação TTS Zyphra, WER da fala sintetizada, não ASR independente.",
+      "rows": [
+        {
+          "modelId": "zonos3-small",
+          "score": 2.52,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Avaliação TTS Zyphra, WER da fala sintetizada, não ASR independente."
+        }
+      ]
+    },
+    {
+      "id": "zonos3-tts-2",
+      "name": "ZTTS2 In-the-Wild 20 idiomas WER",
+      "category": "speech",
+      "source": "zonosSmall",
+      "date": "2026-12-31",
+      "unit": "%",
+      "direction": "asc",
+      "priceUnit": null,
+      "scope": "Avaliação TTS Zyphra, WER da fala sintetizada, não ASR independente.",
+      "rows": [
+        {
+          "modelId": "zonos3-small",
+          "score": 4.7,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Avaliação TTS Zyphra, WER da fala sintetizada, não ASR independente."
+        }
+      ]
+    },
+    {
+      "id": "zonos3-tts-index",
+      "name": "Zyphra TTS Capability Index v1",
+      "category": "speech",
+      "source": "zonosSmall",
+      "date": "2026-12-31",
+      "unit": "pontos",
+      "direction": "desc",
+      "priceUnit": null,
+      "scope": "Modo referência, fabricante, não Elo AA.",
+      "rows": [
+        {
+          "modelId": "zonos3-small",
+          "score": 53.9,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Modo referência, fabricante, não Elo AA."
+        },
+        {
+          "modelId": "zonos3-mini",
+          "score": 44.6,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Modo referência, fabricante, não Elo AA."
+        }
+      ]
+    },
+    {
+      "id": "3d-hyworld3-0",
+      "name": "World models — Aderência ao input",
+      "category": "3d",
+      "source": "hyWorld3",
+      "date": "2026-12-31",
+      "unit": "pontos / 5",
+      "direction": "desc",
+      "priceUnit": null,
+      "scope": "Avaliação humana Tencent, profissionais de arte de jogos, escala 1–5. Média geral de 5 dimensões pesos iguais. Não combinar com BlenderArena ou mesh CD/FS.",
+      "rows": [
+        {
+          "modelId": "hy-world-3",
+          "score": 3.05,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Avaliação humana Tencent, profissionais de arte de jogos, escala 1–5. Média geral de 5 dimensões pesos iguais. Não combinar com BlenderArena ou mesh CD/FS."
+        },
+        {
+          "modelId": "hy-world-2-1",
+          "score": 2.73,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Avaliação humana Tencent, profissionais de arte de jogos, escala 1–5. Média geral de 5 dimensões pesos iguais. Não combinar com BlenderArena ou mesh CD/FS."
+        },
+        {
+          "modelId": "marble-1-1-plus",
+          "score": 2.46,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Avaliação humana Tencent, profissionais de arte de jogos, escala 1–5. Média geral de 5 dimensões pesos iguais. Não combinar com BlenderArena ou mesh CD/FS."
+        },
+        {
+          "modelId": "lyra-2-0-world",
+          "score": 1.62,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Avaliação humana Tencent, profissionais de arte de jogos, escala 1–5. Média geral de 5 dimensões pesos iguais. Não combinar com BlenderArena ou mesh CD/FS."
+        }
+      ]
+    },
+    {
+      "id": "3d-hyworld3-1",
+      "name": "World models — Qualidade geométrica 3D",
+      "category": "3d",
+      "source": "hyWorld3",
+      "date": "2026-12-31",
+      "unit": "pontos / 5",
+      "direction": "desc",
+      "priceUnit": null,
+      "scope": "Avaliação humana Tencent, profissionais de arte de jogos, escala 1–5. Média geral de 5 dimensões pesos iguais. Não combinar com BlenderArena ou mesh CD/FS.",
+      "rows": [
+        {
+          "modelId": "hy-world-3",
+          "score": 2.66,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Avaliação humana Tencent, profissionais de arte de jogos, escala 1–5. Média geral de 5 dimensões pesos iguais. Não combinar com BlenderArena ou mesh CD/FS."
+        },
+        {
+          "modelId": "hy-world-2-1",
+          "score": 2.29,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Avaliação humana Tencent, profissionais de arte de jogos, escala 1–5. Média geral de 5 dimensões pesos iguais. Não combinar com BlenderArena ou mesh CD/FS."
+        },
+        {
+          "modelId": "marble-1-1-plus",
+          "score": 2.33,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Avaliação humana Tencent, profissionais de arte de jogos, escala 1–5. Média geral de 5 dimensões pesos iguais. Não combinar com BlenderArena ou mesh CD/FS."
+        },
+        {
+          "modelId": "lyra-2-0-world",
+          "score": 1.28,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Avaliação humana Tencent, profissionais de arte de jogos, escala 1–5. Média geral de 5 dimensões pesos iguais. Não combinar com BlenderArena ou mesh CD/FS."
+        }
+      ]
+    },
+    {
+      "id": "3d-hyworld3-2",
+      "name": "World models — Visual e texturas",
+      "category": "3d",
+      "source": "hyWorld3",
+      "date": "2026-12-31",
+      "unit": "pontos / 5",
+      "direction": "desc",
+      "priceUnit": null,
+      "scope": "Avaliação humana Tencent, profissionais de arte de jogos, escala 1–5. Média geral de 5 dimensões pesos iguais. Não combinar com BlenderArena ou mesh CD/FS.",
+      "rows": [
+        {
+          "modelId": "hy-world-3",
+          "score": 3.08,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Avaliação humana Tencent, profissionais de arte de jogos, escala 1–5. Média geral de 5 dimensões pesos iguais. Não combinar com BlenderArena ou mesh CD/FS."
+        },
+        {
+          "modelId": "hy-world-2-1",
+          "score": 2.57,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Avaliação humana Tencent, profissionais de arte de jogos, escala 1–5. Média geral de 5 dimensões pesos iguais. Não combinar com BlenderArena ou mesh CD/FS."
+        },
+        {
+          "modelId": "marble-1-1-plus",
+          "score": 2.61,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Avaliação humana Tencent, profissionais de arte de jogos, escala 1–5. Média geral de 5 dimensões pesos iguais. Não combinar com BlenderArena ou mesh CD/FS."
+        },
+        {
+          "modelId": "lyra-2-0-world",
+          "score": 1.38,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Avaliação humana Tencent, profissionais de arte de jogos, escala 1–5. Média geral de 5 dimensões pesos iguais. Não combinar com BlenderArena ou mesh CD/FS."
+        }
+      ]
+    },
+    {
+      "id": "3d-hyworld3-3",
+      "name": "World models — Explorabilidade espacial",
+      "category": "3d",
+      "source": "hyWorld3",
+      "date": "2026-12-31",
+      "unit": "pontos / 5",
+      "direction": "desc",
+      "priceUnit": null,
+      "scope": "Avaliação humana Tencent, profissionais de arte de jogos, escala 1–5. Média geral de 5 dimensões pesos iguais. Não combinar com BlenderArena ou mesh CD/FS.",
+      "rows": [
+        {
+          "modelId": "hy-world-3",
+          "score": 3.29,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Avaliação humana Tencent, profissionais de arte de jogos, escala 1–5. Média geral de 5 dimensões pesos iguais. Não combinar com BlenderArena ou mesh CD/FS."
+        },
+        {
+          "modelId": "hy-world-2-1",
+          "score": 3.01,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Avaliação humana Tencent, profissionais de arte de jogos, escala 1–5. Média geral de 5 dimensões pesos iguais. Não combinar com BlenderArena ou mesh CD/FS."
+        },
+        {
+          "modelId": "marble-1-1-plus",
+          "score": 3.12,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Avaliação humana Tencent, profissionais de arte de jogos, escala 1–5. Média geral de 5 dimensões pesos iguais. Não combinar com BlenderArena ou mesh CD/FS."
+        },
+        {
+          "modelId": "lyra-2-0-world",
+          "score": 1.67,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Avaliação humana Tencent, profissionais de arte de jogos, escala 1–5. Média geral de 5 dimensões pesos iguais. Não combinar com BlenderArena ou mesh CD/FS."
+        }
+      ]
+    },
+    {
+      "id": "3d-hyworld3-4",
+      "name": "World models — Estética da cena",
+      "category": "3d",
+      "source": "hyWorld3",
+      "date": "2026-12-31",
+      "unit": "pontos / 5",
+      "direction": "desc",
+      "priceUnit": null,
+      "scope": "Avaliação humana Tencent, profissionais de arte de jogos, escala 1–5. Média geral de 5 dimensões pesos iguais. Não combinar com BlenderArena ou mesh CD/FS.",
+      "rows": [
+        {
+          "modelId": "hy-world-3",
+          "score": 3.27,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Avaliação humana Tencent, profissionais de arte de jogos, escala 1–5. Média geral de 5 dimensões pesos iguais. Não combinar com BlenderArena ou mesh CD/FS."
+        },
+        {
+          "modelId": "hy-world-2-1",
+          "score": 2.95,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Avaliação humana Tencent, profissionais de arte de jogos, escala 1–5. Média geral de 5 dimensões pesos iguais. Não combinar com BlenderArena ou mesh CD/FS."
+        },
+        {
+          "modelId": "marble-1-1-plus",
+          "score": 2.82,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Avaliação humana Tencent, profissionais de arte de jogos, escala 1–5. Média geral de 5 dimensões pesos iguais. Não combinar com BlenderArena ou mesh CD/FS."
+        },
+        {
+          "modelId": "lyra-2-0-world",
+          "score": 1.56,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Avaliação humana Tencent, profissionais de arte de jogos, escala 1–5. Média geral de 5 dimensões pesos iguais. Não combinar com BlenderArena ou mesh CD/FS."
+        }
+      ]
+    },
+    {
+      "id": "3d-hyworld3-5",
+      "name": "World models — Média geral",
+      "category": "3d",
+      "source": "hyWorld3",
+      "date": "2026-12-31",
+      "unit": "pontos / 5",
+      "direction": "desc",
+      "priceUnit": null,
+      "scope": "Avaliação humana Tencent, profissionais de arte de jogos, escala 1–5. Média geral de 5 dimensões pesos iguais. Não combinar com BlenderArena ou mesh CD/FS.",
+      "rows": [
+        {
+          "modelId": "hy-world-3",
+          "score": 3.07,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Avaliação humana Tencent, profissionais de arte de jogos, escala 1–5. Média geral de 5 dimensões pesos iguais. Não combinar com BlenderArena ou mesh CD/FS."
+        },
+        {
+          "modelId": "hy-world-2-1",
+          "score": 2.71,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Avaliação humana Tencent, profissionais de arte de jogos, escala 1–5. Média geral de 5 dimensões pesos iguais. Não combinar com BlenderArena ou mesh CD/FS."
+        },
+        {
+          "modelId": "marble-1-1-plus",
+          "score": 2.67,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Avaliação humana Tencent, profissionais de arte de jogos, escala 1–5. Média geral de 5 dimensões pesos iguais. Não combinar com BlenderArena ou mesh CD/FS."
+        },
+        {
+          "modelId": "lyra-2-0-world",
+          "score": 1.5,
+          "ci": null,
+          "priceUsd": null,
+          "config": "Avaliação humana Tencent, profissionais de arte de jogos, escala 1–5. Média geral de 5 dimensões pesos iguais. Não combinar com BlenderArena ou mesh CD/FS."
+        }
+      ]
     }
   ],
   "plans": [
@@ -16875,6 +18062,35 @@ const MULTIMODAL_CATALOG_2026 = {
           }
         ],
         "notes": "PLY de Gaussian Splatting não é malha triangular para impressão.",
+        "status": "official-guide-unverified"
+      },
+      {
+        "id": "zonos3-mini-tts",
+        "modelId": "zonos3-mini",
+        "task": "tts",
+        "sourceIds": [
+          "zonosMini",
+          "zonosMiniDocs"
+        ],
+        "checkpoint": "Zyphra/ZONOS3-Mini",
+        "setup": "pip install git+https://github.com/huggingface/transformers zyphra-textnorm accelerate",
+        "run": "AutoProcessor + Zonos3MiniForConditionalGeneration; apply_chat_template com language pt; model.generate e processor.save_audio conforme guia.",
+        "configs": [
+          {
+            "gpus": [
+              "t4",
+              "l4",
+              "a100-40",
+              "a100-80",
+              "h100-80"
+            ],
+            "precision": "FP16 em T4; BF16 onde suportado",
+            "quality": "Texto curto, batch 1, áudio 44,1 kHz",
+            "notes": "Estimativa não medida; validar runtime, dtype e VRAM.",
+            "evidence": "estimate"
+          }
+        ],
+        "notes": "Guia oficial; voz autorizada. Não executado no Colab.",
         "status": "official-guide-unverified"
       }
     ]

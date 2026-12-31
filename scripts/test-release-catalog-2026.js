@@ -6,8 +6,8 @@ const d=require('../data/release-catalog-2026.js');
 const v=require('../data/release-catalog-view.js');
 const nov=require('../data/november-2026-view.js');
 const historical=require('../data.js').AI_MODELS_DATA;
-assert.equal(d.records.length,132);
-assert.equal(v.currentModels.length,141);
+assert.equal(d.records.length,136);
+assert.equal(v.currentModels.length,145);
 assert.equal(new Set(v.currentModels.map(m=>m.id)).size,v.currentModels.length);
 for(const m of d.records){
   for(const s of m.sourceIds)assert.ok(d.sources[s],m.id+': '+s);
@@ -91,7 +91,7 @@ assert.equal(v.weightEstimate('qwen4-35b-a3b').rows[0].totalGB,28.5);
 assert.equal(v.weightEstimate('qwen4-35b-a3b').rows[0].mainGB,17.5);
 assert.equal(v.weightEstimate('minimax-m4'),null);
 assert.ok(v.detailHtml('qwen4-35b-a3b').includes('não é VRAM mínima'));
-assert.equal(d.revision,'2026-12-31.3');
+assert.equal(d.revision,'2026-12-31.4');
 assert.equal(v.getModel('gemma-4-e4b').parameters.totalBillions,8);
 assert.equal(v.getModel('gemma-4-e4b').parameters.activeBillions,null);
 assert.equal(v.getModel('gemma-4-e4b').license,'Apache-2.0');
@@ -209,7 +209,7 @@ assert.equal(nov.compare('intelligence','high',['claude-opus-5-6'])[0].value,nul
 assert.ok(v.detailHtml('gemini-helium').includes('Multimodalidade e limites de arquivos'));
 assert.ok(v.detailHtml('claude-opus-5-6').includes('Golden Gate Bridge'));
 
-assert.equal(d.researchCohorts.length,189);
+assert.equal(d.researchCohorts.length,227);
 assert.equal(d.records.filter(m=>m.id==='gemini-helium').length,1);
 assert.ok(helium.extraBenchmarks.some(b=>b.benchmark==='Parking Bench 3D — redução de tempo'));
 assert.equal(helium.pricing.batch.output,3.75);
@@ -224,3 +224,16 @@ assert.equal(v.getModel('kimi-k3-2-flash').efforts.max.intelligence,44);
 assert.equal(nov.compare('intelligence','max',['kimi-k3-2-flash'],'5.0.2')[0].value,null);
 assert.equal(nov.compare('intelligence','max',['kimi-k3-2-flash'],'5.1.1')[0].value,44);
 console.log('Atualização de mercado 31/12: pesos GLM, Kimi e coorte AA verificados.');
+
+const dory=v.getModel('nemotron-labs-dory-2-0-4b');
+assert.equal(dory.parameters.totalBillions,4);
+assert.equal(dory.extraBenchmarks.find(b=>b.benchmark==='SWE-bench Verified'&&b.effort==='K=4').value,65.5);
+assert.equal(dory.extraBenchmarks.filter(b=>b.benchmark==='SWE-bench Verified').length,4);
+assert.equal(Object.keys(dory.efforts).length,0);
+assert.ok(v.detailHtml(dory.id).includes('K=4'));
+assert.equal(v.getModel('nemotron-labs-cascade-3-30b-a3b').extraBenchmarks.find(b=>b.benchmark==='Terminal-Bench 4.1').value,18.5);
+assert.equal(v.getModel('hydra-1-flash').license,'MIT');
+assert.equal(v.getModel('minicpm-o-5-5').outputModalities.includes('audio'),true);
+assert.equal(d.researchCohorts.filter(c=>c.id.startsWith('dory-loop-')).length,13);
+assert.equal(d.researchCohorts.find(c=>c.id==='deeprsi-11-elo').rows[0][3],1987);
+console.log('Complemento 31/12: Dory, Cascade, Hydra, MiniCPM-o, DeepRSI OK');
