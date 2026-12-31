@@ -14,6 +14,71 @@ const RELEASE_CATALOG_2026 = {
     "reported"
   ],
   "sources": {
+    "claude56Launch": {
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "kind": "official",
+      "date": "2026-12-30"
+    },
+    "opus56Api": {
+      "url": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+      "kind": "official",
+      "date": "2026-12-30"
+    },
+    "sonnet56Api": {
+      "url": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+      "kind": "official",
+      "date": "2026-12-30"
+    },
+    "claude56Price": {
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "kind": "official",
+      "date": "2026-12-30"
+    },
+    "claude56Effort": {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "kind": "official",
+      "date": "2026-12-30"
+    },
+    "heliumLaunch": {
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "kind": "official",
+      "date": "2026-12-30"
+    },
+    "heliumCard": {
+      "url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "kind": "official",
+      "date": "2026-12-30"
+    },
+    "heliumApi": {
+      "url": "https://docs.cloud.google.com/gemini/platform/models/gemini/helium",
+      "kind": "official",
+      "date": "2026-12-30"
+    },
+    "heliumGuide": {
+      "url": "https://docs.cloud.google.com/gemini/platform/models/guides/gemini-helium",
+      "kind": "official",
+      "date": "2026-12-30"
+    },
+    "opus56AA": {
+      "url": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-gemini-helium",
+      "kind": "independent",
+      "date": "2026-12-30"
+    },
+    "sonnet56AA": {
+      "url": "https://artificialanalysis.ai/models/comparisons/claude-sonnet-5-6-vs-gemini-helium",
+      "kind": "independent",
+      "date": "2026-12-30"
+    },
+    "heliumAA": {
+      "url": "https://artificialanalysis.ai/models/gemini-helium",
+      "kind": "independent",
+      "date": "2026-12-30"
+    },
+    "consoleDec30": {
+      "url": "https://opencode.ai/docs/console/models/",
+      "kind": "official",
+      "date": "2026-12-30"
+    },
     "apiAstra62": {
       "url": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
       "kind": "official",
@@ -580,71 +645,6 @@ const RELEASE_CATALOG_2026 = {
       "url": "https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-luna",
       "kind": "independent",
       "date": "2026-12-12"
-    },
-    "claude56Launch": {
-      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-      "kind": "official",
-      "date": "2026-12-30"
-    },
-    "opus56Api": {
-      "url": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
-      "kind": "official",
-      "date": "2026-12-30"
-    },
-    "sonnet56Api": {
-      "url": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
-      "kind": "official",
-      "date": "2026-12-30"
-    },
-    "claude56Price": {
-      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "kind": "official",
-      "date": "2026-12-30"
-    },
-    "claude56Effort": {
-      "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
-      "kind": "official",
-      "date": "2026-12-30"
-    },
-    "heliumLaunch": {
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
-      "kind": "official",
-      "date": "2026-12-30"
-    },
-    "heliumCard": {
-      "url": "https://deepmind.google/models/model-cards/gemini-helium/",
-      "kind": "official",
-      "date": "2026-12-30"
-    },
-    "heliumApi": {
-      "url": "https://docs.cloud.google.com/gemini/platform/models/gemini/helium",
-      "kind": "official",
-      "date": "2026-12-30"
-    },
-    "heliumGuide": {
-      "url": "https://docs.cloud.google.com/gemini/platform/models/guides/gemini-helium",
-      "kind": "official",
-      "date": "2026-12-30"
-    },
-    "opus56AA": {
-      "url": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-gemini-helium",
-      "kind": "independent",
-      "date": "2026-12-30"
-    },
-    "sonnet56AA": {
-      "url": "https://artificialanalysis.ai/models/comparisons/claude-sonnet-5-6-vs-gemini-helium",
-      "kind": "independent",
-      "date": "2026-12-30"
-    },
-    "heliumAA": {
-      "url": "https://artificialanalysis.ai/models/gemini-helium",
-      "kind": "independent",
-      "date": "2026-12-30"
-    },
-    "consoleDec30": {
-      "url": "https://opencode.ai/docs/console/models/",
-      "kind": "official",
-      "date": "2026-12-30"
     }
   },
   "records": [
@@ -1605,6 +1605,16 @@ const RELEASE_CATALOG_2026 = {
           "source": "heliumCard",
           "nature": "vendor",
           "configuration": "Model card dezembro; harness e esforço conforme fonte.",
+          "observedAt": "2026-12-30"
+        },
+        {
+          "benchmark": "Agent Arena Index",
+          "value": 1284,
+          "unit": "Elo",
+          "effort": "xhigh",
+          "source": "heliumLaunch",
+          "nature": "vendor",
+          "configuration": "Google reporta Arena; Hydrogen 1265. Mediana $1,25/tarefa Helium, 43% menos tempo e 17% menos custo que Hydrogen.",
           "observedAt": "2026-12-30"
         }
       ]
@@ -13650,6 +13660,7 @@ const RELEASE_CATALOG_2026 = {
     ]
   ],
   "methodology": [
+    "Snapshot 30/12: novas configurações AA v5.1.1 são coorte separada; benchmarkVersion global 5.0.2 preservado para registros históricos. Minimal não significa raciocínio desligado. Claude AA usa Default Fallback. FrontierCode Main de lançamento ≠ FrontierCode-AA.",
     "Dados do AA v5.0.2 por configuração. 'reported' é esforço publicado sem rótulo equivalente a Medium/High; não atribuir ao nível de esforço por suposição.",
     "AA por tarefa inclui entrada, cache, raciocínio e saída; não multiplicar preços por token para reproduzir custo AA. Modelos com score sem custo conservam null.",
     "Contexto arredondado da listagem AA não é limite exato da API; maxOutputTokens permanece null quando não verificado.",
@@ -13660,8 +13671,7 @@ const RELEASE_CATALOG_2026 = {
     "Revisão complementar 11/12: registros AA com data de consulta por execução, resultados agregados sem esforço explícito como reported. Custo arredondado $0,00 tratado como desconhecido; preço observado de API não equivale à tarifa oficial. Console PAYG não implica disponibilidade Go.",
     "As ofertas de assinatura atuais são notas de escopo por plano, não inferência de acesso individual. GLM-5.4 preço direto confirmado; MiniMax M4 preço de gateway continua provisório. Preços legados Z.ai revalidados separadamente. Não inferir que remoção na API direta significa retirada de Console.",
     "Revisão .3: resultados de model cards marcados vendor, por checkpoint e harness; tabelas de calendário, decisão e Office independentes com suas próprias unidades. Nenhuma pontuação de inteligência foi inferida desses testes. Campo performance legado AA desativado 10/12; preserve v3 e janela de observação.",
-    "GPT-6.3 Astra: AA Terminal-Bench 4.1 Max 66,2% (snapshot 12/12) difere dos 67,3% da tabela de lançamento. Science Max 82,9% AA vs 78,9% lançamento; preservar coortes e configurações. Persistent é protocolo de execução, não valor reasoning.effort.",
-    "Snapshot 30/12: novas configurações AA v5.1.1 são coorte separada; benchmarkVersion global 5.0.2 preservado para registros históricos. Minimal não significa raciocínio desligado. Claude AA usa Default Fallback. FrontierCode Main de lançamento ≠ FrontierCode-AA."
+    "GPT-6.3 Astra: AA Terminal-Bench 4.1 Max 66,2% (snapshot 12/12) difere dos 67,3% da tabela de lançamento. Science Max 82,9% AA vs 78,9% lançamento; preservar coortes e configurações. Persistent é protocolo de execução, não valor reasoning.effort."
   ],
   "previousDate": "2026-11-29",
   "lifecycle": [
@@ -13883,7 +13893,7 @@ const RELEASE_CATALOG_2026 = {
     ]
   ],
   "console": {
-    "date": "2026-12-30",
+    "date": "2026-12-11",
     "source": "consoleDec",
     "offers": [
       {
@@ -15730,6 +15740,1833 @@ const RELEASE_CATALOG_2026 = {
   },
   "researchCohorts": [
     {
+      "id": "aa-511-dec30",
+      "title": "AA Intelligence Index v5.1.1 — 30/12",
+      "version": "5.1.1",
+      "source": "opus56AA",
+      "publishedAt": "2026-12-30",
+      "unit": "pontos",
+      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento. Fontes por modelo na tabela.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          65,
+          11.54,
+          27
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "xhigh",
+          62,
+          3.48,
+          9.6
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "high",
+          61,
+          2.2,
+          6.3
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "medium",
+          59,
+          1.62,
+          4.8
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "low",
+          59,
+          1.44,
+          4.4
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          59,
+          7.96,
+          22.3
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "xhigh",
+          57,
+          2.84,
+          10.5
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "high",
+          54,
+          1.42,
+          6
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "medium",
+          49,
+          0.74,
+          3.4
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "low",
+          46,
+          0.56,
+          2.7
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          55,
+          3.78,
+          12.8
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "high",
+          50,
+          2.25,
+          7.7
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "medium",
+          40,
+          0.91,
+          3.5
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "low",
+          25,
+          0.27,
+          1.2
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "minimal",
+          21,
+          0.18,
+          0.9
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "direct",
+      "rowSources": {
+        "claude-opus-5-6": "opus56AA",
+        "claude-sonnet-5-6": "sonnet56AA",
+        "gemini-helium": "opus56AA"
+      }
+    },
+    {
+      "id": "aa-511-dec30-0",
+      "title": "Finance & Accounting Index — 30/12",
+      "version": "5.1.1",
+      "source": "opus56AA",
+      "publishedAt": "2026-12-30",
+      "unit": "points",
+      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento. Fontes por modelo na tabela.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          70,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "xhigh",
+          69,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "high",
+          68,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "medium",
+          66,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "low",
+          64,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          67,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "xhigh",
+          65,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "high",
+          63,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "medium",
+          59,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "low",
+          58,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          64,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "high",
+          60,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "medium",
+          55,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "low",
+          47,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "minimal",
+          41,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "direct",
+      "rowSources": {
+        "claude-opus-5-6": "opus56AA",
+        "claude-sonnet-5-6": "sonnet56AA",
+        "gemini-helium": "opus56AA"
+      }
+    },
+    {
+      "id": "aa-511-dec30-1",
+      "title": "Strategy & Ops Index — 30/12",
+      "version": "5.1.1",
+      "source": "opus56AA",
+      "publishedAt": "2026-12-30",
+      "unit": "points",
+      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento. Fontes por modelo na tabela.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          74,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "xhigh",
+          70,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "high",
+          69,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "medium",
+          68,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "low",
+          66,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          68,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "xhigh",
+          66,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "high",
+          65,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "medium",
+          61,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "low",
+          60,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          66,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "high",
+          62,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "medium",
+          56,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "low",
+          47,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "minimal",
+          42,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "direct",
+      "rowSources": {
+        "claude-opus-5-6": "opus56AA",
+        "claude-sonnet-5-6": "sonnet56AA",
+        "gemini-helium": "opus56AA"
+      }
+    },
+    {
+      "id": "aa-511-dec30-2",
+      "title": "Legal Index — 30/12",
+      "version": "5.1.1",
+      "source": "opus56AA",
+      "publishedAt": "2026-12-30",
+      "unit": "points",
+      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento. Fontes por modelo na tabela.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          69,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "xhigh",
+          68,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "high",
+          67,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "medium",
+          66,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "low",
+          65,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          64,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "xhigh",
+          62,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "high",
+          60,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "medium",
+          57,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "low",
+          56,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          63,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "high",
+          60,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "medium",
+          55,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "low",
+          45,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "minimal",
+          38,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "direct",
+      "rowSources": {
+        "claude-opus-5-6": "opus56AA",
+        "claude-sonnet-5-6": "sonnet56AA",
+        "gemini-helium": "opus56AA"
+      }
+    },
+    {
+      "id": "aa-511-dec30-3",
+      "title": "Healthcare & Medical Index — 30/12",
+      "version": "5.1.1",
+      "source": "opus56AA",
+      "publishedAt": "2026-12-30",
+      "unit": "points",
+      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento. Fontes por modelo na tabela.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          70,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          63,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          59,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "direct",
+      "rowSources": {
+        "claude-opus-5-6": "opus56AA",
+        "claude-sonnet-5-6": "sonnet56AA",
+        "gemini-helium": "opus56AA"
+      }
+    },
+    {
+      "id": "aa-511-dec30-4",
+      "title": "AA-Briefcase v1.1 — 30/12",
+      "version": "5.1.1",
+      "source": "opus56AA",
+      "publishedAt": "2026-12-30",
+      "unit": "Elo",
+      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento. Fontes por modelo na tabela.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          1756,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "xhigh",
+          1699,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "high",
+          1677,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "medium",
+          1645,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "low",
+          1614,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          1732,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "xhigh",
+          1665,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "high",
+          1604,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "medium",
+          1495,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "low",
+          1426,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          1752,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "high",
+          1654,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "medium",
+          1516,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "low",
+          1198,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "minimal",
+          1132,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "direct",
+      "rowSources": {
+        "claude-opus-5-6": "opus56AA",
+        "claude-sonnet-5-6": "sonnet56AA",
+        "gemini-helium": "opus56AA"
+      }
+    },
+    {
+      "id": "aa-511-dec30-5",
+      "title": "AutomationBench-AA v1.5 — 30/12",
+      "version": "5.1.1",
+      "source": "opus56AA",
+      "publishedAt": "2026-12-30",
+      "unit": "percent",
+      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento. Fontes por modelo na tabela.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          91.8,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "xhigh",
+          85.7,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "high",
+          83.7,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "medium",
+          82.1,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "low",
+          79.4,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          83.4,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "xhigh",
+          80,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "high",
+          79,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "medium",
+          74.1,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "low",
+          73.6,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          85.2,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "high",
+          80.5,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "medium",
+          69.8,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "low",
+          60.7,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "minimal",
+          57.6,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "direct",
+      "rowSources": {
+        "claude-opus-5-6": "opus56AA",
+        "claude-sonnet-5-6": "sonnet56AA",
+        "gemini-helium": "opus56AA"
+      }
+    },
+    {
+      "id": "aa-511-dec30-6",
+      "title": "Terminal-Bench 4.1 — 30/12",
+      "version": "5.1.1",
+      "source": "opus56AA",
+      "publishedAt": "2026-12-30",
+      "unit": "percent",
+      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento. Fontes por modelo na tabela.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          73.7,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "xhigh",
+          68.7,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "high",
+          67.7,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "medium",
+          66.2,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "low",
+          64.6,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          62.6,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "xhigh",
+          61.6,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "high",
+          57.1,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "medium",
+          52,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "low",
+          46,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          62.1,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "high",
+          58.6,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "medium",
+          39.4,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "low",
+          9.6,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "minimal",
+          7.1,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "direct",
+      "rowSources": {
+        "claude-opus-5-6": "opus56AA",
+        "claude-sonnet-5-6": "sonnet56AA",
+        "gemini-helium": "opus56AA"
+      }
+    },
+    {
+      "id": "aa-511-dec30-7",
+      "title": "FrontierCode-AA 2.0 — 30/12",
+      "version": "5.1.1",
+      "source": "opus56AA",
+      "publishedAt": "2026-12-30",
+      "unit": "percent",
+      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento. Fontes por modelo na tabela.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          50.9,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "xhigh",
+          53.2,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "high",
+          53.2,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "medium",
+          52.9,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "low",
+          54.3,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          48.9,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "xhigh",
+          51.1,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "high",
+          52.4,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "medium",
+          48.2,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "low",
+          44.6,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          40.2,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "high",
+          37.1,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "medium",
+          23.8,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "low",
+          9.6,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "minimal",
+          6.1,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "direct",
+      "rowSources": {
+        "claude-opus-5-6": "opus56AA",
+        "claude-sonnet-5-6": "sonnet56AA",
+        "gemini-helium": "opus56AA"
+      }
+    },
+    {
+      "id": "aa-511-dec30-8",
+      "title": "GDP.pdf v1.1 — 30/12",
+      "version": "5.1.1",
+      "source": "opus56AA",
+      "publishedAt": "2026-12-30",
+      "unit": "percent",
+      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento. Fontes por modelo na tabela.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          42,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "xhigh",
+          41.8,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "high",
+          42.2,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "medium",
+          41,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "low",
+          42,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          39.2,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "xhigh",
+          40.2,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "high",
+          38.8,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "medium",
+          40.2,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "low",
+          39.6,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          37.4,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "high",
+          36.4,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "medium",
+          42,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "low",
+          38,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "minimal",
+          32.6,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "direct",
+      "rowSources": {
+        "claude-opus-5-6": "opus56AA",
+        "claude-sonnet-5-6": "sonnet56AA",
+        "gemini-helium": "opus56AA"
+      }
+    },
+    {
+      "id": "aa-511-dec30-9",
+      "title": "HLE-Diamond — 30/12",
+      "version": "5.1.1",
+      "source": "opus56AA",
+      "publishedAt": "2026-12-30",
+      "unit": "percent",
+      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento. Fontes por modelo na tabela.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          75.9,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "xhigh",
+          74.8,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "high",
+          73.4,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "medium",
+          70.9,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "low",
+          68.6,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          65.7,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "xhigh",
+          63.9,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "high",
+          60.5,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "medium",
+          53.8,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "low",
+          51,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          64.7,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "high",
+          57.1,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "medium",
+          45,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "low",
+          33.7,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "minimal",
+          27.1,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "direct",
+      "rowSources": {
+        "claude-opus-5-6": "opus56AA",
+        "claude-sonnet-5-6": "sonnet56AA",
+        "gemini-helium": "opus56AA"
+      }
+    },
+    {
+      "id": "aa-511-dec30-10",
+      "title": "FrontierPhysics — 30/12",
+      "version": "5.1.1",
+      "source": "opus56AA",
+      "publishedAt": "2026-12-30",
+      "unit": "percent",
+      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento. Fontes por modelo na tabela.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          34.4,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "xhigh",
+          25.3,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "high",
+          24.4,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "medium",
+          25,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "low",
+          23.3,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          27,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "xhigh",
+          24.6,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "high",
+          20.7,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "medium",
+          17.2,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "low",
+          13.9,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          20.1,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "high",
+          11.3,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "medium",
+          6.7,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "low",
+          1.8,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "minimal",
+          1,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "direct",
+      "rowSources": {
+        "claude-opus-5-6": "opus56AA",
+        "claude-sonnet-5-6": "sonnet56AA",
+        "gemini-helium": "opus56AA"
+      }
+    },
+    {
+      "id": "aa-511-dec30-11",
+      "title": "Terminal-Bench-Science 0.1 — 30/12",
+      "version": "5.1.1",
+      "source": "opus56AA",
+      "publishedAt": "2026-12-30",
+      "unit": "percent",
+      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento. Fontes por modelo na tabela.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          80,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "xhigh",
+          73.3,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "high",
+          71.9,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "medium",
+          62.4,
+          null
+        ],
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "low",
+          65.7,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          71,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "xhigh",
+          65.2,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "high",
+          55.2,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "medium",
+          43.3,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "low",
+          38.1,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          62.4,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "high",
+          51.4,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "medium",
+          31.4,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "low",
+          2.4,
+          null
+        ],
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "minimal",
+          1.9,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "direct",
+      "rowSources": {
+        "claude-opus-5-6": "opus56AA",
+        "claude-sonnet-5-6": "sonnet56AA",
+        "gemini-helium": "opus56AA"
+      }
+    },
+    {
+      "id": "claude56-launch-0",
+      "title": "FrontierCode 2.0 Main — Claude 5.6 lançamento",
+      "version": "2026-12-21",
+      "source": "claude56Launch",
+      "publishedAt": "2026-12-30",
+      "unit": "%",
+      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "xhigh",
+          57.6,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "xhigh",
+          52.1,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "claude56-launch-1",
+      "title": "Terminal-Bench 4.1 — Claude 5.6 lançamento",
+      "version": "2026-12-21",
+      "source": "claude56Launch",
+      "publishedAt": "2026-12-30",
+      "unit": "%",
+      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          73,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          67.9,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "claude56-launch-2",
+      "title": "Terminal-Bench-Science 0.1 — Claude 5.6 lançamento",
+      "version": "2026-12-21",
+      "source": "claude56Launch",
+      "publishedAt": "2026-12-30",
+      "unit": "%",
+      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          79.3,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          74.9,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "claude56-launch-3",
+      "title": "Harvey LAB 2.0 — Claude 5.6 lançamento",
+      "version": "2026-12-21",
+      "source": "claude56Launch",
+      "publishedAt": "2026-12-30",
+      "unit": "Elo",
+      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          2219,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          2109,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "claude56-launch-4",
+      "title": "AA Intelligence Index v5.1 — Claude 5.6 lançamento",
+      "version": "2026-12-21",
+      "source": "claude56Launch",
+      "publishedAt": "2026-12-30",
+      "unit": "pontos",
+      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          65,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          59,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "claude56-launch-5",
+      "title": "AutomationBench 1.5 — Claude 5.6 lançamento",
+      "version": "2026-12-21",
+      "source": "claude56Launch",
+      "publishedAt": "2026-12-30",
+      "unit": "%",
+      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          63,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          50,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "claude56-launch-6",
+      "title": "HealthBench Professional (AA raw) — Claude 5.6 lançamento",
+      "version": "2026-12-21",
+      "source": "claude56Launch",
+      "publishedAt": "2026-12-30",
+      "unit": "%",
+      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          76.7,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          76.1,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "claude56-launch-7",
+      "title": "BenchCAD 2.1 (with tools) — Claude 5.6 lançamento",
+      "version": "2026-12-21",
+      "source": "claude56Launch",
+      "publishedAt": "2026-12-30",
+      "unit": "%",
+      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          91.4,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          82,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "claude56-launch-8",
+      "title": "RoboDojo Sim — Claude 5.6 lançamento",
+      "version": "2026-12-21",
+      "source": "claude56Launch",
+      "publishedAt": "2026-12-30",
+      "unit": "%",
+      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          82.2,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          59.6,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "claude56-launch-9",
+      "title": "CVE Rediscovery (safeguards off) — Claude 5.6 lançamento",
+      "version": "2026-12-21",
+      "source": "claude56Launch",
+      "publishedAt": "2026-12-30",
+      "unit": "%",
+      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          91.2,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          85.6,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "claude56-launch-10",
+      "title": "Computational materials science — Claude 5.6 lançamento",
+      "version": "2026-12-21",
+      "source": "claude56Launch",
+      "publishedAt": "2026-12-30",
+      "unit": "pontos",
+      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
+      "rows": [
+        [
+          "claude-opus-5-6",
+          "Claude Opus 5.6",
+          "max",
+          56.6,
+          null
+        ],
+        [
+          "claude-sonnet-5-6",
+          "Claude Sonnet 5.6",
+          "max",
+          45.5,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "vendor"
+    },
+    {
       "id": "aa-decision-v2-1-dec",
       "title": "AA Decision Index v2.1 — 07/12",
       "version": "2.1",
@@ -16349,1753 +18186,6 @@ const RELEASE_CATALOG_2026 = {
           "reported",
           45.7,
           5.24
-        ]
-      ],
-      "costUnit": "USD/tarefa",
-      "nature": "vendor"
-    },
-    {
-      "id": "aa-511-dec30",
-      "title": "AA Intelligence Index v5.1.1 — 30/12",
-      "version": "5.1.1",
-      "source": "opus56AA",
-      "publishedAt": "2026-12-30",
-      "unit": "pontos",
-      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento.",
-      "rows": [
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "max",
-          65,
-          11.54
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "xhigh",
-          62,
-          3.48
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "high",
-          61,
-          2.2
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "medium",
-          59,
-          1.62
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "low",
-          59,
-          1.44
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "max",
-          59,
-          7.96
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "xhigh",
-          57,
-          2.84
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "high",
-          54,
-          1.42
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "medium",
-          49,
-          0.74
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "low",
-          46,
-          0.56
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "xhigh",
-          55,
-          3.78
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "high",
-          50,
-          2.25
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "medium",
-          40,
-          0.91
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "low",
-          25,
-          0.27
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "minimal",
-          21,
-          0.18
-        ]
-      ],
-      "costUnit": "USD/tarefa",
-      "nature": "direct"
-    },
-    {
-      "id": "aa-511-dec30-0",
-      "title": "Finance & Accounting Index — 30/12",
-      "version": "5.1.1",
-      "source": "opus56AA",
-      "publishedAt": "2026-12-30",
-      "unit": "points",
-      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento.",
-      "rows": [
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "max",
-          70,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "xhigh",
-          69,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "high",
-          68,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "medium",
-          66,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "low",
-          64,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "max",
-          67,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "xhigh",
-          65,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "high",
-          63,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "medium",
-          59,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "low",
-          58,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "xhigh",
-          64,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "high",
-          60,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "medium",
-          55,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "low",
-          47,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "minimal",
-          41,
-          null
-        ]
-      ],
-      "costUnit": "USD/tarefa",
-      "nature": "direct"
-    },
-    {
-      "id": "aa-511-dec30-1",
-      "title": "Strategy & Ops Index — 30/12",
-      "version": "5.1.1",
-      "source": "opus56AA",
-      "publishedAt": "2026-12-30",
-      "unit": "points",
-      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento.",
-      "rows": [
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "max",
-          74,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "xhigh",
-          70,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "high",
-          69,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "medium",
-          68,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "low",
-          66,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "max",
-          68,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "xhigh",
-          66,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "high",
-          65,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "medium",
-          61,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "low",
-          60,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "xhigh",
-          66,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "high",
-          62,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "medium",
-          56,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "low",
-          47,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "minimal",
-          42,
-          null
-        ]
-      ],
-      "costUnit": "USD/tarefa",
-      "nature": "direct"
-    },
-    {
-      "id": "aa-511-dec30-2",
-      "title": "Legal Index — 30/12",
-      "version": "5.1.1",
-      "source": "opus56AA",
-      "publishedAt": "2026-12-30",
-      "unit": "points",
-      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento.",
-      "rows": [
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "max",
-          69,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "xhigh",
-          68,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "high",
-          67,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "medium",
-          66,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "low",
-          65,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "max",
-          64,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "xhigh",
-          62,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "high",
-          60,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "medium",
-          57,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "low",
-          56,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "xhigh",
-          63,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "high",
-          60,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "medium",
-          55,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "low",
-          45,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "minimal",
-          38,
-          null
-        ]
-      ],
-      "costUnit": "USD/tarefa",
-      "nature": "direct"
-    },
-    {
-      "id": "aa-511-dec30-3",
-      "title": "Healthcare & Medical Index — 30/12",
-      "version": "5.1.1",
-      "source": "opus56AA",
-      "publishedAt": "2026-12-30",
-      "unit": "points",
-      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento.",
-      "rows": [
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "max",
-          70,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "max",
-          63,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "xhigh",
-          59,
-          null
-        ]
-      ],
-      "costUnit": "USD/tarefa",
-      "nature": "direct"
-    },
-    {
-      "id": "aa-511-dec30-4",
-      "title": "AA-Briefcase v1.1 — 30/12",
-      "version": "5.1.1",
-      "source": "opus56AA",
-      "publishedAt": "2026-12-30",
-      "unit": "Elo",
-      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento.",
-      "rows": [
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "max",
-          1756,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "xhigh",
-          1699,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "high",
-          1677,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "medium",
-          1645,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "low",
-          1614,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "max",
-          1732,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "xhigh",
-          1665,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "high",
-          1604,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "medium",
-          1495,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "low",
-          1426,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "xhigh",
-          1752,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "high",
-          1654,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "medium",
-          1516,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "low",
-          1198,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "minimal",
-          1132,
-          null
-        ]
-      ],
-      "costUnit": "USD/tarefa",
-      "nature": "direct"
-    },
-    {
-      "id": "aa-511-dec30-5",
-      "title": "AutomationBench-AA v1.5 — 30/12",
-      "version": "5.1.1",
-      "source": "opus56AA",
-      "publishedAt": "2026-12-30",
-      "unit": "percent",
-      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento.",
-      "rows": [
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "max",
-          91.8,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "xhigh",
-          85.7,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "high",
-          83.7,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "medium",
-          82.1,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "low",
-          79.4,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "max",
-          83.4,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "xhigh",
-          80,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "high",
-          79,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "medium",
-          74.1,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "low",
-          73.6,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "xhigh",
-          85.2,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "high",
-          80.5,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "medium",
-          69.8,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "low",
-          60.7,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "minimal",
-          57.6,
-          null
-        ]
-      ],
-      "costUnit": "USD/tarefa",
-      "nature": "direct"
-    },
-    {
-      "id": "aa-511-dec30-6",
-      "title": "Terminal-Bench 4.1 — 30/12",
-      "version": "5.1.1",
-      "source": "opus56AA",
-      "publishedAt": "2026-12-30",
-      "unit": "percent",
-      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento.",
-      "rows": [
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "max",
-          73.7,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "xhigh",
-          68.7,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "high",
-          67.7,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "medium",
-          66.2,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "low",
-          64.6,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "max",
-          62.6,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "xhigh",
-          61.6,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "high",
-          57.1,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "medium",
-          52,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "low",
-          46,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "xhigh",
-          62.1,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "high",
-          58.6,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "medium",
-          39.4,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "low",
-          9.6,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "minimal",
-          7.1,
-          null
-        ]
-      ],
-      "costUnit": "USD/tarefa",
-      "nature": "direct"
-    },
-    {
-      "id": "aa-511-dec30-7",
-      "title": "FrontierCode-AA 2.0 — 30/12",
-      "version": "5.1.1",
-      "source": "opus56AA",
-      "publishedAt": "2026-12-30",
-      "unit": "percent",
-      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento.",
-      "rows": [
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "max",
-          50.9,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "xhigh",
-          53.2,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "high",
-          53.2,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "medium",
-          52.9,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "low",
-          54.3,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "max",
-          48.9,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "xhigh",
-          51.1,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "high",
-          52.4,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "medium",
-          48.2,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "low",
-          44.6,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "xhigh",
-          40.2,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "high",
-          37.1,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "medium",
-          23.8,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "low",
-          9.6,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "minimal",
-          6.1,
-          null
-        ]
-      ],
-      "costUnit": "USD/tarefa",
-      "nature": "direct"
-    },
-    {
-      "id": "aa-511-dec30-8",
-      "title": "GDP.pdf v1.1 — 30/12",
-      "version": "5.1.1",
-      "source": "opus56AA",
-      "publishedAt": "2026-12-30",
-      "unit": "percent",
-      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento.",
-      "rows": [
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "max",
-          42,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "xhigh",
-          41.8,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "high",
-          42.2,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "medium",
-          41,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "low",
-          42,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "max",
-          39.2,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "xhigh",
-          40.2,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "high",
-          38.8,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "medium",
-          40.2,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "low",
-          39.6,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "xhigh",
-          37.4,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "high",
-          36.4,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "medium",
-          42,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "low",
-          38,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "minimal",
-          32.6,
-          null
-        ]
-      ],
-      "costUnit": "USD/tarefa",
-      "nature": "direct"
-    },
-    {
-      "id": "aa-511-dec30-9",
-      "title": "HLE-Diamond — 30/12",
-      "version": "5.1.1",
-      "source": "opus56AA",
-      "publishedAt": "2026-12-30",
-      "unit": "percent",
-      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento.",
-      "rows": [
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "max",
-          75.9,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "xhigh",
-          74.8,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "high",
-          73.4,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "medium",
-          70.9,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "low",
-          68.6,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "max",
-          65.7,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "xhigh",
-          63.9,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "high",
-          60.5,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "medium",
-          53.8,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "low",
-          51,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "xhigh",
-          64.7,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "high",
-          57.1,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "medium",
-          45,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "low",
-          33.7,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "minimal",
-          27.1,
-          null
-        ]
-      ],
-      "costUnit": "USD/tarefa",
-      "nature": "direct"
-    },
-    {
-      "id": "aa-511-dec30-10",
-      "title": "FrontierPhysics — 30/12",
-      "version": "5.1.1",
-      "source": "opus56AA",
-      "publishedAt": "2026-12-30",
-      "unit": "percent",
-      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento.",
-      "rows": [
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "max",
-          34.4,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "xhigh",
-          25.3,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "high",
-          24.4,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "medium",
-          25,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "low",
-          23.3,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "max",
-          27,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "xhigh",
-          24.6,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "high",
-          20.7,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "medium",
-          17.2,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "low",
-          13.9,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "xhigh",
-          20.1,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "high",
-          11.3,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "medium",
-          6.7,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "low",
-          1.8,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "minimal",
-          1,
-          null
-        ]
-      ],
-      "costUnit": "USD/tarefa",
-      "nature": "direct"
-    },
-    {
-      "id": "aa-511-dec30-11",
-      "title": "Terminal-Bench-Science 0.1 — 30/12",
-      "version": "5.1.1",
-      "source": "opus56AA",
-      "publishedAt": "2026-12-30",
-      "unit": "percent",
-      "note": "AA independente; Claude Default Fallback. Não combinar com v5.0.2 ou tabela de lançamento.",
-      "rows": [
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "max",
-          80,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "xhigh",
-          73.3,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "high",
-          71.9,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "medium",
-          62.4,
-          null
-        ],
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "low",
-          65.7,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "max",
-          71,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "xhigh",
-          65.2,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "high",
-          55.2,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "medium",
-          43.3,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "low",
-          38.1,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "xhigh",
-          62.4,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "high",
-          51.4,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "medium",
-          31.4,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "low",
-          2.4,
-          null
-        ],
-        [
-          "gemini-helium",
-          "Gemini Helium",
-          "minimal",
-          1.9,
-          null
-        ]
-      ],
-      "costUnit": "USD/tarefa",
-      "nature": "direct"
-    },
-    {
-      "id": "claude56-launch-0",
-      "title": "FrontierCode 2.0 Main — Claude 5.6 lançamento",
-      "version": "2026-12-21",
-      "source": "claude56Launch",
-      "publishedAt": "2026-12-30",
-      "unit": "%",
-      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
-      "rows": [
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "xhigh",
-          57.6,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "xhigh",
-          52.1,
-          null
-        ]
-      ],
-      "costUnit": "USD/tarefa",
-      "nature": "vendor"
-    },
-    {
-      "id": "claude56-launch-1",
-      "title": "Terminal-Bench 4.1 — Claude 5.6 lançamento",
-      "version": "2026-12-21",
-      "source": "claude56Launch",
-      "publishedAt": "2026-12-30",
-      "unit": "%",
-      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
-      "rows": [
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "max",
-          73,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "max",
-          67.9,
-          null
-        ]
-      ],
-      "costUnit": "USD/tarefa",
-      "nature": "vendor"
-    },
-    {
-      "id": "claude56-launch-2",
-      "title": "Terminal-Bench-Science 0.1 — Claude 5.6 lançamento",
-      "version": "2026-12-21",
-      "source": "claude56Launch",
-      "publishedAt": "2026-12-30",
-      "unit": "%",
-      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
-      "rows": [
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "max",
-          79.3,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "max",
-          74.9,
-          null
-        ]
-      ],
-      "costUnit": "USD/tarefa",
-      "nature": "vendor"
-    },
-    {
-      "id": "claude56-launch-3",
-      "title": "Harvey LAB 2.0 — Claude 5.6 lançamento",
-      "version": "2026-12-21",
-      "source": "claude56Launch",
-      "publishedAt": "2026-12-30",
-      "unit": "Elo",
-      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
-      "rows": [
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "max",
-          2219,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "max",
-          2109,
-          null
-        ]
-      ],
-      "costUnit": "USD/tarefa",
-      "nature": "vendor"
-    },
-    {
-      "id": "claude56-launch-4",
-      "title": "AA Intelligence Index v5.1 — Claude 5.6 lançamento",
-      "version": "2026-12-21",
-      "source": "claude56Launch",
-      "publishedAt": "2026-12-30",
-      "unit": "pontos",
-      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
-      "rows": [
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "max",
-          65,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "max",
-          59,
-          null
-        ]
-      ],
-      "costUnit": "USD/tarefa",
-      "nature": "vendor"
-    },
-    {
-      "id": "claude56-launch-5",
-      "title": "AutomationBench 1.5 — Claude 5.6 lançamento",
-      "version": "2026-12-21",
-      "source": "claude56Launch",
-      "publishedAt": "2026-12-30",
-      "unit": "%",
-      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
-      "rows": [
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "max",
-          63,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "max",
-          50,
-          null
-        ]
-      ],
-      "costUnit": "USD/tarefa",
-      "nature": "vendor"
-    },
-    {
-      "id": "claude56-launch-6",
-      "title": "HealthBench Professional (AA raw) — Claude 5.6 lançamento",
-      "version": "2026-12-21",
-      "source": "claude56Launch",
-      "publishedAt": "2026-12-30",
-      "unit": "%",
-      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
-      "rows": [
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "max",
-          76.7,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "max",
-          76.1,
-          null
-        ]
-      ],
-      "costUnit": "USD/tarefa",
-      "nature": "vendor"
-    },
-    {
-      "id": "claude56-launch-7",
-      "title": "BenchCAD 2.1 (with tools) — Claude 5.6 lançamento",
-      "version": "2026-12-21",
-      "source": "claude56Launch",
-      "publishedAt": "2026-12-30",
-      "unit": "%",
-      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
-      "rows": [
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "max",
-          91.4,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "max",
-          82,
-          null
-        ]
-      ],
-      "costUnit": "USD/tarefa",
-      "nature": "vendor"
-    },
-    {
-      "id": "claude56-launch-8",
-      "title": "RoboDojo Sim — Claude 5.6 lançamento",
-      "version": "2026-12-21",
-      "source": "claude56Launch",
-      "publishedAt": "2026-12-30",
-      "unit": "%",
-      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
-      "rows": [
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "max",
-          82.2,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "max",
-          59.6,
-          null
-        ]
-      ],
-      "costUnit": "USD/tarefa",
-      "nature": "vendor"
-    },
-    {
-      "id": "claude56-launch-9",
-      "title": "CVE Rediscovery (safeguards off) — Claude 5.6 lançamento",
-      "version": "2026-12-21",
-      "source": "claude56Launch",
-      "publishedAt": "2026-12-30",
-      "unit": "%",
-      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
-      "rows": [
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "max",
-          91.2,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "max",
-          85.6,
-          null
-        ]
-      ],
-      "costUnit": "USD/tarefa",
-      "nature": "vendor"
-    },
-    {
-      "id": "claude56-launch-10",
-      "title": "Computational materials science — Claude 5.6 lançamento",
-      "version": "2026-12-21",
-      "source": "claude56Launch",
-      "publishedAt": "2026-12-30",
-      "unit": "pontos",
-      "note": "Resultados do fornecedor; não confundir com AA independente. BenchCAD é CAD com ferramentas, não teste Blender.",
-      "rows": [
-        [
-          "claude-opus-5-6",
-          "Claude Opus 5.6",
-          "max",
-          56.6,
-          null
-        ],
-        [
-          "claude-sonnet-5-6",
-          "Claude Sonnet 5.6",
-          "max",
-          45.5,
-          null
         ]
       ],
       "costUnit": "USD/tarefa",

@@ -188,3 +188,10 @@ assert.ok(!center.apiTariffs('gpt-6-3-astra').some(item=>item.id==='ultrafast'))
 assert.deepEqual(center.apiTariffs('gpt-6-3-astra','2026-12-10'),[]);
 assert.ok(center.apiTariffs('gpt-6-3-astra','2026-12-11').some(item=>item.id==='standard'));
 console.log('Tarifas Astra 6.3: Standard, Fast, Batch, contexto longo e data.');
+
+assert.equal(center.allCohorts.get('aa-511-dec30').version,'5.1.1');
+assert.equal(center.allCohorts.get('aa-511-dec30').rows.length,15);
+assert.equal(center.allCohorts.get('aa-511-dec30').rows.find(r=>r.modelId==='gemini-helium'&&r.effort==='minimal').time,.9);
+assert.ok(center.categories.get('geral').cohorts.includes('aa-511-dec30'));
+assert.ok(center.categories.get('cad-parametrico').cohorts.includes('claude56-launch-7'));
+assert.ok(!center.categories.get('modelagem').cohorts.includes('claude56-launch-7'));
