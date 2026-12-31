@@ -26,6 +26,8 @@
   function filterModels(f={}){
     return d.models.filter(m=>{
       const wm=policies.get(m.watermarkPolicy);
+    const modelSources=[...new Set([...(m.sourceIds??[]),...m.prices.map(p=>p.source),...m.profiles.map(p=>p.source),...(m.technicalFacts??[]).map(f=>f.source),...modelBenchmarks(m.id).map(b=>b.source),...(wm?.sources??[])].filter(Boolean))];
+    const providerPlans=d.plans.filter(p=>norm(p.provider)===norm(m.provider));
       if(f.category&&m.category!==f.category||f.provider&&m.provider!==f.provider)return false;
       if(f.query&&!norm([m.name,m.provider,m.id,...m.capabilities,...m.resolutions,m.notes,m.license].join(' ')).includes(norm(f.query)))return false;
       if(f.open==='yes'&&m.openWeights!==true||f.open==='no'&&m.openWeights!==false||f.open==='unknown'&&m.openWeights!=null)return false;
@@ -160,18 +162,31 @@
     if(!d.meshQuality)return '';
     return details('Qualidade 3D: interpretação das métricas e teste da sua malha','<p>Elo mede preferência, não prontidão para impressão ou jogos. Geometria, textura e tempo são dimensões diferentes; não somar valores entre protocolos. Verifique malha fechada, normais, bordas abertas, componentes e faces degeneradas. Sem referência alinhada não há Chamfer/F-score confiáveis.</p>'+table(['Métrica','O que mede','Melhor'],d.meshQuality.metrics.map(([n,desc,dir])=>[n,desc,dir==='asc'?'Menor':'Maior']))+'<p>'+link(notebookBase+d.meshQuality.notebookRef+'/notebooks/'+d.meshQuality.notebook,'Abrir avaliador de malhas no Colab (CPU ou GPU; ainda não executado)')+'</p>');
   }
+  function dossierCoverage(m){
+    const has=x=>x!=null&&x!==''&&(!Array.isArray(x)||x.length>0);
+    const language=['speech','transcription','music'].includes(m.category);
+    const resolution=['image','video','3d'].includes(m.category);
+    const duration=['video','speech','music','sound'].includes(m.category);
+    return [['Lançamento',has(m.released)],['API ID',has(m.apiId)],['Pesos públicos',m.openWeights!=null],['Licença',has(m.license),m.openWeights===false?'Não aplicável a pesos fechados':null],['Descrição',has(m.notes)],['Capacidades',has(m.capabilities)],['Idiomas / variantes',has(m.languages)||m.languageCount!=null,language?null:'Não aplicável'],['Resolução',has(m.resolutions),resolution?null:'Não aplicável'],['Duração',has(m.duration),duration?null:'Não aplicável'],['Formatos',has(m.formats)],['Política de marca d’água',has(m.watermarkPolicy)],['Tarifa publicada',has(m.prices)],['Perfil de hardware',has(m.profiles),m.openWeights===false?'Não aplicável a pesos fechados':null],['Benchmark',modelBenchmarks(m.id).length>0],['Fatos técnicos específicos',has(m.technicalFacts)]].map(([field,yes,na])=>({field,status:yes?'Registrado':na??'N/D — pesquisar'}));
+  }
   function modelDetail(m){
     const wm=policies.get(m.watermarkPolicy);
     return details(m.name+' — '+m.provider,
       table(['Campo','Valor'],[
-        ['Categoria',cat(m)],['Status',m.status],['Lançamento',m.released],['API ID',m.apiId],['Pesos',m.openWeights===true?'Abertos':m.openWeights===false?'Fechados':'N/D'],['Licença',m.license],['Parâmetros B',m.parametersBillions],['Capacidades',m.capabilities.join(' · ')||null],['Idiomas documentados',m.languages.join(', ')+(m.languagesPartial?' (lista parcial)':'')||null],['Quantidade declarada de idiomas',m.languageCount],['Resoluções',m.resolutions.join(' · ')||null],['Duração',m.duration],['Modos de qualidade',(m.qualityModes??[]).join(', ')||null],['Formatos',m.formats.join(', ')||null],['Latência do fornecedor (ms)',m.latencyMs],['Limite caracteres',m.maxCharacters],['Marca visível / política',wm?.notes],['Proveniência invisível',wm?.invisible==='yes'?'Presente':null],['Notas',m.notes]])+
-      (m.prices.length?table(['Superfície','Variante','Preço','Unidade','Fonte'],m.prices.map(p=>[p.surface,p.variant,p.amount,p.unit,html(source(p.source))])):'<p>Preço não confirmado.</p>')+
-      (m.profiles.length?table(['VRAM GB','Configuração / qualidade','Precisão','Velocidade (contexto da fonte)','Evidência','Runtime','Fonte'],m.profiles.map(p=>[p.vramGb,p.quality,p.precision,p.speed,p.evidence,p.runtime,html(source(p.source))])):'')+
+        ['Categoria',cat(m)],['Status',m.status],['Lançamento',m.released],['API ID',m.apiId],['Pesos',m.openWeights===true?'Abertos':m.openWeights===false?'Fechados':'N/D'],['Licença',m.license],['Parâmetros B',m.parametersBillions],['Capacidades',m.capabilities.join(' · ')||null],['Idiomas documentados',m.languages.length?m.languages.join(', ')+(m.languagesPartial?' (lista parcial)':''):null],['Quantidade declarada de idiomas',m.languageCount],['Resoluções',m.resolutions.join(' · ')||null],['Duração',m.duration],['Modos de qualidade',(m.qualityModes??[]).join(', ')||null],['Formatos',m.formats.join(', ')||null],['Latência do fornecedor (ms)',m.latencyMs],['Limite caracteres',m.maxCharacters],['Marca visível / política',wm?.notes],['Proveniência invisível',wm?.invisible==='yes'?'Presente':wm?.invisible==='no'?'Ausência documentada':null],['Notas',m.notes]])+
+      '<h4>Tarifas por superfície</h4><p>Valores nas unidades publicadas; verificar validade da promoção, região e elegibilidade na fonte. Não implica tarifa por uso completo.</p>'+
+      (m.prices.length?table(['Superfície','Variante','Preço','Unidade','Coleta','Fonte'],m.prices.map(p=>[p.surface,p.variant,p.amount,p.unit,d.sources[p.source]?.date,html(source(p.source))])):'<p>Preço não confirmado. N/D não significa grátis.</p>')+
+      (providerPlans.length?'<h4>Planos do provedor — contexto, não disponibilidade garantida</h4>'+table(['Plano','USD/mês','Créditos','Período','Condições','Fonte'],providerPlans.map(p=>[p.name,p.monthlyUsd,p.credits,p.period,p.notes,html(source(p.source))])):'')+
+      '<h4>Execução local e Colab</h4><p>'+esc(m.openWeights===false?'Pesos fechados; acesso remoto quando disponível.':m.openWeights!==true?'Pesos não confirmados; não presumir execução local.':m.profiles.length?'Receitas documentadas ou estimativas, não teste neste Colab.':'Pesos públicos; requisitos de execução não confirmados.')+'</p>'+
+      (m.profiles.length?table(['VRAM GB (escopo da fonte)','Quantidade GPUs','GPU validada','Configuração / qualidade','Precisão','Velocidade (contexto da fonte)','Evidência','Runtime','Notas','Fonte'],m.profiles.map(p=>[p.vramGb,p.gpuCount,p.testedGpuIds?.join(', '),p.quality,p.precision,p.speed,p.evidence,p.runtime,p.notes,html(source(p.source))])):'')+
+      '<p><a href="#colab?model='+encodeURIComponent(m.id)+'">Consultar matriz Colab ↗</a></p>'+
       (m.technicalFacts?.length?table(['Dado técnico','Valor','Unidade','Escopo / configuração','Fonte'],m.technicalFacts.map(f=>[f.key,Array.isArray(f.value)?f.value.join(', '):f.value,f.unit,f.scope,html(source(f.source))])):'')+
       benchmarkPanel(m)+
-      (m.category==='3d'&&d.meshQuality?'<p>'+link(notebookBase+d.meshQuality.notebookRef+'/notebooks/'+d.meshQuality.notebook,'Avaliar a malha exportada no Colab')+'</p>':'')+
+      (m.category==='3d'&&d.meshQuality&&!['hy-world-3','hy-world-2-1','marble-1-1-plus','lyra-2-0-world'].includes(m.id)?'<p>'+link(notebookBase+d.meshQuality.notebookRef+'/notebooks/'+d.meshQuality.notebook,'Avaliar a malha exportada no Colab')+'</p>':'')+
       (filterTutorials({modelId:m.id}).length?'<h4>Tutoriais Colab</h4><p>'+filterTutorials({modelId:m.id}).map(t=>'<a href="#colab?model='+encodeURIComponent(m.id)+'&amp;task='+encodeURIComponent(t.task)+'">'+esc(tutorialData.tasks[t.task])+'</a>').join(' · ')+'</p>':'')+
       ((m.id.startsWith('whisper-')||['musicgen-small','musicgen-stereo-small'].includes(m.id))?'<p>'+link(notebookBase+notebookRef+'/'+notebooks[m.id.startsWith('whisper-')?0:1][1],'Notebook Colab — não executado nesta revisão')+'</p>':'')+
+      details('Cobertura do dossiê e lacunas','<p>Checklist de documentação, não nota de qualidade. N/D não implica ausência de recurso.</p>'+table(['Campo','Situação'],dossierCoverage(m).map(x=>[x.field,x.status])))+
+      details('Fontes e datas',table(['Fonte','Natureza','Coleta'],modelSources.map(id=>[html(source(id)),d.sources[id]?.kind??releases.sources[id]?.kind,d.sources[id]?.date??releases.sources[id]?.date])))+
       '<p><a href="#multimodal?category='+encodeURIComponent(m.category)+'&amp;model='+encodeURIComponent(m.id)+'">Link direto para este modelo</a> · '+sources(m.sourceIds)+'</p>');
   }
   function renderMedia(params=new URLSearchParams()){
@@ -263,6 +278,6 @@
     el.querySelectorAll('[data-compare],[data-fx-date]').forEach(x=>x.addEventListener('input',compare));compare();
     fields.forEach(x=>x.addEventListener(x.tagName==='INPUT'?'input':'change',refresh));el.querySelector('[data-open]').addEventListener('change',refresh);el.querySelector('[data-fit]').addEventListener('change',refresh);['cu','min','usd'].forEach(k=>el.querySelector('[data-'+k+']').addEventListener('input',calc));refresh();calc();
   }
-  const api={filterModels,rank,cost,pricePerUnit,estimateColab,creditScenario,compareExecution,completeness,llmRows,colabRows,compatibility,modelDetail,modelBenchmarks,filterTutorials,tutorialDetail,notebookUrl,renderMedia,renderColab};
+  const api={dossierCoverage,filterModels,rank,cost,pricePerUnit,estimateColab,creditScenario,compareExecution,completeness,llmRows,colabRows,compatibility,modelDetail,modelBenchmarks,filterTutorials,tutorialDetail,notebookUrl,renderMedia,renderColab};
   if(node)module.exports=api;else root.MultimodalCatalogView=api;
 })(typeof window!=='undefined'?window:globalThis);

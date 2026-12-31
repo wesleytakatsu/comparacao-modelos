@@ -2,7 +2,7 @@
 // Catálogo de modalidades e hardware; medições não equivalem ao índice LLM.
 const MULTIMODAL_CATALOG_2026 = {
   "date": "2026-12-31",
-  "revision": "2026-12-31.2",
+  "revision": "2026-12-31.3",
   "categories": {
     "image": "Imagens",
     "video": "Vídeo",
@@ -710,6 +710,26 @@ const MULTIMODAL_CATALOG_2026 = {
     },
     "zonosMiniDocs": {
       "url": "https://huggingface.co/docs/transformers/main/model_doc/zonos3_mini",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "voxtral31Card0": {
+      "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "voxtral31Card1": {
+      "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "voxtral31Card2": {
+      "url": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-1",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "voxtral31Card3": {
+      "url": "https://docs.mistral.ai/models/voxtral-mini-tts-3-1",
       "kind": "official",
       "date": "2026-12-31"
     }
@@ -10582,9 +10602,10 @@ const MULTIMODAL_CATALOG_2026 = {
       ],
       "profiles": [],
       "sourceIds": [
-        "voxtral31"
+        "voxtral31",
+        "voxtral31Card0"
       ],
-      "notes": "Transcrição offline; arquivos até 2 GB API e 1 GB AI Studio; até cinco idiomas candidatos; speaker_references.",
+      "notes": "Transcrição offline; arquivos até 2 GB API e 1 GB AI Studio; até cinco idiomas candidatos; speaker_references. Ficha individual do provedor vinculada; preço e Public Preview confirmados. Não há lista completa de idiomas nesta coleta.",
       "technicalFacts": [
         {
           "key": "languageCount",
@@ -10593,8 +10614,17 @@ const MULTIMODAL_CATALOG_2026 = {
           "source": "voxtral31",
           "scope": "Public Preview",
           "evidence": "vendor"
+        },
+        {
+          "key": "contextWindow",
+          "value": "64K",
+          "unit": "tokens",
+          "source": "voxtral31Card0",
+          "scope": "contexto declarado do serviço de transcrição; não duração do áudio",
+          "evidence": "vendor"
         }
-      ]
+      ],
+      "apiId": "voxtral-mini-transcribe-3-1"
     },
     {
       "id": "voxtral-mini-transcribe-realtime-3-1",
@@ -10624,9 +10654,10 @@ const MULTIMODAL_CATALOG_2026 = {
       ],
       "profiles": [],
       "sourceIds": [
-        "voxtral31"
+        "voxtral31",
+        "voxtral31Card1"
       ],
-      "notes": "Streaming sub-500ms reportado, detecção fim de turno e flush sob demanda; contagem inclui idiomas/dialetos.",
+      "notes": "Streaming sub-500ms reportado, detecção fim de turno e flush sob demanda; contagem inclui idiomas/dialetos. Ficha individual do provedor vinculada; preço e Public Preview confirmados. Não há lista completa de idiomas nesta coleta.",
       "technicalFacts": [
         {
           "key": "languageCount",
@@ -10635,8 +10666,25 @@ const MULTIMODAL_CATALOG_2026 = {
           "source": "voxtral31",
           "scope": "Public Preview",
           "evidence": "vendor"
+        },
+        {
+          "key": "contextWindow",
+          "value": "64K",
+          "unit": "tokens",
+          "source": "voxtral31Card1",
+          "scope": "contexto declarado do serviço de transcrição; não duração do áudio",
+          "evidence": "vendor"
+        },
+        {
+          "key": "latencyAdvertisedUpper",
+          "value": 500,
+          "unit": "ms",
+          "source": "voxtral31Card1",
+          "scope": "latência sub-500ms anunciada, não medida neste projeto",
+          "evidence": "vendor"
         }
-      ]
+      ],
+      "apiId": "voxtral-mini-transcribe-realtime-3-1"
     },
     {
       "id": "voxtral-small-transcribe-3-1",
@@ -10666,9 +10714,10 @@ const MULTIMODAL_CATALOG_2026 = {
       ],
       "profiles": [],
       "sourceIds": [
-        "voxtral31"
+        "voxtral31",
+        "voxtral31Card2"
       ],
-      "notes": "Flagship offline; speaker_references, 2 GB API / 1 GB Studio.",
+      "notes": "Flagship offline; speaker_references, 2 GB API / 1 GB Studio. Ficha individual do provedor vinculada; preço e Public Preview confirmados. Não há lista completa de idiomas nesta coleta.",
       "technicalFacts": [
         {
           "key": "languageCount",
@@ -10677,8 +10726,17 @@ const MULTIMODAL_CATALOG_2026 = {
           "source": "voxtral31",
           "scope": "Public Preview",
           "evidence": "vendor"
+        },
+        {
+          "key": "contextWindow",
+          "value": "64K",
+          "unit": "tokens",
+          "source": "voxtral31Card2",
+          "scope": "contexto declarado do serviço de transcrição; não duração do áudio",
+          "evidence": "vendor"
         }
-      ]
+      ],
+      "apiId": "voxtral-small-transcribe-3-1"
     },
     {
       "id": "voxtral-mini-tts-3-1",
@@ -10709,9 +10767,10 @@ const MULTIMODAL_CATALOG_2026 = {
       ],
       "profiles": [],
       "sourceIds": [
-        "voxtral31"
+        "voxtral31",
+        "voxtral31Card3"
       ],
-      "notes": "39 idiomas e mais de 50 dialetos, 43 vozes preset; referência clonagem até 30 s, pausas, expressividade 1–4, phoneme hints em realtime. Lista exata por idioma ainda N/D; não inferir pt-BR.",
+      "notes": "39 idiomas e mais de 50 dialetos, 43 vozes preset; referência clonagem até 30 s, pausas, expressividade 1–4, phoneme hints em realtime. Lista exata por idioma ainda N/D; não inferir pt-BR. Ficha individual do provedor vinculada; preço e Public Preview confirmados. Não há lista completa de idiomas nesta coleta.",
       "technicalFacts": [
         {
           "key": "languageCount",
@@ -10737,7 +10796,8 @@ const MULTIMODAL_CATALOG_2026 = {
           "scope": "clonagem",
           "evidence": "vendor"
         }
-      ]
+      ],
+      "apiId": "voxtral-mini-tts-3-1"
     },
     {
       "id": "seed3d-3",
@@ -11173,8 +11233,17 @@ const MULTIMODAL_CATALOG_2026 = {
           "source": "qwenDec31Models",
           "scope": "saída nativa",
           "evidence": "vendor"
+        },
+        {
+          "key": "freeQuotaValidity",
+          "value": 90,
+          "unit": "dias",
+          "source": "qwenDec31Price",
+          "scope": "Singapore International, sujeito a ativação/elegibilidade",
+          "evidence": "vendor"
         }
-      ]
+      ],
+      "apiId": "qwen-image-3.5"
     },
     {
       "id": "qwen-audio-4-asr",
@@ -11223,7 +11292,24 @@ const MULTIMODAL_CATALOG_2026 = {
         "qwenDec31Price"
       ],
       "notes": "Cobra toda duração inclusive silêncio; saída grátis; cota 36.000 s Singapore. Cotas sujeitas a elegibilidade e prazo de 90 dias.",
-      "technicalFacts": []
+      "technicalFacts": [
+        {
+          "key": "freeQuotaValidity",
+          "value": 90,
+          "unit": "dias",
+          "source": "qwenDec31Price",
+          "scope": "Singapore International, sujeito a ativação/elegibilidade",
+          "evidence": "vendor"
+        },
+        {
+          "key": "freeAudioQuota",
+          "value": 36000,
+          "unit": "s",
+          "source": "qwenDec31Price",
+          "scope": "Singapore International",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "qwen-audio-4-asr-streaming",
@@ -11265,7 +11351,24 @@ const MULTIMODAL_CATALOG_2026 = {
         "qwenDec31Price"
       ],
       "notes": "Cobra até última frase detectada, silêncio inicial e pausas incluídos, final excluído; cota 36.000 s Singapore. Cotas sujeitas a elegibilidade e prazo de 90 dias.",
-      "technicalFacts": []
+      "technicalFacts": [
+        {
+          "key": "freeQuotaValidity",
+          "value": 90,
+          "unit": "dias",
+          "source": "qwenDec31Price",
+          "scope": "Singapore International, sujeito a ativação/elegibilidade",
+          "evidence": "vendor"
+        },
+        {
+          "key": "freeAudioQuota",
+          "value": 36000,
+          "unit": "s",
+          "source": "qwenDec31Price",
+          "scope": "Singapore International",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "qwen-audio-4-tts",
@@ -11306,7 +11409,24 @@ const MULTIMODAL_CATALOG_2026 = {
         "qwenDec31Price"
       ],
       "notes": "Cota inicial 10.000 caracteres Singapore; idiomas individuais N/D. Cotas sujeitas a elegibilidade e prazo de 90 dias.",
-      "technicalFacts": []
+      "technicalFacts": [
+        {
+          "key": "freeQuotaValidity",
+          "value": 90,
+          "unit": "dias",
+          "source": "qwenDec31Price",
+          "scope": "Singapore International, sujeito a ativação/elegibilidade",
+          "evidence": "vendor"
+        },
+        {
+          "key": "freeCharacterQuota",
+          "value": 10000,
+          "unit": "caracteres",
+          "source": "qwenDec31Price",
+          "scope": "Singapore International",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "qwen-audio-4-live",
@@ -11362,7 +11482,24 @@ const MULTIMODAL_CATALOG_2026 = {
         "qwenDec31Price"
       ],
       "notes": "Standby exige session.paused, silêncio não pausa faturamento. Backend Responses cobrado separadamente. Cota 36.000 s Singapore. Cotas sujeitas a elegibilidade e prazo de 90 dias.",
-      "technicalFacts": []
+      "technicalFacts": [
+        {
+          "key": "freeQuotaValidity",
+          "value": 90,
+          "unit": "dias",
+          "source": "qwenDec31Price",
+          "scope": "Singapore International, sujeito a ativação/elegibilidade",
+          "evidence": "vendor"
+        },
+        {
+          "key": "freeSessionQuota",
+          "value": 36000,
+          "unit": "s",
+          "source": "qwenDec31Price",
+          "scope": "Singapore International",
+          "evidence": "vendor"
+        }
+      ]
     },
     {
       "id": "gpt-live-1-2",
@@ -11412,7 +11549,17 @@ const MULTIMODAL_CATALOG_2026 = {
         "live12Price"
       ],
       "notes": "API v1/live/sessions. Texto e áudio entrada/saída, vídeo apenas entrada. Backend e ferramentas cobrados separadamente; não TTS por caracteres. Quip é superfície distinta.",
-      "technicalFacts": []
+      "technicalFacts": [
+        {
+          "key": "apiSurface",
+          "value": "Live sessions",
+          "unit": null,
+          "source": "live12",
+          "scope": "backend e tools faturados à parte",
+          "evidence": "vendor"
+        }
+      ],
+      "apiId": "gpt-live-1.2"
     },
     {
       "id": "zonos3-mini",

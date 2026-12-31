@@ -1105,6 +1105,56 @@ const RELEASE_CATALOG_2026 = {
       "url": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
       "kind": "official",
       "date": "2026-12-31"
+    },
+    "miniMaxPrice31": {
+      "url": "https://platform.minimax.io/docs/pricing/overview",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "miniMaxMatrix31": {
+      "url": "https://platform.minimax.io/docs/guides/text-models-matrix",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "miniMaxUsage31": {
+      "url": "https://platform.minimax.io/docs/guides/text-generation",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "qwen35Api31": {
+      "url": "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "qwen35Fp8": {
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "kimi31Quick": {
+      "url": "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "kimiPlatform31": {
+      "url": "https://platform.kimi.ai/",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "miniCPM2Card": {
+      "url": "https://huggingface.co/openbmb/MiniCPM5-2B",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "miniCPM2GGUF": {
+      "url": "https://huggingface.co/openbmb/MiniCPM5-2B-GGUF",
+      "kind": "official",
+      "date": "2026-12-31"
+    },
+    "miniCPM15GGUF": {
+      "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF",
+      "kind": "official",
+      "date": "2026-12-31"
     }
   },
   "records": [
@@ -2196,7 +2246,7 @@ const RELEASE_CATALOG_2026 = {
       "provider": "Moonshot AI",
       "family": "Kimi",
       "released": "2026-12-22",
-      "contextTokens": 1000000,
+      "contextTokens": 1048576,
       "maxOutputTokens": null,
       "modalities": [
         "text",
@@ -2214,10 +2264,11 @@ const RELEASE_CATALOG_2026 = {
         "kimi32List",
         "kimi32AA",
         "kimi32ApiDate",
-        "goDec31"
+        "goDec31",
+        "kimiPlatform31"
       ],
       "predecessor": "kimi-k3-1-pro",
-      "notes": "Flash proprietário (não confundir com K3.1 Pro aberto). Contexto 1M; imagem/vídeo na API oficial, texto na saída. Sempre raciocina, cinco níveis. API requer saldo, recarga mínima US$1. Go listado 31/12. Colab via API; sem pesos/VRAM local. Não há nota Blender direta.",
+      "notes": "Flash proprietário (não confundir com K3.1 Pro aberto). Contexto 1M; imagem/vídeo na API oficial, texto na saída. Sempre raciocina, cinco níveis. API requer saldo, recarga mínima US$1. Go listado 31/12. Colab via API; sem pesos/VRAM local. Não há nota Blender direta. Contexto exato 1.048.576 conforme documentação de preços da série K3; limite isolado de saída ainda não confirmado.",
       "pricing": {
         "input": 0.3,
         "cacheRead": 0.006,
@@ -2763,6 +2814,21 @@ const RELEASE_CATALOG_2026 = {
             [
               "Limitações",
               "Em agentes, impor limites de diretório e permissões de ferramentas; não presumir modelagem 3D.",
+              "kimi32Doc"
+            ]
+          ]
+        },
+        {
+          "title": "Cobrança e limitações",
+          "rows": [
+            [
+              "Cache",
+              "Escrita anunciada 0,30/M; TTL 5m ou 1h, preço da escrita 1h não confirmado nesta coleta; cache hit 0,006/M.",
+              "kimiPlatform31"
+            ],
+            [
+              "Contexto",
+              "1M, saída textual; não equiparar compreensão de vídeo a geração de vídeo.",
               "kimi32Doc"
             ]
           ]
@@ -10301,10 +10367,12 @@ const RELEASE_CATALOG_2026 = {
         "console",
         "plotly",
         "kimiPricingDec",
-        "kimiCardDec"
+        "kimiCardDec",
+        "kimi31Quick",
+        "kimiPlatform31"
       ],
       "predecessor": "kimi-k3",
-      "notes": "Uma configuração publicada no AA. Pesos abertos disponibilizados em novembro; não confundir com licença permissiva sem verificar. Highspeed é SKU de execução, não checkpoint independente comprovado. Model card: 2,8T/104B ativos; contexto 1.048.576. Resultados abaixo reportados pelo fabricante, não equivalentes à execução AA.",
+      "notes": "Uma configuração publicada no AA. Pesos abertos disponibilizados em novembro; licença personalizada Kimi K3.1 Pro (não Apache/MIT). Highspeed é SKU de execução, não checkpoint independente comprovado. Model card: 2,8T/104B ativos; contexto 1.048.576. Resultados abaixo reportados pelo fabricante, não equivalentes à execução AA.",
       "pricing": {
         "input": 2,
         "cacheRead": 0.2,
@@ -10480,6 +10548,216 @@ const RELEASE_CATALOG_2026 = {
           "source": "kimiCardDec",
           "effort": "reported",
           "observedAt": "2026-12-11"
+        },
+        {
+          "benchmark": "ZeroBench main com Python pass@5",
+          "value": 63,
+          "unit": "percent",
+          "effort": "max",
+          "source": "kimiCardDec",
+          "configuration": "Model card Moonshot, temperatura 1, top-p .95 salvo exceções; não AA v5.1.1.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Agents' Last Exam ALL",
+          "value": 43.2,
+          "unit": "percent",
+          "effort": "max",
+          "source": "kimiCardDec",
+          "configuration": "Model card Moonshot, temperatura 1, top-p .95 salvo exceções; não AA v5.1.1.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Agents' Last Exam CLI",
+          "value": 44.2,
+          "unit": "percent",
+          "effort": "max",
+          "source": "kimiCardDec",
+          "configuration": "Model card Moonshot, temperatura 1, top-p .95 salvo exceções; não AA v5.1.1.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Automation Bench-AA (card)",
+          "value": 73.3,
+          "unit": "percent",
+          "effort": "max",
+          "source": "kimiCardDec",
+          "configuration": "Model card Moonshot, temperatura 1, top-p .95 salvo exceções; não AA v5.1.1.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "OfficeQA Pro v2",
+          "value": 64.4,
+          "unit": "percent",
+          "effort": "max",
+          "source": "kimiCardDec",
+          "configuration": "Model card Moonshot, temperatura 1, top-p .95 salvo exceções; não AA v5.1.1.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "OfficeQA Pro",
+          "value": 67.4,
+          "unit": "percent",
+          "effort": "max",
+          "source": "kimiCardDec",
+          "configuration": "Model card Moonshot, temperatura 1, top-p .95 salvo exceções; não AA v5.1.1.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Frontier Finance",
+          "value": 58.6,
+          "unit": "percent",
+          "effort": "max",
+          "source": "kimiCardDec",
+          "configuration": "Model card Moonshot, temperatura 1, top-p .95 salvo exceções; não AA v5.1.1.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Harvey Legal Agent",
+          "value": 23.7,
+          "unit": "percent",
+          "effort": "max",
+          "source": "kimiCardDec",
+          "configuration": "Model card Moonshot, temperatura 1, top-p .95 salvo exceções; não AA v5.1.1.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "HANDBOOK.md",
+          "value": 44.6,
+          "unit": "percent",
+          "effort": "max",
+          "source": "kimiCardDec",
+          "configuration": "Model card Moonshot, temperatura 1, top-p .95 salvo exceções; não AA v5.1.1.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "OSWorld V2.1",
+          "value": 79.6,
+          "unit": "percent",
+          "effort": "max",
+          "source": "kimiCardDec",
+          "configuration": "Model card Moonshot, temperatura 1, top-p .95 salvo exceções; não AA v5.1.1.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "DECK-Arena interno",
+          "value": 1456,
+          "unit": "elo",
+          "effort": "max",
+          "source": "kimiCardDec",
+          "configuration": "Model card Moonshot, temperatura 1, top-p .95 salvo exceções; não AA v5.1.1.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Design Bench interno",
+          "value": 957,
+          "unit": "elo",
+          "effort": "max",
+          "source": "kimiCardDec",
+          "configuration": "Model card Moonshot, temperatura 1, top-p .95 salvo exceções; não AA v5.1.1.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "GDP.pdf sem Python",
+          "value": 34.6,
+          "unit": "percent",
+          "effort": "max",
+          "source": "kimiCardDec",
+          "configuration": "Model card Moonshot, temperatura 1, top-p .95 salvo exceções; não AA v5.1.1.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "HLE-Full",
+          "value": 51.1,
+          "unit": "percent",
+          "effort": "max",
+          "source": "kimiCardDec",
+          "configuration": "Model card Moonshot, temperatura 1, top-p .95 salvo exceções; não AA v5.1.1.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 39.4,
+          "unit": "percent",
+          "effort": "max",
+          "source": "kimiCardDec",
+          "configuration": "Model card Moonshot, temperatura 1, top-p .95 salvo exceções; não AA v5.1.1.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "GPQA-Diamond",
+          "value": 94.2,
+          "unit": "percent",
+          "effort": "max",
+          "source": "kimiCardDec",
+          "configuration": "Model card Moonshot, temperatura 1, top-p .95 salvo exceções; não AA v5.1.1.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "CharXiv RQ",
+          "value": 89,
+          "unit": "percent",
+          "effort": "max",
+          "source": "kimiCardDec",
+          "configuration": "Model card Moonshot, temperatura 1, top-p .95 salvo exceções; não AA v5.1.1.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "MMMU-Pro",
+          "value": 84.1,
+          "unit": "percent",
+          "effort": "max",
+          "source": "kimiCardDec",
+          "configuration": "Model card Moonshot, temperatura 1, top-p .95 salvo exceções; não AA v5.1.1.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "ZeroBench main avg@5",
+          "value": 29.8,
+          "unit": "percent",
+          "effort": "max",
+          "source": "kimiCardDec",
+          "configuration": "Model card Moonshot, temperatura 1, top-p .95 salvo exceções; não AA v5.1.1.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "ZeroBench main pass@5",
+          "value": 39,
+          "unit": "percent",
+          "effort": "max",
+          "source": "kimiCardDec",
+          "configuration": "Model card Moonshot, temperatura 1, top-p .95 salvo exceções; não AA v5.1.1.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "PerceptionBench",
+          "value": 68.3,
+          "unit": "percent",
+          "effort": "max",
+          "source": "kimiCardDec",
+          "configuration": "Model card Moonshot, temperatura 1, top-p .95 salvo exceções; não AA v5.1.1.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
         }
       ],
       "apiId": "kimi-k3.1-pro",
@@ -10505,7 +10783,61 @@ const RELEASE_CATALOG_2026 = {
         "sharedExperts": 2,
         "visionEncoderBillions": 0.401
       },
-      "quantization": "MXFP4 weights / MXFP8 activations"
+      "quantization": "MXFP4 pesos / MXFP8 ativações (QAT)",
+      "license": "Kimi K3.1 Pro License (personalizada)",
+      "modelCard": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+      "architecture": "MoE 93 camadas: 69 KDA + 24 Gated DSA; MoonViT-V2",
+      "outputModalities": [
+        "text"
+      ],
+      "supportedEfforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "defaultEffort": "max",
+      "localRuntimes": [
+        "vLLM",
+        "SGLang",
+        "TokenSpeed"
+      ],
+      "technicalSections": [
+        {
+          "title": "Arquitetura, API e modelagem 3D",
+          "rows": [
+            [
+              "Arquitetura",
+              "93 camadas, 896 experts roteados, 16 ativos + 2 compartilhados; 69 KDA e 24 Gated DSA; encoder visual 401M.",
+              "kimiCardDec"
+            ],
+            [
+              "Raciocínio",
+              "reasoning_effort low/high/max, max padrão. Não mapear automaticamente configurações AA reported.",
+              "kimi31Quick"
+            ],
+            [
+              "Ferramentas",
+              "Preservar a mensagem completa do assistente em histórico; JSON Schema estrito e tool calling conforme guia.",
+              "kimi31Quick"
+            ],
+            [
+              "BenchCAD",
+              "72,8 sem ferramentas / 92,7 com ferramentas no card (max); geração CAD, não teste de malha Blender.",
+              "kimiCardDec"
+            ],
+            [
+              "Colab",
+              "Piso 1,4 TB em 4 bits apenas para 2,8T parâmetros; não cabe GPU única convencional. API remota alternativa.",
+              "kimiCardDec"
+            ],
+            [
+              "Highspeed",
+              "Mesmo modelo, ~2–3× saída segundo provedor, tarifas próprias; não duplicar benchmark.",
+              "kimiPlatform31"
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "qwen4-max",
@@ -13490,7 +13822,7 @@ const RELEASE_CATALOG_2026 = {
         "metaEmberPromo"
       ],
       "predecessor": "muse-ember",
-      "notes": "API Meta e Muse Code. Gratuito até 15/12 inclusive segundo anúncio; tarifa de lista após promoção, sem adicional por contexto longo. 40,8 AA e custo por tarefa a preço de lista, publicados pela Meta em 08/12 (não teste próprio). API Meta aceita áudio, vídeo e PDF; saída textual. Arena 3D mede experiências 3D por código, não malhas. Promoção API direta e Go têm condições independentes. Anúncio developer explicita 15/12 23:59 PST = 16/12 04:59 BRT, incluindo parceiros, sujeito a capacidade/regras. Campo diário permanece snapshot; horário explícito registrado, não comprova disponibilidade de conta.",
+      "notes": "API Meta e Muse Code. Gratuito até 15/12 inclusive segundo anúncio; tarifa de lista após promoção, sem adicional por contexto longo. 40,8 AA e custo por tarefa a preço de lista, publicados pela Meta em 08/12 (não teste próprio). API Meta aceita áudio, vídeo e PDF; saída textual. Arena 3D mede experiências 3D por código, não malhas. Promoção API direta e Go têm condições independentes. Anúncio developer explicita 15/12 23:59 PST = 16/12 04:59 BRT, incluindo parceiros, sujeito a capacidade/regras. Campo diário permanece snapshot; horário explícito registrado, não comprova disponibilidade de conta. Promoção direta encerrada na data do catálogo; preço de lista vigente conforme cronograma, US$0,07/0,002/0,35 por M. Oferta Go observada em 31/12 com franquia paga, distinta da API.",
       "pricing": {
         "input": 0,
         "cacheRead": 0,
@@ -13648,7 +13980,7 @@ const RELEASE_CATALOG_2026 = {
       "provider": "Alibaba",
       "released": "2026-12-04",
       "contextTokens": 1048576,
-      "maxOutputTokens": null,
+      "maxOutputTokens": 262144,
       "modalities": [
         "text",
         "image",
@@ -13660,11 +13992,23 @@ const RELEASE_CATALOG_2026 = {
         "qwen4Local",
         "qwen4Repo",
         "decTracker",
-        "aaQwen35"
+        "aaQwen35",
+        "qwen35Api31",
+        "qwen35Fp8"
       ],
       "predecessor": null,
-      "notes": "MoE, Gated DeltaNet e atenção esparsa. 35B principais + 20B n-gram + 2B MTP; não estimar memória a partir dos 3B ativos. Transformers, vLLM, SGLang, TokenSpeed; thinking off/low/high/xhigh. Atualização MTP de 07/12 a verificar no histórico do repositório. Contexto arquitetural 1.048.576; AA avalia endpoint de 984k, não confundir.",
-      "pricing": null,
+      "notes": "MoE, Gated DeltaNet e atenção esparsa. 35B principais + 20B n-gram + 2B MTP; não estimar memória a partir dos 3B ativos. Transformers, vLLM, SGLang, TokenSpeed; thinking off/low/high/xhigh. Card confirma atualização MTP de 07/12 para velocidade, sem alterar pesos principais. API Alibaba com tarifas regionais documentadas em 30/12. Contexto arquitetural 1.048.576; AA avalia endpoint de 984k, não confundir.",
+      "pricing": {
+        "input": 0.06,
+        "cacheRead": 0.003,
+        "output": 0.36,
+        "cacheWrite5m": 0.075,
+        "cacheWrite1h": 0.12,
+        "source": "qwen35Api31",
+        "unit": "USD/1M tokens",
+        "effectiveFrom": "2026-12-30",
+        "surface": "Alibaba Cloud Model Studio — Singapore International"
+      },
       "efforts": {
         "xhigh": {
           "effort": "xhigh",
@@ -13853,6 +14197,68 @@ const RELEASE_CATALOG_2026 = {
         "llama.cpp",
         "Ollama",
         "MLX-VLM"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "defaultEffort": "high",
+      "supportedEfforts": [
+        "none",
+        "low",
+        "high",
+        "xhigh"
+      ],
+      "architecture": "MoE híbrido Gated DeltaNet / Qwen Sparse Attention; 40 camadas, 256 experts",
+      "quantization": "BF16 (checkpoint), FP8 oficial; outros formatos dependem do runtime",
+      "pricingVariants": [
+        {
+          "id": "global",
+          "label": "Global / Beijing",
+          "apiId": "qwen4-35b-a3b",
+          "input": 0.057,
+          "cacheRead": 0.003,
+          "output": 0.339,
+          "cacheWrite5m": 0.071,
+          "cacheWrite1h": 0.113,
+          "source": "qwen35Api31"
+        }
+      ],
+      "technicalSections": [
+        {
+          "title": "API e execução local",
+          "rows": [
+            [
+              "Limites da API",
+              "1M; thinking: entrada 983K, saída 256K; non-thinking: entrada 991K, saída 128K. Limites de entrada e saída não simultâneos.",
+              "qwen35Api31"
+            ],
+            [
+              "Controle",
+              "reasoning_effort=off/low/high/xhigh; high e preserve_thinking habilitados por padrão. off equivale a none no catálogo, não minimal.",
+              "qwen4Local"
+            ],
+            [
+              "Quantização oficial",
+              "FP8 separado do checkpoint padrão. MTP atualizado 07/12; pesos principais inalterados.",
+              "qwen35Fp8"
+            ],
+            [
+              "Ferramentas",
+              "Streaming, function calling, JSON estruturado, busca web, cache implícito e explícito na API.",
+              "qwen35Api31"
+            ],
+            [
+              "Colab",
+              "35B + 20B n-gram + 2B MTP: 28,5 GB de piso em 4 bits se todos componentes quantizados; não cabe T4/L4 integralmente. A100 com configuração reduzida é candidato, sem validação.",
+              "qwen4Local"
+            ],
+            [
+              "Limites Global",
+              "Frankfurt/Virginia/Tokyo/HK: 5M TPM, 30K RPM; sem elastic quota. Singapore/Beijing dependem do gasto.",
+              "qwen35Api31"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -13865,7 +14271,8 @@ const RELEASE_CATALOG_2026 = {
       "maxOutputTokens": 262144,
       "modalities": [
         "text",
-        "image"
+        "image",
+        "video"
       ],
       "openWeights": null,
       "status": "released",
@@ -13877,19 +14284,21 @@ const RELEASE_CATALOG_2026 = {
         "goDec",
         "aaM4",
         "minimaxGatewayDec",
-        "deepRSI"
+        "deepRSI",
+        "miniMaxPrice31",
+        "miniMaxMatrix31",
+        "miniMaxUsage31"
       ],
       "predecessor": "minimax-m3-1-flash",
-      "notes": "API proprietária segundo AA; pesos anunciados mas download público não confirmado. Preços observados na avaliação AA, ainda não confirmados em tabela oficial do fabricante.",
+      "notes": "Flagship MoE 2,74T/66B ativos. Pesos anunciados, ainda sem download confirmado nesta revisão. API internacional e US Hosting via parceiros, M Plan e MiniMax Code; documentação agora confirma tarifas diretas. Raciocínio adaptativo obrigatório; max padrão. Highspeed é rota de serviço, velocidade anunciada ~2–3× e não medição própria. AA 5.0.2 histórico; sem extrapolação para 5.1.1. Não há receita Colab local.",
       "pricing": {
         "input": 0.8,
         "cacheRead": 0.05,
         "output": 3.1,
-        "source": "minimaxGatewayDec",
+        "source": "miniMaxPrice31",
         "unit": "USD/1M tokens",
         "effectiveFrom": "2026-12-03",
-        "status": "provisional",
-        "surface": "Preço no gateway Vercel; tarifa direta MiniMax ainda não revalidada"
+        "surface": "API MiniMax internacional, Standard; ver variantes regionais"
       },
       "efforts": {
         "max": {
@@ -14100,7 +14509,84 @@ const RELEASE_CATALOG_2026 = {
         "activeBillions": 66
       },
       "weightAvailability": "announced-unverified",
-      "apiId": "MiniMax-M4"
+      "apiId": "MiniMax-M4",
+      "outputModalities": [
+        "text"
+      ],
+      "supportedEfforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "defaultEffort": "max",
+      "pricingVariants": [
+        {
+          "id": "highspeed",
+          "label": "Highspeed (PAYG)",
+          "apiId": "MiniMax-M4-Highspeed",
+          "input": 1.6,
+          "cacheRead": 0.1,
+          "output": 6.2,
+          "source": "miniMaxPrice31"
+        },
+        {
+          "id": "us",
+          "label": "US Hosting (parceiros; PAYG)",
+          "apiId": "MiniMax-M4",
+          "input": 1.2,
+          "cacheRead": 0.075,
+          "output": 4.65,
+          "source": "miniMaxPrice31"
+        },
+        {
+          "id": "us-highspeed",
+          "label": "US Hosting Highspeed (PAYG)",
+          "apiId": "MiniMax-M4-Highspeed",
+          "input": 2.4,
+          "cacheRead": 0.15,
+          "output": 9.3,
+          "source": "miniMaxPrice31"
+        }
+      ],
+      "technicalSections": [
+        {
+          "title": "API, raciocínio e limites",
+          "rows": [
+            [
+              "Contexto/saída",
+              "1M; saída padrão 128K, máximo 256K (inclui thinking).",
+              "miniMaxMatrix31"
+            ],
+            [
+              "Thinking",
+              "Obrigatório; low/medium/high/xhigh/max, max padrão; none/disabled rejeitado.",
+              "miniMaxUsage31"
+            ],
+            [
+              "Sampling",
+              "Temperatura 1 e top_p 0,95 fixos na rota M4; service_tier não suportado.",
+              "miniMaxMatrix31"
+            ],
+            [
+              "Protocolos",
+              "Anthropic Messages, OpenAI Chat Completions e Responses; preservar resposta completa em chamadas com ferramentas.",
+              "miniMaxUsage31"
+            ],
+            [
+              "US Hosting",
+              "ZDR padrão; pay-as-you-go, endpoint api-us.minimax.io; JSON mode/tool choice completos não suportados nesta superfície.",
+              "miniMaxMatrix31"
+            ],
+            [
+              "Planos",
+              "M Plan e MiniMax Code; Highspeed somente PAYG, não inferir cota ou velocidade de conta.",
+              "miniMaxUsage31"
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "amazon-ergo-1-0",
@@ -14328,14 +14814,14 @@ const RELEASE_CATALOG_2026 = {
         "subqSavant"
       ],
       "predecessor": null,
-      "notes": "Savant anunciado pelo fabricante com SSA; associação SKU 1.4 via Go, revisão exata do teste não explicitada. Sem AA independente verificado.",
+      "notes": "Savant anunciado pelo fabricante com SSA; associação SKU 1.4 via Go, revisão exata do teste não explicitada. Sem AA independente verificado. Go mudou da promoção temporária para franquia paga; conferir oferta e região.",
       "pricing": {
         "input": 0.1,
         "cacheRead": 0.01,
         "output": 0.5,
         "source": "subqSavant",
         "unit": "USD/1M tokens",
-        "surface": "API direta; Go Free independente"
+        "surface": "API direta; oferta Go com franquia paga em 31/12, independente da tarifa API"
       },
       "efforts": {},
       "extraBenchmarks": [
@@ -15054,10 +15540,11 @@ const RELEASE_CATALOG_2026 = {
         "decTracker",
         "aaReleasesDec",
         "miniCPMCard",
-        "miniCPMAA"
+        "miniCPMAA",
+        "miniCPM15GGUF"
       ],
       "predecessor": null,
-      "notes": "Modelo edge com hybrid thinking e contexto 524.288; pesos Apache 2.0.",
+      "notes": "Modelo edge MoE 15B/2,5B ativos, hybrid thinking, 524.288 tokens. Apache 2.0. Raciocínio ativado por padrão no chat template; pode desligar. O fabricante reporta 52 tok/s em iPhone 18 Pro Max sem restrição de memória e 30 tok/s com ~3 GB em configuração LES; não são medições CUDA/Colab.",
       "pricing": null,
       "efforts": {
         "reported": {
@@ -15109,6 +15596,46 @@ const RELEASE_CATALOG_2026 = {
           "effort": "reported",
           "observedAt": "2026-12-11",
           "nature": "independent"
+        },
+        {
+          "benchmark": "CMO 2026",
+          "value": 123,
+          "unit": "points",
+          "effort": "reported",
+          "source": "miniCPMCard",
+          "configuration": "123/126 na competição; fabricante relata medalha.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "IMO 2026 autoavaliação",
+          "value": 32,
+          "unit": "points",
+          "effort": "reported",
+          "source": "miniCPMCard",
+          "configuration": "Autoavaliação, não participação oficial IMO.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Decoding iPhone 18 Pro Max",
+          "value": 52,
+          "unit": "tok/s",
+          "effort": "reported",
+          "source": "miniCPMCard",
+          "configuration": "Sem limite de memória; dispositivo específico.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "Decoding iPhone 18 Pro Max LES",
+          "value": 30,
+          "unit": "tok/s",
+          "effort": "reported",
+          "source": "miniCPMCard",
+          "configuration": "~3GB de memória; não medição Colab.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
         }
       ],
       "parameters": {
@@ -15123,8 +15650,47 @@ const RELEASE_CATALOG_2026 = {
       "modelCard": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
       "architectureType": "MiniCPM5 MoE",
       "localRuntimes": [
-        "Transformers",
-        "vLLM"
+        "Transformers >=5.25",
+        "vLLM",
+        "SGLang",
+        "llama.cpp"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "quantization": "BF16, GGUF, MLX 4-bit, GPTQ 4-bit; DSpark opcional",
+      "defaultEffort": null,
+      "technicalSections": [
+        {
+          "title": "Execução local e qualidade",
+          "rows": [
+            [
+              "Arquitetura",
+              "28 camadas; 160 experts, 16 roteados + 1 compartilhado; GQA 32/2.",
+              "miniCPMCard"
+            ],
+            [
+              "Quantização",
+              "GGUF e GPTQ 4-bit oficiais; MLX para Apple. Draft DSpark opcional acrescenta memória.",
+              "miniCPMCard"
+            ],
+            [
+              "Colab",
+              "7,5 GB de pesos teóricos em 4-bit; T4/L4 candidatos com contexto curto e batch 1; 30 GB em BF16 antes de overhead. Sem execução.",
+              "miniCPM15GGUF"
+            ],
+            [
+              "Thinking",
+              "enable_thinking true por padrão; false desativa; ferramentas paralelas com histórico preservado.",
+              "miniCPMCard"
+            ],
+            [
+              "Matemática",
+              "CMO 2026 123/126 (competição reportada); IMO 2026 32 em autoavaliação do fornecedor, não certificação oficial IMO.",
+              "miniCPMCard"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -16430,7 +16996,7 @@ const RELEASE_CATALOG_2026 = {
       "family": "MiniCPM",
       "provider": "OpenBMB",
       "released": "2026-09",
-      "contextTokens": 131000,
+      "contextTokens": 131072,
       "maxOutputTokens": null,
       "modalities": [
         "text"
@@ -16438,13 +17004,166 @@ const RELEASE_CATALOG_2026 = {
       "openWeights": true,
       "status": "released",
       "sourceIds": [
-        "aaReleasesDec"
+        "aaReleasesDec",
+        "miniCPM2Card",
+        "miniCPM2GGUF"
       ],
       "predecessor": null,
-      "notes": "Presença e especificações aproximadas no AA em 11/12/2026. Pesos conforme classificação AA; licença e card primário ainda requerem verificação. Custo arredondado a $0,00 não é evidência de gratuidade.",
+      "notes": "Modelo compacto denso 2,52B totais, 1,98B sem embeddings. Card oficial confirma 131.072 contexto, Apache 2.0 e formatos locais. Peso BF16 teórico ~5,03 GB; T4/L4 candidatos com contexto reduzido; não há teste Colab ou Blender. Sem tarifa direta confirmada.",
       "pricing": null,
       "efforts": {},
-      "extraBenchmarks": []
+      "extraBenchmarks": [
+        {
+          "benchmark": "Média do conjunto MiniCPM5",
+          "value": 53.9,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "miniCPM2Card",
+          "configuration": "Tabela fabricante; média específica, não AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "LiveCodeBench v6",
+          "value": 69.1,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "miniCPM2Card",
+          "configuration": "Tabela fabricante; média específica, não AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "LCB-Pro 25Q2 Easy",
+          "value": 68,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "miniCPM2Card",
+          "configuration": "Tabela fabricante; média específica, não AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "LCB-Pro 25Q2 Medium",
+          "value": 17.5,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "miniCPM2Card",
+          "configuration": "Tabela fabricante; média específica, não AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "OJBench",
+          "value": 32.5,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "miniCPM2Card",
+          "configuration": "Tabela fabricante; média específica, não AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "SciCode wbg",
+          "value": 26.3,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "miniCPM2Card",
+          "configuration": "Tabela fabricante; média específica, não AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AIME 2025",
+          "value": 86.5,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "miniCPM2Card",
+          "configuration": "Tabela fabricante; média específica, não AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "AIME 2026",
+          "value": 86.5,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "miniCPM2Card",
+          "configuration": "Tabela fabricante; média específica, não AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "HMMT Feb 2026",
+          "value": 63.8,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "miniCPM2Card",
+          "configuration": "Tabela fabricante; média específica, não AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        },
+        {
+          "benchmark": "MATH-500",
+          "value": 94.6,
+          "unit": "percent",
+          "effort": "reported",
+          "source": "miniCPM2Card",
+          "configuration": "Tabela fabricante; média específica, não AA.",
+          "nature": "vendor",
+          "observedAt": "2026-12-31"
+        }
+      ],
+      "license": "Apache-2.0",
+      "parameters": {
+        "totalBillions": 2.51675648,
+        "nonEmbeddingBillions": 1.98198272,
+        "layers": 42
+      },
+      "outputModalities": [
+        "text"
+      ],
+      "modelCard": "https://huggingface.co/openbmb/MiniCPM5-2B",
+      "architecture": "LlamaForCausalLM denso, GQA 16/2",
+      "quantization": "BF16, GGUF, MLX 4-bit, GPTQ 4-bit, LiteRT",
+      "localRuntimes": [
+        "Transformers >=5.6",
+        "vLLM",
+        "SGLang",
+        "llama.cpp"
+      ],
+      "technicalSections": [
+        {
+          "title": "Guia local",
+          "rows": [
+            [
+              "Checkpoint",
+              "MiniCPM5-2B é release RL+OPD; Base/SFT/Midtrain são checkpoints distintos.",
+              "miniCPM2Card"
+            ],
+            [
+              "llama.cpp",
+              "Usar GGUF oficial, contexto inicial 8192 ou menor e --jinja; validar arquivo e runtime; min_p=0.0 recomendado.",
+              "miniCPM2GGUF"
+            ],
+            [
+              "Transformers",
+              ">=5.6; apply_chat_template(enable_thinking=True), max_new_tokens pequeno; ajustar dtype à GPU.",
+              "miniCPM2Card"
+            ],
+            [
+              "Ferramentas",
+              "SGLang com parser minicpm5; tool calls em XML convertidos ao protocolo compatível.",
+              "miniCPM2Card"
+            ],
+            [
+              "Colab",
+              "Piso 1,26 GB em 4 bits; 5,03 GB em BF16. GPU T4 não tem BF16 nativo; testar FP16/GGUF e memória KV.",
+              "miniCPM2Card"
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "granite-4-2-30b",
@@ -20289,7 +21008,8 @@ const RELEASE_CATALOG_2026 = {
     "Revisão 31/12: System Card, Google Model Card e dossiês técnicos adicionais; comparador separa versões AA, sem equiparar resultados de harnesses diferentes. Dados anteriores preservados.",
     "Integração PR #12/#13: Helium único, snapshots de 18/12 e 30/12 preservados; tarifas Batch/Flex/Priority e Go/Console por data. Coortes Blender mantidas integralmente. Repetições de fontes/harnesses são observações distintas, não novas execuções.",
     "31/12: AA v5.1.1 expandido; comparação usa coorte datada, não sobrescreve 5.0.2. Custo de Kimi varia entre capturas AA; valores de uma única tabela mantidos. Model card com harness distinto não vira benchmark AA. Preços terceiros não são tarifa direta.",
-    "Revisão complementar 31/12: Dory K=1–4 e Hydra K agentes são configurações distintas de AA; tabelas de loops/equipe descritivas. DeepRSI Elo e custo de tokens separado de AA e GPU; subconjunto acessível, não leaderboard completo."
+    "Revisão complementar 31/12: Dory K=1–4 e Hydra K agentes são configurações distintas de AA; tabelas de loops/equipe descritivas. DeepRSI Elo e custo de tokens separado de AA e GPU; subconjunto acessível, não leaderboard completo.",
+    "Auditoria de dossiês 31/12: preços M4 e Qwen35 confirmados na API oficial; preços antigos do M4 preservados na auditoria; fichas MiniCPM e Kimi ampliadas. Coortes CAD Moonshot não equiparadas às da Anthropic."
   ],
   "previousDate": "2026-11-29",
   "lifecycle": [
@@ -22129,7 +22849,7 @@ const RELEASE_CATALOG_2026 = {
       }
     ]
   },
-  "revision": "2026-12-31.4",
+  "revision": "2026-12-31.5",
   "modelMetadata": {
     "gpt-6-2-sol": {
       "knowledgeCutoff": "2026-06-01",
@@ -35101,6 +35821,101 @@ const RELEASE_CATALOG_2026 = {
           "GPT-6.3 Astra",
           "max",
           790,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "kimi-card-cad-without",
+      "title": "BenchCAD sem ferramentas — Moonshot K3.1 Pro",
+      "version": "card 31/12",
+      "source": "kimiCardDec",
+      "publishedAt": "2026-12-31",
+      "unit": "%",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "cad-parametrico"
+      ],
+      "note": "Card Moonshot, esforço max; outros modelos com fallback conforme tabela; não misturar com BenchCAD 2.1 Anthropic nem avaliação Blender. Data de consulta, não de execução.",
+      "rows": [
+        [
+          "kimi-k3-1-pro",
+          "Kimi K3.1 Pro",
+          "max",
+          72.8,
+          null
+        ],
+        [
+          "claude-fable-5-1",
+          "Claude Fable 5.1",
+          "max · fallback",
+          60.6,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "max · fallback",
+          73,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash-1017",
+          "DeepSeek V4.1 Flash 1017",
+          "max",
+          41.2,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "kimi-card-cad-with",
+      "title": "BenchCAD com ferramentas — Moonshot K3.1 Pro",
+      "version": "card 31/12",
+      "source": "kimiCardDec",
+      "publishedAt": "2026-12-31",
+      "unit": "%",
+      "nature": "vendor",
+      "costUnit": "USD/tarefa",
+      "targets": [
+        "cad-parametrico"
+      ],
+      "note": "Card Moonshot, esforço max; outros modelos com fallback conforme tabela; não misturar com BenchCAD 2.1 Anthropic nem avaliação Blender. Data de consulta, não de execução.",
+      "rows": [
+        [
+          "kimi-k3-1-pro",
+          "Kimi K3.1 Pro",
+          "max",
+          92.7,
+          null
+        ],
+        [
+          "claude-fable-5-1",
+          "Claude Fable 5.1",
+          "max · fallback",
+          92.6,
+          null
+        ],
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "max · fallback",
+          95.9,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "max · fallback",
+          96.2,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash-1017",
+          "DeepSeek V4.1 Flash 1017",
+          "max",
+          81.6,
           null
         ]
       ]
