@@ -266,6 +266,8 @@
     el.querySelector('[data-tutorial-next]').addEventListener('click',()=>{tutorialPage++;refreshTutorials()});
     refreshTutorials();
     const fields=[...el.querySelectorAll('[data-colab]')];
+    const selectedModel=params.get('model');
+    if(selectedModel){el.querySelector('[data-colab="query"]').value=selectedModel;el.querySelector('[data-open]').checked=false;}
     function refresh(){const f={...Object.fromEntries(fields.map(x=>[x.dataset.colab,x.value])),open:el.querySelector('[data-open]').checked,fit:el.querySelector('[data-fit]').checked};const rows=colabRows(f);
       el.querySelector('[data-colab-list]').innerHTML='<p>'+rows.length+' perfis / registros. Um modelo pode ter vários perfis. N/D permanece visível sem filtro de ajuste.</p>'+table(['Modelo','Categoria','VRAM / piso GB','Precisão','Qualidade / configuração','Velocidade contextualizada','Evidência','Triagem GPU','Runtime','Fonte'],rows.map(x=>[x.model.name,cat(x.model),x.profile?.vramGb,x.profile?.precision,x.profile?.quality,x.profile?.speed,x.profile?.evidence,x.result,x.profile?.runtime,html(x.profile?.source==='historical-hardware'?'<a href="#calculator">Base histórica ↗</a>':source(x.profile?.source))]));}
     function calc(){const vals=['cu','min','usd'].map(k=>{const x=el.querySelector('[data-'+k+']').value;return x===''?NaN:Number(x)});const r=estimateColab({unitsPerHour:vals[0],minutes:vals[1],pricePerUnit:vals[2]});el.querySelector('[data-colab-cost]').textContent=r?fmt(r.units)+' CU · US$ '+fmt(r.usd)+' (projeção de consumo)':'Preencha os três valores não negativos.';}

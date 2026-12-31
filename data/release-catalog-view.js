@@ -288,7 +288,7 @@
   function dossierSources(m){
     const ids=new Set(m.sourceIds??[]);
     const add=id=>{if(id)ids.add(id);};
-    const addAny=id=>add(id&&(sourceInfo(id)?id:sourceInfo('prior:'+id)?'prior:'+id:id));
+    const addAny=id=>add(id&&(sourceInfo(id)?.url?id:sourceInfo('prior:'+id)?.url?'prior:'+id:id));
     addAny(m.api?.source);addAny(m.pricing?.source);addAny(d.legacyTariffUpdates?.[m.id]?.source);
     for(const e of Object.values(m.efforts??{})){addAny(e?.source);addAny(e?.codingSource);}
     for(const b of m.extraBenchmarks??[])addAny(b.source);
@@ -374,7 +374,7 @@
         : '<p>Sem execução comparável registrada para este modelo.</p>') +
       disclosure('Especificações e capacidades', table(['Campo','Valor'], [
         ['ID no catálogo', m.id], ['Lançamento',m.released], ['Contexto aproximado (tokens)',m.contextTokens],
-        ['Saída máxima no modo padrão (tokens)',m.maxOutputTokens], ['Modalidades de entrada',formatModalities(modelInputs(m))],
+        ['Saída máxima documentada (tokens)',m.maxOutputTokens], ['Modalidades de entrada',formatModalities(modelInputs(m))],
         ...(m.api ? [
           ['ID na API do provedor', m.api.id], ['Modalidades de saída', formatModalities(m.api.output)],
           ...(m.api.maxInputTokens ? [['Entrada máxima (tokens)', m.api.maxInputTokens]] : []),
