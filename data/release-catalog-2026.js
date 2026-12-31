@@ -1,7 +1,7 @@
 'use strict';
-// Inventário revisado 12/12/2026. Histórico preservado no Git.
+// Inventário revisado 15/12/2026. Histórico preservado no Git.
 const RELEASE_CATALOG_2026 = {
-  "date": "2026-12-12",
+  "date": "2026-12-18",
   "benchmarkVersion": "5.0.2",
   "efforts": [
     "none",
@@ -579,9 +579,601 @@ const RELEASE_CATALOG_2026 = {
       "url": "https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-luna",
       "kind": "independent",
       "date": "2026-12-12"
+    },
+    "deepseek1214Launch": {
+      "url": "https://api-docs.deepseek.com/updates/",
+      "kind": "official",
+      "date": "2026-12-15"
+    },
+    "deepseek1214Card": {
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "kind": "official",
+      "date": "2026-12-15"
+    },
+    "deepseek1214Pricing": {
+      "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "kind": "official",
+      "date": "2026-12-15"
+    },
+    "deepseek1214AA": {
+      "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+      "kind": "independent",
+      "date": "2026-12-15"
+    },
+    "deepseek1214Vals": {
+      "url": "https://www.vals-ai.com/models/deepseek_deepseek-v4.1-flash-1214",
+      "kind": "independent",
+      "date": "2026-12-15"
+    },
+    "astra63ValsDec15": {
+      "url": "https://vals-ai.com/models/openai_gpt-6.3-astra",
+      "kind": "independent",
+      "date": "2026-12-15"
+    },
+    "goDec15": {
+      "url": "https://opencode.ai/console/go",
+      "kind": "official",
+      "date": "2026-12-15"
+    },
+    "goDocsDec15": {
+      "url": "https://opencode.ai/docs/console/go/",
+      "kind": "official",
+      "date": "2026-12-15"
+    },
+    "consoleDec15": {
+      "url": "https://opencode.ai/console/models",
+      "kind": "official",
+      "date": "2026-12-15"
+    },
+    "metaEmber11Specs": {
+      "url": "https://dev.meta.ai/docs/choose-a-model",
+      "kind": "official",
+      "date": "2026-12-15"
+    },
+    "blenderArenaDec": {
+      "url": "https://arxiv.org/html/2612.19785v1",
+      "kind": "independent",
+      "date": "2026-12-15"
+    },
+    "blenderWorldOct": {
+      "url": "https://arxiv.org/html/2610.23986",
+      "kind": "independent",
+      "date": "2026-12-15"
+    },
+    "blenderBenchLive": {
+      "url": "https://blenderbench.realityreprojector.com/leaderboard",
+      "kind": "independent",
+      "date": "2026-12-15"
+    },
+    "intelligenceBlender": {
+      "url": "https://intelligence.ai/leaderboard/code/blender",
+      "kind": "independent",
+      "date": "2026-12-15"
+    },
+    "refreshBlenderBench": {
+      "url": "https://www.refresh.dev/blog/blenderbench",
+      "kind": "independent",
+      "date": "2026-12-15"
+    },
+    "blenderGym": {
+      "url": "https://blendergym.github.io/",
+      "kind": "independent",
+      "date": "2026-12-15"
+    },
+    "threeDCodeBench": {
+      "url": "https://github.com/gaoypeng/3dcodebench",
+      "kind": "independent",
+      "date": "2026-12-15"
+    },
+    "p3dBench": {
+      "url": "https://github.com/SpatiaOS/P3D-Bench",
+      "kind": "independent",
+      "date": "2026-12-15"
+    },
+    "dustPaper": {
+      "url": "https://arxiv.org/html/2612.20963v1",
+      "kind": "official",
+      "date": "2026-12-15"
+    },
+    "dustModels": {
+      "url": "https://huggingface.co/collections/Sandflow/dust",
+      "kind": "official",
+      "date": "2026-12-15"
+    },
+    "dustLaunch": {
+      "url": "https://sandflow.ai/press/dust-9b/",
+      "kind": "official",
+      "date": "2026-12-15"
+    },
+    "deepseekVllm1214": {
+      "url": "https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4.1-Flash",
+      "kind": "official",
+      "date": "2026-12-15"
+    },
+    "subqSavant": {
+      "url": "https://subq.ai/introducing-subq-savant",
+      "kind": "official",
+      "date": "2026-12-15"
+    },
+    "flint11": {
+      "url": "https://huggingface.co/RecursiveSI/flint-v1.1",
+      "kind": "official",
+      "date": "2026-12-15"
+    },
+    "flintGGUF": {
+      "url": "https://huggingface.co/Xylolabs/flint-v1.1-GGUF",
+      "kind": "community",
+      "date": "2026-12-15"
+    },
+    "museEmberAA15": {
+      "url": "https://artificialanalysis.ai/models/muse-ember-1-1/",
+      "kind": "independent",
+      "date": "2026-12-15"
+    },
+    "astraValsEffort": {
+      "url": "https://vals-ai.com/research/gpt-6-3-astra-evaluation",
+      "kind": "independent",
+      "date": "2026-12-15"
+    },
+    "drexMaxV2": {
+      "url": "https://www.nace.ai/blog/drex-max-v2",
+      "kind": "official",
+      "date": "2026-12-15"
+    },
+    "clef2Launch": {
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/",
+      "kind": "official",
+      "date": "2026-12-15"
+    },
+    "drexAAReported": {
+      "url": "https://www.nace.ai/blog/drex-max-v2-artificial-analysis",
+      "kind": "official",
+      "date": "2026-12-15"
+    },
+    "nexN3AA": {
+      "url": "https://artificialanalysis.ai/models/nex-n3-flash-preview/",
+      "kind": "independent",
+      "date": "2026-12-15"
+    },
+    "nexN3Official": {
+      "url": "https://nex.sii.edu.cn/",
+      "kind": "official",
+      "date": "2026-12-15"
+    },
+    "beam2AA": {
+      "url": "https://artificialanalysis.ai/models/reflection-beam-2-0-pre-rl-checkpoint",
+      "kind": "independent",
+      "date": "2026-12-15"
+    },
+    "openCodeData": {
+      "url": "https://opencode.ai/data/",
+      "kind": "official",
+      "date": "2026-12-15"
+    },
+    "metaEmberPromo": {
+      "url": "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1",
+      "kind": "official",
+      "date": "2026-12-15"
+    },
+    "heliumLaunch": {
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "kind": "official",
+      "date": "2026-12-18"
+    },
+    "heliumGuide": {
+      "url": "https://aistudio.google.com/docs/whats-new-gemini-helium",
+      "kind": "official",
+      "date": "2026-12-18"
+    },
+    "heliumChangelog": {
+      "url": "https://aistudio.google.com/docs/changelog#12-18-2026",
+      "kind": "official",
+      "date": "2026-12-18"
+    },
+    "heliumModels": {
+      "url": "https://aistudio.google.com/docs/models",
+      "kind": "official",
+      "date": "2026-12-18"
+    },
+    "heliumPricing": {
+      "url": "https://aistudio.google.com/docs/pricing#gemini-helium",
+      "kind": "official",
+      "date": "2026-12-18"
+    },
+    "heliumThinking": {
+      "url": "https://aistudio.google.com/docs/thinking",
+      "kind": "official",
+      "date": "2026-12-18"
+    },
+    "aa51Method": {
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "kind": "independent",
+      "date": "2026-12-18"
+    },
+    "aa51Changelog": {
+      "url": "https://artificialanalysis.ai/changelog",
+      "kind": "independent",
+      "date": "2026-12-18"
+    },
+    "aa51Models": {
+      "url": "https://artificialanalysis.ai/models",
+      "kind": "independent",
+      "date": "2026-12-18"
+    },
+    "heliumAACommunity": {
+      "url": "https://www.reddit.com/r/GeminiAI/comments/1yo0r2e/the_aa_bench_has_been_updated/",
+      "kind": "community",
+      "date": "2026-12-18"
+    },
+    "heliumGoCheck": {
+      "url": "https://opencode.ai/console/go",
+      "kind": "official",
+      "date": "2026-12-18"
+    },
+    "heliumConsoleCheck": {
+      "url": "https://opencode.ai/console/models",
+      "kind": "official",
+      "date": "2026-12-18"
     }
   },
   "records": [
+    {
+      "id": "gemini-helium",
+      "name": "Gemini Helium",
+      "family": "Gemini",
+      "provider": "Google",
+      "released": "2026-12-18",
+      "contextTokens": 1048576,
+      "maxOutputTokens": 65536,
+      "modalities": [
+        "text",
+        "image",
+        "video",
+        "audio",
+        "document"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "openWeights": false,
+      "status": "released",
+      "sourceIds": [
+        "heliumLaunch",
+        "heliumGuide",
+        "heliumChangelog",
+        "heliumModels",
+        "heliumPricing",
+        "heliumThinking",
+        "aa51Method",
+        "aa51Models",
+        "heliumAACommunity",
+        "heliumGoCheck",
+        "heliumConsoleCheck"
+      ],
+      "predecessor": "gemini-4-hydrogen",
+      "apiId": "gemini-helium",
+      "longDecodeTokens": 1048576,
+      "contextUnified": true,
+      "thinkingLevels": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "defaultThinking": "high",
+      "pricing": {
+        "input": 1.5,
+        "cacheRead": 0.075,
+        "output": 7.5,
+        "source": "heliumPricing",
+        "unit": "USD/1M tokens",
+        "effectiveFrom": "2026-12-18",
+        "batch": {
+          "input": 0.75,
+          "cacheRead": 0.0375,
+          "output": 3.75
+        },
+        "flex": {
+          "input": 0.75,
+          "cacheRead": 0.0375,
+          "output": 3.75
+        },
+        "priority": {
+          "input": 2.7,
+          "cacheRead": 0.135,
+          "output": 13.5
+        },
+        "freeTier": true,
+        "freeTierNote": "Standard e Priority constam como gratuitos na coluna Free, sujeitos aos limites; Batch e Flex indisponíveis no Free. Não pressupor quota."
+      },
+      "efforts": {},
+      "extraBenchmarks": [
+        {
+          "benchmark": "AA Intelligence Index v5.1",
+          "value": 55,
+          "unit": "points",
+          "source": "heliumLaunch",
+          "effort": "xhigh",
+          "nature": "vendor",
+          "configuration": "AA independente citado pelo fabricante; não comparável diretamente a v5.0.2.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "AA Intelligence Index v5.1",
+          "value": 50,
+          "unit": "points",
+          "source": "heliumLaunch",
+          "effort": "high",
+          "nature": "vendor",
+          "configuration": "Derivado da afirmação de igualdade entre configuração padrão high e Hydrogen xhigh 50; não tabela AA individual.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "AA Intelligence Index v5.1 — relato comunitário",
+          "value": 21,
+          "unit": "points",
+          "source": "heliumAACommunity",
+          "effort": "minimal",
+          "nature": "secondary",
+          "configuration": "Provisório; confirmação direta AA pendente.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "AA Intelligence Index v5.1 — relato comunitário",
+          "value": 25,
+          "unit": "points",
+          "source": "heliumAACommunity",
+          "effort": "low",
+          "nature": "secondary",
+          "configuration": "Provisório; confirmação direta AA pendente.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Tempo AA por tarefa",
+          "value": 0.8,
+          "unit": "min",
+          "source": "aa51Models",
+          "effort": "minimal",
+          "nature": "independent",
+          "configuration": "Resumo público AA 18/12.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Custo AA por tarefa — relato comunitário",
+          "value": 3.8,
+          "unit": "USD",
+          "source": "heliumAACommunity",
+          "effort": "xhigh",
+          "nature": "secondary",
+          "configuration": "Provisório; confirmação direta AA pendente.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "AutomationBench v1.5 (Zapier)",
+          "value": 52,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "Anúncio; não confundir com execução AutomationBench-AA.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Code Arena WebDev",
+          "value": 1755,
+          "unit": "elo",
+          "source": "heliumLaunch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "Arena citado pelo Google; esforço não explicitado.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Agent Arena Index",
+          "value": 1284,
+          "unit": "elo",
+          "source": "heliumLaunch",
+          "effort": "xhigh",
+          "nature": "vendor",
+          "configuration": "Arena citado pelo Google.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Agent Arena custo mediano",
+          "value": 1.25,
+          "unit": "USD",
+          "source": "heliumLaunch",
+          "effort": "xhigh",
+          "nature": "vendor",
+          "configuration": "Mediana por tarefa.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Agent Arena redução do tempo mediano",
+          "value": 43,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "xhigh",
+          "nature": "vendor",
+          "configuration": "vs Hydrogen xhigh.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Agent Arena redução do custo mediano",
+          "value": 17,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "xhigh",
+          "nature": "vendor",
+          "configuration": "vs Hydrogen xhigh.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "SWE-sweep — mini-SWE",
+          "value": 9.1,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "xhigh",
+          "nature": "vendor",
+          "configuration": "Harness mini-SWE.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "SWE-sweep — Antigravity CLI",
+          "value": 18.9,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "xhigh",
+          "nature": "vendor",
+          "configuration": "Subagentes paralelos; não comparar diretamente ao mini-SWE.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "TrustyWebBench v1.8",
+          "value": 7.5,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "Avaliação interna Google.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "AA-Briefcase",
+          "value": 1753,
+          "unit": "elo",
+          "source": "heliumLaunch",
+          "effort": "xhigh",
+          "nature": "vendor",
+          "configuration": "AA reproduzido no anúncio; posição 4.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 64.7,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "xhigh",
+          "nature": "vendor",
+          "configuration": "Anúncio Google.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Agents’ Last Exam",
+          "value": 74.3,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "Anúncio Google.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "GraphWalks 256K–1M",
+          "value": 86.8,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "Anúncio Google.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Brasswork Bastion — redução de tempo",
+          "value": 36.1,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "Demo 3D WebGL, vs Hydrogen; não benchmark Blender.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Brasswork Bastion — redução de tokens entrada",
+          "value": 56.7,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "Demo 3D WebGL, vs Hydrogen.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Parking Bench 3D — redução de tempo",
+          "value": 15.9,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "Cinco puzzles, demo Google.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Parking Bench 3D — redução de tokens totais",
+          "value": 30.2,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "Cinco puzzles, demo Google.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Live coding — redução de custo (mín.)",
+          "value": 20,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "medium",
+          "nature": "vendor",
+          "configuration": "Interno; faixa 20–30% vs Hydrogen.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Live coding — redução de custo (máx.)",
+          "value": 30,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "medium",
+          "nature": "vendor",
+          "configuration": "Interno; faixa 20–30% vs Hydrogen.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Live coding — redução de releituras",
+          "value": 54,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "Interno vs Hydrogen.",
+          "observedAt": "2026-12-18"
+        },
+        {
+          "benchmark": "Live coding — redução cancelamentos/reversões",
+          "value": 40,
+          "unit": "percent",
+          "source": "heliumLaunch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "Interno vs Hydrogen.",
+          "observedAt": "2026-12-18"
+        }
+      ],
+      "notes": "GA free e paid; Interactions API e generateContent. Entrada texto, imagem, áudio, vídeo, PDF/Office/OpenDocument; saída texto. Contexto compartilhado 1.048.576, 65.536 por chamada síncrona, long decode até 1M via background/continuação. Minimal é quase desligado, não none; High padrão. PDF page_image 288 DPI por padrão; page_text opcional cobrado. Vídeo auto por padrão em SDK suportado síncrono; background cai em static salvo auto explícito. Cache implícito; tokens de thinking cobrados como saída. Parâmetros, arquitetura detalhada e cutoff não confirmados; não há pesos públicos. Sem oferta Go/Console identificada na consulta de 18/12; sem notas Blender confirmadas. AA v5.1 preservado em coorte e extras sem misturar com esforços v5.0.2. Demos CAD, STL e WebGL não são avaliações de malha.",
+      "supportedEfforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "defaultEffort": "high",
+      "recommendedEffort": "high",
+      "apiReleased": "2026-12-18",
+      "weightAvailability": "Proprietário; sem pesos públicos",
+      "knowledgeCutoff": null
+    },
     {
       "id": "gpt-6-3-astra",
       "name": "GPT-6.3 Astra",
@@ -642,7 +1234,9 @@ const RELEASE_CATALOG_2026 = {
         "astra63Work",
         "astra63Console",
         "astra63Enterprise",
-        "astra63Compare"
+        "astra63Compare",
+        "astra63ValsDec15",
+        "astraValsEffort"
       ],
       "predecessor": "gpt-6-2-astra",
       "notes": "Áudio nativo na Responses API; vídeo analisado via ferramenta Video Understanding (não endpoint de geração). Saída nativa texto; imagens/artefatos por ferramentas. Persistent em Codex/Responses API, não enviar reasoning.effort=persistent. Fast 2× tarifa, sem Ultrafast. OpenAI relata 25% maior velocidade de serving e 3× franquia em Plus/Pro/Business. Work e Codex elegíveis; 6 Pro no Chat não deve ser renomeado. Pesos fechados: Colab somente via API. Avaliações de lançamento e AA independente preservadas separadamente.",
@@ -1634,6 +2228,646 @@ const RELEASE_CATALOG_2026 = {
           "nature": "independent",
           "configuration": "Tabela comparativa AA, coleta 12/12; protocolo independente, não lançamento.",
           "observedAt": "2026-12-12"
+        },
+        {
+          "benchmark": "Vals Index v2.3",
+          "value": 71.74,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±1.13 pp; posição 1/35 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Vals Finance Index",
+          "value": 62.32,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±1.43 pp; posição 10/53 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Vals Legal Index",
+          "value": 75.46,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±1.84 pp; posição 9/44 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Vals Science Index",
+          "value": 73.83,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±2.34 pp; posição 1/33 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Access to Justice Benchmark",
+          "value": 69.13,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±0.74 pp; posição 20/25 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Code Migration v1.1",
+          "value": 91.83,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±0.98 pp; posição 1/33 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "EMB v1.1",
+          "value": 78.23,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±2.37 pp; posição 1/55 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Finance Agent v2.1",
+          "value": 65.95,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±2.02 pp; posição 11/53 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Immigration",
+          "value": 68.61,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±1.48 pp; posição 8/27 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Legal Research Bench v2",
+          "value": 58.17,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±3.43 pp; posição 7/46 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "MedScribe",
+          "value": 88.54,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±1.87 pp; posição 14/113 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "MysteryMechanism",
+          "value": 60.81,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±3.28 pp; posição 1/39 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "SAGE",
+          "value": 93.5,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±1.07 pp; posição 1/32 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Public Benefits Bench v1.1",
+          "value": 65.36,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±1.24 pp; posição 23/52 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "SRE Bench",
+          "value": 82.06,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±2.38 pp; posição 1/40 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Tax Agent Bench",
+          "value": 31.03,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±3.33 pp; posição 39/98 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Vibe Code Bench 1-100 v1.1",
+          "value": 49.28,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±5.3 pp; posição 3/13 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Vibe Code Bench v1.1.1",
+          "value": 85.22,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±2.62 pp; posição 1/58 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "BioMysteryBench",
+          "value": 79.26,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±4.07 pp; posição 8/39 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "HLAB-Vals-1.1",
+          "value": 17.08,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±3.1 pp; posição 13/51 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Autoform-Hard",
+          "value": 91.07,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±3.85 pp; posição 1/11 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "IOI",
+          "value": 94.44,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±5.56 pp; posição 5/49 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "LegalBench",
+          "value": 89.12,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±0.37 pp; posição 1/153 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "ProgramBench",
+          "value": 18.5,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±2.75 pp; posição 2/69 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "SWE-bench Multimodal",
+          "value": 43.13,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±2.26 pp; posição 14/25 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 71.72,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±5.3 pp; posição 1/44 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science",
+          "value": 81.43,
+          "unit": "percent",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±4.68 pp; posição 1/52 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Custo por teste Vals Index",
+          "value": 19.7,
+          "unit": "USD",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Latência Vals Index",
+          "value": 3398,
+          "unit": "s",
+          "source": "astra63ValsDec15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Vals Index v2.3",
+          "value": 56.3,
+          "unit": "percent",
+          "source": "astraValsEffort",
+          "effort": "low",
+          "nature": "independent",
+          "configuration": "Perfil de esforço publicado pela Vals; Max consta no perfil separado.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Vals Index v2.3",
+          "value": 66.1,
+          "unit": "percent",
+          "source": "astraValsEffort",
+          "effort": "medium",
+          "nature": "independent",
+          "configuration": "Perfil de esforço publicado pela Vals; Max consta no perfil separado.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Vals Index v2.3",
+          "value": 68,
+          "unit": "percent",
+          "source": "astraValsEffort",
+          "effort": "high",
+          "nature": "independent",
+          "configuration": "Perfil de esforço publicado pela Vals; Max consta no perfil separado.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Vals Index v2.3",
+          "value": 69.2,
+          "unit": "percent",
+          "source": "astraValsEffort",
+          "effort": "xhigh",
+          "nature": "independent",
+          "configuration": "Perfil de esforço publicado pela Vals; Max consta no perfil separado.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Delta vs Max Vals — HLAB-Vals-1.1",
+          "value": -15.8,
+          "unit": "pp",
+          "source": "astraValsEffort",
+          "effort": "low",
+          "nature": "independent",
+          "configuration": "Diferença publicada; não é score absoluto.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Delta vs Max Vals — HLAB-Vals-1.1",
+          "value": -12.1,
+          "unit": "pp",
+          "source": "astraValsEffort",
+          "effort": "medium",
+          "nature": "independent",
+          "configuration": "Diferença publicada; não é score absoluto.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Delta vs Max Vals — HLAB-Vals-1.1",
+          "value": -9.6,
+          "unit": "pp",
+          "source": "astraValsEffort",
+          "effort": "high",
+          "nature": "independent",
+          "configuration": "Diferença publicada; não é score absoluto.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Delta vs Max Vals — HLAB-Vals-1.1",
+          "value": -8.3,
+          "unit": "pp",
+          "source": "astraValsEffort",
+          "effort": "xhigh",
+          "nature": "independent",
+          "configuration": "Diferença publicada; não é score absoluto.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Delta vs Max Vals — Code Migration",
+          "value": -31.3,
+          "unit": "pp",
+          "source": "astraValsEffort",
+          "effort": "low",
+          "nature": "independent",
+          "configuration": "Diferença publicada; não é score absoluto.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Delta vs Max Vals — Code Migration",
+          "value": -15.1,
+          "unit": "pp",
+          "source": "astraValsEffort",
+          "effort": "medium",
+          "nature": "independent",
+          "configuration": "Diferença publicada; não é score absoluto.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Delta vs Max Vals — Code Migration",
+          "value": -9,
+          "unit": "pp",
+          "source": "astraValsEffort",
+          "effort": "high",
+          "nature": "independent",
+          "configuration": "Diferença publicada; não é score absoluto.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Delta vs Max Vals — Code Migration",
+          "value": -7.5,
+          "unit": "pp",
+          "source": "astraValsEffort",
+          "effort": "xhigh",
+          "nature": "independent",
+          "configuration": "Diferença publicada; não é score absoluto.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Delta vs Max Vals — ProgramBench",
+          "value": -18,
+          "unit": "pp",
+          "source": "astraValsEffort",
+          "effort": "low",
+          "nature": "independent",
+          "configuration": "Diferença publicada; não é score absoluto.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Delta vs Max Vals — ProgramBench",
+          "value": -7,
+          "unit": "pp",
+          "source": "astraValsEffort",
+          "effort": "high",
+          "nature": "independent",
+          "configuration": "Diferença publicada; não é score absoluto.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Delta vs Max Vals — ProgramBench",
+          "value": -4.5,
+          "unit": "pp",
+          "source": "astraValsEffort",
+          "effort": "xhigh",
+          "nature": "independent",
+          "configuration": "Diferença publicada; não é score absoluto.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Delta vs Max Vals — Vibe Code Bench",
+          "value": -24,
+          "unit": "pp",
+          "source": "astraValsEffort",
+          "effort": "low",
+          "nature": "independent",
+          "configuration": "Diferença publicada; não é score absoluto.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Delta vs Max Vals — Vibe Code Bench",
+          "value": -9.9,
+          "unit": "pp",
+          "source": "astraValsEffort",
+          "effort": "medium",
+          "nature": "independent",
+          "configuration": "Diferença publicada; não é score absoluto.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Delta vs Max Vals — Vibe Code Bench",
+          "value": -11.1,
+          "unit": "pp",
+          "source": "astraValsEffort",
+          "effort": "high",
+          "nature": "independent",
+          "configuration": "Diferença publicada; não é score absoluto.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Delta vs Max Vals — Vibe Code Bench",
+          "value": -3.1,
+          "unit": "pp",
+          "source": "astraValsEffort",
+          "effort": "xhigh",
+          "nature": "independent",
+          "configuration": "Diferença publicada; não é score absoluto.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Delta vs Max Vals — Tax Agent Bench",
+          "value": -9.9,
+          "unit": "pp",
+          "source": "astraValsEffort",
+          "effort": "low",
+          "nature": "independent",
+          "configuration": "Diferença publicada; não é score absoluto.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Delta vs Max Vals — Tax Agent Bench",
+          "value": -2,
+          "unit": "pp",
+          "source": "astraValsEffort",
+          "effort": "medium",
+          "nature": "independent",
+          "configuration": "Diferença publicada; não é score absoluto.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Delta vs Max Vals — Tax Agent Bench",
+          "value": -6.5,
+          "unit": "pp",
+          "source": "astraValsEffort",
+          "effort": "high",
+          "nature": "independent",
+          "configuration": "Diferença publicada; não é score absoluto.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Delta vs Max Vals — Tax Agent Bench",
+          "value": 3.1,
+          "unit": "pp",
+          "source": "astraValsEffort",
+          "effort": "xhigh",
+          "nature": "independent",
+          "configuration": "Diferença publicada; não é score absoluto.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Delta vs Max Vals — SRE Bench",
+          "value": -76.7,
+          "unit": "pp",
+          "source": "astraValsEffort",
+          "effort": "low",
+          "nature": "independent",
+          "configuration": "Diferença publicada; não é score absoluto.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Delta vs Max Vals — SRE Bench",
+          "value": -19.8,
+          "unit": "pp",
+          "source": "astraValsEffort",
+          "effort": "medium",
+          "nature": "independent",
+          "configuration": "Diferença publicada; não é score absoluto.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Delta vs Max Vals — SRE Bench",
+          "value": 0.4,
+          "unit": "pp",
+          "source": "astraValsEffort",
+          "effort": "high",
+          "nature": "independent",
+          "configuration": "Diferença publicada; não é score absoluto.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Delta vs Max Vals — SRE Bench",
+          "value": 1.1,
+          "unit": "pp",
+          "source": "astraValsEffort",
+          "effort": "xhigh",
+          "nature": "independent",
+          "configuration": "Diferença publicada; não é score absoluto.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Custo por teste Vals Index",
+          "value": 1.68,
+          "unit": "USD",
+          "source": "astraValsEffort",
+          "effort": "low",
+          "nature": "independent",
+          "configuration": "",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Tempo médio Vals Index",
+          "value": 6,
+          "unit": "min",
+          "source": "astraValsEffort",
+          "effort": "low",
+          "nature": "independent",
+          "configuration": "",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Custo por teste Vals Index",
+          "value": 5.31,
+          "unit": "USD",
+          "source": "astraValsEffort",
+          "effort": "high",
+          "nature": "independent",
+          "configuration": "",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Tempo médio Vals Index",
+          "value": 16.8,
+          "unit": "min",
+          "source": "astraValsEffort",
+          "effort": "high",
+          "nature": "independent",
+          "configuration": "",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Delta vs melhor anterior Vals — SWE-bench Multimodal",
+          "value": -27.1,
+          "unit": "pp",
+          "source": "astraValsEffort",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Astra 43.1; melhor anterior 70.2; valores arredondados.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Delta vs melhor anterior Vals — Tax Agent Bench",
+          "value": -23.9,
+          "unit": "pp",
+          "source": "astraValsEffort",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Astra 31; melhor anterior 54.9; valores arredondados.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Delta vs melhor anterior Vals — Public Benefits Bench",
+          "value": -11.5,
+          "unit": "pp",
+          "source": "astraValsEffort",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Astra 65.4; melhor anterior 76.9; valores arredondados.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Delta vs melhor anterior Vals — HLAB",
+          "value": -10.8,
+          "unit": "pp",
+          "source": "astraValsEffort",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Astra 17.1; melhor anterior 27.9; valores arredondados.",
+          "observedAt": "2026-12-15"
         }
       ],
       "capabilities": {
@@ -4861,10 +6095,11 @@ const RELEASE_CATALOG_2026 = {
       "sourceIds": [
         "deepseek",
         "consoleDec",
-        "deepseekDec"
+        "deepseekDec",
+        "deepseek1214Launch"
       ],
       "predecessor": "deepseek-v4-flash-0731",
-      "notes": "Família/versão inicial GA; endpoint deepseek-flash; não duplicar métricas da revisão 1017. DeepSeek V4 Pro mantido; não marcar descontinuação global. Ultra Fast é variante comercial temporária no Console.",
+      "notes": "Família/versão inicial GA; endpoint deepseek-flash; não duplicar métricas da revisão 1017. DeepSeek V4 Pro mantido; não marcar descontinuação global. Ultra Fast é variante comercial temporária no Console. Em 14/12/2026 a API direta migrou para 1214.",
       "pricing": null,
       "efforts": {},
       "extraBenchmarks": []
@@ -5309,16 +6544,24 @@ const RELEASE_CATALOG_2026 = {
       "maxOutputTokens": 512000,
       "modalities": [
         "text",
-        "image"
+        "image",
+        "audio",
+        "video",
+        "pdf"
       ],
       "openWeights": false,
       "status": "released",
       "sourceIds": [
         "metaEmber11",
-        "goDocsDec"
+        "goDocsDec",
+        "metaEmber11Specs",
+        "goDec15",
+        "goDocsDec15",
+        "museEmberAA15",
+        "metaEmberPromo"
       ],
       "predecessor": "muse-ember",
-      "notes": "API Meta e Muse Code. Gratuito até 15/12 inclusive segundo anúncio; tarifa de lista após promoção, sem adicional por contexto longo. 40,8 AA e custo por tarefa a preço de lista, publicados pela Meta em 08/12 (não teste próprio).",
+      "notes": "API Meta e Muse Code. Gratuito até 15/12 inclusive segundo anúncio; tarifa de lista após promoção, sem adicional por contexto longo. 40,8 AA e custo por tarefa a preço de lista, publicados pela Meta em 08/12 (não teste próprio). API Meta aceita áudio, vídeo e PDF; saída textual. Arena 3D mede experiências 3D por código, não malhas. Promoção API direta e Go têm condições independentes. Anúncio developer explicita 15/12 23:59 PST = 16/12 04:59 BRT, incluindo parceiros, sujeito a capacidade/regras. Campo diário permanece snapshot; horário explícito registrado, não comprova disponibilidade de conta.",
       "pricing": {
         "input": 0,
         "cacheRead": 0,
@@ -5332,7 +6575,8 @@ const RELEASE_CATALOG_2026 = {
           "input": 0.07,
           "cacheRead": 0.002,
           "output": 0.35
-        }
+        },
+        "validThroughInstant": "2026-12-15T23:59:00-08:00"
       },
       "efforts": {
         "max": {
@@ -5381,7 +6625,8 @@ const RELEASE_CATALOG_2026 = {
           "value": 1690,
           "unit": "elo",
           "source": "metaEmber11",
-          "effort": "max"
+          "effort": "max",
+          "configuration": "Experiências 3D de navegador por código; não geração de malhas."
         },
         {
           "benchmark": "GDP.pdf-AA",
@@ -5410,9 +6655,62 @@ const RELEASE_CATALOG_2026 = {
           "unit": "points",
           "source": "metaEmber11",
           "effort": "max"
+        },
+        {
+          "benchmark": "AA Intelligence Index v5.0.2",
+          "value": 41,
+          "unit": "points",
+          "source": "museEmberAA15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Snapshot 15/12; valores arredondados de AA, distintos do anúncio Meta.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Tempo por tarefa AA",
+          "value": 10,
+          "unit": "min",
+          "source": "museEmberAA15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Snapshot 15/12; valores arredondados de AA, distintos do anúncio Meta.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Tokens de entrada por tarefa AA",
+          "value": 13300000,
+          "unit": "tokens",
+          "source": "museEmberAA15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Snapshot 15/12; valores arredondados de AA, distintos do anúncio Meta.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Tokens de saída por tarefa AA",
+          "value": 95900,
+          "unit": "tokens",
+          "source": "museEmberAA15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Snapshot 15/12; valores arredondados de AA, distintos do anúncio Meta.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Proporção saída/entrada",
+          "value": 0.722,
+          "unit": "percent",
+          "source": "museEmberAA15",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Snapshot 15/12; valores arredondados de AA, distintos do anúncio Meta.",
+          "observedAt": "2026-12-15"
         }
       ],
-      "apiId": "muse-ember-1.1"
+      "apiId": "muse-ember-1.1",
+      "outputModalities": [
+        "text"
+      ]
     },
     {
       "id": "qwen4-35b-a3b",
@@ -6067,20 +7365,112 @@ const RELEASE_CATALOG_2026 = {
       "family": "SubQ",
       "provider": "SubQ",
       "released": null,
-      "contextTokens": null,
+      "contextTokens": 4000000,
       "maxOutputTokens": null,
-      "modalities": null,
-      "openWeights": null,
+      "modalities": [
+        "text"
+      ],
+      "openWeights": false,
       "status": "preview",
       "sourceIds": [
         "goDocsDec",
-        "consoleDec"
+        "consoleDec",
+        "subqSavant"
       ],
       "predecessor": null,
-      "notes": "Oferta Free temporária; sem treinamento segundo OpenCode, retenção e revisão antiabuso possíveis. Arquitetura, data e métricas não confirmadas.",
-      "pricing": null,
+      "notes": "Savant anunciado pelo fabricante com SSA; associação SKU 1.4 via Go, revisão exata do teste não explicitada. Sem AA independente verificado.",
+      "pricing": {
+        "input": 0.1,
+        "cacheRead": 0.01,
+        "output": 0.5,
+        "source": "subqSavant",
+        "unit": "USD/1M tokens",
+        "surface": "API direta; Go Free independente"
+      },
       "efforts": {},
-      "extraBenchmarks": []
+      "extraBenchmarks": [
+        {
+          "benchmark": "RULER 4M",
+          "value": 92.6,
+          "unit": "percent",
+          "source": "subqSavant",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "RULER 128K",
+          "value": 98,
+          "unit": "percent",
+          "source": "subqSavant",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "AA-LCR avg@3",
+          "value": 84.5,
+          "unit": "percent",
+          "source": "subqSavant",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "LongBench V2 8K–2M",
+          "value": 68,
+          "unit": "percent",
+          "source": "subqSavant",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Fin-RATE 600 amostras",
+          "value": 52.2,
+          "unit": "percent",
+          "source": "subqSavant",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "DeepSWE avg@4",
+          "value": 66.4,
+          "unit": "percent",
+          "source": "subqSavant",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "GPQA Diamond",
+          "value": 92.4,
+          "unit": "percent",
+          "source": "subqSavant",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Throughput divulgado",
+          "value": 386,
+          "unit": "tok/s",
+          "source": "subqSavant",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "",
+          "observedAt": "2026-12-15"
+        }
+      ],
+      "apiId": "subq-savant-1.4"
     },
     {
       "id": "muse-spark-1-1",
@@ -8671,6 +10061,967 @@ const RELEASE_CATALOG_2026 = {
       "localRuntimes": [
         "vLLM"
       ]
+    },
+    {
+      "id": "deepseek-v4-1-flash-1214",
+      "name": "DeepSeek V4.1 Flash 1214",
+      "family": "DeepSeek",
+      "provider": "DeepSeek",
+      "released": "2026-12-14",
+      "contextTokens": 1000000,
+      "maxOutputTokens": 384000,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "openWeights": true,
+      "status": "released",
+      "license": "MIT",
+      "sourceIds": [
+        "deepseek1214Launch",
+        "deepseek1214Card",
+        "deepseek1214Pricing",
+        "deepseek1214AA",
+        "deepseek1214Vals",
+        "goDec15",
+        "consoleDec15",
+        "deepseekVllm1214"
+      ],
+      "predecessor": "deepseek-v4-1-flash-1017",
+      "apiId": "deepseek-flash",
+      "modelCard": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "parameters": {
+        "totalBillions": 552,
+        "activeBillions": 16,
+        "engramBillions": 196,
+        "activePrefillBillions": 8,
+        "layers": 40,
+        "hiddenSize": 5120
+      },
+      "notes": "API direta substitui 1017 em 14/12; mesmo alias e tarifa. AA reporta 552B totais/16B ativos; contador Safetensors HF reporta 763B, escopo diferente ou divergente ainda não reconciliado. Não usar parâmetros ativos para estimar VRAM. Mesmo a 2 bits, 552B exigem 138 GB teóricos; 763B exigem 190,75 GB, sem overhead. GPU única Colab usual não comporta pesos integrais; API remota é alternativa. Treinado em NVIDIA e Ascend 950DT; tool calls paralelas, computer use mediante harness. Resultados AA, Vals e fabricante não são intercambiáveis. vLLM: backbone 552B + Engram ~196B, 8B ativos/prefill e 16B/decode, ViT 32 camadas. O total parcial é ~748B, ainda diferente de 763B do contador HF. Engram pode ser offloaded para RAM do host; receitas multi-GPU 0909/1017 compartilham formato, não medições próprias do 1214.",
+      "pricing": {
+        "input": 0.3,
+        "cacheRead": 0.006,
+        "output": 1.2,
+        "source": "deepseek1214Pricing",
+        "unit": "USD/1M tokens",
+        "effectiveFrom": "2026-12-14",
+        "surface": "DeepSeek API peak",
+        "offPeak": {
+          "input": 0.15,
+          "cacheRead": 0.003,
+          "output": 0.6
+        }
+      },
+      "efforts": {
+        "max": {
+          "effort": "max",
+          "intelligence": 41,
+          "costUsd": 0.86,
+          "minutes": 14.7,
+          "benchmarkVersion": "5.0.2",
+          "source": "deepseek1214AA",
+          "terminal": 53,
+          "frontier": 28.4,
+          "automation": 73.4,
+          "observedAt": "2026-12-15"
+        }
+      },
+      "extraBenchmarks": [
+        {
+          "benchmark": "AA-Briefcase v1.1",
+          "value": 1636,
+          "unit": "elo",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "AA-Omniscience v1.1 Accuracy",
+          "value": 38.77,
+          "unit": "percent",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "AA-Omniscience v1.1 Non-Hallucination Rate",
+          "value": 35.82,
+          "unit": "percent",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "CritPt v2 (Hard Subset)",
+          "value": 42,
+          "unit": "percent",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "GDP.pdf",
+          "value": 22.8,
+          "unit": "percent",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "HLE-Diamond",
+          "value": 33.1,
+          "unit": "percent",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 30.5,
+          "unit": "percent",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Tokens de saída por tarefa AA",
+          "value": 208000,
+          "unit": "tokens",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "TTFA (primeiro token da resposta)",
+          "value": 25.7,
+          "unit": "s",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Conviction Score",
+          "value": 95,
+          "unit": "percentile",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Expressiveness Score",
+          "value": 43,
+          "unit": "percentile",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Imagination Score",
+          "value": 23,
+          "unit": "percentile",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Informativeness Score",
+          "value": 74,
+          "unit": "percentile",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Organization Score",
+          "value": 94,
+          "unit": "percentile",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Slop Score",
+          "value": 38,
+          "unit": "percentile",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Transparency Score",
+          "value": 81,
+          "unit": "percentile",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "AA-PersonalityBench: Warmth Score",
+          "value": 22,
+          "unit": "percentile",
+          "source": "deepseek1214AA",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "API DeepSeek; snapshot AA de 15/12.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Vals Index v2.3",
+          "value": 61.46,
+          "unit": "percent",
+          "source": "deepseek1214Vals",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±1.3 pp; posição 14/35 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Vals Finance Index",
+          "value": 61.19,
+          "unit": "percent",
+          "source": "deepseek1214Vals",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±1.46 pp; posição 16/53 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Vals Legal Index",
+          "value": 72.24,
+          "unit": "percent",
+          "source": "deepseek1214Vals",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±1.83 pp; posição 21/44 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "EMB v1.1",
+          "value": 69.31,
+          "unit": "percent",
+          "source": "deepseek1214Vals",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±2.41 pp; posição 30/55 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Finance Agent v2.1",
+          "value": 65.22,
+          "unit": "percent",
+          "source": "deepseek1214Vals",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±1.99 pp; posição 16/53 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Legal Research Bench v2",
+          "value": 44.23,
+          "unit": "percent",
+          "source": "deepseek1214Vals",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±3.45 pp; posição 29/46 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Tax Agent Bench",
+          "value": 41.77,
+          "unit": "percent",
+          "source": "deepseek1214Vals",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±3.55 pp; posição 16/98 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Vibe Code Bench v1.1.1",
+          "value": 72.93,
+          "unit": "percent",
+          "source": "deepseek1214Vals",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±4.08 pp; posição 20/58 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "HLAB-Vals-1.1",
+          "value": 15.83,
+          "unit": "percent",
+          "source": "deepseek1214Vals",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±3.07 pp; posição 16/51 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 44.95,
+          "unit": "percent",
+          "source": "deepseek1214Vals",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "Vals AI; ±5.17 pp; posição 18/44 na coleta 15/12; protocolo próprio.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Custo por teste Vals Index",
+          "value": 0.872,
+          "unit": "USD",
+          "source": "deepseek1214Vals",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Latência Vals Index",
+          "value": 2272,
+          "unit": "s",
+          "source": "deepseek1214Vals",
+          "effort": "max",
+          "nature": "independent",
+          "configuration": "",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "value": 61.1,
+          "unit": "percent",
+          "source": "deepseek1214Launch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "Claude Code",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Terminal-Bench-Science 0.1",
+          "value": 46.5,
+          "unit": "percent",
+          "source": "deepseek1214Launch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "Claude Code; conforme tabela do fabricante",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "SWE-sweep",
+          "value": 13.1,
+          "unit": "percent",
+          "source": "deepseek1214Launch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "Claude Code",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "OSWorld V2.1 — offline",
+          "value": 83.3,
+          "unit": "percent",
+          "source": "deepseek1214Launch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "82 tarefas offline; não comparar com suíte integral",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "THU-ResearchMath",
+          "value": 65.7,
+          "unit": "percent",
+          "source": "deepseek1214Launch",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "65 problemas privados",
+          "observedAt": "2026-12-15"
+        }
+      ],
+      "capabilities": {
+        "functionCalling": true,
+        "parallelToolCalls": true,
+        "computerUse": true
+      },
+      "api": {
+        "concurrency": 2500
+      },
+      "localRuntimes": [
+        "vLLM",
+        "SGLang"
+      ]
+    },
+    {
+      "id": "flint-1-1",
+      "name": "Recursive Flint 1.1",
+      "family": "Flint",
+      "provider": "Recursive Superintelligence",
+      "released": "2026-12",
+      "contextTokens": 262144,
+      "maxOutputTokens": null,
+      "modalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "openWeights": true,
+      "license": "Apache-2.0",
+      "status": "released",
+      "sourceIds": [
+        "flint11",
+        "flintGGUF"
+      ],
+      "predecessor": null,
+      "modelCard": "https://huggingface.co/RecursiveSI/flint-v1.1",
+      "parameters": {
+        "totalBillions": 39.8,
+        "activeBillions": 2.5
+      },
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": [
+        {
+          "benchmark": "Terminal-Bench 2.1",
+          "value": 64.5,
+          "unit": "percent",
+          "source": "flint11",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "SWE-bench Pro v2",
+          "value": 91.5,
+          "unit": "percent",
+          "source": "flint11",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "SWE-bench Verified",
+          "value": 76.6,
+          "unit": "percent",
+          "source": "flint11",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "MCP-Atlas filtrado",
+          "value": 66.8,
+          "unit": "percent",
+          "source": "flint11",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "WideSearch",
+          "value": 66.6,
+          "unit": "percent",
+          "source": "flint11",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "IFEval",
+          "value": 96.2,
+          "unit": "percent",
+          "source": "flint11",
+          "effort": "reported",
+          "nature": "vendor",
+          "configuration": "",
+          "observedAt": "2026-12-15"
+        }
+      ],
+      "notes": "Pesos abertos MoE; 4 bits teóricos 19,9 GB antes de KV/cache. L4 24GB candidato com contexto baixo, A100 40GB candidato mais folgado; sem execução Colab. Benchmarks do fabricante, não testes Blender."
+    },
+    {
+      "id": "dust-research-v1-2b",
+      "name": "Dust 2B",
+      "family": "Dust",
+      "provider": "Sandflow",
+      "released": "2026-12-15",
+      "contextTokens": null,
+      "maxOutputTokens": null,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "openWeights": true,
+      "license": "CC BY-NC 4.0",
+      "status": "released",
+      "sourceIds": [
+        "dustPaper",
+        "dustModels",
+        "dustLaunch"
+      ],
+      "predecessor": null,
+      "modelCard": "https://huggingface.co/Sandflow/dust-research-v1-2b",
+      "parameters": {
+        "totalBillions": 2
+      },
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": [
+        {
+          "benchmark": "3DCodeBench multiview — execução",
+          "value": 98.6,
+          "unit": "%",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "3DCodeBench multiview — rigid F1",
+          "value": 0.452,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "3DCodeBench multiview — SigLIP-2",
+          "value": 0.766,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "3DCodeBench multiview — Uni3D",
+          "value": 0.533,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "CADBench — sólidos válidos (VSR)",
+          "value": 0.955,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "CADBench — IoU mediana",
+          "value": 0.509,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "CADBench — rigid F1 mediana",
+          "value": 0.686,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Sand3D-Bench — rigid F1",
+          "value": 0.627,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Sand3D-Bench — DINOv3",
+          "value": 0.766,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        }
+      ],
+      "notes": "Especialista em gerar programas Sand3D (Python sobre Blender), não malha direta nem agente geral. Pesos não comerciais. Candidato Colab; memória de pesos BF16 teórica 4 GB; engine Sand3D e renderização adicionais; sem teste GPU."
+    },
+    {
+      "id": "dust-research-v1-4b",
+      "name": "Dust 4B",
+      "family": "Dust",
+      "provider": "Sandflow",
+      "released": "2026-12-15",
+      "contextTokens": null,
+      "maxOutputTokens": null,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "openWeights": true,
+      "license": "CC BY-NC 4.0",
+      "status": "released",
+      "sourceIds": [
+        "dustPaper",
+        "dustModels",
+        "dustLaunch"
+      ],
+      "predecessor": null,
+      "modelCard": "https://huggingface.co/Sandflow/dust-research-v1-4b",
+      "parameters": {
+        "totalBillions": 4
+      },
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": [
+        {
+          "benchmark": "3DCodeBench multiview — execução",
+          "value": 99.5,
+          "unit": "%",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "3DCodeBench multiview — rigid F1",
+          "value": 0.467,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "3DCodeBench multiview — SigLIP-2",
+          "value": 0.782,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "3DCodeBench multiview — Uni3D",
+          "value": 0.562,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "CADBench — sólidos válidos (VSR)",
+          "value": 0.949,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "CADBench — IoU mediana",
+          "value": 0.54,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "CADBench — rigid F1 mediana",
+          "value": 0.694,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Sand3D-Bench — rigid F1",
+          "value": 0.663,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Sand3D-Bench — DINOv3",
+          "value": 0.785,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        }
+      ],
+      "notes": "Especialista em gerar programas Sand3D (Python sobre Blender), não malha direta nem agente geral. Pesos não comerciais. Candidato Colab; memória de pesos BF16 teórica 8 GB; engine Sand3D e renderização adicionais; sem teste GPU."
+    },
+    {
+      "id": "dust-research-v1-9b",
+      "name": "Dust 9B",
+      "family": "Dust",
+      "provider": "Sandflow",
+      "released": "2026-12-15",
+      "contextTokens": null,
+      "maxOutputTokens": null,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "openWeights": true,
+      "license": "CC BY-NC 4.0",
+      "status": "released",
+      "sourceIds": [
+        "dustPaper",
+        "dustModels",
+        "dustLaunch"
+      ],
+      "predecessor": null,
+      "modelCard": "https://huggingface.co/Sandflow/dust-research-v1-9b",
+      "parameters": {
+        "totalBillions": 9
+      },
+      "pricing": null,
+      "efforts": {},
+      "extraBenchmarks": [
+        {
+          "benchmark": "3DCodeBench multiview — execução",
+          "value": 99.5,
+          "unit": "%",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "3DCodeBench multiview — rigid F1",
+          "value": 0.475,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "3DCodeBench multiview — SigLIP-2",
+          "value": 0.783,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "3DCodeBench multiview — Uni3D",
+          "value": 0.568,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "CADBench — sólidos válidos (VSR)",
+          "value": 0.945,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "CADBench — IoU mediana",
+          "value": 0.507,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "CADBench — rigid F1 mediana",
+          "value": 0.712,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Sand3D-Bench — rigid F1",
+          "value": 0.666,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        },
+        {
+          "benchmark": "Sand3D-Bench — DINOv3",
+          "value": 0.788,
+          "unit": "0–1",
+          "source": "dustPaper",
+          "effort": "none",
+          "nature": "vendor",
+          "configuration": "Tabela 2; single-shot, falhas = zero.",
+          "observedAt": "2026-12-15"
+        }
+      ],
+      "notes": "Especialista em gerar programas Sand3D (Python sobre Blender), não malha direta nem agente geral. Pesos não comerciais. Candidato Colab; memória de pesos BF16 teórica 18 GB; engine Sand3D e renderização adicionais; sem teste GPU."
+    },
+    {
+      "maxOutputTokens": null,
+      "modalities": null,
+      "outputModalities": null,
+      "status": "preview",
+      "predecessor": null,
+      "pricing": null,
+      "extraBenchmarks": [],
+      "id": "nex-n3-flash-preview",
+      "name": "Nex N3 Flash Preview",
+      "family": "Nex",
+      "provider": "Shanghai Innovation Institute",
+      "released": "2026-12-11",
+      "contextTokens": 1048576,
+      "openWeights": false,
+      "sourceIds": [
+        "nexN3AA",
+        "nexN3Official"
+      ],
+      "parameters": {
+        "totalBillions": 266,
+        "activeBillions": 13
+      },
+      "efforts": {
+        "max": {
+          "effort": "max",
+          "intelligence": 30,
+          "costUsd": null,
+          "minutes": null,
+          "benchmarkVersion": "5.0.2",
+          "source": "nexN3AA",
+          "terminal": null,
+          "frontier": null,
+          "automation": null,
+          "observedAt": "2026-12-15"
+        }
+      },
+      "notes": "Preview avaliado no AA. Não confundir com N3-266B-Base aberto. Preço e endpoint público não confirmados."
+    },
+    {
+      "maxOutputTokens": null,
+      "modalities": null,
+      "outputModalities": null,
+      "status": "preview",
+      "predecessor": null,
+      "pricing": null,
+      "extraBenchmarks": [],
+      "id": "beam-2-0-pre-rl",
+      "name": "Beam 2.0 (Pre-RL Checkpoint)",
+      "family": "Beam",
+      "provider": "Reflection",
+      "released": "2026-12-11",
+      "contextTokens": 1000000,
+      "openWeights": null,
+      "sourceIds": [
+        "beam2AA"
+      ],
+      "efforts": {
+        "reported": {
+          "effort": "reported",
+          "intelligence": 31,
+          "costUsd": null,
+          "minutes": null,
+          "benchmarkVersion": "5.0.2",
+          "source": "beam2AA",
+          "terminal": null,
+          "frontier": null,
+          "automation": null,
+          "observedAt": "2026-12-15"
+        }
+      },
+      "notes": "Checkpoint pré-RL avaliado pela AA, não produto final nem prova de correspondência ao Beam Contributor."
     }
   ],
   "specials": [
@@ -9891,9 +12242,9 @@ const RELEASE_CATALOG_2026 = {
         "allowanceSource": "goDocsDec"
       },
       {
-        "id": "go:deepseek-v4-1-flash-1017",
-        "modelId": "deepseek-v4-1-flash-1017",
-        "name": "DeepSeek V4.1 Flash 1017",
+        "id": "go:deepseek-v4-1-flash-1214",
+        "modelId": "deepseek-v4-1-flash-1214",
+        "name": "DeepSeek V4.1 Flash 1214",
         "apiId": "deepseek-v4.1-flash",
         "access": "subscription",
         "allowance": {
@@ -9915,21 +12266,21 @@ const RELEASE_CATALOG_2026 = {
           "scope": "Go (fonte secundária; confirmar no Console)",
           "status": "provisional"
         },
-        "source": "goDec",
-        "notes": "Go usa tarifa reportada de $0,15/$0,003/$0,60; Console PAYG tem desconto diferente. Franquias Go/Plus observadas 11/12; Teams = Go + US$ 5 por membro (regra oficial). ZDR mensal até 31/12/2026. Revalidar ZDR após expiração. Configuração Global obrigatória conforme docs.",
+        "source": "goDec15",
+        "notes": "SKU 1214 anunciado 15/12; franquias e requisições estimadas confirmadas, ID de API legado não revalidado em conta. Preço Go secundário preservado; não confundir com PAYG. ZDR mensal até 31/12/2026. Configuração Global obrigatória conforme docs.",
         "availability": "listed",
         "endpoint": "https://opencode.ai/inference/go",
         "privacy": {
           "retentionDays": 0,
           "zdr": true,
           "training": null,
-          "source": "goDocsDec",
+          "source": "goDocsDec15",
           "validThrough": "2026-12-31"
         },
-        "allowanceSource": "goDocsDec",
+        "allowanceSource": "goDec15",
         "restrictions": {
           "requiresGlobal": true,
-          "source": "goDocsDec"
+          "source": "goDocsDec15"
         }
       },
       {
@@ -10178,20 +12529,20 @@ const RELEASE_CATALOG_2026 = {
           "input": 0,
           "cacheRead": 0,
           "output": 0,
-          "source": "goDocsDec",
+          "source": "goDocsDec15",
           "unit": "USD/1M tokens",
           "scope": "Go temporário",
           "status": "official"
         },
-        "source": "goDocsDec",
-        "notes": "Documentação lista; tabela comercial ainda omite. Não assume disponibilidade na conta.",
-        "availability": "conflicting",
+        "source": "goDec15",
+        "notes": "Listado na tabela comercial em 15/12; oferta temporária e regiões autorizadas pela Meta. Sem treinamento, retenção 30 dias; acesso autenticado não verificado. Gratuidade Go não implica mesma data final da API direta.",
+        "availability": "listed",
         "endpoint": null,
         "privacy": {
           "retentionDays": 30,
           "zdr": false,
           "training": false,
-          "source": "goDocsDec"
+          "source": "goDocsDec15"
         }
       }
     ],
@@ -10334,7 +12685,9 @@ const RELEASE_CATALOG_2026 = {
       "goDocs",
       "tracker",
       "goDec",
-      "goDocsDec"
+      "goDocsDec",
+      "goDec15",
+      "goDocsDec15"
     ],
     "note": "Franquias por modelo e janela compartilhadas. Teams = Go + US$ 5 por membro, desde 1 membro. Go/Plus: termos 1, 3, 6 e 12 meses; renovação Pix no Brasil conforme termo. Preços por token secundários de novembro não revalidados; IDs Go autenticados ausentes permanecem N/D. Ofertas Free temporárias e divergências não entram na projeção. Teams não cobre service accounts. Go/Plus cobrem o assinante e chaves do workspace conforme regras oficiais.",
     "api": "https://opencode.ai/inference/go/v1/models",
@@ -10517,6 +12870,11 @@ const RELEASE_CATALOG_2026 = {
       "MiMo V2.6",
       "Pro .435/.0036/.87; Flash .14/.0028/.28 USD/M API internacional. Token Plan não compartilha saldo PAYG.",
       "mimoApiDec"
+    ],
+    [
+      "Gemini Helium",
+      "Standard 1,50/0,075/7,50; Batch e Flex 0,75/0,0375/3,75; Priority 2,70/0,135/13,50 USD/M. Cache implícito; thinking cobrado como saída; grounding Search/Maps conforme tabela. Free API com limites.",
+      "heliumPricing"
     ]
   ],
   "watch": [
@@ -10704,7 +13062,8 @@ const RELEASE_CATALOG_2026 = {
     "Revisão complementar 11/12: registros AA com data de consulta por execução, resultados agregados sem esforço explícito como reported. Custo arredondado $0,00 tratado como desconhecido; preço observado de API não equivale à tarifa oficial. Console PAYG não implica disponibilidade Go.",
     "As ofertas de assinatura atuais são notas de escopo por plano, não inferência de acesso individual. GLM-5.4 preço direto confirmado; MiniMax M4 preço de gateway continua provisório. Preços legados Z.ai revalidados separadamente. Não inferir que remoção na API direta significa retirada de Console.",
     "Revisão .3: resultados de model cards marcados vendor, por checkpoint e harness; tabelas de calendário, decisão e Office independentes com suas próprias unidades. Nenhuma pontuação de inteligência foi inferida desses testes. Campo performance legado AA desativado 10/12; preserve v3 e janela de observação.",
-    "GPT-6.3 Astra: AA Terminal-Bench 4.1 Max 66,2% (snapshot 12/12) difere dos 67,3% da tabela de lançamento. Science Max 82,9% AA vs 78,9% lançamento; preservar coortes e configurações. Persistent é protocolo de execução, não valor reasoning.effort."
+    "GPT-6.3 Astra: AA Terminal-Bench 4.1 Max 66,2% (snapshot 12/12) difere dos 67,3% da tabela de lançamento. Science Max 82,9% AA vs 78,9% lançamento; preservar coortes e configurações. Persistent é protocolo de execução, não valor reasoning.effort.",
+    "18/12: AA v5.1 em coorte separada; benchmarkVersion do snapshot histórico de esforços permanece 5.0.2. Helium não recebe nota v5.0.2. Valores comunitários não entram no ranking."
   ],
   "previousDate": "2026-11-29",
   "lifecycle": [
@@ -10923,6 +13282,14 @@ const RELEASE_CATALOG_2026 = {
       "encerrado",
       "qwen4-max",
       "qwenPlanLifecycle"
+    ],
+    [
+      "DeepSeek API",
+      "DeepSeek V4.1 Flash 1017",
+      "2026-12-14",
+      "revisão substituída (API direta)",
+      "DeepSeek V4.1 Flash 1214",
+      "deepseek1214Launch"
     ]
   ],
   "console": {
@@ -10981,23 +13348,23 @@ const RELEASE_CATALOG_2026 = {
           "unit": "USD/1M tokens",
           "cacheWrite": null
         },
-        "notes": "temporária",
+        "notes": "temporária; revisão de backend não confirmada em 15/12, não atribuir resultados 1214.",
         "status": "listed"
       },
       {
-        "modelId": "deepseek-v4-1-flash-1017",
-        "name": "DeepSeek V4.1 Flash",
+        "modelId": "deepseek-v4-1-flash-1214",
+        "name": "DeepSeek V4.1 Flash 1214",
         "apiId": "deepseek-v4.1-flash",
         "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
         "price": {
           "input": 0.12,
           "cacheRead": 0.0024,
           "output": 0.48,
-          "source": "consoleDec",
+          "source": "consoleDec15",
           "unit": "USD/1M tokens",
           "cacheWrite": null
         },
-        "notes": "60% off; base 0,30 / 0,006 / 1,20",
+        "notes": "60% off sobre 0,30 / 0,006 / 1,20; confirmado 15/12. Identificador legado preservado; não testado.",
         "status": "listed"
       },
       {
@@ -12344,7 +14711,7 @@ const RELEASE_CATALOG_2026 = {
       }
     ]
   },
-  "revision": "2026-12-12.1",
+  "revision": "2026-12-18.1",
   "modelMetadata": {
     "gpt-6-2-sol": {
       "knowledgeCutoff": "2026-06-01",
@@ -12458,9 +14825,10 @@ const RELEASE_CATALOG_2026 = {
         "text"
       ],
       "sourceIds": [
-        "deepseekPricingDec"
+        "deepseekPricingDec",
+        "deepseek1214Launch"
       ],
-      "notes": "API atual serve 1017; aliases V4 Flash e Vision Exp redirecionados. Limite de concorrência 2500; preço peak/off-peak na fonte oficial."
+      "notes": "Revisão histórica 1017 substituída na API direta pelo 1214 em 14/12/2026; endpoint deepseek-flash não fixa revisão. Limites e tarifa anteriores preservados como snapshot."
     }
   },
   "legacyTariffUpdates": {
@@ -12690,6 +15058,13 @@ const RELEASE_CATALOG_2026 = {
       "Web / Work / Code",
       "K3.1 Pro incluído com Code; Highspeed incluído; 4 tarefas concorrentes, 25 agendadas, 100 projetos, 8 subtarefas Swarm; chat extra-longo 1M incluído.",
       "kimiPricingDec"
+    ],
+    [
+      "Google",
+      "Free / Pro / Ultra; empresas elegíveis",
+      "Gemini app / AI Studio / API / Antigravity / Search / Workspace",
+      "GA 18/12. Free app via seleção automática; Search AI Mode Pro/Ultra; Workspace em rollout por elegibilidade. Free e paid API. Não inferir quota individual.",
+      "heliumLaunch"
     ]
   ],
   "legacyModelMetadata": {
@@ -13334,6 +15709,6432 @@ const RELEASE_CATALOG_2026 = {
       ],
       "costUnit": "USD/tarefa",
       "nature": "vendor"
+    },
+    {
+      "id": "deepseek1214-launch-terminal",
+      "title": "DeepSeek lançamento — Terminal-Bench 4.1",
+      "version": "2026-12-14",
+      "source": "deepseek1214Launch",
+      "publishedAt": "2026-12-14",
+      "unit": "%",
+      "note": "Tabela do fabricante; harness Claude Code nos testes de coding agent. Não misturar com AA ou Vals.",
+      "rows": [
+        [
+          "deepseek-v4-1-flash-1214",
+          "DeepSeek V4.1 Flash 1214",
+          "reported",
+          61.1,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash-1017",
+          "DeepSeek V4.1 Flash 1017",
+          "reported",
+          39.2,
+          null
+        ]
+      ],
+      "nature": "vendor"
+    },
+    {
+      "id": "deepseek1214-launch-science",
+      "title": "DeepSeek lançamento — Terminal-Bench-Science 0.1",
+      "version": "2026-12-14",
+      "source": "deepseek1214Launch",
+      "publishedAt": "2026-12-14",
+      "unit": "%",
+      "note": "Tabela do fabricante; harness Claude Code nos testes de coding agent. Não misturar com AA ou Vals.",
+      "rows": [
+        [
+          "deepseek-v4-1-flash-1214",
+          "DeepSeek V4.1 Flash 1214",
+          "reported",
+          46.5,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash-1017",
+          "DeepSeek V4.1 Flash 1017",
+          "reported",
+          11.3,
+          null
+        ]
+      ],
+      "nature": "vendor"
+    },
+    {
+      "id": "deepseek1214-launch-swe",
+      "title": "DeepSeek lançamento — SWE-sweep",
+      "version": "2026-12-14",
+      "source": "deepseek1214Launch",
+      "publishedAt": "2026-12-14",
+      "unit": "%",
+      "note": "Tabela do fabricante; harness Claude Code nos testes de coding agent. Não misturar com AA ou Vals.",
+      "rows": [
+        [
+          "deepseek-v4-1-flash-1214",
+          "DeepSeek V4.1 Flash 1214",
+          "reported",
+          13.1,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash-1017",
+          "DeepSeek V4.1 Flash 1017",
+          "reported",
+          4.9,
+          null
+        ]
+      ],
+      "nature": "vendor"
+    },
+    {
+      "id": "deepseek1214-launch-osworld",
+      "title": "DeepSeek lançamento — OSWorld V2.1 offline",
+      "version": "2026-12-14",
+      "source": "deepseek1214Launch",
+      "publishedAt": "2026-12-14",
+      "unit": "%",
+      "note": "Subconjunto offline de 82 tarefas.",
+      "rows": [
+        [
+          "deepseek-v4-1-flash-1214",
+          "DeepSeek V4.1 Flash 1214",
+          "reported",
+          83.3,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash-1017",
+          "DeepSeek V4.1 Flash 1017",
+          "reported",
+          74.9,
+          null
+        ]
+      ],
+      "nature": "vendor"
+    },
+    {
+      "id": "deepseek1214-launch-math",
+      "title": "DeepSeek lançamento — THU-ResearchMath",
+      "version": "2026-12-14",
+      "source": "deepseek1214Launch",
+      "publishedAt": "2026-12-14",
+      "unit": "%",
+      "note": "Conjunto privado de 65 problemas.",
+      "rows": [
+        [
+          "deepseek-v4-1-flash-1214",
+          "DeepSeek V4.1 Flash 1214",
+          "reported",
+          65.7,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash-1017",
+          "DeepSeek V4.1 Flash 1017",
+          "reported",
+          42.7,
+          null
+        ]
+      ],
+      "nature": "vendor"
+    },
+    {
+      "id": "blender-arena-micro",
+      "title": "BlenderArena — Global — média por tarefa",
+      "source": "blenderArenaDec",
+      "version": "2026-12-12",
+      "publishedAt": "2026-12-12",
+      "unit": "pontos/100",
+      "note": "202 tarefas no escopo; snapshot congelado 17/11, 18 células não pontuadas no total; zeros de falha incluídos. Média por tarefa; esforço reportado e revisão DeepSeek não confirmada; não é 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          70.7,
+          null
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "reported",
+          67.8,
+          null
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "reported",
+          65.2,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          58,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek 4.1 Flash (revisão não informada)",
+          "reported",
+          49.5,
+          null
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "reported",
+          48,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "reported",
+          43.5,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-arena-macro",
+      "title": "BlenderArena — Global — média por trilha",
+      "source": "blenderArenaDec",
+      "version": "2026-12-12",
+      "publishedAt": "2026-12-12",
+      "unit": "pontos/100",
+      "note": "202 tarefas no escopo; snapshot congelado 17/11, 18 células não pontuadas no total; zeros de falha incluídos. Média por trilha quando agregada; esforço reportado e revisão DeepSeek não confirmada; não é 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          71.2,
+          null
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "reported",
+          68.5,
+          null
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "reported",
+          65.6,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          59,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek 4.1 Flash (revisão não informada)",
+          "reported",
+          50.7,
+          null
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "reported",
+          49.1,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "reported",
+          45.4,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-arena-d1",
+      "title": "BlenderArena — Modelagem e reconstrução",
+      "source": "blenderArenaDec",
+      "version": "2026-12-12",
+      "publishedAt": "2026-12-12",
+      "unit": "pontos/100",
+      "note": "42 tarefas no escopo; snapshot congelado 17/11, 18 células não pontuadas no total; zeros de falha incluídos. Média por trilha quando agregada; esforço reportado e revisão DeepSeek não confirmada; não é 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          84.9,
+          null
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "reported",
+          80.1,
+          null
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "reported",
+          82.9,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          59.8,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek 4.1 Flash (revisão não informada)",
+          "reported",
+          71.4,
+          null
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "reported",
+          64.7,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "reported",
+          64.5,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-arena-t11",
+      "title": "BlenderArena — Modelagem a partir de briefing",
+      "source": "blenderArenaDec",
+      "version": "2026-12-12",
+      "publishedAt": "2026-12-12",
+      "unit": "pontos/100",
+      "note": "11 tarefas no escopo; snapshot congelado 17/11, 18 células não pontuadas no total; zeros de falha incluídos. Média por trilha quando agregada; esforço reportado e revisão DeepSeek não confirmada; não é 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          75.4,
+          null
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "reported",
+          76.4,
+          null
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "reported",
+          77.2,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          43.1,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek 4.1 Flash (revisão não informada)",
+          "reported",
+          68.1,
+          null
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "reported",
+          72.6,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "reported",
+          58.9,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-arena-t12",
+      "title": "BlenderArena — Reconstrução de uma vista",
+      "source": "blenderArenaDec",
+      "version": "2026-12-12",
+      "publishedAt": "2026-12-12",
+      "unit": "pontos/100",
+      "note": "12 tarefas no escopo; snapshot congelado 17/11, 18 células não pontuadas no total; zeros de falha incluídos. Média por trilha quando agregada; esforço reportado e revisão DeepSeek não confirmada; não é 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          88.7,
+          null
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "reported",
+          90.1,
+          null
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "reported",
+          80.8,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          49.5,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek 4.1 Flash (revisão não informada)",
+          "reported",
+          60.8,
+          null
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "reported",
+          42.6,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "reported",
+          51.2,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-arena-t13",
+      "title": "BlenderArena — Reconstrução multiview",
+      "source": "blenderArenaDec",
+      "version": "2026-12-12",
+      "publishedAt": "2026-12-12",
+      "unit": "pontos/100",
+      "note": "11 tarefas no escopo; snapshot congelado 17/11, 18 células não pontuadas no total; zeros de falha incluídos. Média por trilha quando agregada; esforço reportado e revisão DeepSeek não confirmada; não é 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          85.1,
+          null
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "reported",
+          73.2,
+          null
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "reported",
+          83.7,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          69.4,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek 4.1 Flash (revisão não informada)",
+          "reported",
+          71.9,
+          null
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "reported",
+          67.3,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "reported",
+          59.2,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-arena-t14",
+      "title": "BlenderArena — Edição de forma por instrução",
+      "source": "blenderArenaDec",
+      "version": "2026-12-12",
+      "publishedAt": "2026-12-12",
+      "unit": "pontos/100",
+      "note": "8 tarefas no escopo; snapshot congelado 17/11, 18 células não pontuadas no total; zeros de falha incluídos. Média por trilha quando agregada; esforço reportado e revisão DeepSeek não confirmada; não é 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          90.5,
+          null
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "reported",
+          80.5,
+          null
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "reported",
+          89.9,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          77.4,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek 4.1 Flash (revisão não informada)",
+          "reported",
+          84.9,
+          null
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "reported",
+          76.1,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "reported",
+          88.5,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-arena-d2",
+      "title": "BlenderArena — Reparo e otimização de malhas",
+      "source": "blenderArenaDec",
+      "version": "2026-12-12",
+      "publishedAt": "2026-12-12",
+      "unit": "pontos/100",
+      "note": "38 tarefas no escopo; snapshot congelado 17/11, 18 células não pontuadas no total; zeros de falha incluídos. Média por trilha quando agregada; esforço reportado e revisão DeepSeek não confirmada; não é 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          69.3,
+          null
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "reported",
+          60.3,
+          null
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "reported",
+          61.5,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          49.8,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek 4.1 Flash (revisão não informada)",
+          "reported",
+          35,
+          null
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "reported",
+          44.3,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "reported",
+          37.5,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-arena-t21",
+      "title": "BlenderArena — Limpeza de scan",
+      "source": "blenderArenaDec",
+      "version": "2026-12-12",
+      "publishedAt": "2026-12-12",
+      "unit": "pontos/100",
+      "note": "10 tarefas no escopo; snapshot congelado 17/11, 18 células não pontuadas no total; zeros de falha incluídos. Média por trilha quando agregada; esforço reportado e revisão DeepSeek não confirmada; não é 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          55.4,
+          null
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "reported",
+          29.7,
+          null
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "reported",
+          64,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          49.1,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek 4.1 Flash (revisão não informada)",
+          "reported",
+          35.7,
+          null
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "reported",
+          48.6,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "reported",
+          50.8,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-arena-t22",
+      "title": "BlenderArena — Integridade topológica",
+      "source": "blenderArenaDec",
+      "version": "2026-12-12",
+      "publishedAt": "2026-12-12",
+      "unit": "pontos/100",
+      "note": "10 tarefas no escopo; snapshot congelado 17/11, 18 células não pontuadas no total; zeros de falha incluídos. Média por trilha quando agregada; esforço reportado e revisão DeepSeek não confirmada; não é 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          78.3,
+          null
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "reported",
+          77,
+          null
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "reported",
+          56.2,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          33.4,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek 4.1 Flash (revisão não informada)",
+          "reported",
+          24.5,
+          null
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "reported",
+          35.7,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "reported",
+          25.6,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-arena-t23",
+      "title": "BlenderArena — Reparo preservando topologia",
+      "source": "blenderArenaDec",
+      "version": "2026-12-12",
+      "publishedAt": "2026-12-12",
+      "unit": "pontos/100",
+      "note": "10 tarefas no escopo; snapshot congelado 17/11, 18 células não pontuadas no total; zeros de falha incluídos. Média por trilha quando agregada; esforço reportado e revisão DeepSeek não confirmada; não é 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          72.8,
+          null
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "reported",
+          62.8,
+          null
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "reported",
+          54.9,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          37.2,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek 4.1 Flash (revisão não informada)",
+          "reported",
+          11.6,
+          null
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "reported",
+          25.6,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "reported",
+          9.3,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-arena-t24",
+      "title": "BlenderArena — Retopologia e LOD",
+      "source": "blenderArenaDec",
+      "version": "2026-12-12",
+      "publishedAt": "2026-12-12",
+      "unit": "pontos/100",
+      "note": "8 tarefas no escopo; snapshot congelado 17/11, 18 células não pontuadas no total; zeros de falha incluídos. Média por trilha quando agregada; esforço reportado e revisão DeepSeek não confirmada; não é 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          70.7,
+          null
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "reported",
+          71.7,
+          null
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "reported",
+          70.9,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          79.5,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek 4.1 Flash (revisão não informada)",
+          "reported",
+          68.3,
+          null
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "reported",
+          67.5,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "reported",
+          64.4,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-arena-d3",
+      "title": "BlenderArena — UV, superfícies e LookDev",
+      "source": "blenderArenaDec",
+      "version": "2026-12-12",
+      "publishedAt": "2026-12-12",
+      "unit": "pontos/100",
+      "note": "20 tarefas no escopo; snapshot congelado 17/11, 18 células não pontuadas no total; zeros de falha incluídos. Média por trilha quando agregada; esforço reportado e revisão DeepSeek não confirmada; não é 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          81,
+          null
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "reported",
+          76.4,
+          null
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "reported",
+          73.7,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          76.1,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek 4.1 Flash (revisão não informada)",
+          "reported",
+          49.4,
+          null
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "reported",
+          47.3,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "reported",
+          41.2,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-arena-t31",
+      "title": "BlenderArena — UV e atlas",
+      "source": "blenderArenaDec",
+      "version": "2026-12-12",
+      "publishedAt": "2026-12-12",
+      "unit": "pontos/100",
+      "note": "11 tarefas no escopo; snapshot congelado 17/11, 18 células não pontuadas no total; zeros de falha incluídos. Média por trilha quando agregada; esforço reportado e revisão DeepSeek não confirmada; não é 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          85.9,
+          null
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "reported",
+          85.9,
+          null
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "reported",
+          87.7,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          80,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek 4.1 Flash (revisão não informada)",
+          "reported",
+          23.2,
+          null
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "reported",
+          31.8,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "reported",
+          21.8,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-arena-t32",
+      "title": "BlenderArena — Materiais PBR",
+      "source": "blenderArenaDec",
+      "version": "2026-12-12",
+      "publishedAt": "2026-12-12",
+      "unit": "pontos/100",
+      "note": "9 tarefas no escopo; snapshot congelado 17/11, 18 células não pontuadas no total; zeros de falha incluídos. Média por trilha quando agregada; esforço reportado e revisão DeepSeek não confirmada; não é 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          76.1,
+          null
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "reported",
+          66.9,
+          null
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "reported",
+          59.6,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          72.2,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek 4.1 Flash (revisão não informada)",
+          "reported",
+          75.5,
+          null
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "reported",
+          62.7,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "reported",
+          60.7,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-arena-d4",
+      "title": "BlenderArena — Montagem espacial e layout",
+      "source": "blenderArenaDec",
+      "version": "2026-12-12",
+      "publishedAt": "2026-12-12",
+      "unit": "pontos/100",
+      "note": "19 tarefas no escopo; snapshot congelado 17/11, 18 células não pontuadas no total; zeros de falha incluídos. Média por trilha quando agregada; esforço reportado e revisão DeepSeek não confirmada; não é 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          68.5,
+          null
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "reported",
+          61.4,
+          null
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "reported",
+          55,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          59.3,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek 4.1 Flash (revisão não informada)",
+          "reported",
+          31.1,
+          null
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "reported",
+          31.2,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "reported",
+          36.1,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-arena-t41",
+      "title": "BlenderArena — Montagem rígida de peças",
+      "source": "blenderArenaDec",
+      "version": "2026-12-12",
+      "publishedAt": "2026-12-12",
+      "unit": "pontos/100",
+      "note": "11 tarefas no escopo; snapshot congelado 17/11, 18 células não pontuadas no total; zeros de falha incluídos. Média por trilha quando agregada; esforço reportado e revisão DeepSeek não confirmada; não é 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          46.4,
+          null
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "reported",
+          33.7,
+          null
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "reported",
+          39.4,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          25.6,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek 4.1 Flash (revisão não informada)",
+          "reported",
+          5.6,
+          null
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "reported",
+          3.2,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "reported",
+          0.6,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-arena-t42",
+      "title": "BlenderArena — Layout relacional",
+      "source": "blenderArenaDec",
+      "version": "2026-12-12",
+      "publishedAt": "2026-12-12",
+      "unit": "pontos/100",
+      "note": "8 tarefas no escopo; snapshot congelado 17/11, 18 células não pontuadas no total; zeros de falha incluídos. Média por trilha quando agregada; esforço reportado e revisão DeepSeek não confirmada; não é 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          90.6,
+          null
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "reported",
+          89,
+          null
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "reported",
+          70.5,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          93.1,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek 4.1 Flash (revisão não informada)",
+          "reported",
+          56.5,
+          null
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "reported",
+          59.3,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "reported",
+          71.6,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-arena-d5",
+      "title": "BlenderArena — Rigging e skinning",
+      "source": "blenderArenaDec",
+      "version": "2026-12-12",
+      "publishedAt": "2026-12-12",
+      "unit": "pontos/100",
+      "note": "30 tarefas no escopo; snapshot congelado 17/11, 18 células não pontuadas no total; zeros de falha incluídos. Média por trilha quando agregada; esforço reportado e revisão DeepSeek não confirmada; não é 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          71,
+          null
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "reported",
+          83.9,
+          null
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "reported",
+          70.6,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          68.7,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek 4.1 Flash (revisão não informada)",
+          "reported",
+          64.2,
+          null
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "reported",
+          62.2,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "reported",
+          58,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-arena-t51",
+      "title": "BlenderArena — Ajuste de esqueleto",
+      "source": "blenderArenaDec",
+      "version": "2026-12-12",
+      "publishedAt": "2026-12-12",
+      "unit": "pontos/100",
+      "note": "10 tarefas no escopo; snapshot congelado 17/11, 18 células não pontuadas no total; zeros de falha incluídos. Média por trilha quando agregada; esforço reportado e revisão DeepSeek não confirmada; não é 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          72.7,
+          null
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "reported",
+          82,
+          null
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "reported",
+          69.9,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          73.4,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek 4.1 Flash (revisão não informada)",
+          "reported",
+          64.9,
+          null
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "reported",
+          66.7,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "reported",
+          63.4,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-arena-t52",
+      "title": "BlenderArena — Skinning e pesos",
+      "source": "blenderArenaDec",
+      "version": "2026-12-12",
+      "publishedAt": "2026-12-12",
+      "unit": "pontos/100",
+      "note": "10 tarefas no escopo; snapshot congelado 17/11, 18 células não pontuadas no total; zeros de falha incluídos. Média por trilha quando agregada; esforço reportado e revisão DeepSeek não confirmada; não é 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          77.2,
+          null
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "reported",
+          89,
+          null
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "reported",
+          77.3,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          66.5,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek 4.1 Flash (revisão não informada)",
+          "reported",
+          64.5,
+          null
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "reported",
+          64.1,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "reported",
+          52,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-arena-t53",
+      "title": "BlenderArena — Rigging deformável",
+      "source": "blenderArenaDec",
+      "version": "2026-12-12",
+      "publishedAt": "2026-12-12",
+      "unit": "pontos/100",
+      "note": "10 tarefas no escopo; snapshot congelado 17/11, 18 células não pontuadas no total; zeros de falha incluídos. Média por trilha quando agregada; esforço reportado e revisão DeepSeek não confirmada; não é 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          63,
+          null
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "reported",
+          80.7,
+          null
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "reported",
+          64.6,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          66.1,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek 4.1 Flash (revisão não informada)",
+          "reported",
+          63.3,
+          null
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "reported",
+          55.9,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "reported",
+          58.6,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-arena-d6",
+      "title": "BlenderArena — Animação e movimento",
+      "source": "blenderArenaDec",
+      "version": "2026-12-12",
+      "publishedAt": "2026-12-12",
+      "unit": "pontos/100",
+      "note": "32 tarefas no escopo; snapshot congelado 17/11, 18 células não pontuadas no total; zeros de falha incluídos. Média por trilha quando agregada; esforço reportado e revisão DeepSeek não confirmada; não é 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          49.5,
+          null
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "reported",
+          46.1,
+          null
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "reported",
+          47.4,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          47.2,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek 4.1 Flash (revisão não informada)",
+          "reported",
+          41.9,
+          null
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "reported",
+          40.9,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "reported",
+          27.8,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-arena-t61",
+      "title": "BlenderArena — Retargeting de esqueletos",
+      "source": "blenderArenaDec",
+      "version": "2026-12-12",
+      "publishedAt": "2026-12-12",
+      "unit": "pontos/100",
+      "note": "12 tarefas no escopo; snapshot congelado 17/11, 18 células não pontuadas no total; zeros de falha incluídos. Média por trilha quando agregada; esforço reportado e revisão DeepSeek não confirmada; não é 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          32.2,
+          null
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "reported",
+          15.1,
+          null
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "reported",
+          31.1,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          30.4,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek 4.1 Flash (revisão não informada)",
+          "reported",
+          23.9,
+          null
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "reported",
+          34.3,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "reported",
+          11.4,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-arena-t62",
+      "title": "BlenderArena — Reparo de movimento",
+      "source": "blenderArenaDec",
+      "version": "2026-12-12",
+      "publishedAt": "2026-12-12",
+      "unit": "pontos/100",
+      "note": "10 tarefas no escopo; snapshot congelado 17/11, 18 células não pontuadas no total; zeros de falha incluídos. Média por trilha quando agregada; esforço reportado e revisão DeepSeek não confirmada; não é 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          50.6,
+          null
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "reported",
+          51.1,
+          null
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "reported",
+          46.4,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          46.2,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek 4.1 Flash (revisão não informada)",
+          "reported",
+          34.9,
+          null
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "reported",
+          33.9,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "reported",
+          18.7,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-arena-t63",
+      "title": "BlenderArena — Personagem jogável e sockets",
+      "source": "blenderArenaDec",
+      "version": "2026-12-12",
+      "publishedAt": "2026-12-12",
+      "unit": "pontos/100",
+      "note": "10 tarefas no escopo; snapshot congelado 17/11, 18 células não pontuadas no total; zeros de falha incluídos. Média por trilha quando agregada; esforço reportado e revisão DeepSeek não confirmada; não é 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          65.6,
+          null
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "reported",
+          72.2,
+          null
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "reported",
+          64.7,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          65,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek 4.1 Flash (revisão não informada)",
+          "reported",
+          66.9,
+          null
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "reported",
+          54.4,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "reported",
+          53.4,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-arena-d7",
+      "title": "BlenderArena — Padronização e QA",
+      "source": "blenderArenaDec",
+      "version": "2026-12-12",
+      "publishedAt": "2026-12-12",
+      "unit": "pontos/100",
+      "note": "21 tarefas no escopo; snapshot congelado 17/11, 18 células não pontuadas no total; zeros de falha incluídos. Média por trilha quando agregada; esforço reportado e revisão DeepSeek não confirmada; não é 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          73.4,
+          null
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "reported",
+          71.2,
+          null
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "reported",
+          61.7,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          61.7,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek 4.1 Flash (revisão não informada)",
+          "reported",
+          54.3,
+          null
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "reported",
+          39.5,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "reported",
+          43.8,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-arena-t71",
+      "title": "BlenderArena — Padronização e intercâmbio",
+      "source": "blenderArenaDec",
+      "version": "2026-12-12",
+      "publishedAt": "2026-12-12",
+      "unit": "pontos/100",
+      "note": "11 tarefas no escopo; snapshot congelado 17/11, 18 células não pontuadas no total; zeros de falha incluídos. Média por trilha quando agregada; esforço reportado e revisão DeepSeek não confirmada; não é 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          87.3,
+          null
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "reported",
+          82.7,
+          null
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "reported",
+          79.1,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          76.4,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek 4.1 Flash (revisão não informada)",
+          "reported",
+          80.9,
+          null
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "reported",
+          54.1,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "reported",
+          61.4,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-arena-t72",
+      "title": "BlenderArena — QA visual e deformação",
+      "source": "blenderArenaDec",
+      "version": "2026-12-12",
+      "publishedAt": "2026-12-12",
+      "unit": "pontos/100",
+      "note": "10 tarefas no escopo; snapshot congelado 17/11, 18 células não pontuadas no total; zeros de falha incluídos. Média por trilha quando agregada; esforço reportado e revisão DeepSeek não confirmada; não é 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          59.5,
+          null
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "reported",
+          59.6,
+          null
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "reported",
+          44.3,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          47.1,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek 4.1 Flash (revisão não informada)",
+          "reported",
+          27.8,
+          null
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "reported",
+          25,
+          null
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "reported",
+          26.3,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-world-text",
+      "title": "BlenderWorld — Texto (78)",
+      "source": "blenderWorldOct",
+      "version": "2026-10-14",
+      "publishedAt": "2026-10-14",
+      "unit": "pontos/100",
+      "note": "223 tarefas; juiz GPT-5.6 Terra; sem .blend = zero. Fusão 50/50; não substituir valores ausentes por zero. Revisão DeepSeek anterior ao 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          78.6,
+          null
+        ],
+        [
+          "claude-opus-5",
+          "Claude Opus 5",
+          "reported",
+          74.8,
+          null
+        ],
+        [
+          "gpt-5-6-sol",
+          "GPT-5.6 Sol",
+          "reported",
+          71.7,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (revisão não indicada)",
+          "reported",
+          66,
+          null
+        ],
+        [
+          "qwen3-8-max",
+          "Qwen3.8 Max",
+          "reported",
+          59.6,
+          null
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          63.1,
+          null
+        ],
+        [
+          "grok-4-6",
+          "Grok 4.6",
+          "reported",
+          60,
+          null
+        ],
+        [
+          "claude-opus-4-8",
+          "Claude Opus 4.8",
+          "reported",
+          58.6,
+          null
+        ],
+        [
+          "seed2-1pro-0915",
+          "Seed2.1pro-0915",
+          "reported",
+          54.7,
+          null
+        ],
+        [
+          "qwen3-8-27b",
+          "Qwen3.8 27B",
+          "reported",
+          46.1,
+          null
+        ],
+        [
+          "kimi-k3",
+          "Kimi K3",
+          "reported",
+          41.3,
+          null
+        ],
+        [
+          "gemini-3-8-flash",
+          "Gemini 3.8 Flash",
+          "reported",
+          35.9,
+          null
+        ],
+        [
+          "minimax-m3",
+          "MiniMax M3",
+          "reported",
+          34.1,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-world-mm",
+      "title": "BlenderWorld — Imagem/vídeo (145)",
+      "source": "blenderWorldOct",
+      "version": "2026-10-14",
+      "publishedAt": "2026-10-14",
+      "unit": "pontos/100",
+      "note": "223 tarefas; juiz GPT-5.6 Terra; sem .blend = zero. Fusão 50/50; não substituir valores ausentes por zero. Revisão DeepSeek anterior ao 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          80.7,
+          null
+        ],
+        [
+          "claude-opus-5",
+          "Claude Opus 5",
+          "reported",
+          72.1,
+          null
+        ],
+        [
+          "gpt-5-6-sol",
+          "GPT-5.6 Sol",
+          "reported",
+          65.5,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (revisão não indicada)",
+          "reported",
+          65.5,
+          null
+        ],
+        [
+          "qwen3-8-max",
+          "Qwen3.8 Max",
+          "reported",
+          61.1,
+          null
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          57.8,
+          null
+        ],
+        [
+          "grok-4-6",
+          "Grok 4.6",
+          "reported",
+          55.4,
+          null
+        ],
+        [
+          "claude-opus-4-8",
+          "Claude Opus 4.8",
+          "reported",
+          56.1,
+          null
+        ],
+        [
+          "seed2-1pro-0915",
+          "Seed2.1pro-0915",
+          "reported",
+          49.5,
+          null
+        ],
+        [
+          "qwen3-8-27b",
+          "Qwen3.8 27B",
+          "reported",
+          48.6,
+          null
+        ],
+        [
+          "kimi-k3",
+          "Kimi K3",
+          "reported",
+          49.4,
+          null
+        ],
+        [
+          "gemini-3-8-flash",
+          "Gemini 3.8 Flash",
+          "reported",
+          33.2,
+          null
+        ],
+        [
+          "minimax-m3",
+          "MiniMax M3",
+          "reported",
+          30.6,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-world-overall",
+      "title": "BlenderWorld — Global publicado",
+      "source": "blenderWorldOct",
+      "version": "2026-10-14",
+      "publishedAt": "2026-10-14",
+      "unit": "pontos/100",
+      "note": "223 tarefas; juiz GPT-5.6 Terra; sem .blend = zero. Fusão 50/50; não substituir valores ausentes por zero. Revisão DeepSeek anterior ao 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          79.9,
+          null
+        ],
+        [
+          "claude-opus-5",
+          "Claude Opus 5",
+          "reported",
+          73,
+          null
+        ],
+        [
+          "gpt-5-6-sol",
+          "GPT-5.6 Sol",
+          "reported",
+          67.7,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (revisão não indicada)",
+          "reported",
+          65.7,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-world-rubric",
+      "title": "BlenderWorld — Rubrica",
+      "source": "blenderWorldOct",
+      "version": "2026-10-14",
+      "publishedAt": "2026-10-14",
+      "unit": "pontos/100",
+      "note": "223 tarefas; juiz GPT-5.6 Terra; sem .blend = zero. Fusão 50/50; não substituir valores ausentes por zero. Revisão DeepSeek anterior ao 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          87.3,
+          null
+        ],
+        [
+          "claude-opus-5",
+          "Claude Opus 5",
+          "reported",
+          80.9,
+          null
+        ],
+        [
+          "gpt-5-6-sol",
+          "GPT-5.6 Sol",
+          "reported",
+          74.7,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (revisão não indicada)",
+          "reported",
+          72,
+          null
+        ],
+        [
+          "qwen3-8-max",
+          "Qwen3.8 Max",
+          "reported",
+          65.9,
+          null
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          64.8,
+          null
+        ],
+        [
+          "grok-4-6",
+          "Grok 4.6",
+          "reported",
+          61.4,
+          null
+        ],
+        [
+          "claude-opus-4-8",
+          "Claude Opus 4.8",
+          "reported",
+          60.2,
+          null
+        ],
+        [
+          "seed2-1pro-0915",
+          "Seed2.1pro-0915",
+          "reported",
+          54.9,
+          null
+        ],
+        [
+          "qwen3-8-27b",
+          "Qwen3.8 27B",
+          "reported",
+          50,
+          null
+        ],
+        [
+          "kimi-k3",
+          "Kimi K3",
+          "reported",
+          47.9,
+          null
+        ],
+        [
+          "gemini-3-8-flash",
+          "Gemini 3.8 Flash",
+          "reported",
+          29.8,
+          null
+        ],
+        [
+          "minimax-m3",
+          "MiniMax M3",
+          "reported",
+          28.9,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-world-dimension",
+      "title": "BlenderWorld — Qualidade visual",
+      "source": "blenderWorldOct",
+      "version": "2026-10-14",
+      "publishedAt": "2026-10-14",
+      "unit": "pontos/100",
+      "note": "223 tarefas; juiz GPT-5.6 Terra; sem .blend = zero. Fusão 50/50; não substituir valores ausentes por zero. Revisão DeepSeek anterior ao 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          72.6,
+          null
+        ],
+        [
+          "claude-opus-5",
+          "Claude Opus 5",
+          "reported",
+          65.1,
+          null
+        ],
+        [
+          "gpt-5-6-sol",
+          "GPT-5.6 Sol",
+          "reported",
+          60.7,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (revisão não indicada)",
+          "reported",
+          59.4,
+          null
+        ],
+        [
+          "qwen3-8-max",
+          "Qwen3.8 Max",
+          "reported",
+          55.3,
+          null
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          54.4,
+          null
+        ],
+        [
+          "grok-4-6",
+          "Grok 4.6",
+          "reported",
+          52.7,
+          null
+        ],
+        [
+          "claude-opus-4-8",
+          "Claude Opus 4.8",
+          "reported",
+          53.7,
+          null
+        ],
+        [
+          "seed2-1pro-0915",
+          "Seed2.1pro-0915",
+          "reported",
+          47.7,
+          null
+        ],
+        [
+          "qwen3-8-27b",
+          "Qwen3.8 27B",
+          "reported",
+          45.5,
+          null
+        ],
+        [
+          "kimi-k3",
+          "Kimi K3",
+          "reported",
+          45.2,
+          null
+        ],
+        [
+          "gemini-3-8-flash",
+          "Gemini 3.8 Flash",
+          "reported",
+          38.5,
+          null
+        ],
+        [
+          "minimax-m3",
+          "MiniMax M3",
+          "reported",
+          34.7,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-world-perfect",
+      "title": "BlenderWorld — Todos os critérios satisfeitos",
+      "source": "blenderWorldOct",
+      "version": "2026-10-14",
+      "publishedAt": "2026-10-14",
+      "unit": "%",
+      "note": "223 tarefas; juiz GPT-5.6 Terra; sem .blend = zero. Fusão 50/50; não substituir valores ausentes por zero. Revisão DeepSeek anterior ao 1214.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          42.2,
+          null
+        ],
+        [
+          "claude-opus-5",
+          "Claude Opus 5",
+          "reported",
+          25.6,
+          null
+        ],
+        [
+          "gpt-5-6-sol",
+          "GPT-5.6 Sol",
+          "reported",
+          15.7,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (revisão não indicada)",
+          "reported",
+          11.7,
+          null
+        ],
+        [
+          "qwen3-8-max",
+          "Qwen3.8 Max",
+          "reported",
+          10.3,
+          null
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          6.28,
+          null
+        ],
+        [
+          "grok-4-6",
+          "Grok 4.6",
+          "reported",
+          6.73,
+          null
+        ],
+        [
+          "claude-opus-4-8",
+          "Claude Opus 4.8",
+          "reported",
+          5.38,
+          null
+        ],
+        [
+          "seed2-1pro-0915",
+          "Seed2.1pro-0915",
+          "reported",
+          3.59,
+          null
+        ],
+        [
+          "qwen3-8-27b",
+          "Qwen3.8 27B",
+          "reported",
+          1.35,
+          null
+        ],
+        [
+          "kimi-k3",
+          "Kimi K3",
+          "reported",
+          1.79,
+          null
+        ],
+        [
+          "gemini-3-8-flash",
+          "Gemini 3.8 Flash",
+          "reported",
+          0.45,
+          null
+        ],
+        [
+          "minimax-m3",
+          "MiniMax M3",
+          "reported",
+          0.45,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-mcp-rating",
+      "title": "BlenderBench AI (MCP) — Rating Bradley–Terry",
+      "source": "blenderBenchLive",
+      "version": "2026-12-15",
+      "publishedAt": "2026-12-15",
+      "unit": "rating",
+      "note": "Snapshot ao vivo, board Full/all scenes. Rating 1500 central, IC bootstrap 90%; prov <5 votos decisivos; não classificar provisórios como vencedores. Done e Success são métricas do site, não qualidade de malha.",
+      "rows": [
+        [
+          "claude-sonnet-5-5",
+          "Sonnet 5.5",
+          "xhigh ±249 (IC 90%)",
+          2070,
+          1.91
+        ],
+        [
+          "gpt-6-2-astra",
+          "GPT-6.2 Astra",
+          "xhigh ±57 (IC 90%)",
+          1996,
+          3.07
+        ],
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "xhigh ±67 (IC 90%)",
+          1942,
+          1
+        ],
+        [
+          "gemini-4-neon",
+          "Gemini 4 Neon",
+          "xhigh ±102 (IC 90%)",
+          1908,
+          5.78
+        ],
+        [
+          "claude-fable-5-2",
+          "Claude Fable 5.2",
+          "high ±69 (IC 90%)",
+          1892,
+          10.55
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "xhigh ±60 (IC 90%)",
+          1808,
+          0.72
+        ],
+        [
+          "gpt-6-2-astra",
+          "GPT-6.2 Astra",
+          "medium ±64 (IC 90%)",
+          1783,
+          0.92
+        ],
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "medium ±79 (IC 90%)",
+          1762,
+          1.23
+        ],
+        [
+          "claude-opus-5-5",
+          "Opus 5.5",
+          "high ±56 (IC 90%)",
+          1724,
+          2.48
+        ],
+        [
+          "gemini-4-carbon",
+          "Gemini 4 Carbon",
+          "medium ±56 (IC 90%)",
+          1695,
+          1.6
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Sonnet 5.5",
+          "medium ±211 (IC 90%)",
+          1653,
+          0.74
+        ],
+        [
+          "claude-opus-5",
+          "Opus 5",
+          "medium ±83 (IC 90%)",
+          1627,
+          4.97
+        ],
+        [
+          "claude-opus-5-5",
+          "Opus 5.5",
+          "xhigh ±142 (IC 90%)",
+          1615,
+          7.3
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "medium ±75 (IC 90%)",
+          1613,
+          0.81
+        ],
+        [
+          "gpt-5-6-luna",
+          "GPT-5.6 Luna",
+          "max ±55 (IC 90%)",
+          1605,
+          0.06
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "xhigh ±57 (IC 90%)",
+          1424,
+          0.05
+        ],
+        [
+          "claude-haiku-5-5",
+          "Haiku 5.5",
+          "xhigh ±59 (IC 90%)",
+          1343,
+          0.73
+        ],
+        [
+          "deepseek-v4-pro-unresolved",
+          "DeepSeek V4 Pro (revisão não indicada)",
+          "reported ±84 (IC 90%)",
+          1218,
+          0.14
+        ],
+        [
+          "gpt-6-3-astra",
+          "GPT-6.3 Astra (provisório)",
+          "xhigh",
+          1615,
+          4.42
+        ]
+      ],
+      "costUnit": "USD médio/run",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-mcp-votes",
+      "title": "BlenderBench AI (MCP) — Votos",
+      "source": "blenderBenchLive",
+      "version": "2026-12-15",
+      "publishedAt": "2026-12-15",
+      "unit": "votos",
+      "note": "Snapshot ao vivo, board Full/all scenes. Rating 1500 central, IC bootstrap 90%; prov <5 votos decisivos; não classificar provisórios como vencedores. Done e Success são métricas do site, não qualidade de malha.",
+      "rows": [
+        [
+          "claude-sonnet-5-5",
+          "Sonnet 5.5",
+          "xhigh",
+          5,
+          1.91
+        ],
+        [
+          "gpt-6-2-astra",
+          "GPT-6.2 Astra",
+          "xhigh",
+          471,
+          3.07
+        ],
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "xhigh",
+          237,
+          1
+        ],
+        [
+          "gemini-4-neon",
+          "Gemini 4 Neon",
+          "xhigh",
+          55,
+          5.78
+        ],
+        [
+          "claude-fable-5-2",
+          "Claude Fable 5.2",
+          "high",
+          113,
+          10.55
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "xhigh",
+          212,
+          0.72
+        ],
+        [
+          "gpt-6-2-astra",
+          "GPT-6.2 Astra",
+          "medium",
+          113,
+          0.92
+        ],
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "medium",
+          52,
+          1.23
+        ],
+        [
+          "claude-opus-5-5",
+          "Opus 5.5",
+          "high",
+          308,
+          2.48
+        ],
+        [
+          "gemini-4-carbon",
+          "Gemini 4 Carbon",
+          "medium",
+          439,
+          1.6
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Sonnet 5.5",
+          "medium",
+          19,
+          0.74
+        ],
+        [
+          "claude-opus-5",
+          "Opus 5",
+          "medium",
+          31,
+          4.97
+        ],
+        [
+          "claude-opus-5-5",
+          "Opus 5.5",
+          "xhigh",
+          15,
+          7.3
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "medium",
+          43,
+          0.81
+        ],
+        [
+          "gpt-5-6-luna",
+          "GPT-5.6 Luna",
+          "max",
+          190,
+          0.06
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "xhigh",
+          471,
+          0.05
+        ],
+        [
+          "claude-haiku-5-5",
+          "Haiku 5.5",
+          "xhigh",
+          355,
+          0.73
+        ],
+        [
+          "deepseek-v4-pro-unresolved",
+          "DeepSeek V4 Pro (revisão não indicada)",
+          "reported",
+          50,
+          0.14
+        ],
+        [
+          "gpt-6-3-astra",
+          "GPT-6.3 Astra (provisório)",
+          "xhigh",
+          1,
+          4.42
+        ],
+        [
+          "gpt-6-3-astra",
+          "GPT-6.3 Astra (provisório)",
+          "medium",
+          0,
+          1.01
+        ]
+      ],
+      "costUnit": "USD médio/run",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-mcp-runs",
+      "title": "BlenderBench AI (MCP) — Execuções",
+      "source": "blenderBenchLive",
+      "version": "2026-12-15",
+      "publishedAt": "2026-12-15",
+      "unit": "runs",
+      "note": "Snapshot ao vivo, board Full/all scenes. Rating 1500 central, IC bootstrap 90%; prov <5 votos decisivos; não classificar provisórios como vencedores. Done e Success são métricas do site, não qualidade de malha.",
+      "rows": [
+        [
+          "claude-sonnet-5-5",
+          "Sonnet 5.5",
+          "xhigh",
+          1,
+          1.91
+        ],
+        [
+          "gpt-6-2-astra",
+          "GPT-6.2 Astra",
+          "xhigh",
+          22,
+          3.07
+        ],
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "xhigh",
+          8,
+          1
+        ],
+        [
+          "gemini-4-neon",
+          "Gemini 4 Neon",
+          "xhigh",
+          19,
+          5.78
+        ],
+        [
+          "claude-fable-5-2",
+          "Claude Fable 5.2",
+          "high",
+          11,
+          10.55
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "xhigh",
+          9,
+          0.72
+        ],
+        [
+          "gpt-6-2-astra",
+          "GPT-6.2 Astra",
+          "medium",
+          6,
+          0.92
+        ],
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "medium",
+          2,
+          1.23
+        ],
+        [
+          "claude-opus-5-5",
+          "Opus 5.5",
+          "high",
+          15,
+          2.48
+        ],
+        [
+          "gemini-4-carbon",
+          "Gemini 4 Carbon",
+          "medium",
+          17,
+          1.6
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Sonnet 5.5",
+          "medium",
+          10,
+          0.74
+        ],
+        [
+          "claude-opus-5",
+          "Opus 5",
+          "medium",
+          1,
+          4.97
+        ],
+        [
+          "claude-opus-5-5",
+          "Opus 5.5",
+          "xhigh",
+          4,
+          7.3
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "medium",
+          2,
+          0.81
+        ],
+        [
+          "gpt-5-6-luna",
+          "GPT-5.6 Luna",
+          "max",
+          20,
+          0.06
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "xhigh",
+          53,
+          0.05
+        ],
+        [
+          "claude-haiku-5-5",
+          "Haiku 5.5",
+          "xhigh",
+          17,
+          0.73
+        ],
+        [
+          "deepseek-v4-pro-unresolved",
+          "DeepSeek V4 Pro (revisão não indicada)",
+          "reported",
+          3,
+          0.14
+        ],
+        [
+          "gpt-6-3-astra",
+          "GPT-6.3 Astra (provisório)",
+          "xhigh",
+          18,
+          4.42
+        ],
+        [
+          "gpt-6-3-astra",
+          "GPT-6.3 Astra (provisório)",
+          "medium",
+          3,
+          1.01
+        ]
+      ],
+      "costUnit": "USD médio/run",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-mcp-done",
+      "title": "BlenderBench AI (MCP) — Done",
+      "source": "blenderBenchLive",
+      "version": "2026-12-15",
+      "publishedAt": "2026-12-15",
+      "unit": "%",
+      "note": "Snapshot ao vivo, board Full/all scenes. Rating 1500 central, IC bootstrap 90%; prov <5 votos decisivos; não classificar provisórios como vencedores. Done e Success são métricas do site, não qualidade de malha.",
+      "rows": [
+        [
+          "claude-sonnet-5-5",
+          "Sonnet 5.5",
+          "xhigh",
+          0,
+          1.91
+        ],
+        [
+          "gpt-6-2-astra",
+          "GPT-6.2 Astra",
+          "xhigh",
+          100,
+          3.07
+        ],
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "xhigh",
+          100,
+          1
+        ],
+        [
+          "gemini-4-neon",
+          "Gemini 4 Neon",
+          "xhigh",
+          53,
+          5.78
+        ],
+        [
+          "claude-fable-5-2",
+          "Claude Fable 5.2",
+          "high",
+          45,
+          10.55
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "xhigh",
+          100,
+          0.72
+        ],
+        [
+          "gpt-6-2-astra",
+          "GPT-6.2 Astra",
+          "medium",
+          100,
+          0.92
+        ],
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "medium",
+          100,
+          1.23
+        ],
+        [
+          "claude-opus-5-5",
+          "Opus 5.5",
+          "high",
+          73,
+          2.48
+        ],
+        [
+          "gemini-4-carbon",
+          "Gemini 4 Carbon",
+          "medium",
+          29,
+          1.6
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Sonnet 5.5",
+          "medium",
+          100,
+          0.74
+        ],
+        [
+          "claude-opus-5",
+          "Opus 5",
+          "medium",
+          0,
+          4.97
+        ],
+        [
+          "claude-opus-5-5",
+          "Opus 5.5",
+          "xhigh",
+          25,
+          7.3
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "medium",
+          50,
+          0.81
+        ],
+        [
+          "gpt-5-6-luna",
+          "GPT-5.6 Luna",
+          "max",
+          95,
+          0.06
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "xhigh",
+          96,
+          0.05
+        ],
+        [
+          "claude-haiku-5-5",
+          "Haiku 5.5",
+          "xhigh",
+          88,
+          0.73
+        ],
+        [
+          "deepseek-v4-pro-unresolved",
+          "DeepSeek V4 Pro (revisão não indicada)",
+          "reported",
+          100,
+          0.14
+        ],
+        [
+          "gpt-6-3-astra",
+          "GPT-6.3 Astra (provisório)",
+          "xhigh",
+          100,
+          4.42
+        ],
+        [
+          "gpt-6-3-astra",
+          "GPT-6.3 Astra (provisório)",
+          "medium",
+          100,
+          1.01
+        ]
+      ],
+      "costUnit": "USD médio/run",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-mcp-success",
+      "title": "BlenderBench AI (MCP) — Success",
+      "source": "blenderBenchLive",
+      "version": "2026-12-15",
+      "publishedAt": "2026-12-15",
+      "unit": "%",
+      "note": "Snapshot ao vivo, board Full/all scenes. Rating 1500 central, IC bootstrap 90%; prov <5 votos decisivos; não classificar provisórios como vencedores. Done e Success são métricas do site, não qualidade de malha.",
+      "rows": [
+        [
+          "claude-sonnet-5-5",
+          "Sonnet 5.5",
+          "xhigh",
+          100,
+          1.91
+        ],
+        [
+          "gpt-6-2-astra",
+          "GPT-6.2 Astra",
+          "xhigh",
+          100,
+          3.07
+        ],
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "xhigh",
+          100,
+          1
+        ],
+        [
+          "gemini-4-neon",
+          "Gemini 4 Neon",
+          "xhigh",
+          100,
+          5.78
+        ],
+        [
+          "claude-fable-5-2",
+          "Claude Fable 5.2",
+          "high",
+          91,
+          10.55
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "xhigh",
+          100,
+          0.72
+        ],
+        [
+          "gpt-6-2-astra",
+          "GPT-6.2 Astra",
+          "medium",
+          100,
+          0.92
+        ],
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "medium",
+          100,
+          1.23
+        ],
+        [
+          "claude-opus-5-5",
+          "Opus 5.5",
+          "high",
+          100,
+          2.48
+        ],
+        [
+          "gemini-4-carbon",
+          "Gemini 4 Carbon",
+          "medium",
+          94,
+          1.6
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Sonnet 5.5",
+          "medium",
+          100,
+          0.74
+        ],
+        [
+          "claude-opus-5",
+          "Opus 5",
+          "medium",
+          100,
+          4.97
+        ],
+        [
+          "claude-opus-5-5",
+          "Opus 5.5",
+          "xhigh",
+          100,
+          7.3
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "medium",
+          100,
+          0.81
+        ],
+        [
+          "gpt-5-6-luna",
+          "GPT-5.6 Luna",
+          "max",
+          100,
+          0.06
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "xhigh",
+          100,
+          0.05
+        ],
+        [
+          "claude-haiku-5-5",
+          "Haiku 5.5",
+          "xhigh",
+          100,
+          0.73
+        ],
+        [
+          "deepseek-v4-pro-unresolved",
+          "DeepSeek V4 Pro (revisão não indicada)",
+          "reported",
+          100,
+          0.14
+        ],
+        [
+          "gpt-6-3-astra",
+          "GPT-6.3 Astra (provisório)",
+          "xhigh",
+          100,
+          4.42
+        ],
+        [
+          "gpt-6-3-astra",
+          "GPT-6.3 Astra (provisório)",
+          "medium",
+          100,
+          1.01
+        ]
+      ],
+      "costUnit": "USD médio/run",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-mcp-calls",
+      "title": "BlenderBench AI (MCP) — Chamadas de ferramentas",
+      "source": "blenderBenchLive",
+      "version": "2026-12-15",
+      "publishedAt": "2026-12-15",
+      "unit": "calls",
+      "note": "Snapshot ao vivo, board Full/all scenes. Rating 1500 central, IC bootstrap 90%; prov <5 votos decisivos; não classificar provisórios como vencedores. Done e Success são métricas do site, não qualidade de malha.",
+      "rows": [
+        [
+          "claude-sonnet-5-5",
+          "Sonnet 5.5",
+          "xhigh",
+          100,
+          1.91
+        ],
+        [
+          "gpt-6-2-astra",
+          "GPT-6.2 Astra",
+          "xhigh",
+          42,
+          3.07
+        ],
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "xhigh",
+          51,
+          1
+        ],
+        [
+          "gemini-4-neon",
+          "Gemini 4 Neon",
+          "xhigh",
+          44,
+          5.78
+        ],
+        [
+          "claude-fable-5-2",
+          "Claude Fable 5.2",
+          "high",
+          51,
+          10.55
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "xhigh",
+          33,
+          0.72
+        ],
+        [
+          "gpt-6-2-astra",
+          "GPT-6.2 Astra",
+          "medium",
+          17,
+          0.92
+        ],
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "medium",
+          13,
+          1.23
+        ],
+        [
+          "claude-opus-5-5",
+          "Opus 5.5",
+          "high",
+          57,
+          2.48
+        ],
+        [
+          "gemini-4-carbon",
+          "Gemini 4 Carbon",
+          "medium",
+          27,
+          1.6
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Sonnet 5.5",
+          "medium",
+          24,
+          0.74
+        ],
+        [
+          "claude-opus-5",
+          "Opus 5",
+          "medium",
+          74,
+          4.97
+        ],
+        [
+          "claude-opus-5-5",
+          "Opus 5.5",
+          "xhigh",
+          87,
+          7.3
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "medium",
+          29,
+          0.81
+        ],
+        [
+          "gpt-5-6-luna",
+          "GPT-5.6 Luna",
+          "max",
+          23,
+          0.06
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "xhigh",
+          34,
+          0.05
+        ],
+        [
+          "claude-haiku-5-5",
+          "Haiku 5.5",
+          "xhigh",
+          64,
+          0.73
+        ],
+        [
+          "deepseek-v4-pro-unresolved",
+          "DeepSeek V4 Pro (revisão não indicada)",
+          "reported",
+          44,
+          0.14
+        ],
+        [
+          "gpt-6-3-astra",
+          "GPT-6.3 Astra (provisório)",
+          "xhigh",
+          92,
+          4.42
+        ],
+        [
+          "gpt-6-3-astra",
+          "GPT-6.3 Astra (provisório)",
+          "medium",
+          23,
+          1.01
+        ]
+      ],
+      "costUnit": "USD médio/run",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-mcp-time",
+      "title": "BlenderBench AI (MCP) — Tempo médio",
+      "source": "blenderBenchLive",
+      "version": "2026-12-15",
+      "publishedAt": "2026-12-15",
+      "unit": "s",
+      "note": "Snapshot ao vivo, board Full/all scenes. Rating 1500 central, IC bootstrap 90%; prov <5 votos decisivos; não classificar provisórios como vencedores. Done e Success são métricas do site, não qualidade de malha.",
+      "rows": [
+        [
+          "claude-sonnet-5-5",
+          "Sonnet 5.5",
+          "xhigh",
+          1135,
+          1.91
+        ],
+        [
+          "gpt-6-2-astra",
+          "GPT-6.2 Astra",
+          "xhigh",
+          1583,
+          3.07
+        ],
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "xhigh",
+          1105,
+          1
+        ],
+        [
+          "gemini-4-neon",
+          "Gemini 4 Neon",
+          "xhigh",
+          2609,
+          5.78
+        ],
+        [
+          "claude-fable-5-2",
+          "Claude Fable 5.2",
+          "high",
+          2313,
+          10.55
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "xhigh",
+          1586,
+          0.72
+        ],
+        [
+          "gpt-6-2-astra",
+          "GPT-6.2 Astra",
+          "medium",
+          850,
+          0.92
+        ],
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "medium",
+          394,
+          1.23
+        ],
+        [
+          "claude-opus-5-5",
+          "Opus 5.5",
+          "high",
+          1305,
+          2.48
+        ],
+        [
+          "gemini-4-carbon",
+          "Gemini 4 Carbon",
+          "medium",
+          2303,
+          1.6
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Sonnet 5.5",
+          "medium",
+          927,
+          0.74
+        ],
+        [
+          "claude-opus-5",
+          "Opus 5",
+          "medium",
+          1881,
+          4.97
+        ],
+        [
+          "claude-opus-5-5",
+          "Opus 5.5",
+          "xhigh",
+          2511,
+          7.3
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "medium",
+          1678,
+          0.81
+        ],
+        [
+          "gpt-5-6-luna",
+          "GPT-5.6 Luna",
+          "max",
+          685,
+          0.06
+        ],
+        [
+          "gpt-6-luna",
+          "GPT-6 Luna",
+          "xhigh",
+          866,
+          0.05
+        ],
+        [
+          "claude-haiku-5-5",
+          "Haiku 5.5",
+          "xhigh",
+          751,
+          0.73
+        ],
+        [
+          "deepseek-v4-pro-unresolved",
+          "DeepSeek V4 Pro (revisão não indicada)",
+          "reported",
+          923,
+          0.14
+        ],
+        [
+          "gpt-6-3-astra",
+          "GPT-6.3 Astra (provisório)",
+          "xhigh",
+          1598,
+          4.42
+        ],
+        [
+          "gpt-6-3-astra",
+          "GPT-6.3 Astra (provisório)",
+          "medium",
+          913,
+          1.01
+        ]
+      ],
+      "costUnit": "USD médio/run",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-glb-preliminary",
+      "title": "Intelligence Blender — preferência visual GLB (preliminar)",
+      "source": "intelligenceBlender",
+      "version": "2026-12-15",
+      "publishedAt": "2026-12-15",
+      "unit": "Elo",
+      "note": "Board preliminar. LLMs executam bpy; geradores produzem malhas diretas. GLB renderizado comparado por usuários; não avalia editabilidade .blend, UV ou rigging.",
+      "rows": [
+        [
+          "gpt-6-3-astra",
+          "GPT-6.3 Astra",
+          "max · 225 batalhas",
+          1594,
+          null
+        ],
+        [
+          "gpt-6-2-astra",
+          "GPT-6.2 Astra",
+          "max · 204 batalhas",
+          1404,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "max · 512 batalhas",
+          1362,
+          null
+        ],
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "max · 481 batalhas",
+          1362,
+          null
+        ],
+        [
+          "gpt-6-1-sol",
+          "GPT-6.1 Sol",
+          "max · 681 batalhas",
+          1334,
+          null
+        ],
+        [
+          "gemini-4-argon",
+          "Gemini 4 Argon",
+          "reported · 743 batalhas",
+          1329,
+          null
+        ],
+        [
+          "hy3d-3-6",
+          "Hy3D 3.6",
+          "reported · 225 batalhas",
+          1325,
+          null
+        ],
+        [
+          "meshy-7-1",
+          "Meshy 7.1",
+          "reported · 386 batalhas",
+          1318,
+          null
+        ],
+        [
+          "claude-sonnet-5-5",
+          "Claude Sonnet 5.5",
+          "reported · 469 batalhas",
+          1211,
+          null
+        ],
+        [
+          "muse-wonder-full",
+          "Muse Wonder Full",
+          "reported · 278 batalhas",
+          1196,
+          null
+        ],
+        [
+          "glm-5-4",
+          "GLM-5.4",
+          "reported · 230 batalhas",
+          1152,
+          null
+        ],
+        [
+          "gemini-3-8-flash",
+          "Gemini 3.8 Flash",
+          "reported",
+          1128,
+          null
+        ],
+        [
+          "hunyuan-3d-3-1-pro",
+          "Hunyuan 3D v3.1 Pro",
+          "reported",
+          1111,
+          null
+        ],
+        [
+          "tripo-h3-1",
+          "Tripo H3.1",
+          "reported",
+          1111,
+          null
+        ],
+        [
+          "kimi-k3",
+          "Kimi K3",
+          "reported",
+          1106,
+          null
+        ],
+        [
+          "gpt-6-sol",
+          "GPT-6 Sol",
+          "reported",
+          1099,
+          null
+        ],
+        [
+          "muse-wonder",
+          "Muse Wonder",
+          "max",
+          1099,
+          null
+        ],
+        [
+          "grok-4-6",
+          "Grok 4.6",
+          "reported",
+          1096,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-refresh-overall",
+      "title": "Refresh BlenderBench — Global",
+      "source": "refreshBlenderBench",
+      "version": "2026-10",
+      "publishedAt": "2026-10",
+      "unit": "reward 0–1",
+      "note": "20 tarefas; recompensa média, não pass rate. Custo estimado somente no agregado.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          0.686,
+          2.76
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          0.642,
+          1.03
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-refresh-modeling",
+      "title": "Refresh BlenderBench — Modelagem/cena",
+      "source": "refreshBlenderBench",
+      "version": "2026-10",
+      "publishedAt": "2026-10",
+      "unit": "reward 0–1",
+      "note": "3 tarefas; recompensa média, não pass rate. Custo estimado somente no agregado.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          0.516,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          0.665,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-refresh-rig",
+      "title": "Refresh BlenderBench — Rigging",
+      "source": "refreshBlenderBench",
+      "version": "2026-10",
+      "publishedAt": "2026-10",
+      "unit": "reward 0–1",
+      "note": "2 tarefas; recompensa média, não pass rate. Custo estimado somente no agregado.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          0.93,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          0.623,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-refresh-animation",
+      "title": "Refresh BlenderBench — Animação",
+      "source": "refreshBlenderBench",
+      "version": "2026-10",
+      "publishedAt": "2026-10",
+      "unit": "reward 0–1",
+      "note": "6 tarefas; recompensa média, não pass rate. Custo estimado somente no agregado.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          0.534,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          0.499,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-refresh-camera",
+      "title": "Refresh BlenderBench — Câmera",
+      "source": "refreshBlenderBench",
+      "version": "2026-10",
+      "publishedAt": "2026-10",
+      "unit": "reward 0–1",
+      "note": "1 tarefas; recompensa média, não pass rate. Custo estimado somente no agregado.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          0.948,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          0.824,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-refresh-materials",
+      "title": "Refresh BlenderBench — Materiais",
+      "source": "refreshBlenderBench",
+      "version": "2026-10",
+      "publishedAt": "2026-10",
+      "unit": "reward 0–1",
+      "note": "1 tarefas; recompensa média, não pass rate. Custo estimado somente no agregado.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          0.858,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          0.78,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-refresh-light",
+      "title": "Refresh BlenderBench — Iluminação",
+      "source": "refreshBlenderBench",
+      "version": "2026-10",
+      "publishedAt": "2026-10",
+      "unit": "reward 0–1",
+      "note": "1 tarefas; recompensa média, não pass rate. Custo estimado somente no agregado.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          0.934,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          0.756,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-refresh-complete",
+      "title": "Refresh BlenderBench — Produção completa",
+      "source": "refreshBlenderBench",
+      "version": "2026-10",
+      "publishedAt": "2026-10",
+      "unit": "reward 0–1",
+      "note": "1 tarefas; recompensa média, não pass rate. Custo estimado somente no agregado.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          0.644,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          0.529,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-refresh-uv",
+      "title": "Refresh BlenderBench — Retopologia/UV vestuário",
+      "source": "refreshBlenderBench",
+      "version": "2026-10",
+      "publishedAt": "2026-10",
+      "unit": "reward 0–1",
+      "note": "2 tarefas; recompensa média, não pass rate. Custo estimado somente no agregado.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          0.917,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          0.735,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-refresh-cloth",
+      "title": "Refresh BlenderBench — Simulação de tecido",
+      "source": "refreshBlenderBench",
+      "version": "2026-10",
+      "publishedAt": "2026-10",
+      "unit": "reward 0–1",
+      "note": "2 tarefas; recompensa média, não pass rate. Custo estimado somente no agregado.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          0.546,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          0.734,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-refresh-hair",
+      "title": "Refresh BlenderBench — Dinâmica de cabelo",
+      "source": "refreshBlenderBench",
+      "version": "2026-10",
+      "publishedAt": "2026-10",
+      "unit": "reward 0–1",
+      "note": "1 tarefas; recompensa média, não pass rate. Custo estimado somente no agregado.",
+      "rows": [
+        [
+          "gpt-6-astra",
+          "GPT-6 Astra",
+          "reported",
+          0.801,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          0.772,
+          null
+        ]
+      ],
+      "costUnit": "USD/tarefa",
+      "nature": "independent"
+    },
+    {
+      "id": "blender-dust-3dcode-exec",
+      "title": "Dust paper — 3DCodeBench multiview — execução",
+      "source": "dustPaper",
+      "version": "2026-12-13",
+      "publishedAt": "2026-12-13",
+      "unit": "%",
+      "note": "Tabela 2, 1 geração por tarefa, falhas = 0; 210 categorias 3DCodeBench, 1500 CADBench, 600 Sand3D-Bench. Dust usa Sand3D sobre Blender; baselines com linguagens e esforços próprios. Autor do modelo, não avaliação independente.",
+      "rows": [
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "reported",
+          98.1,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          98.6,
+          null
+        ],
+        [
+          "gpt-5-5",
+          "GPT-5.5",
+          "reported",
+          93.3,
+          null
+        ],
+        [
+          "claude-opus-4-7",
+          "Claude Opus 4.7",
+          "reported",
+          93.3,
+          null
+        ],
+        [
+          "gemini-3-1-pro",
+          "Gemini 3.1 Pro",
+          "reported",
+          76.7,
+          null
+        ],
+        [
+          "kimi-k3-1-pro",
+          "Kimi K3.1 Pro",
+          "reported",
+          94.8,
+          null
+        ],
+        [
+          "mistral-large-4",
+          "Mistral Large 4",
+          "reported",
+          84.3,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (revisão não confirmada)",
+          "reported",
+          61,
+          null
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          63.3,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4-35B-A3B",
+          "reported",
+          67.1,
+          null
+        ],
+        [
+          "qwen3-8-27b-base",
+          "Qwen3.8-27B base",
+          "reported",
+          73.3,
+          null
+        ],
+        [
+          "codingdino-27b",
+          "CodingDINO 27B",
+          "reported",
+          81,
+          null
+        ],
+        [
+          "dust-research-v1-2b",
+          "Dust 2B",
+          "none",
+          98.6,
+          null
+        ],
+        [
+          "dust-research-v1-4b",
+          "Dust 4B",
+          "none",
+          99.5,
+          null
+        ],
+        [
+          "dust-research-v1-9b",
+          "Dust 9B",
+          "none",
+          99.5,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "blender-dust-3dcode-f1",
+      "title": "Dust paper — 3DCodeBench multiview — rigid F1",
+      "source": "dustPaper",
+      "version": "2026-12-13",
+      "publishedAt": "2026-12-13",
+      "unit": "0–1",
+      "note": "Tabela 2, 1 geração por tarefa, falhas = 0; 210 categorias 3DCodeBench, 1500 CADBench, 600 Sand3D-Bench. Dust usa Sand3D sobre Blender; baselines com linguagens e esforços próprios. Autor do modelo, não avaliação independente.",
+      "rows": [
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "reported",
+          0.537,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          0.485,
+          null
+        ],
+        [
+          "gpt-5-5",
+          "GPT-5.5",
+          "reported",
+          0.468,
+          null
+        ],
+        [
+          "claude-opus-4-7",
+          "Claude Opus 4.7",
+          "reported",
+          0.38,
+          null
+        ],
+        [
+          "gemini-3-1-pro",
+          "Gemini 3.1 Pro",
+          "reported",
+          0.364,
+          null
+        ],
+        [
+          "kimi-k3-1-pro",
+          "Kimi K3.1 Pro",
+          "reported",
+          0.438,
+          null
+        ],
+        [
+          "mistral-large-4",
+          "Mistral Large 4",
+          "reported",
+          0.357,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (revisão não confirmada)",
+          "reported",
+          0.258,
+          null
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          0.271,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4-35B-A3B",
+          "reported",
+          0.294,
+          null
+        ],
+        [
+          "qwen3-8-27b-base",
+          "Qwen3.8-27B base",
+          "reported",
+          0.278,
+          null
+        ],
+        [
+          "codingdino-27b",
+          "CodingDINO 27B",
+          "reported",
+          0.314,
+          null
+        ],
+        [
+          "dust-research-v1-2b",
+          "Dust 2B",
+          "none",
+          0.452,
+          null
+        ],
+        [
+          "dust-research-v1-4b",
+          "Dust 4B",
+          "none",
+          0.467,
+          null
+        ],
+        [
+          "dust-research-v1-9b",
+          "Dust 9B",
+          "none",
+          0.475,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "blender-dust-3dcode-siglip",
+      "title": "Dust paper — 3DCodeBench multiview — SigLIP-2",
+      "source": "dustPaper",
+      "version": "2026-12-13",
+      "publishedAt": "2026-12-13",
+      "unit": "0–1",
+      "note": "Tabela 2, 1 geração por tarefa, falhas = 0; 210 categorias 3DCodeBench, 1500 CADBench, 600 Sand3D-Bench. Dust usa Sand3D sobre Blender; baselines com linguagens e esforços próprios. Autor do modelo, não avaliação independente.",
+      "rows": [
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "reported",
+          0.837,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          0.79,
+          null
+        ],
+        [
+          "gpt-5-5",
+          "GPT-5.5",
+          "reported",
+          0.785,
+          null
+        ],
+        [
+          "claude-opus-4-7",
+          "Claude Opus 4.7",
+          "reported",
+          0.751,
+          null
+        ],
+        [
+          "gemini-3-1-pro",
+          "Gemini 3.1 Pro",
+          "reported",
+          0.626,
+          null
+        ],
+        [
+          "kimi-k3-1-pro",
+          "Kimi K3.1 Pro",
+          "reported",
+          0.782,
+          null
+        ],
+        [
+          "mistral-large-4",
+          "Mistral Large 4",
+          "reported",
+          0.681,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (revisão não confirmada)",
+          "reported",
+          0.484,
+          null
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          0.506,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4-35B-A3B",
+          "reported",
+          0.538,
+          null
+        ],
+        [
+          "qwen3-8-27b-base",
+          "Qwen3.8-27B base",
+          "reported",
+          0.572,
+          null
+        ],
+        [
+          "codingdino-27b",
+          "CodingDINO 27B",
+          "reported",
+          0.633,
+          null
+        ],
+        [
+          "dust-research-v1-2b",
+          "Dust 2B",
+          "none",
+          0.766,
+          null
+        ],
+        [
+          "dust-research-v1-4b",
+          "Dust 4B",
+          "none",
+          0.782,
+          null
+        ],
+        [
+          "dust-research-v1-9b",
+          "Dust 9B",
+          "none",
+          0.783,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "blender-dust-3dcode-uni3d",
+      "title": "Dust paper — 3DCodeBench multiview — Uni3D",
+      "source": "dustPaper",
+      "version": "2026-12-13",
+      "publishedAt": "2026-12-13",
+      "unit": "0–1",
+      "note": "Tabela 2, 1 geração por tarefa, falhas = 0; 210 categorias 3DCodeBench, 1500 CADBench, 600 Sand3D-Bench. Dust usa Sand3D sobre Blender; baselines com linguagens e esforços próprios. Autor do modelo, não avaliação independente.",
+      "rows": [
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "reported",
+          0.675,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          0.601,
+          null
+        ],
+        [
+          "gpt-5-5",
+          "GPT-5.5",
+          "reported",
+          0.553,
+          null
+        ],
+        [
+          "claude-opus-4-7",
+          "Claude Opus 4.7",
+          "reported",
+          0.481,
+          null
+        ],
+        [
+          "gemini-3-1-pro",
+          "Gemini 3.1 Pro",
+          "reported",
+          0.455,
+          null
+        ],
+        [
+          "kimi-k3-1-pro",
+          "Kimi K3.1 Pro",
+          "reported",
+          0.554,
+          null
+        ],
+        [
+          "mistral-large-4",
+          "Mistral Large 4",
+          "reported",
+          0.463,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (revisão não confirmada)",
+          "reported",
+          0.341,
+          null
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          0.317,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4-35B-A3B",
+          "reported",
+          0.369,
+          null
+        ],
+        [
+          "qwen3-8-27b-base",
+          "Qwen3.8-27B base",
+          "reported",
+          0.346,
+          null
+        ],
+        [
+          "codingdino-27b",
+          "CodingDINO 27B",
+          "reported",
+          0.378,
+          null
+        ],
+        [
+          "dust-research-v1-2b",
+          "Dust 2B",
+          "none",
+          0.533,
+          null
+        ],
+        [
+          "dust-research-v1-4b",
+          "Dust 4B",
+          "none",
+          0.562,
+          null
+        ],
+        [
+          "dust-research-v1-9b",
+          "Dust 9B",
+          "none",
+          0.568,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "blender-dust-cad-vsr",
+      "title": "Dust paper — CADBench — sólidos válidos (VSR)",
+      "source": "dustPaper",
+      "version": "2026-12-13",
+      "publishedAt": "2026-12-13",
+      "unit": "0–1",
+      "note": "Tabela 2, 1 geração por tarefa, falhas = 0; 210 categorias 3DCodeBench, 1500 CADBench, 600 Sand3D-Bench. Dust usa Sand3D sobre Blender; baselines com linguagens e esforços próprios. Autor do modelo, não avaliação independente.",
+      "rows": [
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "reported",
+          0.935,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          0.954,
+          null
+        ],
+        [
+          "claude-opus-4-7",
+          "Claude Opus 4.7",
+          "reported",
+          0.859,
+          null
+        ],
+        [
+          "gemini-3-1-unspecified",
+          "Gemini 3.1 (variante não especificada)",
+          "reported",
+          0.791,
+          null
+        ],
+        [
+          "kimi-k3-1-pro",
+          "Kimi K3.1 Pro",
+          "reported",
+          0.749,
+          null
+        ],
+        [
+          "mistral-large-4",
+          "Mistral Large 4",
+          "reported",
+          0.929,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (revisão não confirmada)",
+          "reported",
+          0.645,
+          null
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          0.783,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4-35B-A3B",
+          "reported",
+          0.749,
+          null
+        ],
+        [
+          "qwen3-8-27b-base",
+          "Qwen3.8-27B base",
+          "reported",
+          0.669,
+          null
+        ],
+        [
+          "cad-coder",
+          "CAD-Coder 13.4B",
+          "reported",
+          0.927,
+          null
+        ],
+        [
+          "dust-research-v1-2b",
+          "Dust 2B",
+          "none",
+          0.955,
+          null
+        ],
+        [
+          "dust-research-v1-4b",
+          "Dust 4B",
+          "none",
+          0.949,
+          null
+        ],
+        [
+          "dust-research-v1-9b",
+          "Dust 9B",
+          "none",
+          0.945,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "blender-dust-cad-iou",
+      "title": "Dust paper — CADBench — IoU mediana",
+      "source": "dustPaper",
+      "version": "2026-12-13",
+      "publishedAt": "2026-12-13",
+      "unit": "0–1",
+      "note": "Tabela 2, 1 geração por tarefa, falhas = 0; 210 categorias 3DCodeBench, 1500 CADBench, 600 Sand3D-Bench. Dust usa Sand3D sobre Blender; baselines com linguagens e esforços próprios. Autor do modelo, não avaliação independente.",
+      "rows": [
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "reported",
+          0.754,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          0.585,
+          null
+        ],
+        [
+          "claude-opus-4-7",
+          "Claude Opus 4.7",
+          "reported",
+          0.452,
+          null
+        ],
+        [
+          "gemini-3-1-unspecified",
+          "Gemini 3.1 (variante não especificada)",
+          "reported",
+          0.464,
+          null
+        ],
+        [
+          "kimi-k3-1-pro",
+          "Kimi K3.1 Pro",
+          "reported",
+          0.382,
+          null
+        ],
+        [
+          "mistral-large-4",
+          "Mistral Large 4",
+          "reported",
+          0.434,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (revisão não confirmada)",
+          "reported",
+          0.224,
+          null
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          0.373,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4-35B-A3B",
+          "reported",
+          0.319,
+          null
+        ],
+        [
+          "qwen3-8-27b-base",
+          "Qwen3.8-27B base",
+          "reported",
+          0.242,
+          null
+        ],
+        [
+          "cad-coder",
+          "CAD-Coder 13.4B",
+          "reported",
+          0.341,
+          null
+        ],
+        [
+          "dust-research-v1-2b",
+          "Dust 2B",
+          "none",
+          0.509,
+          null
+        ],
+        [
+          "dust-research-v1-4b",
+          "Dust 4B",
+          "none",
+          0.54,
+          null
+        ],
+        [
+          "dust-research-v1-9b",
+          "Dust 9B",
+          "none",
+          0.507,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "blender-dust-cad-f1",
+      "title": "Dust paper — CADBench — rigid F1 mediana",
+      "source": "dustPaper",
+      "version": "2026-12-13",
+      "publishedAt": "2026-12-13",
+      "unit": "0–1",
+      "note": "Tabela 2, 1 geração por tarefa, falhas = 0; 210 categorias 3DCodeBench, 1500 CADBench, 600 Sand3D-Bench. Dust usa Sand3D sobre Blender; baselines com linguagens e esforços próprios. Autor do modelo, não avaliação independente.",
+      "rows": [
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "reported",
+          0.959,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          0.777,
+          null
+        ],
+        [
+          "claude-opus-4-7",
+          "Claude Opus 4.7",
+          "reported",
+          0.533,
+          null
+        ],
+        [
+          "gemini-3-1-unspecified",
+          "Gemini 3.1 (variante não especificada)",
+          "reported",
+          0.577,
+          null
+        ],
+        [
+          "kimi-k3-1-pro",
+          "Kimi K3.1 Pro",
+          "reported",
+          0.509,
+          null
+        ],
+        [
+          "mistral-large-4",
+          "Mistral Large 4",
+          "reported",
+          0.512,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (revisão não confirmada)",
+          "reported",
+          0.28,
+          null
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          0.448,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4-35B-A3B",
+          "reported",
+          0.339,
+          null
+        ],
+        [
+          "qwen3-8-27b-base",
+          "Qwen3.8-27B base",
+          "reported",
+          0.26,
+          null
+        ],
+        [
+          "cad-coder",
+          "CAD-Coder 13.4B",
+          "reported",
+          0.393,
+          null
+        ],
+        [
+          "dust-research-v1-2b",
+          "Dust 2B",
+          "none",
+          0.686,
+          null
+        ],
+        [
+          "dust-research-v1-4b",
+          "Dust 4B",
+          "none",
+          0.694,
+          null
+        ],
+        [
+          "dust-research-v1-9b",
+          "Dust 9B",
+          "none",
+          0.712,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "blender-dust-sand-f1",
+      "title": "Dust paper — Sand3D-Bench — rigid F1",
+      "source": "dustPaper",
+      "version": "2026-12-13",
+      "publishedAt": "2026-12-13",
+      "unit": "0–1",
+      "note": "Tabela 2, 1 geração por tarefa, falhas = 0; 210 categorias 3DCodeBench, 1500 CADBench, 600 Sand3D-Bench. Dust usa Sand3D sobre Blender; baselines com linguagens e esforços próprios. Autor do modelo, não avaliação independente.",
+      "rows": [
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "reported",
+          0.717,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          0.625,
+          null
+        ],
+        [
+          "kimi-k3-1-pro",
+          "Kimi K3.1 Pro",
+          "reported",
+          0.581,
+          null
+        ],
+        [
+          "mistral-large-4",
+          "Mistral Large 4",
+          "reported",
+          0.441,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (revisão não confirmada)",
+          "reported",
+          0.276,
+          null
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          0.252,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4-35B-A3B",
+          "reported",
+          0.324,
+          null
+        ],
+        [
+          "qwen3-8-27b-base",
+          "Qwen3.8-27B base",
+          "reported",
+          0.37,
+          null
+        ],
+        [
+          "codingdino-27b",
+          "CodingDINO 27B",
+          "reported",
+          0.335,
+          null
+        ],
+        [
+          "dust-research-v1-2b",
+          "Dust 2B",
+          "none",
+          0.627,
+          null
+        ],
+        [
+          "dust-research-v1-4b",
+          "Dust 4B",
+          "none",
+          0.663,
+          null
+        ],
+        [
+          "dust-research-v1-9b",
+          "Dust 9B",
+          "none",
+          0.666,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "blender-dust-sand-dino",
+      "title": "Dust paper — Sand3D-Bench — DINOv3",
+      "source": "dustPaper",
+      "version": "2026-12-13",
+      "publishedAt": "2026-12-13",
+      "unit": "0–1",
+      "note": "Tabela 2, 1 geração por tarefa, falhas = 0; 210 categorias 3DCodeBench, 1500 CADBench, 600 Sand3D-Bench. Dust usa Sand3D sobre Blender; baselines com linguagens e esforços próprios. Autor do modelo, não avaliação independente.",
+      "rows": [
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "reported",
+          0.844,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          0.772,
+          null
+        ],
+        [
+          "kimi-k3-1-pro",
+          "Kimi K3.1 Pro",
+          "reported",
+          0.744,
+          null
+        ],
+        [
+          "mistral-large-4",
+          "Mistral Large 4",
+          "reported",
+          0.634,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (revisão não confirmada)",
+          "reported",
+          0.386,
+          null
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          0.353,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4-35B-A3B",
+          "reported",
+          0.44,
+          null
+        ],
+        [
+          "qwen3-8-27b-base",
+          "Qwen3.8-27B base",
+          "reported",
+          0.485,
+          null
+        ],
+        [
+          "codingdino-27b",
+          "CodingDINO 27B",
+          "reported",
+          0.445,
+          null
+        ],
+        [
+          "dust-research-v1-2b",
+          "Dust 2B",
+          "none",
+          0.766,
+          null
+        ],
+        [
+          "dust-research-v1-4b",
+          "Dust 4B",
+          "none",
+          0.785,
+          null
+        ],
+        [
+          "dust-research-v1-9b",
+          "Dust 9B",
+          "none",
+          0.788,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "blender-dust-text-exec",
+      "title": "Dust paper — 3DCodeBench texto: Execução",
+      "source": "dustPaper",
+      "version": "2026-12-13",
+      "publishedAt": "2026-12-13",
+      "unit": "%",
+      "note": "Tabela A16; 210 categorias, falhas = 0; modelo do autor avaliado no próprio protocolo. Não misturar SigLIP texto com SigLIP multiview.",
+      "rows": [
+        [
+          "gpt-5-5",
+          "GPT-5.5",
+          "reported",
+          87.6,
+          null
+        ],
+        [
+          "claude-opus-4-7",
+          "Claude Opus 4.7",
+          "reported",
+          89,
+          null
+        ],
+        [
+          "gemini-3-1-pro",
+          "Gemini 3.1 Pro",
+          "reported",
+          69.5,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          98.6,
+          null
+        ],
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "reported",
+          98.1,
+          null
+        ],
+        [
+          "kimi-k3-1-pro",
+          "Kimi K3.1 Pro",
+          "reported",
+          86.2,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (revisão não confirmada)",
+          "reported",
+          62.9,
+          null
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          51,
+          null
+        ],
+        [
+          "mistral-large-4",
+          "Mistral Large 4",
+          "reported",
+          86.2,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4-35B-A3B",
+          "reported",
+          71,
+          null
+        ],
+        [
+          "dust-research-v1-2b",
+          "Dust 2B",
+          "none",
+          100,
+          null
+        ],
+        [
+          "dust-research-v1-4b",
+          "Dust 4B",
+          "none",
+          98.6,
+          null
+        ],
+        [
+          "dust-research-v1-9b",
+          "Dust 9B",
+          "none",
+          98.1,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "blender-dust-text-siglip",
+      "title": "Dust paper — 3DCodeBench texto: SigLIP-2",
+      "source": "dustPaper",
+      "version": "2026-12-13",
+      "publishedAt": "2026-12-13",
+      "unit": "0–1",
+      "note": "Tabela A16; 210 categorias, falhas = 0; modelo do autor avaliado no próprio protocolo. Não misturar SigLIP texto com SigLIP multiview.",
+      "rows": [
+        [
+          "gpt-5-5",
+          "GPT-5.5",
+          "reported",
+          0.153,
+          null
+        ],
+        [
+          "claude-opus-4-7",
+          "Claude Opus 4.7",
+          "reported",
+          0.143,
+          null
+        ],
+        [
+          "gemini-3-1-pro",
+          "Gemini 3.1 Pro",
+          "reported",
+          0.111,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          0.163,
+          null
+        ],
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "reported",
+          0.178,
+          null
+        ],
+        [
+          "kimi-k3-1-pro",
+          "Kimi K3.1 Pro",
+          "reported",
+          0.15,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (revisão não confirmada)",
+          "reported",
+          0.096,
+          null
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          0.079,
+          null
+        ],
+        [
+          "mistral-large-4",
+          "Mistral Large 4",
+          "reported",
+          0.136,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4-35B-A3B",
+          "reported",
+          0.111,
+          null
+        ],
+        [
+          "dust-research-v1-2b",
+          "Dust 2B",
+          "none",
+          0.141,
+          null
+        ],
+        [
+          "dust-research-v1-4b",
+          "Dust 4B",
+          "none",
+          0.138,
+          null
+        ],
+        [
+          "dust-research-v1-9b",
+          "Dust 9B",
+          "none",
+          0.141,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "blender-dust-text-uni3d",
+      "title": "Dust paper — 3DCodeBench texto: Uni3D",
+      "source": "dustPaper",
+      "version": "2026-12-13",
+      "publishedAt": "2026-12-13",
+      "unit": "0–1",
+      "note": "Tabela A16; 210 categorias, falhas = 0; modelo do autor avaliado no próprio protocolo. Não misturar SigLIP texto com SigLIP multiview.",
+      "rows": [
+        [
+          "gpt-5-5",
+          "GPT-5.5",
+          "reported",
+          0.232,
+          null
+        ],
+        [
+          "claude-opus-4-7",
+          "Claude Opus 4.7",
+          "reported",
+          0.225,
+          null
+        ],
+        [
+          "gemini-3-1-pro",
+          "Gemini 3.1 Pro",
+          "reported",
+          0.176,
+          null
+        ],
+        [
+          "claude-opus-5-5",
+          "Claude Opus 5.5",
+          "reported",
+          0.267,
+          null
+        ],
+        [
+          "gpt-6-2-sol",
+          "GPT-6.2 Sol",
+          "reported",
+          0.274,
+          null
+        ],
+        [
+          "kimi-k3-1-pro",
+          "Kimi K3.1 Pro",
+          "reported",
+          0.234,
+          null
+        ],
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (revisão não confirmada)",
+          "reported",
+          0.157,
+          null
+        ],
+        [
+          "glm-5-3-flash",
+          "GLM-5.3 Flash",
+          "reported",
+          0.129,
+          null
+        ],
+        [
+          "mistral-large-4",
+          "Mistral Large 4",
+          "reported",
+          0.222,
+          null
+        ],
+        [
+          "qwen4-35b-a3b",
+          "Qwen4-35B-A3B",
+          "reported",
+          0.181,
+          null
+        ],
+        [
+          "dust-research-v1-2b",
+          "Dust 2B",
+          "none",
+          0.246,
+          null
+        ],
+        [
+          "dust-research-v1-4b",
+          "Dust 4B",
+          "none",
+          0.244,
+          null
+        ],
+        [
+          "dust-research-v1-9b",
+          "Dust 9B",
+          "none",
+          0.247,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-drex2-public",
+      "title": "Drex Max v2 — Public Decision Index",
+      "source": "drexMaxV2",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Relatório do fabricante. USD 0,04/M entrada; probabilidade por opção, sem geração livre. Latência mediana divulgada 171 ms.",
+      "rows": [
+        [
+          "drex-max-v2",
+          "Drex Max v2",
+          "reported",
+          71.8,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-drex2-decision",
+      "title": "Drex Max v2 — Decision Bench",
+      "source": "drexMaxV2",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Relatório do fabricante. USD 0,04/M entrada; probabilidade por opção, sem geração livre. Latência mediana divulgada 171 ms.",
+      "rows": [
+        [
+          "drex-max-v2",
+          "Drex Max v2",
+          "reported",
+          94.3,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-drex2-jev",
+      "title": "Drex Max v2 — JevBench",
+      "source": "drexMaxV2",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Relatório do fabricante. USD 0,04/M entrada; probabilidade por opção, sem geração livre. Latência mediana divulgada 171 ms.",
+      "rows": [
+        [
+          "drex-max-v2",
+          "Drex Max v2",
+          "reported",
+          93.5,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-drex2-bfcl",
+      "title": "Drex Max v2 — BFCL",
+      "source": "drexMaxV2",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Relatório do fabricante. USD 0,04/M entrada; probabilidade por opção, sem geração livre. Latência mediana divulgada 171 ms.",
+      "rows": [
+        [
+          "drex-max-v2",
+          "Drex Max v2",
+          "reported",
+          98.4,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-drex2-ragtruth",
+      "title": "Drex Max v2 — RAGTruth",
+      "source": "drexMaxV2",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Relatório do fabricante. USD 0,04/M entrada; probabilidade por opção, sem geração livre. Latência mediana divulgada 171 ms.",
+      "rows": [
+        [
+          "drex-max-v2",
+          "Drex Max v2",
+          "reported",
+          85.8,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-drex2-when",
+      "title": "Drex Max v2 — When2Call",
+      "source": "drexMaxV2",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Relatório do fabricante. USD 0,04/M entrada; probabilidade por opção, sem geração livre. Latência mediana divulgada 171 ms.",
+      "rows": [
+        [
+          "drex-max-v2",
+          "Drex Max v2",
+          "reported",
+          91.8,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-drex2-hellaswag",
+      "title": "Drex Max v2 — HellaSwag",
+      "source": "drexMaxV2",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Relatório do fabricante. USD 0,04/M entrada; probabilidade por opção, sem geração livre. Latência mediana divulgada 171 ms.",
+      "rows": [
+        [
+          "drex-max-v2",
+          "Drex Max v2",
+          "reported",
+          98.2,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-aa-dec14",
+      "title": "AA Decision Index v2.1 — 14/12",
+      "source": "drexAAReported",
+      "version": "2026-12-14",
+      "publishedAt": "2026-12-14",
+      "unit": "pontos",
+      "note": "Resultados independentes AA reproduzidos pelo fabricante Nace.AI; não misturar com Public Decision Index.",
+      "rows": [
+        [
+          "glide-v1-3",
+          "GLiDE v1.3",
+          "reported",
+          79,
+          null
+        ],
+        [
+          "subq-snap-1-3",
+          "SubQ Snap 1.3",
+          "reported",
+          77,
+          null
+        ],
+        [
+          "drex-max-v2",
+          "Drex Max v2",
+          "reported",
+          77,
+          137
+        ],
+        [
+          "liquid-d1-3-ultra",
+          "d1.3-ultra",
+          "reported",
+          76,
+          null
+        ],
+        [
+          "bison-31b",
+          "Bison 31B",
+          "reported",
+          76,
+          null
+        ],
+        [
+          "drex-max-v1-2",
+          "Drex Max v1.2",
+          "reported",
+          75,
+          null
+        ]
+      ],
+      "costUnit": "USD/1M tarefas",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-drex2-aa-aa-paperclip",
+      "title": "Drex — AA-Paperclip",
+      "source": "drexAAReported",
+      "version": "2026-12-14",
+      "publishedAt": "2026-12-14",
+      "unit": "pontos",
+      "note": "AA reportado por Nace.AI; arredondado.",
+      "rows": [
+        [
+          "drex-max-v2",
+          "Drex Max v2",
+          "reported",
+          79,
+          null
+        ],
+        [
+          "drex-max-v1-2",
+          "Drex Max v1.2",
+          "reported",
+          78,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-drex2-aa-aa-symmetry",
+      "title": "Drex — AA-Symmetry",
+      "source": "drexAAReported",
+      "version": "2026-12-14",
+      "publishedAt": "2026-12-14",
+      "unit": "pontos",
+      "note": "AA reportado por Nace.AI; arredondado.",
+      "rows": [
+        [
+          "drex-max-v2",
+          "Drex Max v2",
+          "reported",
+          91,
+          null
+        ],
+        [
+          "drex-max-v1-2",
+          "Drex Max v1.2",
+          "reported",
+          83,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-drex2-aa-evalsafe-o-net-aa",
+      "title": "Drex — EvalSafe-O*NET-AA",
+      "source": "drexAAReported",
+      "version": "2026-12-14",
+      "publishedAt": "2026-12-14",
+      "unit": "pontos",
+      "note": "AA reportado por Nace.AI; arredondado.",
+      "rows": [
+        [
+          "drex-max-v2",
+          "Drex Max v2",
+          "reported",
+          89,
+          null
+        ],
+        [
+          "drex-max-v1-2",
+          "Drex Max v1.2",
+          "reported",
+          88,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-drex2-aa-aa-omniscience-decision",
+      "title": "Drex — AA-Omniscience-Decision",
+      "source": "drexAAReported",
+      "version": "2026-12-14",
+      "publishedAt": "2026-12-14",
+      "unit": "pontos",
+      "note": "AA reportado por Nace.AI; arredondado.",
+      "rows": [
+        [
+          "drex-max-v2",
+          "Drex Max v2",
+          "reported",
+          60,
+          null
+        ],
+        [
+          "drex-max-v1-2",
+          "Drex Max v1.2",
+          "reported",
+          60,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-drex2-aa-hle-multichoice",
+      "title": "Drex — HLE-MultiChoice",
+      "source": "drexAAReported",
+      "version": "2026-12-14",
+      "publishedAt": "2026-12-14",
+      "unit": "pontos",
+      "note": "AA reportado por Nace.AI; arredondado.",
+      "rows": [
+        [
+          "drex-max-v2",
+          "Drex Max v2",
+          "reported",
+          50,
+          null
+        ],
+        [
+          "drex-max-v1-2",
+          "Drex Max v1.2",
+          "reported",
+          51,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-drex2-aa-when2call",
+      "title": "Drex — When2Call",
+      "source": "drexAAReported",
+      "version": "2026-12-14",
+      "publishedAt": "2026-12-14",
+      "unit": "pontos",
+      "note": "AA reportado por Nace.AI; arredondado.",
+      "rows": [
+        [
+          "drex-max-v2",
+          "Drex Max v2",
+          "reported",
+          96,
+          null
+        ],
+        [
+          "drex-max-v1-2",
+          "Drex Max v1.2",
+          "reported",
+          95,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-clef2-bfcl-case-exact",
+      "title": "Clef 2 — BFCL case exact",
+      "source": "clef2Launch",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Comparação do fabricante. Clef 2 Apache-2.0, Workers AI @cf/cloudflare/clef-2, USD 0,24/M entrada; sem geração livre.",
+      "rows": [
+        [
+          "clef-2",
+          "Clef 2",
+          "reported",
+          99.4,
+          null
+        ],
+        [
+          "clef",
+          "Clef",
+          "reported",
+          98.5,
+          null
+        ],
+        [
+          "clef-flash",
+          "Clef-flash",
+          "reported",
+          98.8,
+          null
+        ],
+        [
+          "jev-1-14",
+          "Jev 1.14",
+          "reported",
+          96.4,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-clef2-toolret-ndcg-10",
+      "title": "Clef 2 — ToolRet nDCG@10",
+      "source": "clef2Launch",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Comparação do fabricante. Clef 2 Apache-2.0, Workers AI @cf/cloudflare/clef-2, USD 0,24/M entrada; sem geração livre.",
+      "rows": [
+        [
+          "clef-2",
+          "Clef 2",
+          "reported",
+          65.3,
+          null
+        ],
+        [
+          "clef",
+          "Clef",
+          "reported",
+          69.1,
+          null
+        ],
+        [
+          "clef-flash",
+          "Clef-flash",
+          "reported",
+          66.2,
+          null
+        ],
+        [
+          "jev-1-14",
+          "Jev 1.14",
+          "reported",
+          65.1,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-clef2-api-bank-accuracy",
+      "title": "Clef 2 — API-Bank accuracy",
+      "source": "clef2Launch",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Comparação do fabricante. Clef 2 Apache-2.0, Workers AI @cf/cloudflare/clef-2, USD 0,24/M entrada; sem geração livre.",
+      "rows": [
+        [
+          "clef-2",
+          "Clef 2",
+          "reported",
+          94.9,
+          null
+        ],
+        [
+          "clef",
+          "Clef",
+          "reported",
+          91.9,
+          null
+        ],
+        [
+          "clef-flash",
+          "Clef-flash",
+          "reported",
+          93.1,
+          null
+        ],
+        [
+          "jev-1-14",
+          "Jev 1.14",
+          "reported",
+          86.6,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-clef2-home-appliances-case-exact",
+      "title": "Clef 2 — Home appliances case exact",
+      "source": "clef2Launch",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Comparação do fabricante. Clef 2 Apache-2.0, Workers AI @cf/cloudflare/clef-2, USD 0,24/M entrada; sem geração livre.",
+      "rows": [
+        [
+          "clef-2",
+          "Clef 2",
+          "reported",
+          87.5,
+          null
+        ],
+        [
+          "clef",
+          "Clef",
+          "reported",
+          80.7,
+          null
+        ],
+        [
+          "clef-flash",
+          "Clef-flash",
+          "reported",
+          97.7,
+          null
+        ],
+        [
+          "jev-1-14",
+          "Jev 1.14",
+          "reported",
+          45.5,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-clef2-when2call-accuracy",
+      "title": "Clef 2 — When2Call accuracy",
+      "source": "clef2Launch",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Comparação do fabricante. Clef 2 Apache-2.0, Workers AI @cf/cloudflare/clef-2, USD 0,24/M entrada; sem geração livre.",
+      "rows": [
+        [
+          "clef-2",
+          "Clef 2",
+          "reported",
+          96.7,
+          null
+        ],
+        [
+          "clef",
+          "Clef",
+          "reported",
+          72.5,
+          null
+        ],
+        [
+          "clef-flash",
+          "Clef-flash",
+          "reported",
+          65.3,
+          null
+        ],
+        [
+          "jev-1-14",
+          "Jev 1.14",
+          "reported",
+          81.7,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-clef2-banking77-macro-f1",
+      "title": "Clef 2 — BANKING77 macro-F1",
+      "source": "clef2Launch",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Comparação do fabricante. Clef 2 Apache-2.0, Workers AI @cf/cloudflare/clef-2, USD 0,24/M entrada; sem geração livre.",
+      "rows": [
+        [
+          "clef-2",
+          "Clef 2",
+          "reported",
+          96,
+          null
+        ],
+        [
+          "clef",
+          "Clef",
+          "reported",
+          94.1,
+          null
+        ],
+        [
+          "clef-flash",
+          "Clef-flash",
+          "reported",
+          90.8,
+          null
+        ],
+        [
+          "jev-1-14",
+          "Jev 1.14",
+          "reported",
+          79.9,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-clef2-clinc150-oos-macro-f1",
+      "title": "Clef 2 — CLINC150+OOS macro-F1",
+      "source": "clef2Launch",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Comparação do fabricante. Clef 2 Apache-2.0, Workers AI @cf/cloudflare/clef-2, USD 0,24/M entrada; sem geração livre.",
+      "rows": [
+        [
+          "clef-2",
+          "Clef 2",
+          "reported",
+          99,
+          null
+        ],
+        [
+          "clef",
+          "Clef",
+          "reported",
+          97.4,
+          null
+        ],
+        [
+          "clef-flash",
+          "Clef-flash",
+          "reported",
+          66.9,
+          null
+        ],
+        [
+          "jev-1-14",
+          "Jev 1.14",
+          "reported",
+          90.3,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-clef2-bright-ndcg-10",
+      "title": "Clef 2 — BRIGHT nDCG@10",
+      "source": "clef2Launch",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Comparação do fabricante. Clef 2 Apache-2.0, Workers AI @cf/cloudflare/clef-2, USD 0,24/M entrada; sem geração livre.",
+      "rows": [
+        [
+          "clef-2",
+          "Clef 2",
+          "reported",
+          47.2,
+          null
+        ],
+        [
+          "clef",
+          "Clef",
+          "reported",
+          47.5,
+          null
+        ],
+        [
+          "clef-flash",
+          "Clef-flash",
+          "reported",
+          38.3,
+          null
+        ],
+        [
+          "jev-1-14",
+          "Jev 1.14",
+          "reported",
+          47.1,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-clef2-amazon-esci-macro-f1",
+      "title": "Clef 2 — Amazon ESCI macro-F1",
+      "source": "clef2Launch",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Comparação do fabricante. Clef 2 Apache-2.0, Workers AI @cf/cloudflare/clef-2, USD 0,24/M entrada; sem geração livre.",
+      "rows": [
+        [
+          "clef-2",
+          "Clef 2",
+          "reported",
+          72.9,
+          null
+        ],
+        [
+          "clef",
+          "Clef",
+          "reported",
+          57.4,
+          null
+        ],
+        [
+          "clef-flash",
+          "Clef-flash",
+          "reported",
+          57.4,
+          null
+        ],
+        [
+          "jev-1-14",
+          "Jev 1.14",
+          "reported",
+          57.2,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-clef2-phishnchips-accuracy",
+      "title": "Clef 2 — PhishNChips accuracy",
+      "source": "clef2Launch",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Comparação do fabricante. Clef 2 Apache-2.0, Workers AI @cf/cloudflare/clef-2, USD 0,24/M entrada; sem geração livre.",
+      "rows": [
+        [
+          "clef-2",
+          "Clef 2",
+          "reported",
+          99.8,
+          null
+        ],
+        [
+          "clef",
+          "Clef",
+          "reported",
+          79.4,
+          null
+        ],
+        [
+          "clef-flash",
+          "Clef-flash",
+          "reported",
+          75.1,
+          null
+        ],
+        [
+          "jev-1-14",
+          "Jev 1.14",
+          "reported",
+          83.8,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-clef2-mmlu-pro-accuracy",
+      "title": "Clef 2 — MMLU-Pro accuracy",
+      "source": "clef2Launch",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Comparação do fabricante. Clef 2 Apache-2.0, Workers AI @cf/cloudflare/clef-2, USD 0,24/M entrada; sem geração livre.",
+      "rows": [
+        [
+          "clef-2",
+          "Clef 2",
+          "reported",
+          91,
+          null
+        ],
+        [
+          "clef",
+          "Clef",
+          "reported",
+          66,
+          null
+        ],
+        [
+          "clef-flash",
+          "Clef-flash",
+          "reported",
+          65.2,
+          null
+        ],
+        [
+          "jev-1-14",
+          "Jev 1.14",
+          "reported",
+          82.1,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "decision-clef2-musr-accuracy",
+      "title": "Clef 2 — MuSR accuracy",
+      "source": "clef2Launch",
+      "version": "2026-12-11",
+      "publishedAt": "2026-12-11",
+      "unit": "pontos/100",
+      "note": "Comparação do fabricante. Clef 2 Apache-2.0, Workers AI @cf/cloudflare/clef-2, USD 0,24/M entrada; sem geração livre.",
+      "rows": [
+        [
+          "clef-2",
+          "Clef 2",
+          "reported",
+          94.9,
+          null
+        ],
+        [
+          "clef",
+          "Clef",
+          "reported",
+          83.8,
+          null
+        ],
+        [
+          "clef-flash",
+          "Clef-flash",
+          "reported",
+          86.2,
+          null
+        ],
+        [
+          "jev-1-14",
+          "Jev 1.14",
+          "reported",
+          72.6,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "opencode-usage-7d",
+      "title": "OpenCode — utilização em 7 dias (16/12 02:11 UTC)",
+      "source": "openCodeData",
+      "version": "2026-12-16",
+      "publishedAt": "2026-12-16",
+      "unit": "trilhões de tokens",
+      "note": "Coleta publicada 15/12 23:11 BRT; agregado por SKU, não checkpoint 1214; popularidade não é inteligência.",
+      "rows": [
+        [
+          "deepseek-v4-1-flash",
+          "DeepSeek V4.1 Flash (SKU)",
+          "reported",
+          186,
+          null
+        ],
+        [
+          "muse-ember-1-1",
+          "Muse Ember 1.1",
+          "reported",
+          41,
+          null
+        ],
+        [
+          "subq-savant-1-4",
+          "SubQ Savant 1.4",
+          "reported",
+          30,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "aa-index-v51-helium-launch",
+      "title": "AA Intelligence Index v5.1 — Helium, lançamento",
+      "version": "5.1",
+      "source": "heliumLaunch",
+      "publishedAt": "2026-12-18",
+      "unit": "pontos",
+      "note": "Resultados AA v5.1 citados pelo Google. Metodologia nova, sem comparação com índice v5.0.2; High ~50 por afirmação de equivalência, não incluído como medição direta.",
+      "rows": [
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          55,
+          null
+        ],
+        [
+          "gemini-4-hydrogen",
+          "Gemini 4 Hydrogen",
+          "xhigh",
+          50,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "helium-launch-webdev",
+      "title": "Gemini Helium — Code Arena WebDev",
+      "version": "2026-12-18",
+      "source": "heliumLaunch",
+      "publishedAt": "2026-12-18",
+      "unit": "Elo",
+      "note": "Placar citado pelo Google; esforço não especificado.",
+      "rows": [
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "reported",
+          1755,
+          null
+        ],
+        [
+          "gemini-4-hydrogen",
+          "Gemini 4 Hydrogen",
+          "reported",
+          1699,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "helium-launch-agent",
+      "title": "Gemini Helium — Agent Arena Index",
+      "version": "2026-12-18",
+      "source": "heliumLaunch",
+      "publishedAt": "2026-12-18",
+      "unit": "Elo",
+      "note": "Mediana Helium USD 1,25; Hydrogen custo não explicitado. Helium 43% menos tempo e 17% menor custo vs Hydrogen.",
+      "rows": [
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          1284,
+          1.25
+        ],
+        [
+          "gemini-4-hydrogen",
+          "Gemini 4 Hydrogen",
+          "xhigh",
+          1265,
+          null
+        ]
+      ],
+      "costUnit": "USD mediano/tarefa",
+      "nature": "vendor"
+    },
+    {
+      "id": "helium-launch-swe-mini",
+      "title": "Gemini Helium — SWE-sweep mini-SWE",
+      "version": "2026-12-18",
+      "source": "heliumLaunch",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Mesmo harness; não misturar com Antigravity.",
+      "rows": [
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          9.1,
+          null
+        ],
+        [
+          "gemini-4-hydrogen",
+          "Gemini 4 Hydrogen",
+          "xhigh",
+          5.3,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "helium-launch-swe-ag",
+      "title": "Gemini Helium — SWE-sweep Antigravity CLI",
+      "version": "2026-12-18",
+      "source": "heliumLaunch",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Harness com subagentes paralelos.",
+      "rows": [
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          18.9,
+          null
+        ],
+        [
+          "gemini-4-hydrogen",
+          "Gemini 4 Hydrogen",
+          "xhigh",
+          13.5,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "helium-launch-trusty",
+      "title": "Gemini Helium — TrustyWebBench v1.8",
+      "version": "2026-12-18",
+      "source": "heliumLaunch",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Avaliação interna Google.",
+      "rows": [
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "reported",
+          7.5,
+          null
+        ],
+        [
+          "gemini-4-hydrogen",
+          "Gemini 4 Hydrogen",
+          "reported",
+          1.5,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "helium-launch-hle",
+      "title": "Gemini Helium — HLE-Diamond",
+      "version": "2026-12-18",
+      "source": "heliumLaunch",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Anúncio oficial.",
+      "rows": [
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "xhigh",
+          64.7,
+          null
+        ],
+        [
+          "gemini-4-hydrogen",
+          "Gemini 4 Hydrogen",
+          "xhigh",
+          58.8,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "helium-launch-agents",
+      "title": "Gemini Helium — Agents’ Last Exam",
+      "version": "2026-12-18",
+      "source": "heliumLaunch",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Anúncio oficial.",
+      "rows": [
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "reported",
+          74.3,
+          null
+        ],
+        [
+          "gemini-4-hydrogen",
+          "Gemini 4 Hydrogen",
+          "reported",
+          67.3,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
+    },
+    {
+      "id": "helium-launch-graph",
+      "title": "Gemini Helium — GraphWalks 256K–1M",
+      "version": "2026-12-18",
+      "source": "heliumLaunch",
+      "publishedAt": "2026-12-18",
+      "unit": "%",
+      "note": "Contexto longo; anúncio oficial.",
+      "rows": [
+        [
+          "gemini-helium",
+          "Gemini Helium",
+          "reported",
+          86.8,
+          null
+        ],
+        [
+          "gemini-4-hydrogen",
+          "Gemini 4 Hydrogen",
+          "reported",
+          58.5,
+          null
+        ]
+      ],
+      "costUnit": "—",
+      "nature": "vendor"
     }
   ],
   "researchWatch": [
@@ -13354,6 +22155,60 @@ const RELEASE_CATALOG_2026 = {
       "10/12/2026",
       "Campo performance legado retorna null; migrar coletor para performance_v3. Não interpretar null como velocidade 0; média versus mediana legada deve ser versionada. Campos Pro não vêm no Free.",
       "aaApiV3"
+    ],
+    [
+      "Drex Max v2",
+      "11/12/2026",
+      "Decision model, não LLM generativo: índice público 71,8; Decision Bench 94,3; JevBench 93,5; BFCL 98,4; RAGTruth 85,8; 171 ms; USD 0,04/M entrada. Integração ao catálogo de decisão pendente.",
+      "drexMaxV2"
+    ],
+    [
+      "Clef 2",
+      "11/12/2026",
+      "Decision model Apache 2.0; @cf/cloudflare/clef-2; até 32 imagens, USD 0,24/M entrada, saída sem custo. BFCL 99,4, When2Call accuracy 96,7, MMLU-Pro 91,0; API-Bank 473 ms. Não comparar com índice de LLM.",
+      "clef2Launch"
+    ],
+    [
+      "3DCodeBench",
+      "01/06/2026",
+      "212 categorias, Blender 5.0 bpy; executabilidade, fidelidade e logs públicos. Importação de notas individuais pendente.",
+      "threeDCodeBench"
+    ],
+    [
+      "BlenderGym",
+      "2025",
+      "245 pares de cenas; geometria, iluminação, materiais, posição, blend shapes. Notas individuais pendentes.",
+      "blenderGym"
+    ],
+    [
+      "P3D-Bench",
+      "2026",
+      "CAD paramétrico, texto/imagem/montagem, executabilidade e restrições estruturais. Notas individuais pendentes.",
+      "p3dBench"
+    ],
+    [
+      "Seaglass Alpha",
+      "15/12/2026",
+      "SKU observado em estatísticas OpenCode; fabricante e correspondência não verificados. Não atribuir notas.",
+      "openCodeData"
+    ],
+    [
+      "MAI Code 2.1 / 2",
+      "15/12/2026",
+      "AA lista entradas sem nota de inteligência; não inventar benchmark.",
+      "nexN3AA"
+    ],
+    [
+      "AA Intelligence Index v5.1",
+      "18/12/2026",
+      "CritPt hard substituído por FrontierPhysics (10%); AutomationBench-AA v1.5 (100 tarefas, 3 repetições) e GDP.pdf v1.1. Manter série v5.0.2; migração integral exige dados de todos os modelos.",
+      "aa51Changelog"
+    ],
+    [
+      "Gemini Helium — Blender",
+      "18/12/2026",
+      "Google demonstra CAD, STL e cenas WebGL; não localizadas notas diretas BlenderArena/BlenderBench para esta versão. Não atribuir notas de Hydrogen nem de checkpoint anônimo.",
+      "heliumLaunch"
     ]
   ]
 };
