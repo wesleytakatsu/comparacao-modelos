@@ -110,7 +110,7 @@
       '<label>Provedor<select data-provider>' + options([['', 'Todos'], ...providers.map(p => [p, p])]) + '</select></label>' +
       '<label>Status<select data-model-status>' + options([['', 'Todos'], ...statuses]) + '</select></label>' +
       '<label>Modalidade de entrada<select data-modality>' + options([['', 'Todas'], ...Object.entries(modalityLabels)]) + '</select></label>' +
-      '<label>Ordenar por<select data-sort>' + options([['default', 'Catálogo'], ['name', 'Nome'], ['medium', 'AA Medium'], ['high', 'AA High']]) + '</select></label>' +
+      '<label>Ordenar por<select data-sort>' + options([['default', 'Catálogo'], ['name', 'Nome'], ['medium', 'AA Medium (por versão)'], ['high', 'AA High (por versão)']]) + '</select></label>' +
       '<label class="workbench-check"><input type="checkbox" data-measured> Com medição AA (versão indicada)</label></div></section>' +
       '<div class="workbench-compare-bar" data-shortlist hidden><div class="workbench-actions" data-selected-models></div>' +
       '<div class="workbench-toolbar"><span class="workbench-meta" data-pick-hint role="status"></span><div class="workbench-actions" data-compare-links></div></div></div>' +
@@ -172,10 +172,11 @@
         searchMatch(query, [m.name, providerName(m), m.id, m.family]));
       if (sort === 'name') models.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
       if (sort === 'medium' || sort === 'high') {
-        models.sort((a, b) => (score(b, sort) ?? -Infinity) - (score(a, sort) ?? -Infinity) || a.name.localeCompare(b.name, 'pt-BR'));
+        const version=m=>Number.isFinite(score(m,sort))?(m.efforts?.[sort]?.benchmarkVersion??d.benchmarkVersion):'';
+        models.sort((a, b) => version(b).localeCompare(version(a),undefined,{numeric:true}) || (score(b, sort) ?? -Infinity) - (score(a, sort) ?? -Infinity) || a.name.localeCompare(b.name, 'pt-BR'));
       }
       const shown = Math.min(limit, models.length);
-      find('[data-count]').textContent = models.length ? shown + ' de ' + models.length + ' modelos' : 'Nenhum modelo encontrado';
+      find('[data-count]').textContent = models.length ? shown + ' de ' + models.length + ' modelos' + (sort==='medium'||sort==='high'?' · agrupados por versão AA':'') : 'Nenhum modelo encontrado';
       find('[data-reset]').hidden = !(query || provider || status || modality || measured || sort !== 'default' || group !== 'all');
       find('[data-more]').hidden = shown === models.length;
       find('[data-results]').innerHTML = shown ? models.slice(0, shown).map(catalogCard).join('') :
@@ -284,7 +285,7 @@
     const variants = prior.pricingVariants.filter(variant => variant.id === id);
     const observations = [...new Set([m.notes, m.summary].filter(Boolean))];
     const measuredSummary = [
-      ['AA Medium', score(m, 'medium')], ['AA High', score(m, 'high')],
+      ['AA Medium ('+(m.efforts?.medium?.benchmarkVersion??d.benchmarkVersion)+')', score(m, 'medium')], ['AA High ('+(m.efforts?.high?.benchmarkVersion??d.benchmarkVersion)+')', score(m, 'high')],
       ['USD/tarefa Medium', m.efforts?.medium?.costUsd == null ? null : usd(m.efforts.medium.costUsd)],
       ['USD/tarefa High', m.efforts?.high?.costUsd == null ? null : usd(m.efforts.high.costUsd)]
     ];
@@ -372,7 +373,7 @@
   function renderPreview(route){
     const el=document.querySelector('[data-release-preview="'+route+'"]');if(!el||el.dataset.rendered==='true')return;
     let body='';
-    if(route==='models'||route==='dashboard'){body='<p>'+currentModels.length+' registros atuais, incluindo previews e dados provisórios. <a href="#releases">Explorar catálogo pesquisável e dossiês ↗</a></p>'+catalogTable(route==='dashboard'?currentModels.filter(m=>score(m,'high')!=null).sort((a,b)=>String(b.efforts?.high?.benchmarkVersion??d.benchmarkVersion).localeCompare(String(a.efforts?.high?.benchmarkVersion??d.benchmarkVersion))||score(b,'high')-score(a,'high')).slice(0,5):currentModels);}
+    if(route==='models'||route==='dashboard'){body='<p>'+currentModels.length+' registros atuais, incluindo previews e dados provisórios. <a href="#releases">Explorar catálogo pesquisável e dossiês ↗</a></p>'+catalogTable(route==='dashboard'?currentModels.filter(m=>score(m,'high')!=null&&(m.efforts?.high?.benchmarkVersion??d.benchmarkVersion)==='5.1.1').sort((a,b)=>score(b,'high')-score(a,'high')).slice(0,5):currentModels);}
     else if(['platforms','plans'].includes(route)){body='<p>Planos Go / Plus / Teams e ofertas em '+esc(d.date)+'. <a href="#go-current">Catálogo atual e simulador de franquias ↗</a>. Tabelas antigas abaixo são históricas.</p>'+table(['Plano','USD/mês por membro','Mín. membros'],d.go.plans.map(p=>[p.name,p.monthlyUsd,p.minMembers]))+billingTable()+subscriptionTable()+offersTable(d.go.offers,'go','monthly')+consoleTable()+lifecycleTable();}
     else if(route==='history'){body=lifecycleTable()+table(['Lançamento','Modelo','Predecessor','Status'],d.records.filter(m=>m.released).sort((a,b)=>b.released.localeCompare(a.released)).map(m=>[m.released,link(modelLink(m.id,m.name)),m.predecessor?link(modelLink(m.predecessor)):null,statusLabels[m.status]]));}
     else if(route==='use-cases')body='<p>Recomendações calibradas de setembro abaixo são históricas. Para evidência e disponibilidade atualizadas, consulte <a href="#rankings">rankings atuais</a> e <a href="#task-comparisons">comparação por tarefa</a>.</p>';

@@ -24,7 +24,7 @@
     return (input*(pricing.input ?? 0) + cache*(pricing.cacheRead ?? 0) + output*(pricing.output ?? 0))/1e6;
   }
   const versionOf=run=>run?.benchmarkVersion??releases.benchmarkVersion;
-  function compare(metric, effort, selected, version=null) {
+  function compare(metric, effort, selected, version=releases.benchmarkVersion) {
     const lower = ['costUsd','minutes'].includes(metric);
     return catalog.currentModels.filter(m => selected.includes(m.id)).map(m => {
       const run=m.efforts[effort];

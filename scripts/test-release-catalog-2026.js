@@ -145,3 +145,7 @@ assert.equal(v.getModel('claude-opus-5-6').extraBenchmarks.find(b=>b.benchmark==
 assert.equal(nov.compare('intelligence','high',['claude-opus-5-6'],'5.0.2')[0].value,null);
 assert.equal(nov.compare('intelligence','high',['claude-opus-5-6'],'5.1.1')[0].value,61);
 assert.equal(d.researchCohorts.find(c=>c.id==='claude56-launch-7').rows.length,6);
+
+assert.equal(nov.compare('intelligence','high',['claude-opus-5-6'])[0].value,null);
+assert.ok(v.detailHtml('gemini-helium').includes('Multimodalidade e limites de arquivos'));
+assert.ok(v.detailHtml('claude-opus-5-6').includes('Golden Gate Bridge'));

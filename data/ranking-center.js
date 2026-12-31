@@ -115,7 +115,7 @@
   }
   const aaSource = { name: 'Artificial Analysis', url: aaMethod, date };
   register({
-    key: 'aa-current', id: 'aa-current', label: 'Intelligence Index · atual (nov/dez)', version: release.benchmarkVersion,
+    key: 'aa-current', id: 'aa-current', label: 'Intelligence Index · v5.0.2 (snapshot nov/dez)', version: release.benchmarkVersion,
     unit: ' pontos', costLabel: 'Média USD/tarefa do índice', comparableCost: true,
     timeLabel: 'Minutos/tarefa do índice', source: aaSource,
     note: 'Qualidade, custo e tempo do índice do AA, na mesma configuração.',
