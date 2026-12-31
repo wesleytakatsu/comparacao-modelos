@@ -86,7 +86,7 @@
         : [['Contexto', m.contextTokens ?? m.contextWindow], ['Entrada', formatModalities(modelInputs(m))]];
     const meta = [providerName(m), modelStatus(m), isCurrent ? null : 'Histórico'].filter(Boolean).join(' · ');
     return '<article class="workbench-card"><div><h3>' + modelLink(m.id, m.name) +
-      '</h3><span class="workbench-meta">' + esc(meta) + '</span></div>' +
+      '</h3><span class="workbench-meta">' + esc(meta + (hasMeasurement(m)?' · AA '+[...new Set(Object.values(m.efforts??{}).map(e=>e.benchmarkVersion??d.benchmarkVersion))].join(', '):'')) + '</span></div>' +
       valueGrid([...measurements, ['Entrada / 1M tokens', price == null ? null : usd(price)]]) +
       '<button type="button" class="workbench-button" data-pick="' + esc(m.id) +
       '" aria-pressed="false" aria-label="Incluir ' + esc(m.name) + ' na comparação">Comparar</button></article>';
@@ -111,7 +111,7 @@
       '<label>Status<select data-model-status>' + options([['', 'Todos'], ...statuses]) + '</select></label>' +
       '<label>Modalidade de entrada<select data-modality>' + options([['', 'Todas'], ...Object.entries(modalityLabels)]) + '</select></label>' +
       '<label>Ordenar por<select data-sort>' + options([['default', 'Catálogo'], ['name', 'Nome'], ['medium', 'AA Medium'], ['high', 'AA High']]) + '</select></label>' +
-      '<label class="workbench-check"><input type="checkbox" data-measured> Com medição AA v5.0.2</label></div></section>' +
+      '<label class="workbench-check"><input type="checkbox" data-measured> Com medição AA (versão indicada)</label></div></section>' +
       '<div class="workbench-compare-bar" data-shortlist hidden><div class="workbench-actions" data-selected-models></div>' +
       '<div class="workbench-toolbar"><span class="workbench-meta" data-pick-hint role="status"></span><div class="workbench-actions" data-compare-links></div></div></div>' +
       '<div class="workbench-toolbar"><p class="workbench-meta" role="status" data-count></p><button type="button" class="workbench-button" data-reset hidden>Limpar filtros</button></div>' +
@@ -302,6 +302,7 @@
       Object.entries(priceLabels).map(([key, label]) => [label, p[key] == null ? null : usd(p[key])])
         .filter(([label, value], i) => i < 3 || value != null)) +
       (p.longContext ? '<p>Acima de '+fmt(p.longContext.threshold)+' tokens de entrada: tarifa aplicada a toda a requisição.</p>'+table(['Tarifa de contexto longo','USD/M'],Object.entries(priceLabels).filter(([k])=>p.longContext[k]!=null).map(([k,label])=>[label,usd(p.longContext[k])])) : '')+
+      (p.batchMultiplier&&!p.fastMultiplier?'<p>Batch: '+fmt(p.batchMultiplier)+'× entrada/saída Standard; cache conforme fonte.</p>':'')+
       (p.fastMultiplier?'<p>Fast: '+fmt(p.fastMultiplier)+'× Standard. Batch: '+fmt(p.batchMultiplier)+'× Standard, mesma faixa de contexto.</p>':'')+
       (p.status==='provisional'?'<p>Tarifa provisória, fora da projeção econômica.</p>':'')+(p.next?.effectiveFrom<=d.date?'<p>Tarifa inicial histórica; a tarifa seguinte já está vigente na data do catálogo.</p>':'')+(p.surface ? '<p>Acesso: ' + esc(p.surface) + '.</p>' : '') +
       (p.validThrough ? '<p>Tarifa válida até ' + esc(p.validThrough) + '.</p>' : '') +
@@ -318,7 +319,7 @@
       '<p class="workbench-meta">Dados de ' + esc(d.date) + ' · N/D = dado indisponível.</p></section>' +
       '<div data-model-task-evidence></div>' +
       disclosure('Desempenho por esforço', effortRows.length
-        ? '<p>Índice, custo e tempo do AA v5.0.2. As colunas de programação indicam suítes independentes.</p>' +
+        ? '<p>Índice, custo e tempo do AA na versão indicada em cada linha. Não comparar versões distintas como ranking único.</p>' +
           table(['Esforço','Índice AA','USD/tarefa AA','Min/tarefa AA','Terminal 4.1 %','Frontier 2.0 %','Automation %','Fonte','Coleta','Observação'], effortRows)
         : '<p>Sem execução comparável registrada para este modelo.</p>') +
       disclosure('Especificações e capacidades', table(['Campo','Valor'], [
@@ -338,6 +339,7 @@
         ['Predecessor',m.predecessor ? link(modelLink(m.predecessor)) : null],
         ['Esforço recomendado no snapshot',m.recommended], ['Harness sugerido no snapshot',m.harness]
       ])) +
+      (m.technicalSections??[]).map(s=>disclosure(s.title,table(['Campo','Detalhes','Fonte'],s.rows.map(([k,value,source])=>[k,value,link(src(source))])))).join('')+
       (m.capabilities?.tools?disclosure('Ferramentas e limites da API',table(['Recurso','Disponibilidade'],[['Streaming',m.capabilities.streaming?'Sim':'Não'],['Function calling',m.capabilities.functionCalling?'Sim':'Não'],['Structured outputs',m.capabilities.structuredOutputs?'Sim':'Não'],['Fine-tuning',m.capabilities.fineTuning?'Sim':'Não'],['Fast',m.capabilities.fast?'Sim':'Não'],['Ultrafast',m.capabilities.ultrafast?'Sim':'Não'],['Persistent',m.persistentMode?'Sim — modo separado do esforço fixo':'Não'],['Ferramentas',m.capabilities.tools.join(', ')]])+table(['Tier','RPM','TPM'],m.capabilities.rateLimits??[])):'')+
       (m.hardwareProfiles?.length?disclosure('Receitas de hardware documentadas pelo fabricante', '<p>Configurações específicas da variante; não representam requisitos universais.</p>'+table(['Contexto','Sequências concorrentes','GPU (GB)','Receita (GB)','KV cache','Draft tokens','Fonte'],m.hardwareProfiles.map(p=>[p.contextTokens,p.concurrency,p.gpuMemoryGb,p.recipeGb,p.kvCache,p.draftTokens,link(src(p.source))]))):'')+
       (weights ? disclosure('Estimativa de armazenamento dos pesos', '<p>Estimativa teórica em GB decimais; não é VRAM mínima. Usa parâmetros totais, não apenas ativos. Exclui KV cache, metadados de quantização, buffers e overhead. Componentes adicionais podem usar precisão diferente ou ser opcionais.</p>'+table(['Bits por peso','Pesos principais (GB)','Incluindo componentes adicionais declarados (GB)'],weights.rows.map(r=>[r.bits,r.mainGB,r.totalGB]))) : '') +
@@ -370,7 +372,7 @@
   function renderPreview(route){
     const el=document.querySelector('[data-release-preview="'+route+'"]');if(!el||el.dataset.rendered==='true')return;
     let body='';
-    if(route==='models'||route==='dashboard'){body='<p>'+currentModels.length+' registros atuais, incluindo previews e dados provisórios. <a href="#releases">Explorar catálogo pesquisável e dossiês ↗</a></p>'+catalogTable(route==='dashboard'?currentModels.filter(m=>score(m,'high')!=null).sort((a,b)=>score(b,'high')-score(a,'high')).slice(0,5):currentModels);}
+    if(route==='models'||route==='dashboard'){body='<p>'+currentModels.length+' registros atuais, incluindo previews e dados provisórios. <a href="#releases">Explorar catálogo pesquisável e dossiês ↗</a></p>'+catalogTable(route==='dashboard'?currentModels.filter(m=>score(m,'high')!=null).sort((a,b)=>String(b.efforts?.high?.benchmarkVersion??d.benchmarkVersion).localeCompare(String(a.efforts?.high?.benchmarkVersion??d.benchmarkVersion))||score(b,'high')-score(a,'high')).slice(0,5):currentModels);}
     else if(['platforms','plans'].includes(route)){body='<p>Planos Go / Plus / Teams e ofertas em '+esc(d.date)+'. <a href="#go-current">Catálogo atual e simulador de franquias ↗</a>. Tabelas antigas abaixo são históricas.</p>'+table(['Plano','USD/mês por membro','Mín. membros'],d.go.plans.map(p=>[p.name,p.monthlyUsd,p.minMembers]))+billingTable()+subscriptionTable()+offersTable(d.go.offers,'go','monthly')+consoleTable()+lifecycleTable();}
     else if(route==='history'){body=lifecycleTable()+table(['Lançamento','Modelo','Predecessor','Status'],d.records.filter(m=>m.released).sort((a,b)=>b.released.localeCompare(a.released)).map(m=>[m.released,link(modelLink(m.id,m.name)),m.predecessor?link(modelLink(m.predecessor)):null,statusLabels[m.status]]));}
     else if(route==='use-cases')body='<p>Recomendações calibradas de setembro abaixo são históricas. Para evidência e disponibilidade atualizadas, consulte <a href="#rankings">rankings atuais</a> e <a href="#task-comparisons">comparação por tarefa</a>.</p>';

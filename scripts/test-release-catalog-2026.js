@@ -91,7 +91,7 @@ assert.equal(v.weightEstimate('qwen4-35b-a3b').rows[0].totalGB,28.5);
 assert.equal(v.weightEstimate('qwen4-35b-a3b').rows[0].mainGB,17.5);
 assert.equal(v.weightEstimate('minimax-m4'),null);
 assert.ok(v.detailHtml('qwen4-35b-a3b').includes('não é VRAM mínima'));
-assert.equal(d.revision,'2026-12-30.1');
+assert.equal(d.revision,'2026-12-31.1');
 assert.equal(v.getModel('gemma-4-e4b').parameters.totalBillions,8);
 assert.equal(v.getModel('gemma-4-e4b').parameters.activeBillions,null);
 assert.equal(v.getModel('gemma-4-e4b').license,'Apache-2.0');
@@ -139,3 +139,9 @@ for(const id of ['claude-opus-5-6','claude-sonnet-5-6','gemini-helium']){const m
 assert.equal(v.getModel('gemini-helium').efforts.minimal.intelligence,21);
 assert.equal(v.getModel('claude-opus-5-6').extraBenchmarks.find(b=>b.benchmark==='BenchCAD 2.1 (with tools)').value,91.4);
 assert.equal(d.researchCohorts.find(c=>c.id==='aa-511-dec30').rows.length,15);
+
+for(const id of ['claude-opus-5-6','claude-sonnet-5-6','gemini-helium']){const m=v.getModel(id);assert.ok(m.technicalSections.length>=4);for(const s of m.technicalSections)for(const row of s.rows)assert.ok(d.sources[row[2]],row[2]);assert.ok(v.detailHtml(id).includes(m.technicalSections[0].title));}
+assert.equal(v.getModel('claude-opus-5-6').extraBenchmarks.find(b=>b.benchmark==='BenchCAD 2.1 (without tools)').value,89.5);
+assert.equal(nov.compare('intelligence','high',['claude-opus-5-6'],'5.0.2')[0].value,null);
+assert.equal(nov.compare('intelligence','high',['claude-opus-5-6'],'5.1.1')[0].value,61);
+assert.equal(d.researchCohorts.find(c=>c.id==='claude56-launch-7').rows.length,6);

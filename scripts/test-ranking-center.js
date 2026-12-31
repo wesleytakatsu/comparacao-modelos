@@ -195,3 +195,7 @@ assert.equal(center.allCohorts.get('aa-511-dec30').rows.find(r=>r.modelId==='gem
 assert.ok(center.categories.get('geral').cohorts.includes('aa-511-dec30'));
 assert.ok(center.categories.get('cad-parametrico').cohorts.includes('claude56-launch-7'));
 assert.ok(!center.categories.get('modelagem').cohorts.includes('claude56-launch-7'));
+
+assert.ok(center.categories.get('cad-parametrico').cohorts.includes('claude56-system-0'));
+assert.ok(center.categories.get('contexto-longo').cohorts.includes('helium-card-8'));
+assert.equal(center.allCohorts.get('claude56-system-0').rows.find(r=>r.modelId==='claude-opus-5-6').score,89.5);
