@@ -26,8 +26,6 @@
   function filterModels(f={}){
     return d.models.filter(m=>{
       const wm=policies.get(m.watermarkPolicy);
-    const modelSources=[...new Set([...(m.sourceIds??[]),...m.prices.map(p=>p.source),...m.profiles.map(p=>p.source),...(m.technicalFacts??[]).map(f=>f.source),...modelBenchmarks(m.id).map(b=>b.source),...(wm?.sources??[])].filter(Boolean))];
-    const providerPlans=d.plans.filter(p=>norm(p.provider)===norm(m.provider));
       if(f.category&&m.category!==f.category||f.provider&&m.provider!==f.provider)return false;
       if(f.query&&!norm([m.name,m.provider,m.id,...m.capabilities,...m.resolutions,m.notes,m.license].join(' ')).includes(norm(f.query)))return false;
       if(f.open==='yes'&&m.openWeights!==true||f.open==='no'&&m.openWeights!==false||f.open==='unknown'&&m.openWeights!=null)return false;
@@ -171,6 +169,8 @@
   }
   function modelDetail(m){
     const wm=policies.get(m.watermarkPolicy);
+    const modelSources=[...new Set([...(m.sourceIds??[]),...m.prices.map(p=>p.source),...m.profiles.map(p=>p.source),...(m.technicalFacts??[]).map(f=>f.source),...modelBenchmarks(m.id).map(b=>b.source),...(wm?.sources??[])].filter(Boolean))];
+    const providerPlans=d.plans.filter(p=>norm(p.provider)===norm(m.provider));
     return details(m.name+' — '+m.provider,
       table(['Campo','Valor'],[
         ['Categoria',cat(m)],['Status',m.status],['Lançamento',m.released],['API ID',m.apiId],['Pesos',m.openWeights===true?'Abertos':m.openWeights===false?'Fechados':'N/D'],['Licença',m.license],['Parâmetros B',m.parametersBillions],['Capacidades',m.capabilities.join(' · ')||null],['Idiomas documentados',m.languages.length?m.languages.join(', ')+(m.languagesPartial?' (lista parcial)':''):null],['Quantidade declarada de idiomas',m.languageCount],['Resoluções',m.resolutions.join(' · ')||null],['Duração',m.duration],['Modos de qualidade',(m.qualityModes??[]).join(', ')||null],['Formatos',m.formats.join(', ')||null],['Latência do fornecedor (ms)',m.latencyMs],['Limite caracteres',m.maxCharacters],['Marca visível / política',wm?.notes],['Proveniência invisível',wm?.invisible==='yes'?'Presente':wm?.invisible==='no'?'Ausência documentada':null],['Notas',m.notes]])+
